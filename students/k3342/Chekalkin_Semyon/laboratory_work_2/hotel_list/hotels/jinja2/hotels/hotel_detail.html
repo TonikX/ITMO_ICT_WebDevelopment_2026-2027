@@ -1,0 +1,64 @@
+{% extends "hotels/base.html" %}
+
+{# DetailView передаёт отель под именами object и hotel #}
+{% block title %}{{ hotel.name }}{% endblock %}
+
+{% block content %}
+    <a href="{{ url('hotels:hotel_list') }}" class="btn btn-link px-0 mb-3">&larr; Ко всем отелям</a>
+
+    {# Информация об отеле #}
+    <div class="mb-5">
+        <h1>{{ hotel.name }}</h1>
+        <p class="text-muted mb-1">{{ hotel.address }}</p>
+        <p class="text-muted">Владелец: {{ hotel.owner }}</p>
+        {% if hotel.description %}
+            <p class="lead">{{ hotel.description }}</p>
+        {% endif %}
+    </div>
+
+    <h2 class="h4 mb-3">Типы номеров</h2>
+
+    {# В Jinja2 методы вызываются СО СКОБКАМИ: .all(), .count() #}
+    {# room_types: related_name из модели RoomType #}
+    <div class="row row-cols-1 row-cols-lg-2 g-4">
+        {% for rt in hotel.room_types.all() %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold">{{ rt.name }}</span>
+                        {# "%.0f"|format: цена без копеек, 3500.00 -> 3500 #}
+                        <span class="badge text-bg-primary fs-6">{{ "%.0f"|format(rt.price) }} ₽ / ночь</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-1">Вместимость: <strong>{{ rt.capacity }}</strong> чел.</p>
+                        <p class="mb-3">Номеров этого типа: <strong>{{ rt.rooms.count() }}</strong></p>
+
+                        {% if rt.description %}
+                            <p class="card-text">{{ rt.description }}</p>
+                        {% endif %}
+
+                        {# Удобства берём из промежуточной таблицы, там есть количество #}
+                        <h6 class="mt-3">Удобства</h6>
+                        <div>
+                            {% for item in rt.amenityinroom_set.all() %}
+                                <span class="badge text-bg-light border me-1 mb-1">
+                                    {{ item.amenity.name }}{% if item.quantity > 1 %} × {{ item.quantity }}{% endif %}
+                                </span>
+                            {% else %}
+                                <span class="text-muted small">не указаны</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        {# Заглушка: бронирование появится на этапе 6 #}
+                        <a href="#" class="btn btn-outline-primary">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">В этом отеле пока нет номеров.</div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

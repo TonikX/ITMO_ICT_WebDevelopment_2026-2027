@@ -1,0 +1,34 @@
+{% extends "hotels/base.html" %}
+
+{% block title %}Список отелей{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Отели</h1>
+
+    {# Сетка: на телефоне 1 карточка в ряд, на широком экране 3 #}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for hotel in object_list %}
+            <div class="col">
+                {# h-100: все карточки в ряду одной высоты #}
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ hotel.name }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ hotel.address }}</h6>
+                        <p class="card-text small text-muted mb-2">Владелец: {{ hotel.owner }}</p>
+                        {# truncate: обрезать длинное описание до 120 символов #}
+                        <p class="card-text">{{ hotel.description|truncate(120) }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a href="{{ url('hotels:hotel_detail', args=[hotel.pk]) }}"
+                           class="btn btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            {# else внутри for: срабатывает, если список пустой (аналог {% empty %}) #}
+            <div class="col-12">
+                <div class="alert alert-info">Отелей пока нет.</div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -3,5 +3,10 @@
 {% block title %}Главная{% endblock %}
 
 {% block content %}
-  <h1>Добро пожаловать</h1>
+  {# Блок-приветствие: светлый фон, отступы, скруглённые углы #}
+  <div class="p-5 mb-4 bg-body-tertiary rounded-3">
+    <h1 class="display-5 fw-bold">Добро пожаловать</h1>
+    <p class="fs-5 col-md-8">Выберите отель, посмотрите типы номеров, цены и удобства и забронируйте подходящий номер.</p>
+    <a href="{{ url('hotels:hotel_list') }}" class="btn btn-primary btn-lg">Смотреть отели</a>
+  </div>
 {% endblock %}
