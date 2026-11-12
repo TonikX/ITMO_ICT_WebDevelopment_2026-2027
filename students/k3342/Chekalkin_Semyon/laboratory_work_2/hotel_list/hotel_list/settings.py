@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+from django.contrib.messages import constants as messages
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -150,3 +151,12 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# Вход и выход
+LOGIN_URL = 'hotels:login'                 # куда отправлять гостя со страниц «только для вошедших»
+LOGIN_REDIRECT_URL = 'hotels:hotel_list'   # куда попасть после входа
+LOGOUT_REDIRECT_URL = 'hotels:home'        # куда попасть после выхода
+
+# Сообщения: уровень ERROR выводим классом Bootstrap alert-danger
+MESSAGE_TAGS = {messages.ERROR: 'danger'}
