@@ -7,8 +7,8 @@ from django.db.models import F, Q
 
 
 class User(AbstractUser):
-    # username, password, first_name, last_name, email, is_staff и т.д.
-    # приходят из AbstractUser, заново их не объявляем.
+    # username, password, first_name, last_name, email, is_staff и тд
+    # из AbstractUser => не объявляеяются
     birth_date = models.DateField('дата рождения', null=True, blank=True)
     id_number = models.CharField('номер документа', max_length=20, blank=True)
 
@@ -43,7 +43,6 @@ class Amenity(models.Model):
 
 class RoomType(models.Model):
     name = models.CharField('название', max_length=100)
-    # Поле называется hotel (без _id): Django сам создаст колонку hotel_id.
     hotel = models.ForeignKey(
         Hotel, on_delete=models.CASCADE,
         related_name='room_types', verbose_name='отель',
@@ -59,7 +58,6 @@ class RoomType(models.Model):
         validators=[MinValueValidator(1), MaxValueValidator(5)],
     )
     description = models.TextField('описание', blank=True)
-    # M2M с удобствами через свою таблицу AmenityInRoom (там есть quantity).
     amenities = models.ManyToManyField(
         Amenity, through='AmenityInRoom', blank=True, verbose_name='удобства',
     )
@@ -88,7 +86,7 @@ class AmenityInRoom(models.Model):
         verbose_name = 'удобство в типе номера'
         verbose_name_plural = 'удобства в типах номеров'
         constraints = [
-            # Одно и то же удобство нельзя добавить к типу номера дважды.
+            # тк одно и то же удобство нельзя добавить к типу номера дважды
             models.UniqueConstraint(
                 fields=['room_type', 'amenity'],
                 name='unique_amenity_per_room_type',
@@ -117,7 +115,6 @@ class Room(models.Model):
 
 class Reservation(models.Model):
     class Status(models.TextChoices):
-        # значение в БД, подпись для людей
         BOOKED = 'booked', 'Забронирован'
         CHECKED_IN = 'checked_in', 'Заселён'
         CHECKED_OUT = 'checked_out', 'Выселен'
@@ -127,7 +124,7 @@ class Reservation(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
         related_name='reservations', verbose_name='пользователь',
     )
-    # PROTECT: номер, у которого есть брони, нельзя удалить молча.
+    # PROTECT: тк номер у которого есть брони нельзя удалить молча
     room = models.ForeignKey(
         Room, on_delete=models.PROTECT,
         related_name='reservations', verbose_name='номер',
@@ -144,7 +141,7 @@ class Reservation(models.Model):
         verbose_name = 'бронь'
         verbose_name_plural = 'брони'
         constraints = [
-            # Страховка на уровне БД: выезд строго позже заезда.
+            # Страховка на уровне БД: выезд строго позже заезда
             models.CheckConstraint(
                 condition=Q(check_out_date__gt=F('check_in_date')),
                 name='check_out_after_check_in',
@@ -152,8 +149,8 @@ class Reservation(models.Model):
         ]
 
     def clean(self):
-        # clean() вызывается формами и админкой (через full_clean()).
-        # Если какое-то поле не заполнено, его ошибку уже покажет форма.
+        # clean() вызывается формами и админкой (через full_clean())
+        # Если какое-то поле не заполнено, его ошибку уже покажет форма
         if not (self.check_in_date and self.check_out_date and self.room_id):
             return
 
@@ -162,12 +159,12 @@ class Reservation(models.Model):
                 'check_out_date': 'Дата выезда должна быть позже даты заезда.',
             })
 
-        # Отменённая бронь номер не занимает, её не проверяем.
+        # Отменённая бронь номер не занимает, её не проверяем
         if self.status == self.Status.CANCELLED:
             return
 
         # Промежутки пересекаются, если начало одного раньше конца другого
-        # И конец одного позже начала другого.
+        # И конец одного позже начала другого
         overlapping = (
             Reservation.objects
             .filter(
@@ -181,15 +178,23 @@ class Reservation(models.Model):
         if overlapping.exists():
             raise ValidationError('Номер уже занят на выбранные даты.')
 
+    @property
+    def nights(self):
+        """Количество ночей проживания"""
+        return (self.check_out_date - self.check_in_date).days
+
+    @property
+    def total_price(self):
+        """Стоимость: ночи × цена за ночь типа номера"""
+        return self.nights * self.room.room_type.price
+
     def __str__(self):
         return (f'{self.user} — {self.room} '
                 f'({self.check_in_date:%d.%m.%Y}–{self.check_out_date:%d.%m.%Y})')
 
 
 class Review(models.Model):
-    # OneToOne: на одно проживание (бронь) пишется ровно один отзыв.
-    # Автор, номер и период проживания берутся из брони:
-    # review.reservation.user, review.reservation.room, review.reservation.check_in_date
+    # OneToOne: одна бронь - один отзыв
     reservation = models.OneToOneField(
         Reservation, on_delete=models.CASCADE,
         related_name='review', verbose_name='бронь',

@@ -25,8 +25,7 @@
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="{{ url('hotels:hotel_list') }}">Отели</a></li>
                     {% if request.user.is_authenticated %}
-                        {# Заглушка: страница появится на этапе 6 #}
-                        <li class="nav-item"><a class="nav-link" href="#">Мои бронирования</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url('hotels:my_reservations') }}">Мои бронирования</a></li>
                     {% endif %}
                     {% if request.user.is_staff %}
                         {# Видно только администраторам #}

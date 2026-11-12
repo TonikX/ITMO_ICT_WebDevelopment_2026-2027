@@ -50,8 +50,9 @@
                         </div>
                     </div>
                     <div class="card-footer bg-transparent border-0 pb-3">
-                        {# Заглушка: бронирование появится на этапе 6 #}
-                        <a href="#" class="btn btn-outline-primary">Забронировать</a>
+                        {# Гостя LoginRequiredMixin отправит на вход и потом вернёт сюда #}
+                        <a href="{{ url('hotels:reservation_create', args=[rt.pk]) }}"
+                           class="btn btn-outline-primary">Забронировать</a>
                     </div>
                 </div>
             </div>
