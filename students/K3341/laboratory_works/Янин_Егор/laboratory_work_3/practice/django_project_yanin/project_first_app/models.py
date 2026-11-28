@@ -12,16 +12,16 @@ class Car(models.Model):
 class CarOwner(models.Model):
     name = models.CharField(max_length=30)
     surname = models.CharField(max_length=30)
-    cars = models.ManyToManyField(Car, through='Having')
+    cars = models.ManyToManyField(Car, through='Having', related_name='owners')
 
 class Having(models.Model):
-    car = models.ForeignKey(Car, on_delete=models.CASCADE)
-    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE)
+    car = models.ForeignKey(Car, on_delete=models.CASCADE, related_name='ownerships')
+    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE, related_name='ownerships')
     start_date = models.DateTimeField()
     end_date = models.DateTimeField(null=True, blank=True)
 
 class CarLicense(models.Model):
-    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE)
+    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE, related_name='licenses')
     license_number = models.CharField(max_length=10)
     license_type = models.CharField(max_length=10)
     date_of_issue = models.DateTimeField()
