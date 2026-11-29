@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Bus
+from .models import Bus, Driver
 import re
 
 
@@ -19,6 +19,53 @@ class BusSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         return Bus.objects.create(**validated_data)
 
-    def destroy(self, instance):
-        instance.is_active = False
-        instance.save()
+class DriverSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Driver
+        exclude = ('is_active',)
+
+    def validate_passport_series(self, value):
+        if not value:
+            raise serializers.ValidationError("Passport series is required.")
+        pattern = r'^\d{4}$'
+        if not re.fullmatch(pattern, value):
+            raise serializers.ValidationError("Invalid passport series format.")
+        return value
+
+    def validate_passport_number(self, value):
+        if not value:
+            raise serializers.ValidationError("Passport number is required.")
+        pattern = r'^\d{6}$'
+        if not re.fullmatch(pattern, value):
+            raise serializers.ValidationError("Invalid passport number format.")
+        return value
+
+    def validate_phone(self, value):
+        if not value:
+            raise serializers.ValidationError("Phone number is required.")
+        pattern = r'^\+?\d{10,15}$'
+        if not re.fullmatch(pattern, value):
+            raise serializers.ValidationError("Invalid phone number format.")
+        return value
+
+    def validate(self, attrs):
+        birth_date = attrs.get(
+            'birth_date',
+            getattr(self.instance, 'birth_date', None)
+        )
+        hire_date = attrs.get(
+            'hire_date',
+            getattr(self.instance, 'hire_date', None)
+        )
+        if birth_date is not None and hire_date is not None and birth_date >= hire_date:
+            raise serializers.ValidationError("Hire date must be after birth date.")
+        return attrs
+
+    def create(self, validated_data):
+        return Driver.objects.create(**validated_data)
+
+
+class DriverDeleteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Driver
+        fields = ('is_active',)
