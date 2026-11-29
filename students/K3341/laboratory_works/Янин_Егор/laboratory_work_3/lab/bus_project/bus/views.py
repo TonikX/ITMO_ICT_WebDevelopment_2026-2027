@@ -3,11 +3,7 @@ from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
 from .models import Bus, Driver, DriverClass
-from .serializers import (
-    BusSerializer,
-    DriverSerializer,
-    DriverDeleteSerializer,
-)
+from .serializers import *
 
 
 class BusAPIView(generics.ListCreateAPIView):
@@ -49,3 +45,19 @@ class DriverDeleteAPIView(generics.DestroyAPIView):
            instance.is_active = False
            instance.save()
            return Response(status=204)
+
+
+class DriverClassAPIView(generics.ListCreateAPIView):
+    queryset = DriverClass.objects.all()
+    serializer_class = DriverClassSerializer
+
+
+class SalaryRateAPIView(generics.ListCreateAPIView):
+    queryset = SalaryRate.objects.all()
+    serializer_class = SalaryRateSerializer
+
+
+class SalaryRateByIdAPIView(generics.RetrieveDestroyAPIView):
+    queryset = SalaryRate.objects.all()
+    serializer_class = SalaryRateSerializer
+    lookup_field = 'id'

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Bus, Driver
+from .models import Bus, Driver, DriverClass, SalaryRate
 import re
 
 
@@ -18,6 +18,7 @@ class BusSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         return Bus.objects.create(**validated_data)
+
 
 class DriverSerializer(serializers.ModelSerializer):
     class Meta:
@@ -69,3 +70,31 @@ class DriverDeleteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Driver
         fields = ('is_active',)
+
+
+class DriverClassSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = DriverClass
+        fields = '__all__'
+
+
+class SalaryRateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SalaryRate
+        fields = '__all__'
+
+    def validate(self, attrs):
+        experience_from = attrs.get(
+            'experience_from',
+            getattr(self.instance, 'experience_from', None),
+        )
+        experience_to = attrs.get(
+            'experience_to',
+            getattr(self.instance, 'experience_to', None),
+        )
+
+        if (experience_from is not None and experience_to is not None
+            and experience_from > experience_to):
+            raise serializers.ValidationError('experience_from must not exceed experience_to.')
+
+        return attrs
