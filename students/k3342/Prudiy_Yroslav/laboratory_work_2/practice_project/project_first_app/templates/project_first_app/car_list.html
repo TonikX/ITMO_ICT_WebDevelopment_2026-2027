@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автомобили</title>
+</head>
+<body>
+    <h1>Автомобили</h1>
+
+    <p>
+        <a href="{% url 'project_first_app:car_create' %}">
+            Добавить автомобиль
+        </a>
+    </p>
+
+    <ul>
+        {% for car in cars %}
+            <li>
+                <a href="{% url 'project_first_app:car_detail' car.pk %}">
+                    {{ car.brand }} {{ car.model }}
+                </a>
+                — {{ car.license_plate }}, {{ car.color }}
+            </li>
+        {% empty %}
+            <li>Автомобили отсутствуют</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'project_first_app:owner_list' %}">
+        Список владельцев
+    </a>
+</body>
+</html>
