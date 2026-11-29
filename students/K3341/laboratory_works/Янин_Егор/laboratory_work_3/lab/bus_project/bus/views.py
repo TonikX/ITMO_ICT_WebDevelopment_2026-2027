@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
-from .models import Bus, Driver, DriverClass
+from .models import Bus, BusType, Driver, DriverClass, SalaryRate
 from .serializers import *
 
 
@@ -25,6 +25,18 @@ class BusDeleteAPIView(generics.DestroyAPIView):
         instance.is_active = False
         instance.save()
         return Response(status=204)
+
+
+class BusTypeAPIView(generics.ListCreateAPIView):
+    queryset = BusType.objects.all()
+    serializer_class = BusTypeSerializer
+
+
+class BusTypeByIdAPIView(generics.UpdateAPIView):
+    queryset = BusType.objects.all()
+    serializer_class = BusTypeSerializer
+    lookup_field = 'id'
+
 
 class DriverAPIView(generics.ListCreateAPIView):
     queryset = Driver.objects.all()
@@ -57,7 +69,7 @@ class SalaryRateAPIView(generics.ListCreateAPIView):
     serializer_class = SalaryRateSerializer
 
 
-class SalaryRateByIdAPIView(generics.RetrieveDestroyAPIView):
+class SalaryRateByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = SalaryRate.objects.all()
     serializer_class = SalaryRateSerializer
     lookup_field = 'id'

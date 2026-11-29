@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Bus, Driver, DriverClass, SalaryRate
+from .models import Bus, BusType, Driver, DriverClass, SalaryRate
 import re
 
 
@@ -18,6 +18,12 @@ class BusSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         return Bus.objects.create(**validated_data)
+
+
+class BusTypeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = BusType
+        fields = '__all__'
 
 
 class DriverSerializer(serializers.ModelSerializer):
