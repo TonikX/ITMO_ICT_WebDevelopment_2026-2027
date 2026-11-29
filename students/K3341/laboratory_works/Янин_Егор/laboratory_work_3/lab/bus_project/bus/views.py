@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
-from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate
+from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate, WorkSchedule
 from .serializers import *
 
 
@@ -115,4 +115,15 @@ class SalaryRateAPIView(generics.ListCreateAPIView):
 class SalaryRateByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = SalaryRate.objects.all()
     serializer_class = SalaryRateSerializer
+    lookup_field = 'id'
+
+
+class WorkScheduleAPIView(generics.ListCreateAPIView):
+    queryset = WorkSchedule.objects.all()
+    serializer_class = WorkScheduleSerializer
+
+
+class WorkScheduleByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = WorkSchedule.objects.all()
+    serializer_class = WorkScheduleSerializer
     lookup_field = 'id'

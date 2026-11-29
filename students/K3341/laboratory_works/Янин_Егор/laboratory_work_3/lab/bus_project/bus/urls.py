@@ -24,4 +24,7 @@ urlpatterns = [
     path('driver-classes/', DriverClassAPIView.as_view(), name='driver-class-list'),
     path('salary-rates/', SalaryRateAPIView.as_view(), name='salary-rate-list'),
     path('salary-rates/<int:id>/', SalaryRateByIdAPIView.as_view(), name='salary-rate-detail'),
+
+    path('schedules/', WorkScheduleAPIView.as_view(), name='schedule-list'),
+    path('schedules/<int:id>/', WorkScheduleByIdAPIView.as_view(), name='schedule-detail'),
 ]

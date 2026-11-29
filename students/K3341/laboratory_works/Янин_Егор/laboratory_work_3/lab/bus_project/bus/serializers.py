@@ -1,5 +1,6 @@
+from django.db.models import Q
 from rest_framework import serializers
-from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate
+from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate, WorkSchedule
 import re
 
 
@@ -94,6 +95,49 @@ class AllDriverSerializer(serializers.ModelSerializer):
     class Meta:
         model = Driver
         fields = '__all__'
+
+
+class WorkScheduleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WorkSchedule
+        fields = '__all__'
+
+    def validate(self, attrs):
+        driver = attrs.get('driver', getattr(self.instance, 'driver', None))
+        route = attrs.get('route', getattr(self.instance, 'route', None))
+        bus = attrs.get('bus', getattr(self.instance, 'bus', None))
+        work_date = attrs.get('work_date', getattr(self.instance, 'work_date', None))
+        shift_start = attrs.get('shift_start', getattr(self.instance, 'shift_start', None))
+        shift_end = attrs.get('shift_end', getattr(self.instance, 'shift_end', None))
+
+        if driver is not None and not driver.is_active:
+            raise serializers.ValidationError({'driver': 'Driver must be active.'})
+        if bus is not None and not bus.is_active:
+            raise serializers.ValidationError({'bus': 'Bus must be active.'})
+        if route is not None and not route.is_active:
+            raise serializers.ValidationError({'route': 'Route must be active.'})
+
+        if shift_start is not None and shift_end is not None:
+            if shift_start >= shift_end:
+                raise serializers.ValidationError({'shift_end': 'Shift end must be after shift start.'})
+
+        if all(value is not None for value in 
+               (driver, bus, work_date, shift_start, shift_end)):
+            conflicting = WorkSchedule.objects.filter(
+                work_date=work_date,
+                shift_start__lt=shift_end,
+                shift_end__gt=shift_start,
+            ).filter(Q(driver=driver) | Q(bus=bus))
+
+            if self.instance is not None:
+                conflicting = conflicting.exclude(pk=self.instance.pk)
+
+            if conflicting.exists():
+                raise serializers.ValidationError(
+                    'Driver or bus is already assigned to an overlapping shift.'
+                )
+
+        return attrs
 
 
 class SoftDeleteSerializer(serializers.Serializer):
