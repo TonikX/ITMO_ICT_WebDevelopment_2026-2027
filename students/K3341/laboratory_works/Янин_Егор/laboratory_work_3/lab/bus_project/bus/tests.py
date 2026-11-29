@@ -575,3 +575,113 @@ class RouteDriversReportViewsTestCase(APITestCase):
             {'detail': 'Active route not found.'},
         )
         self.assertEqual(missing_response.status_code, status.HTTP_404_NOT_FOUND)
+
+
+class RouteMovementReportViewsTestCase(APITestCase):
+    def setUp(self):
+        dispatcher = User.objects.create_user(
+            username='movement-report-dispatcher',
+            password='test',
+            role=User.Role.DISPATCHER,
+        )
+        self.client.force_authenticate(user=dispatcher)
+
+        self.first_route = self._create_route('30', '07:00', '22:00', is_active=True)
+        self.second_route = self._create_route('10', '05:30', '23:30', is_active=True)
+        self.inactive_route = self._create_route('01', '06:00', '21:00', is_active=False)
+
+    def _create_route(self, route_number, movement_start, movement_end, is_active):
+        return Route.objects.create(
+            route_number=route_number,
+            start_point='Площадь',
+            end_point='Вокзал',
+            movement_start=movement_start,
+            movement_end=movement_end,
+            interval_minutes=15,
+            duration_minutes=35,
+            is_active=is_active,
+        )
+
+    def test_report_returns_only_active_routes_ordered_by_route_number(self):
+        response = self.client.get(reverse('bus:route-movement-report'))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            response.data,
+            [
+                {
+                    'id': self.second_route.id,
+                    'route_number': '10',
+                    'movement_start': '05:30:00',
+                    'movement_end': '23:30:00',
+                },
+                {
+                    'id': self.first_route.id,
+                    'route_number': '30',
+                    'movement_start': '07:00:00',
+                    'movement_end': '22:00:00',
+                },
+            ],
+        )
+
+
+class DriversByClassReportViewsTestCase(APITestCase):
+    def setUp(self):
+        dispatcher = User.objects.create_user(
+            username='class-report-dispatcher',
+            password='test',
+            role=User.Role.DISPATCHER,
+        )
+        self.client.force_authenticate(user=dispatcher)
+
+        self.first_class = DriverClass.objects.create(name='А класс')
+        self.second_class = DriverClass.objects.create(name='Б класс')
+        self.empty_class = DriverClass.objects.create(name='В класс')
+
+        self._create_driver('class-report-driver-1', self.first_class, is_active=True)
+        self._create_driver('class-report-driver-2', self.first_class, is_active=True)
+        self._create_driver('class-report-driver-3', self.first_class, is_active=False)
+        self._create_driver('class-report-driver-4', self.second_class, is_active=True)
+
+    def _create_driver(self, username, driver_class, is_active):
+        user = User.objects.create_user(username=username, password='test')
+        return Driver.objects.create(
+            user=user,
+            name=username,
+            surname='Тестовый',
+            birth_date='1990-01-01',
+            phone='+79990000123',
+            passport_series='1234',
+            passport_number='123456',
+            passport_issued_by='ОВД',
+            passport_issue_date='2010-01-01',
+            hire_date='2020-01-01',
+            salary='50000.00',
+            is_active=is_active,
+            driver_class=driver_class,
+        )
+
+    def test_report_counts_only_active_drivers_and_includes_empty_classes(self):
+        response = self.client.get(reverse('bus:drivers-by-class-report'))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            response.data,
+            [
+                {
+                    'id': self.first_class.id,
+                    'name': 'А класс',
+                    'active_driver_count': 2,
+                },
+                {
+                    'id': self.second_class.id,
+                    'name': 'Б класс',
+                    'active_driver_count': 1,
+                },
+                {
+                    'id': self.empty_class.id,
+                    'name': 'В класс',
+                    'active_driver_count': 0,
+                },
+            ],
+        )

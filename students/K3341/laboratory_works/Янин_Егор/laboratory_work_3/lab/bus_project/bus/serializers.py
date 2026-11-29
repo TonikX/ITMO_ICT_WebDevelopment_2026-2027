@@ -172,6 +172,18 @@ class RouteDriversReportSerializer(serializers.Serializer):
     drivers = RouteDriverReportSerializer(many=True, read_only=True)
 
 
+class RouteMovementReportSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Route
+        fields = ('id', 'route_number', 'movement_start', 'movement_end')
+
+
+class DriversByClassReportSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
+    name = serializers.CharField(read_only=True)
+    active_driver_count = serializers.IntegerField(read_only=True)
+
+
 class DriverClassSerializer(serializers.ModelSerializer):
     class Meta:
         model = DriverClass

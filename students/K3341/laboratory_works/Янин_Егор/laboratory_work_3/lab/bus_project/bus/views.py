@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.db.models import Count, Q
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
@@ -161,3 +162,22 @@ class RouteDriversReportAPIView(APIView):
         }
 
         return Response(RouteDriversReportSerializer(report).data)
+
+
+class RouteMovementReportAPIView(generics.ListAPIView):
+    queryset = Route.objects.filter(is_active=True).order_by('route_number')
+    serializer_class = RouteMovementReportSerializer
+
+
+class DriversByClassReportAPIView(APIView):
+    def get(self, request):
+        report = DriverClass.objects.annotate(
+            active_driver_count=Count(
+                'driver',
+                filter=Q(driver__is_active=True),
+            )
+        ).order_by('name')
+
+        return Response(
+            DriversByClassReportSerializer(report, many=True).data
+        )

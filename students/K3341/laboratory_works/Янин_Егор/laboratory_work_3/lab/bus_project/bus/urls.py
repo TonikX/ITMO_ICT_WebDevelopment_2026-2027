@@ -29,4 +29,6 @@ urlpatterns = [
     path('schedules/<int:id>/', WorkScheduleByIdAPIView.as_view(), name='schedule-detail'),
 
     path('reports/routes/<int:id>/', RouteDriversReportAPIView.as_view(), name='route-drivers-report'),
+    path('reports/routes/', RouteMovementReportAPIView.as_view(), name='route-movement-report'),
+    path('reports/drivers/by-class/', DriversByClassReportAPIView.as_view(), name='drivers-by-class-report'),
 ]
