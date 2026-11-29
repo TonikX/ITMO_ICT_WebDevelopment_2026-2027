@@ -27,4 +27,6 @@ urlpatterns = [
 
     path('schedules/', WorkScheduleAPIView.as_view(), name='schedule-list'),
     path('schedules/<int:id>/', WorkScheduleByIdAPIView.as_view(), name='schedule-detail'),
+
+    path('reports/routes/<int:id>/', RouteDriversReportAPIView.as_view(), name='route-drivers-report'),
 ]

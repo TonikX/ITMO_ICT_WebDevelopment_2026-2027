@@ -127,3 +127,37 @@ class WorkScheduleByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = WorkSchedule.objects.all()
     serializer_class = WorkScheduleSerializer
     lookup_field = 'id'
+
+
+class RouteDriversReportAPIView(APIView):
+    def get(self, request, id):
+        route = Route.objects.filter(id=id, is_active=True).first()
+        if route is None:
+            return Response({'detail': 'Active route not found.'}, status=404)
+
+        schedules = (
+            WorkSchedule.objects
+            .filter(route=route)
+            .select_related('driver', 'bus')
+            .order_by('work_date', 'shift_start', 'shift_end')
+        )
+
+        drivers = {}
+        for schedule in schedules:
+            if schedule.driver.is_active:
+                drivers.setdefault(schedule.driver.id, { # type: ignore
+                    'id': schedule.driver.id, # type: ignore
+                    'name': schedule.driver.name,
+                    'surname': schedule.driver.surname,
+                    'patronymic': schedule.driver.patronymic,
+                    'phone': schedule.driver.phone,
+                    'driver_class': schedule.driver.driver_class,
+                    'schedules': [],
+                })['schedules'].append(schedule)
+
+        report = {
+            'route': route,
+            'drivers': list(drivers.values()),
+        }
+
+        return Response(RouteDriversReportSerializer(report).data)

@@ -439,3 +439,139 @@ class WorkScheduleViewsTestCase(APITestCase):
         )
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn('shift_end', response.data)
+
+
+class RouteDriversReportViewsTestCase(APITestCase):
+    def setUp(self):
+        dispatcher = User.objects.create_user(
+            username='report-dispatcher',
+            password='test',
+            role=User.Role.DISPATCHER,
+        )
+        self.client.force_authenticate(user=dispatcher)
+
+        self.driver_class = DriverClass.objects.create(name='Отчетный класс')
+        self.bus_type = BusType.objects.create(type_name='Отчетный автобус', capacity=40)
+        self.first_bus = Bus.objects.create(
+            registration_number='Р777ТТ 77',
+            bus_type=self.bus_type,
+        )
+        self.second_bus = Bus.objects.create(
+            registration_number='С888УУ 78',
+            bus_type=self.bus_type,
+        )
+
+        self.route = self._create_route('31', is_active=True)
+        self.empty_route = self._create_route('32', is_active=True)
+        self.inactive_route = self._create_route('33', is_active=False)
+
+        self.first_driver = self._create_driver('report-driver-1', is_active=True)
+        self.second_driver = self._create_driver('report-driver-2', is_active=True)
+        self.inactive_driver = self._create_driver('report-driver-3', is_active=False)
+
+        WorkSchedule.objects.create(
+            driver=self.first_driver,
+            route=self.route,
+            bus=self.first_bus,
+            work_date='2026-12-02',
+            shift_start='06:00',
+            shift_end='12:00',
+        )
+        WorkSchedule.objects.create(
+            driver=self.first_driver,
+            route=self.route,
+            bus=self.second_bus,
+            work_date='2026-12-01',
+            shift_start='12:00',
+            shift_end='18:00',
+        )
+        WorkSchedule.objects.create(
+            driver=self.second_driver,
+            route=self.route,
+            bus=self.second_bus,
+            work_date='2026-12-01',
+            shift_start='06:00',
+            shift_end='12:00',
+        )
+        WorkSchedule.objects.create(
+            driver=self.inactive_driver,
+            route=self.route,
+            bus=self.first_bus,
+            work_date='2026-12-01',
+            shift_start='18:00',
+            shift_end='22:00',
+        )
+
+    def _create_route(self, route_number, is_active):
+        return Route.objects.create(
+            route_number=route_number,
+            start_point='Площадь',
+            end_point='Вокзал',
+            movement_start='06:00',
+            movement_end='23:00',
+            interval_minutes=15,
+            duration_minutes=35,
+            is_active=is_active,
+        )
+
+    def _create_driver(self, username, is_active):
+        user = User.objects.create_user(username=username, password='test')
+        return Driver.objects.create(
+            user=user,
+            name=username,
+            surname='Тестовый',
+            birth_date='1990-01-01',
+            phone='+79990000123',
+            passport_series='1234',
+            passport_number='123456',
+            passport_issued_by='ОВД',
+            passport_issue_date='2010-01-01',
+            hire_date='2020-01-01',
+            salary='50000.00',
+            is_active=is_active,
+            driver_class=self.driver_class,
+        )
+
+    def test_report_groups_active_drivers_and_orders_their_schedules(self):
+        response = self.client.get(
+            reverse('bus:route-drivers-report', kwargs={'id': self.route.id})
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['route']['id'], self.route.id)
+        drivers = {driver['id']: driver for driver in response.data['drivers']}
+        self.assertEqual(set(drivers), {self.first_driver.id, self.second_driver.id})
+
+        first_driver_schedules = drivers[self.first_driver.id]['schedules']
+        self.assertEqual(
+            [schedule['work_date'] for schedule in first_driver_schedules],
+            ['2026-12-01', '2026-12-02'],
+        )
+        self.assertEqual(
+            [schedule['bus']['registration_number'] for schedule in first_driver_schedules],
+            [self.second_bus.registration_number, self.first_bus.registration_number],
+        )
+        self.assertEqual(len(drivers[self.second_driver.id]['schedules']), 1)
+
+    def test_report_returns_no_drivers_for_active_route_without_schedules(self):
+        response = self.client.get(
+            reverse('bus:route-drivers-report', kwargs={'id': self.empty_route.id})
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['drivers'], [])
+
+    def test_report_returns_not_found_for_inactive_or_missing_route(self):
+        inactive_response = self.client.get(
+            reverse('bus:route-drivers-report', kwargs={'id': self.inactive_route.id})
+        )
+        missing_response = self.client.get(
+            reverse('bus:route-drivers-report', kwargs={'id': 999999})
+        )
+
+        self.assertEqual(inactive_response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(
+            inactive_response.data,
+            {'detail': 'Active route not found.'},
+        )
+        self.assertEqual(missing_response.status_code, status.HTTP_404_NOT_FOUND)

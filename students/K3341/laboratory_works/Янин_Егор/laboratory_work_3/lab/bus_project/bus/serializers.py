@@ -149,6 +149,29 @@ class SoftDeleteSerializer(serializers.Serializer):
         return instance
 
 
+class RouteWorkScheduleReportSerializer(serializers.ModelSerializer):
+    bus = AllBusSerializer(read_only=True)
+
+    class Meta:
+        model = WorkSchedule
+        fields = ('work_date', 'shift_start', 'shift_end', 'bus', 'note')
+
+
+class RouteDriverReportSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
+    name = serializers.CharField(read_only=True)
+    surname = serializers.CharField(read_only=True)
+    patronymic = serializers.CharField(read_only=True)
+    phone = serializers.CharField(read_only=True)
+    driver_class = serializers.PrimaryKeyRelatedField(read_only=True)
+    schedules = RouteWorkScheduleReportSerializer(many=True)
+
+
+class RouteDriversReportSerializer(serializers.Serializer):
+    route = AllRouteSerializer(read_only=True)
+    drivers = RouteDriverReportSerializer(many=True, read_only=True)
+
+
 class DriverClassSerializer(serializers.ModelSerializer):
     class Meta:
         model = DriverClass
