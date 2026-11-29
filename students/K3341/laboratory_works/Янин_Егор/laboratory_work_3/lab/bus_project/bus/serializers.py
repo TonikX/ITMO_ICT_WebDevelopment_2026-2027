@@ -1,12 +1,12 @@
 from rest_framework import serializers
-from .models import Bus, BusType, Driver, DriverClass, SalaryRate
+from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate
 import re
 
 
 class BusSerializer(serializers.ModelSerializer):
     class Meta:
         model = Bus
-        fields = '__all__'
+        exclude = ('is_active',)
 
     def validate_registration_number(self, value):
         if not value:
@@ -20,9 +20,27 @@ class BusSerializer(serializers.ModelSerializer):
         return Bus.objects.create(**validated_data)
 
 
+class AllBusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Bus
+        fields = '__all__'
+
+
 class BusTypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = BusType
+        fields = '__all__'
+
+
+class RouteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Route
+        exclude = ('is_active',)
+
+
+class AllRouteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Route
         fields = '__all__'
 
 
@@ -72,10 +90,19 @@ class DriverSerializer(serializers.ModelSerializer):
         return Driver.objects.create(**validated_data)
 
 
-class DriverDeleteSerializer(serializers.ModelSerializer):
+class AllDriverSerializer(serializers.ModelSerializer):
     class Meta:
         model = Driver
-        fields = ('is_active',)
+        fields = '__all__'
+
+
+class SoftDeleteSerializer(serializers.Serializer):
+    is_active = serializers.BooleanField(read_only=True)
+
+    def update(self, instance, validated_data):
+        instance.is_active = False
+        instance.save(update_fields=('is_active',))
+        return instance
 
 
 class DriverClassSerializer(serializers.ModelSerializer):

@@ -2,28 +2,35 @@ from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
-from .models import Bus, BusType, Driver, DriverClass, SalaryRate
+from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate
 from .serializers import *
 
 
 class BusAPIView(generics.ListCreateAPIView):
-    queryset = Bus.objects.all()
+    queryset = Bus.objects.filter(is_active=True)
     serializer_class = BusSerializer
 
-class BusByIdAPIView(generics.RetrieveUpdateAPIView):
+
+class AllBusAPIView(generics.ListAPIView):
     queryset = Bus.objects.all()
+    serializer_class = AllBusSerializer
+
+
+class BusByIdAPIView(generics.RetrieveUpdateAPIView):
+    queryset = Bus.objects.filter(is_active=True)
     serializer_class = BusSerializer
     lookup_field = 'id'
 
 class BusDeleteAPIView(generics.DestroyAPIView):
     queryset = Bus.objects.all()
-    serializer_class = BusSerializer
+    serializer_class = SoftDeleteSerializer
     lookup_field = 'id'
 
     def delete(self, request, *args, **kwargs):
         instance = self.get_object()
-        instance.is_active = False
-        instance.save()
+        serializer = self.get_serializer(instance, data={}, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
         return Response(status=204)
 
 
@@ -38,25 +45,61 @@ class BusTypeByIdAPIView(generics.UpdateAPIView):
     lookup_field = 'id'
 
 
+class RouteAPIView(generics.ListCreateAPIView):
+    queryset = Route.objects.filter(is_active=True)
+    serializer_class = RouteSerializer
+
+
+class AllRouteAPIView(generics.ListAPIView):
+    queryset = Route.objects.all()
+    serializer_class = AllRouteSerializer
+
+
+class RouteByIdAPIView(generics.RetrieveUpdateAPIView):
+    queryset = Route.objects.filter(is_active=True)
+    serializer_class = RouteSerializer
+    lookup_field = 'id'
+
+
+class RouteDeleteAPIView(generics.DestroyAPIView):
+    queryset = Route.objects.all()
+    serializer_class = SoftDeleteSerializer
+    lookup_field = 'id'
+
+    def delete(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data={}, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(status=204)
+
+
 class DriverAPIView(generics.ListCreateAPIView):
-    queryset = Driver.objects.all()
+    queryset = Driver.objects.filter(is_active=True)
     serializer_class = DriverSerializer
 
-class DriverByIdAPIView(generics.RetrieveUpdateAPIView):
+
+class AllDriverAPIView(generics.ListAPIView):
     queryset = Driver.objects.all()
+    serializer_class = AllDriverSerializer
+
+
+class DriverByIdAPIView(generics.RetrieveUpdateAPIView):
+    queryset = Driver.objects.filter(is_active=True)
     serializer_class = DriverSerializer
     lookup_field = 'id'
 
 class DriverDeleteAPIView(generics.DestroyAPIView):
     queryset = Driver.objects.all()
-    serializer_class = DriverDeleteSerializer
+    serializer_class = SoftDeleteSerializer
     lookup_field = 'id'
 
     def delete(self, request, *args, **kwargs):
-           instance = self.get_object()
-           instance.is_active = False
-           instance.save()
-           return Response(status=204)
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data={}, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(status=204)
 
 
 class DriverClassAPIView(generics.ListCreateAPIView):
