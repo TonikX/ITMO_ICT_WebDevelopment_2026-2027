@@ -17,8 +17,8 @@ class Car(models.Model):
     color      = models.CharField(max_length=30)
 
 class Ownership(models.Model):
-    id_carOwner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    id_car      = models.ForeignKey(Car, on_delete=models.CASCADE)
+    id_carOwner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ownership_owner")
+    id_car      = models.ForeignKey(Car, on_delete=models.CASCADE, related_name="ownership_car")
     date_start  = models.DateTimeField()
     date_end    = models.DateTimeField()
 
