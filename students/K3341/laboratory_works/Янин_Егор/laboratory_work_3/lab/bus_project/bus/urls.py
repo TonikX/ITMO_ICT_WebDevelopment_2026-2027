@@ -31,4 +31,6 @@ urlpatterns = [
     path('reports/routes/<int:id>/', RouteDriversReportAPIView.as_view(), name='route-drivers-report'),
     path('reports/routes/', RouteMovementReportAPIView.as_view(), name='route-movement-report'),
     path('reports/drivers/by-class/', DriversByClassReportAPIView.as_view(), name='drivers-by-class-report'),
+    path('reports/buses/by-type/', FleetByBusTypeReportAPIView.as_view(), name='buses-by-type-report'),
+    path('reports/bus-types/', FleetByBusTypeReportAPIView.as_view(), name='bus-types-report'),
 ]

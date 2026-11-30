@@ -70,6 +70,7 @@ class BusViewsTestCase(APITestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data['registration_number'], 'А123ВС 77')
+        self.assertEqual(response.data['bus_type'], self.bus_type.id)
 
         response = self.client.patch(url, {'registration_number': 'А321ВН 50'}, format='json')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
@@ -257,6 +258,8 @@ class DriverViewsTestCase(APITestCase):
         url = reverse('bus:driver-detail', kwargs={'id': self.active_driver.id})
         response = self.client.patch(url, {'phone': '+79991112233'}, format='json')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['driver_class'], self.driver_class.id)
+        self.assertEqual(response.data['user'], self.driver_user.id)
         self.active_driver.refresh_from_db()
         self.assertEqual(self.active_driver.phone, '+79991112233')
 
@@ -299,6 +302,7 @@ class DriverClassAndSalaryViewsTestCase(APITestCase):
             format='json',
         )
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data['driver_class'], self.driver_class.id)
         rate_id = response.data['id']
 
         detail_url = reverse('bus:salary-rate-detail', kwargs={'id': rate_id})
@@ -371,6 +375,9 @@ class WorkScheduleViewsTestCase(APITestCase):
             format='json',
         )
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data['driver'], self.driver.id)
+        self.assertEqual(response.data['route'], self.route.id)
+        self.assertEqual(response.data['bus'], self.bus.id)
         schedule_id = response.data['id']
 
         detail_url = reverse('bus:schedule-detail', kwargs={'id': schedule_id})
@@ -685,3 +692,75 @@ class DriversByClassReportViewsTestCase(APITestCase):
                 },
             ],
         )
+
+
+class FleetByBusTypeReportViewsTestCase(APITestCase):
+    def setUp(self):
+        dispatcher = User.objects.create_user(
+            username='fleet-report-dispatcher',
+            password='test',
+            role=User.Role.DISPATCHER,
+        )
+        self.client.force_authenticate(user=dispatcher)
+
+        self.bus_type = BusType.objects.create(type_name='Городской', capacity=50)
+        self.bus = Bus.objects.create(
+            registration_number='А111АА 77',
+            bus_type=self.bus_type,
+            is_active=True,
+        )
+        self.route = Route.objects.create(
+            route_number='41',
+            start_point='Север',
+            end_point='Юг',
+            movement_start='06:00',
+            movement_end='23:00',
+            interval_minutes=10,
+            duration_minutes=45,
+            is_active=True,
+        )
+        driver_class = DriverClass.objects.create(name='Городской класс')
+        driver_user = User.objects.create_user(username='fleet-report-driver', password='test')
+        self.driver = Driver.objects.create(
+            user=driver_user,
+            name='Иван',
+            surname='Иванов',
+            birth_date='1990-01-01',
+            phone='+79990000000',
+            passport_series='1234',
+            passport_number='123456',
+            passport_issued_by='ОВД',
+            passport_issue_date='2010-01-01',
+            hire_date='2020-01-01',
+            salary='50000.00',
+            is_active=True,
+            driver_class=driver_class,
+        )
+        WorkSchedule.objects.create(
+            driver=self.driver,
+            route=self.route,
+            bus=self.bus,
+            work_date='2026-12-01',
+            shift_start='08:00',
+            shift_end='12:00',
+        )
+
+    def test_report_groups_route_with_bus_and_driver(self):
+        response = self.client.get(reverse('bus:buses-by-type-report'))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        bus_type = response.data[0]
+        self.assertEqual(bus_type['type_name'], 'Городской')
+        self.assertEqual(len(bus_type['routes']), 1)
+
+        route = bus_type['routes'][0]
+        self.assertEqual(route['route_number'], '41')
+        self.assertEqual(route['start_point'], 'Север')
+        self.assertEqual(route['end_point'], 'Юг')
+        self.assertEqual(route['movement_start'], '06:00:00')
+        self.assertEqual(route['interval_minutes'], 10)
+        self.assertEqual(len(route['buses']), 1)
+        self.assertEqual(route['buses'][0]['registration_number'], 'А111АА 77')
+        self.assertEqual(len(route['drivers']), 1)
+        self.assertEqual(route['drivers'][0]['id'], self.driver.id)

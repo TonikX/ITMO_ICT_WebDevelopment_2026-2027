@@ -1,7 +1,25 @@
 from django.db.models import Q
 from rest_framework import serializers
-from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate, WorkSchedule
+from .models import *
 import re
+
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ('id', 'username', 'phone', 'role')
+
+
+class BusTypeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = BusType
+        fields = '__all__'
+
+
+class DriverClassSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = DriverClass
+        fields = '__all__'
 
 
 class BusSerializer(serializers.ModelSerializer):
@@ -27,9 +45,11 @@ class AllBusSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class BusTypeSerializer(serializers.ModelSerializer):
+class ReportBusSerializer(serializers.ModelSerializer):
+    bus_type = BusTypeSerializer(read_only=True)
+
     class Meta:
-        model = BusType
+        model = Bus
         fields = '__all__'
 
 
@@ -97,6 +117,15 @@ class AllDriverSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
+class ReportDriverSerializer(serializers.ModelSerializer):
+    user = UserSerializer(read_only=True)
+    driver_class = DriverClassSerializer(read_only=True)
+
+    class Meta:
+        model = Driver
+        fields = '__all__'
+
+
 class WorkScheduleSerializer(serializers.ModelSerializer):
     class Meta:
         model = WorkSchedule
@@ -150,20 +179,27 @@ class SoftDeleteSerializer(serializers.Serializer):
 
 
 class RouteWorkScheduleReportSerializer(serializers.ModelSerializer):
-    bus = AllBusSerializer(read_only=True)
+    bus = ReportBusSerializer(read_only=True)
 
     class Meta:
         model = WorkSchedule
         fields = ('work_date', 'shift_start', 'shift_end', 'bus', 'note')
 
 
-class RouteDriverReportSerializer(serializers.Serializer):
-    id = serializers.IntegerField(read_only=True)
-    name = serializers.CharField(read_only=True)
-    surname = serializers.CharField(read_only=True)
-    patronymic = serializers.CharField(read_only=True)
-    phone = serializers.CharField(read_only=True)
-    driver_class = serializers.PrimaryKeyRelatedField(read_only=True)
+class RouteDriverReportSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Driver
+        fields = (
+            'id',
+            'name',
+            'surname',
+            'patronymic',
+            'phone',
+            'driver_class',
+            'schedules',
+        )
+
+    driver_class = DriverClassSerializer(read_only=True)
     schedules = RouteWorkScheduleReportSerializer(many=True)
 
 
@@ -178,16 +214,29 @@ class RouteMovementReportSerializer(serializers.ModelSerializer):
         fields = ('id', 'route_number', 'movement_start', 'movement_end')
 
 
-class DriversByClassReportSerializer(serializers.Serializer):
-    id = serializers.IntegerField(read_only=True)
-    name = serializers.CharField(read_only=True)
+class DriversByClassReportSerializer(serializers.ModelSerializer):
     active_driver_count = serializers.IntegerField(read_only=True)
 
-
-class DriverClassSerializer(serializers.ModelSerializer):
     class Meta:
         model = DriverClass
+        fields = ('id', 'name', 'active_driver_count')
+
+
+class FleetRouteReportSerializer(serializers.ModelSerializer):
+    buses = ReportBusSerializer(many=True, read_only=True)
+    drivers = ReportDriverSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Route
         fields = '__all__'
+
+
+class FleetBusTypeReportSerializer(serializers.ModelSerializer):
+    routes = FleetRouteReportSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = BusType
+        fields = ('id', 'type_name', 'capacity', 'routes')
 
 
 class SalaryRateSerializer(serializers.ModelSerializer):

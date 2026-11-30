@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.db.models import Count, Q
+from django.db.models import Count, Prefetch, Q
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
@@ -172,12 +172,83 @@ class RouteMovementReportAPIView(generics.ListAPIView):
 class DriversByClassReportAPIView(APIView):
     def get(self, request):
         report = DriverClass.objects.annotate(
-            active_driver_count=Count(
-                'driver',
-                filter=Q(driver__is_active=True),
-            )
+            active_driver_count=Count('driver', filter=Q(driver__is_active=True))
         ).order_by('name')
 
-        return Response(
-            DriversByClassReportSerializer(report, many=True).data
+        return Response(DriversByClassReportSerializer(report, many=True).data)
+
+
+class FleetByBusTypeReportAPIView(generics.ListAPIView):
+    active_schedules = WorkSchedule.objects.filter(
+        route__is_active=True,
+        driver__is_active=True,
+    ).select_related('route', 'driver__user', 'driver__driver_class'
+    ).order_by('route__route_number', 'work_date', 'shift_start', 'id')
+
+    active_buses = Bus.objects.filter(is_active=True).select_related(
+        'bus_type'
+    ).prefetch_related(Prefetch(
+            'workschedule_set',
+            queryset=active_schedules,
+            to_attr='report_schedules',
         )
+    )
+    
+    queryset = (
+        BusType.objects
+        .filter(
+            bus__is_active=True,
+            bus__workschedule__route__is_active=True,
+            bus__workschedule__driver__is_active=True,
+        )
+        .distinct()
+        .order_by('type_name')
+        .prefetch_related(
+            Prefetch(
+                'bus_set',
+                queryset=active_buses,
+                to_attr='report_buses',
+            )
+        )
+    )
+    serializer_class = FleetBusTypeReportSerializer
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        page = self.paginate_queryset(queryset)
+        bus_types = page if page is not None else queryset
+
+        for bus_type in bus_types:
+            routes = {}
+            for bus in bus_type.report_buses:
+                for schedule in bus.report_schedules:
+                    route = schedule.route
+                    route_report = routes.setdefault(route.id, {
+                        'id': route.id,
+                        'route_number': route.route_number,
+                        'start_point': route.start_point,
+                        'end_point': route.end_point,
+                        'movement_start': route.movement_start,
+                        'movement_end': route.movement_end,
+                        'interval_minutes': route.interval_minutes,
+                        'duration_minutes': route.duration_minutes,
+                        'is_active': route.is_active,
+                        'buses': {},
+                        'drivers': {},
+                    })
+                    route_report['buses'][bus.id] = bus
+                    route_report['drivers'][schedule.driver.id] = schedule.driver
+
+            bus_type.routes = [
+                {
+                    **route,
+                    'buses': list(route['buses'].values()),
+                    'drivers': list(route['drivers'].values()),
+                }
+                for route in routes.values()
+            ]
+
+        serializer = self.get_serializer(bus_types, many=True)
+        if page is not None:
+            return self.get_paginated_response(serializer.data)
+        return Response(serializer.data)
