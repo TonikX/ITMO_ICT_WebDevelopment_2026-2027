@@ -1,0 +1,7 @@
+site_name: API Альпинистского клуба (Вариант 15)
+nav:
+  - Главная: index.md
+  - Практики: practices.md
+  - Модели: models.md
+  - Эндпоинты: endpoints.md
+theme: readthedocs
