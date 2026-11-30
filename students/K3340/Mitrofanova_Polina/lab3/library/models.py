@@ -24,7 +24,7 @@ class Book(models.Model):
     publisher = models.CharField(max_length=150, verbose_name="Издательство")
     publication_year = models.PositiveIntegerField(verbose_name="Год издания")
     section = models.CharField(max_length=100, verbose_name="Раздел")
-    arrival_date = models.DateField(default=timezone.now, verbose_name="Дата поступления в фонд")
+    arrival_date = models.DateField(default=timezone.localdate, verbose_name="Дата поступления в фонд")
     write_off_date = models.DateField(null=True, blank=True, verbose_name="Дата списания")
 
     def __str__(self):
@@ -67,8 +67,8 @@ class Reader(models.Model):
     reading_room = models.ForeignKey(
         ReadingRoom, on_delete=models.SET_NULL, null=True, related_name="readers", verbose_name="Закрепленный зал"
     )
-    registration_date = models.DateField(default=timezone.now, verbose_name="Дата записи в библиотеку")
-    reregistration_date = models.DateField(default=timezone.now, verbose_name="Дата последней перерегистрации")
+    registration_date = models.DateField(default=timezone.localdate, verbose_name="Дата записи в библиотеку")
+    reregistration_date = models.DateField(default=timezone.localdate, verbose_name="Дата последней перерегистрации")
     expulsion_date = models.DateField(null=True, blank=True, verbose_name="Дата выписки/исключения")
 
     def __str__(self):
@@ -84,7 +84,7 @@ class BookLoan(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="loans", verbose_name="Книга")
     reader = models.ForeignKey(Reader, on_delete=models.CASCADE, related_name="loans", verbose_name="Читатель")
     reading_room = models.ForeignKey(ReadingRoom, on_delete=models.CASCADE, verbose_name="Зал выдачи")
-    issue_date = models.DateField(default=timezone.now, verbose_name="Дата закрепления за читателем")
+    issue_date = models.DateField(default=timezone.localdate, verbose_name="Дата закрепления за читателем")
     return_date = models.DateField(null=True, blank=True, verbose_name="Дата возврата")
 
     def __str__(self):

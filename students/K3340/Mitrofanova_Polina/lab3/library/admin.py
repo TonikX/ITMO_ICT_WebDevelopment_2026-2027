@@ -1,4 +1,5 @@
 from django.contrib import admin
+
 from .models import (
     ReadingRoom,
     Book,
@@ -7,6 +8,11 @@ from .models import (
     BookLoan,
     DailyLibrarySnapshot,
 )
+
+# Брендинг панели администратора вместо стандартного «Администрирование Django»
+admin.site.site_header = "Библиотека имени Д. Кузнецова"
+admin.site.site_title = "Библиотека имени Д. Кузнецова"
+admin.site.index_title = "Панель управления библиотекой"
 
 
 @admin.register(ReadingRoom)
