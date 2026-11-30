@@ -1,0 +1,6 @@
+site_name: Информационная система библиотеки — API Документация
+theme:
+  name: material
+nav:
+  - Главная: index.md
+  - Описание Endpoint-ов: api.md
