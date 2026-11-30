@@ -1,0 +1,21 @@
+site_name: Лабораторная работа №3
+site_description: Django REST Framework
+
+theme:
+  name: material
+  language: ru
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Описание работы: index.md
+  - Автобусы: buses.md
+  - Маршруты: routes.md
+  - Водители: drivers.md
+  - График работы: schedules.md
+  - Отчеты: reports.md
