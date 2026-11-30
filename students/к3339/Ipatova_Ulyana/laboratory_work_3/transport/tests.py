@@ -21,7 +21,6 @@ from .serializers import (
 
 
 class SerializerTests(TestCase):
-    # Создаёт учебные записи только в отдельной тестовой базе Django.
     @classmethod
     def setUpTestData(cls):
         cls.bus_type = BusType.objects.create(type_name="ПАЗ", capacity=45)
@@ -97,7 +96,6 @@ class SerializerTests(TestCase):
         ):
             instance.refresh_from_db()
 
-    # Проверяет создание и частичное обновление через все девять сериализаторов.
     def test_create_and_update_all_models(self):
         examples = [
             (BusTypeSerializer, {"type_name": "ЛиАЗ", "capacity": 100}, {"capacity": 90}),

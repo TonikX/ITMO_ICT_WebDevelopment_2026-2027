@@ -21,7 +21,6 @@ from .serializers import (
 )
 
 
-# Проверяет параметр даты и использует текущую дату, если необязательный параметр отсутствует.
 def get_request_date(value, required=False):
     if value is None:
         if required:
@@ -36,7 +35,6 @@ def get_request_date(value, required=False):
     return selected_date
 
 
-# Возвращает ошибку 400 вместо ошибки сервера при наличии защищённых связей.
 def delete_object(instance):
     try:
         instance.delete()
@@ -47,7 +45,6 @@ def delete_object(instance):
         )
 
 
-# Вычисляет средний возраст в полных годах и средний общий стаж на одну дату.
 def calculate_driver_averages(drivers, current_date):
     driver_count = 0
     total_age = 0
@@ -69,12 +66,10 @@ class BusTypeViewSet(viewsets.ModelViewSet):
     serializer_class = BusTypeSerializer
     permission_classes = [IsAdminUser]
 
-    # Формирует текущий сводный отчёт по автопарку с группировкой по типам автобусов.
     @action(detail=False, methods=["get"], url_path="park-report")
     def park_report(self, request):
         current_date = timezone.localdate()
 
-        # Получение действующих автобусов, водителей, маршрутов и назначений.
         current_buses = Bus.objects.filter(arrival_date__lte=current_date).filter(
             Q(write_off_date__isnull=True) | Q(write_off_date__gte=current_date),
         )
@@ -87,7 +82,6 @@ class BusTypeViewSet(viewsets.ModelViewSet):
             driver__in=working_drivers, route__in=active_routes,
         ).filter(Q(end_date__isnull=True) | Q(end_date__gte=current_date))
 
-        # Общая статистика считается независимо от назначений и групп типов.
         total_duration = active_routes.aggregate(total=Sum("duration_minutes"))["total"]
         if total_duration is None:
             total_duration = 0
@@ -101,7 +95,6 @@ class BusTypeViewSet(viewsets.ModelViewSet):
             "average_driver_experience_months": average_experience,
         }
 
-        # Группировка обслуживаемых маршрутов по всем существующим типам автобусов.
         bus_types = []
         for bus_type in self.get_queryset().order_by("bus_type_id"):
             type_assignments = current_assignments.filter(bus__bus_type=bus_type)
@@ -112,7 +105,6 @@ class BusTypeViewSet(viewsets.ModelViewSet):
                 route_assignments = type_assignments.filter(route=route)
                 route_data = RouteSerializer(route).data
 
-                # Списки содержат только участников назначений данного типа и маршрута.
                 route_data["buses"] = []
                 route_buses = current_buses.filter(assignments__in=route_assignments).distinct().order_by("bus_id")
                 for bus in route_buses:
@@ -131,7 +123,6 @@ class BusTypeViewSet(viewsets.ModelViewSet):
                     })
                 routes.append(route_data)
 
-            # Средние значения считаются по уникальным водителям группы.
             average_age, average_experience = calculate_driver_averages(type_drivers, current_date)
             type_duration = type_routes.aggregate(total=Sum("duration_minutes"))["total"]
             if type_duration is None:
@@ -146,16 +137,13 @@ class BusTypeViewSet(viewsets.ModelViewSet):
                 "routes": routes,
             })
 
-        # Формирование итогового ответа без изменения данных в базе.
         return Response({"report_date": current_date, "summary": summary, "bus_types": bus_types})
 
-    # Добавляет вложенные автобусы только при получении одного типа.
     def get_serializer_class(self):
         if self.action == "retrieve":
             return BusTypeDetailSerializer
         return self.serializer_class
 
-    # Обрабатывает удаление типа с защищёнными связями.
     def perform_destroy(self, instance):
         delete_object(instance)
 
@@ -165,7 +153,6 @@ class BusViewSet(viewsets.ModelViewSet):
     serializer_class = BusSerializer
     permission_classes = [IsAdminUser]
 
-    # Возвращает автобусы с подтверждённым невыходом и без фактической работы за день.
     @action(detail=False, methods=["get"], url_path="not-on-line")
     def not_on_line(self, request):
         selected_date = get_request_date(request.query_params.get("date"), required=True)
@@ -177,7 +164,6 @@ class BusViewSet(viewsets.ModelViewSet):
             planned_start_at__lt=day_end, planned_end_at__gt=day_start,
         ).select_related("assignment__bus__bus_type").order_by("planned_start_at", "shift_id")
 
-        # Участие хотя бы в одной выполненной смене означает выход автобуса на линию.
         worked_bus_ids = set()
         for shift in shifts:
             if shift.status == "completed" and shift.actual_bus_id is not None:
@@ -208,7 +194,6 @@ class BusViewSet(viewsets.ModelViewSet):
                 buses[bus.pk]["reasons"].append(reason)
         return Response(list(buses.values()))
 
-    # Проверяет назначения и смены при изменении дат поступления и списания автобуса.
     def perform_update(self, serializer):
         bus = serializer.instance
         arrival_date = serializer.validated_data.get("arrival_date", bus.arrival_date)
@@ -247,7 +232,6 @@ class BusViewSet(viewsets.ModelViewSet):
                     })
         serializer.save()
 
-    # Обрабатывает удаление автобуса с защищёнными связями.
     def perform_destroy(self, instance):
         delete_object(instance)
 
@@ -257,7 +241,6 @@ class RouteViewSet(viewsets.ModelViewSet):
     serializer_class = RouteSerializer
     permission_classes = [IsAdminUser]
 
-    # Возвращает водителей маршрута и график с плановыми и фактическими участниками.
     @action(detail=True, methods=["get"], url_path="drivers-schedule")
     def drivers_schedule(self, request, pk=None):
         route = self.get_object()
@@ -267,7 +250,6 @@ class RouteViewSet(viewsets.ModelViewSet):
             Q(end_date__isnull=True) | Q(end_date__gte=selected_date),
         ).select_related("driver").order_by("driver_id", "assignment_id")
 
-        # Сохраняем закреплённых водителей даже при отсутствии смен.
         drivers = {}
         for assignment in assignments:
             driver = assignment.driver
@@ -287,7 +269,6 @@ class RouteViewSet(viewsets.ModelViewSet):
             "assignment__driver", "assignment__bus", "actual_driver", "actual_bus",
         ).order_by("planned_start_at", "shift_id")
 
-        # Одна смена может относиться к плановому водителю и к заменяющему его сотруднику.
         for shift in shifts:
             planned_driver = shift.assignment.driver
             planned_bus = shift.assignment.bus
@@ -318,7 +299,6 @@ class RouteViewSet(viewsets.ModelViewSet):
                 drivers[driver.pk]["shifts"].append(shift_data)
         return Response({"route_id": route.pk, "route_number": route.route_number, "drivers": list(drivers.values())})
 
-    # Возвращает время обслуживания активных маршрутов из их собственных характеристик.
     @action(detail=False, methods=["get"], url_path="service-hours")
     def service_hours(self, request):
         routes = self.get_queryset().filter(is_active=True).order_by("route_number").values(
@@ -327,7 +307,6 @@ class RouteViewSet(viewsets.ModelViewSet):
         )
         return Response(list(routes))
 
-    # Суммирует длительность каждого активного маршрута ровно один раз.
     @action(detail=False, methods=["get"], url_path="total-duration")
     def total_duration(self, request):
         result = self.get_queryset().filter(is_active=True).aggregate(total_duration_minutes=Sum("duration_minutes"))
@@ -335,7 +314,6 @@ class RouteViewSet(viewsets.ModelViewSet):
             result["total_duration_minutes"] = 0
         return Response(result)
 
-    # Не закрывает маршрут с незавершёнными назначениями или будущими плановыми сменами.
     def perform_update(self, serializer):
         route = serializer.instance
         is_active = serializer.validated_data.get("is_active", route.is_active)
@@ -353,7 +331,6 @@ class RouteViewSet(viewsets.ModelViewSet):
                 })
         serializer.save()
 
-    # Обрабатывает удаление маршрута с защищёнными связями.
     def perform_destroy(self, instance):
         delete_object(instance)
 
@@ -363,7 +340,6 @@ class PassportDriverViewSet(viewsets.ModelViewSet):
     serializer_class = PassportDriverSerializer
     permission_classes = [IsAdminUser]
 
-    # Обрабатывает удаление паспорта, используемого водителем.
     def perform_destroy(self, instance):
         delete_object(instance)
 
@@ -373,7 +349,6 @@ class DriverClassViewSet(viewsets.ModelViewSet):
     serializer_class = DriverClassSerializer
     permission_classes = [IsAdminUser]
 
-    # Считает работающих сегодня водителей каждого класса, включая классы с нулём сотрудников.
     @action(detail=False, methods=["get"], url_path="driver-count")
     def driver_count(self, request):
         today = timezone.localdate()
@@ -385,7 +360,6 @@ class DriverClassViewSet(viewsets.ModelViewSet):
         ).order_by("class_id").values("class_id", "class_name", "driver_count")
         return Response(list(classes))
 
-    # Обрабатывает удаление класса с защищёнными связями.
     def perform_destroy(self, instance):
         delete_object(instance)
 
@@ -395,13 +369,11 @@ class DriverViewSet(viewsets.ModelViewSet):
     serializer_class = DriverSerializer
     permission_classes = [IsAdminUser]
 
-    # Добавляет вложенные маршруты только при получении одного водителя.
     def get_serializer_class(self):
         if self.action == "retrieve":
             return DriverDetailSerializer
         return self.serializer_class
 
-    # Проверяет назначения и смены при изменении дат трудоустройства и увольнения.
     def perform_update(self, serializer):
         driver = serializer.instance
         employment_date = serializer.validated_data.get("employment_date", driver.employment_date)
@@ -440,7 +412,6 @@ class DriverViewSet(viewsets.ModelViewSet):
                     })
         serializer.save()
 
-    # Обрабатывает удаление водителя с защищёнными связями.
     def perform_destroy(self, instance):
         delete_object(instance)
 
@@ -456,7 +427,6 @@ class DriverAssignmentViewSet(viewsets.ModelViewSet):
     serializer_class = DriverAssignmentSerializer
     permission_classes = [IsAdminUser]
 
-    # Сохраняет участников и период назначения согласованными с существующими сменами.
     def perform_update(self, serializer):
         assignment = serializer.instance
         driver = serializer.validated_data.get("driver", assignment.driver)
@@ -476,7 +446,6 @@ class DriverAssignmentViewSet(viewsets.ModelViewSet):
                         raise ValidationError("Новый период назначения не включает существующие смены.")
         serializer.save()
 
-    # Обрабатывает удаление назначения с рабочими сменами.
     def perform_destroy(self, instance):
         delete_object(instance)
 

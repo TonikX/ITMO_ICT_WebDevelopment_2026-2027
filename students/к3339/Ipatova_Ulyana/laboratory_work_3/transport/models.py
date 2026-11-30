@@ -1,10 +1,8 @@
-
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
 
 
-# Тип автобуса
 class BusType(models.Model):
     bus_type_id = models.AutoField(primary_key=True)
     type_name = models.CharField(max_length=100, unique=True)
@@ -17,7 +15,6 @@ class BusType(models.Model):
         return self.type_name
 
 
-# Автобус
 class Bus(models.Model):
     bus_id = models.AutoField(primary_key=True)
     registration_number = models.CharField(max_length=20, unique=True)
@@ -37,7 +34,6 @@ class Bus(models.Model):
         return self.registration_number
 
 
-# Маршрут
 class Route(models.Model):
     route_id = models.AutoField(primary_key=True)
     route_number = models.PositiveIntegerField(unique=True)
@@ -55,8 +51,6 @@ class Route(models.Model):
     def __str__(self):
         return f"Маршрут №{self.route_number}"
 
-
-# Паспортные данные водителя
 class PassportDriver(models.Model):
     passport_id = models.AutoField(primary_key=True)
     passport_series = models.CharField(max_length=10)
@@ -72,7 +66,6 @@ class PassportDriver(models.Model):
         return f"Паспорт №{self.passport_id}"
 
 
-# Класс водителя
 class DriverClass(models.Model):
     class_id = models.AutoField(primary_key=True)
     class_name = models.CharField(max_length=30, unique=True)
@@ -84,7 +77,6 @@ class DriverClass(models.Model):
         return self.class_name
 
 
-# Водитель
 class Driver(models.Model):
     driver_id = models.AutoField(primary_key=True)
     last_name = models.CharField(max_length=100)
@@ -125,7 +117,6 @@ class Driver(models.Model):
     class Meta:
         db_table = "driver"
 
-    # Складывает предыдущий стаж и полные месяцы работы, ограничивая расчёт датой увольнения.
     def calculate_total_experience(self, as_of_date=None):
         if as_of_date is None:
             as_of_date = timezone.localdate()
@@ -140,7 +131,6 @@ class Driver(models.Model):
             months = 0
         return self.experience_months_before_employment + months
 
-    # Находит тариф своего класса, включающий общий стаж на указанную дату.
     def calculate_monthly_salary(self, as_of_date=None):
         total_experience = self.calculate_total_experience(as_of_date)
         tariffs = SalaryTariff.objects.filter(driver_class_id=self.driver_class_id)
@@ -154,7 +144,6 @@ class Driver(models.Model):
         return f"{self.last_name} {self.first_name} {self.middle_name}"
 
 
-# Тариф оклада
 class SalaryTariff(models.Model):
     tariff_id = models.AutoField(primary_key=True)
     experience_from_month = models.PositiveIntegerField()
@@ -175,8 +164,6 @@ class SalaryTariff(models.Model):
         return f"{self.driver_class} - {self.monthly_salary} руб."
 
 
-
-# Закрепление водителя за автобусом и маршрутом
 class DriverAssignment(models.Model):
     assignment_id = models.AutoField(primary_key=True)
     start_date = models.DateField()
@@ -207,16 +194,15 @@ class DriverAssignment(models.Model):
         return f"{self.driver} - {self.bus} - {self.route}"
 
 
-# Рабочая смена
 class WorkShift(models.Model):
 
-    STATUS_CHOICES = [ #допустимые значения статуса 
+    STATUS_CHOICES = [ 
         ("planned", "Запланирована"),
         ("completed", "Выполнена"),
         ("cancelled", "Отменена"),
     ]
 
-    REASON_CHOICES = [ #допустимые причины отклонений 
+    REASON_CHOICES = [ 
         ("bus_breakdown", "Неисправность автобуса"),
         ("driver_absence", "Отсутствие водителя"),
         ("other", "Другая причина"),

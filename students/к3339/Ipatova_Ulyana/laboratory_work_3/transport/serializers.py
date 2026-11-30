@@ -19,7 +19,6 @@ class BusTypeSerializer(serializers.ModelSerializer):
         model = BusType
         fields = ["bus_type_id", "type_name", "capacity"]
 
-    # Проверяет, что вместимость больше нуля.
     def validate_capacity(self, value):
         if value <= 0:
             raise serializers.ValidationError("Вместимость должна быть больше нуля.")
@@ -34,7 +33,6 @@ class BusSerializer(serializers.ModelSerializer):
             "arrival_date", "write_off_date",
         ]
 
-    # Сравнивает даты с учётом существующих значений при частичном обновлении.
     def validate(self, attrs):
         arrival_date = attrs.get("arrival_date", getattr(self.instance, "arrival_date", None))
         write_off_date = attrs.get("write_off_date", getattr(self.instance, "write_off_date", None))
@@ -55,19 +53,16 @@ class RouteSerializer(serializers.ModelSerializer):
             "duration_minutes", "is_active",
         ]
 
-    # Проверяет положительный номер маршрута.
     def validate_route_number(self, value):
         if value <= 0:
             raise serializers.ValidationError("Номер маршрута должен быть больше нуля.")
         return value
 
-    # Проверяет положительный интервал движения.
     def validate_interval_minutes(self, value):
         if value <= 0:
             raise serializers.ValidationError("Интервал движения должен быть больше нуля.")
         return value
 
-    # Проверяет положительную длительность маршрута.
     def validate_duration_minutes(self, value):
         if value <= 0:
             raise serializers.ValidationError("Длительность маршрута должна быть больше нуля.")
@@ -82,7 +77,6 @@ class PassportDriverSerializer(serializers.ModelSerializer):
             "passport_issue_date", "passport_issued_by",
         ]
 
-    # Проверяет, что дата выдачи паспорта не находится в будущем.
     def validate_passport_issue_date(self, value):
         if value > timezone.localdate():
             raise serializers.ValidationError("Дата выдачи паспорта не может находиться в будущем.")
@@ -109,11 +103,9 @@ class DriverSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["user"]
 
-    # Получает общий стаж из метода модели водителя.
     def get_total_experience_months(self, driver):
         return driver.calculate_total_experience()
 
-    # Представляет тарифный оклад строкой с двумя знаками после точки или возвращает null.
     def get_monthly_salary(self, driver):
         salary = driver.calculate_monthly_salary()
         if salary is None:
@@ -122,13 +114,11 @@ class DriverSerializer(serializers.ModelSerializer):
             max_digits=12, decimal_places=2, coerce_to_string=True,
         ).to_representation(salary)
 
-    # Проверяет, что дата рождения не находится в будущем.
     def validate_birth_date(self, value):
         if value > timezone.localdate():
             raise serializers.ValidationError("Дата рождения не может находиться в будущем.")
         return value
 
-    # Проверяет порядок дат рождения, трудоустройства и увольнения, включая PATCH.
     def validate(self, attrs):
         birth_date = attrs.get("birth_date", getattr(self.instance, "birth_date", None))
         employment_date = attrs.get("employment_date", getattr(self.instance, "employment_date", None))
@@ -154,13 +144,11 @@ class SalaryTariffSerializer(serializers.ModelSerializer):
             "experience_to_month", "monthly_salary",
         ]
 
-    # Проверяет положительный оклад.
     def validate_monthly_salary(self, value):
         if value <= 0:
             raise serializers.ValidationError("Оклад должен быть больше нуля.")
         return value
 
-    # Проверяет границы и пересечения тарифов с учётом PATCH и открытых диапазонов.
     def validate(self, attrs):
         experience_from = attrs.get(
             "experience_from_month", getattr(self.instance, "experience_from_month", None),
@@ -195,7 +183,6 @@ class DriverAssignmentSerializer(serializers.ModelSerializer):
         model = DriverAssignment
         fields = ["assignment_id", "driver", "bus", "route", "start_date", "end_date"]
 
-    # Проверяет период и пересечения основных назначений, включая PATCH.
     def validate(self, attrs):
         start_date = attrs.get("start_date", getattr(self.instance, "start_date", None))
         end_date = attrs.get("end_date", getattr(self.instance, "end_date", None))
@@ -251,7 +238,6 @@ class WorkShiftSerializer(serializers.ModelSerializer):
             "actual_driver", "actual_bus", "status", "deviation_reason",
         ]
 
-    # Проверяет время, статус и замены с учётом сохранённых значений смены.
     def validate(self, attrs):
         planned_start = attrs.get("planned_start_at", getattr(self.instance, "planned_start_at", None))
         planned_end = attrs.get("planned_end_at", getattr(self.instance, "planned_end_at", None))
