@@ -1,9 +1,5 @@
 # Лабораторная работа №3. Реализация серверной части приложения средствами Django и Django REST Framework
 
-**Студент:** Макогон Никита Игоревич  
-**Группа:** К3339  
-**Вариант:** 1 — «Администратор гостиницы»
-
 ---
 
 ## Цель работы
@@ -22,17 +18,17 @@
 
 1. **Создание объектов:** созданы 7 автовладельцев (`CarOwner`, наследуемый от `AbstractUser`), 6 автомобилей (`Car`), 7 водительских удостоверений (`DriverLicense`) и 12 записей владения (`Ownership`), включая привязку через M2M-метод `.add(..., through_defaults=...)`.
 2. **Фильтрация с `related_name`:**
-   - Машины марки `Toyota`: `Car.objects.filter(brand="Toyota")` → 3 автомобиля.
-   - Водители с именем `Олег`: `CarOwner.objects.filter(first_name="Олег")` → 2 владельца.
-   - Удостоверение случайного владельца по его `id`: `DriverLicense.objects.get(owner_id=random_owner_id)`.
-   - Владельцы красных машин: `CarOwner.objects.filter(ownerships__car__color="Красный").distinct()` → 3 владельца.
-   - Владельцы с годом начала владения от 2010: `CarOwner.objects.filter(ownerships__start_date__year__gte=2010).distinct()` → 5 владельцев.
+    - Машины марки `Toyota`: `Car.objects.filter(brand="Toyota")` → 3 автомобиля.
+    - Водители с именем `Олег`: `CarOwner.objects.filter(first_name="Олег")` → 2 владельца.
+    - Удостоверение случайного владельца по его `id`: `DriverLicense.objects.get(owner_id=random_owner_id)`.
+    - Владельцы красных машин: `CarOwner.objects.filter(ownerships__car__color="Красный").distinct()` → 3 владельца.
+    - Владельцы с годом начала владения от 2010: `CarOwner.objects.filter(ownerships__start_date__year__gte=2010).distinct()` → 5 владельцев.
 3. **Агрегация, аннотация и сортировка:**
-   - Самое раннее ВУ: `DriverLicense.objects.aggregate(oldest_issue_date=Min("issue_date"))` → `2003-05-17`.
-   - Самая поздняя дата владения `Camry`: `Ownership.objects.filter(car__model_name="Camry").aggregate(latest_start_date=Max("start_date"))` → `2023-11-03`.
-   - Количество машин у каждого водителя: `CarOwner.objects.annotate(cars_count=Count("cars", distinct=True))`.
-   - Количество машин каждой марки: `Car.objects.values("brand").annotate(count=Count("id")).order_by("-count")` (`Toyota`: 3, `Mazda`: 1, `BMW`: 1, `Audi`: 1).
-   - Сортировка владельцев по дате выдачи ВУ: `CarOwner.objects.order_by("licenses__issue_date").distinct()`.
+    - Самое раннее ВУ: `DriverLicense.objects.aggregate(oldest_issue_date=Min("issue_date"))` → `2003-05-17`.
+    - Самая поздняя дата владения `Camry`: `Ownership.objects.filter(car__model_name="Camry").aggregate(latest_start_date=Max("start_date"))` → `2023-11-03`.
+    - Количество машин у каждого водителя: `CarOwner.objects.annotate(cars_count=Count("cars", distinct=True))`.
+    - Количество машин каждой марки: `Car.objects.values("brand").annotate(count=Count("id")).order_by("-count")` (`Toyota`: 3, `Mazda`: 1, `BMW`: 1, `Audi`: 1).
+    - Сортировка владельцев по дате выдачи ВУ: `CarOwner.objects.order_by("licenses__issue_date").distinct()`.
 
 ---
 
@@ -56,6 +52,8 @@
 ## 3. Основная часть ЛР3 — «Администратор гостиницы» (`hotel_project`)
 
 ### 3.1. Модель базы данных (PostgreSQL)
+
+![Схема базы данных гостиницы](DB_lab3_admin.png)
 
 Схема базы данных нормализована до 3НФ и включает 7 предметных таблиц и стандартную таблицу `auth_user` для учётных записей администраторов (Djoser).
 
