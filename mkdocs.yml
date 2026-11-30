@@ -1,0 +1,16 @@
+site_name: Веб-программирование — Борисук Евгений — K3340
+docs_dir: .lab3-report/docs
+site_dir: .lab3-report/site
+theme:
+  name: mkdocs
+nav:
+  - Главная: index.md
+  - ЛР3:
+      - Обзор: lab3/index.md
+      - Модель базы данных: lab3/models.md
+      - Установка: lab3/setup.md
+      - REST API: lab3/api.md
+  - Практики:
+      - Запуск: practices/index.md
+      - 3.1 — ORM: practices/orm.md
+      - 3.2 — REST API: practices/rest.md
