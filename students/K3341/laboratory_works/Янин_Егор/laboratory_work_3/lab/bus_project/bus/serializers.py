@@ -66,6 +66,8 @@ class AllRouteSerializer(serializers.ModelSerializer):
 
 
 class DriverSerializer(serializers.ModelSerializer):
+    routes = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+
     class Meta:
         model = Driver
         exclude = ('is_active',)
@@ -112,6 +114,8 @@ class DriverSerializer(serializers.ModelSerializer):
 
 
 class AllDriverSerializer(serializers.ModelSerializer):
+    routes = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+
     class Meta:
         model = Driver
         fields = '__all__'
@@ -120,6 +124,7 @@ class AllDriverSerializer(serializers.ModelSerializer):
 class ReportDriverSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
     driver_class = DriverClassSerializer(read_only=True)
+    routes = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
 
     class Meta:
         model = Driver
@@ -187,6 +192,8 @@ class RouteWorkScheduleReportSerializer(serializers.ModelSerializer):
 
 
 class RouteDriverReportSerializer(serializers.ModelSerializer):
+    routes = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+
     class Meta:
         model = Driver
         fields = (
@@ -196,11 +203,16 @@ class RouteDriverReportSerializer(serializers.ModelSerializer):
             'patronymic',
             'phone',
             'driver_class',
+            'routes',
             'schedules',
         )
 
     driver_class = DriverClassSerializer(read_only=True)
-    schedules = RouteWorkScheduleReportSerializer(many=True)
+    schedules = RouteWorkScheduleReportSerializer(
+        source='report_schedules',
+        many=True,
+        read_only=True,
+    )
 
 
 class RouteDriversReportSerializer(serializers.Serializer):

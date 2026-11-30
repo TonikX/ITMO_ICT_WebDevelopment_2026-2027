@@ -7,6 +7,8 @@ from rest_framework.response import Response
 from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate, WorkSchedule
 from .serializers import *
 
+DRIVER_ROUTES_PREFETCH = Prefetch('routes', queryset=Route.objects.order_by('id').distinct())
+
 
 class BusAPIView(generics.ListCreateAPIView):
     queryset = Bus.objects.filter(is_active=True)
@@ -77,17 +79,21 @@ class RouteDeleteAPIView(generics.DestroyAPIView):
 
 
 class DriverAPIView(generics.ListCreateAPIView):
-    queryset = Driver.objects.filter(is_active=True)
+    queryset = Driver.objects.filter(is_active=True).prefetch_related(
+        DRIVER_ROUTES_PREFETCH
+    )
     serializer_class = DriverSerializer
 
 
 class AllDriverAPIView(generics.ListAPIView):
-    queryset = Driver.objects.all()
+    queryset = Driver.objects.all().prefetch_related(DRIVER_ROUTES_PREFETCH)
     serializer_class = AllDriverSerializer
 
 
 class DriverByIdAPIView(generics.RetrieveUpdateAPIView):
-    queryset = Driver.objects.filter(is_active=True)
+    queryset = Driver.objects.filter(is_active=True).prefetch_related(
+        DRIVER_ROUTES_PREFETCH
+    )
     serializer_class = DriverSerializer
     lookup_field = 'id'
 
@@ -137,33 +143,31 @@ class WorkScheduleByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
 
 class RouteDriversReportAPIView(APIView):
     def get(self, request, id):
-        route = Route.objects.filter(id=id, is_active=True).first()
+        schedules = WorkSchedule.objects.filter(route_id=id).select_related(
+            'bus__bus_type'
+        ).order_by('work_date', 'shift_start', 'shift_end')
+
+        drivers = Driver.objects.filter(is_active=True).distinct().select_related(
+            'driver_class'
+        ).prefetch_related(
+            Prefetch(
+                'workschedule_set',
+                queryset=schedules,
+                to_attr='report_schedules',
+            ),
+            DRIVER_ROUTES_PREFETCH,
+        )
+
+        route = Route.objects.filter(id=id, is_active=True).prefetch_related(
+            Prefetch('drivers', queryset=drivers, to_attr='report_drivers')
+        ).first()
+
         if route is None:
             return Response({'detail': 'Active route not found.'}, status=404)
 
-        schedules = (
-            WorkSchedule.objects
-            .filter(route=route)
-            .select_related('driver', 'bus')
-            .order_by('work_date', 'shift_start', 'shift_end')
-        )
-
-        drivers = {}
-        for schedule in schedules:
-            if schedule.driver.is_active:
-                drivers.setdefault(schedule.driver.id, { # type: ignore
-                    'id': schedule.driver.id, # type: ignore
-                    'name': schedule.driver.name,
-                    'surname': schedule.driver.surname,
-                    'patronymic': schedule.driver.patronymic,
-                    'phone': schedule.driver.phone,
-                    'driver_class': schedule.driver.driver_class,
-                    'schedules': [],
-                })['schedules'].append(schedule)
-
         report = {
             'route': route,
-            'drivers': list(drivers.values()),
+            'drivers': route.report_drivers, # type: ignore
         }
 
         return Response(RouteDriversReportSerializer(report).data)
@@ -188,6 +192,11 @@ class FleetByBusTypeReportAPIView(generics.ListAPIView):
         route__is_active=True,
         driver__is_active=True,
     ).select_related('route', 'driver__user', 'driver__driver_class'
+    ).prefetch_related(
+        Prefetch(
+            'driver__routes',
+            queryset=Route.objects.order_by('id').distinct(),
+        )
     ).order_by('route__route_number', 'work_date', 'shift_start', 'id')
 
     active_buses = Bus.objects.filter(is_active=True).select_related(

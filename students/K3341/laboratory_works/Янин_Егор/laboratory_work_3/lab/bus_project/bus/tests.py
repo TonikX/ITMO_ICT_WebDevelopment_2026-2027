@@ -260,6 +260,7 @@ class DriverViewsTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data['driver_class'], self.driver_class.id)
         self.assertEqual(response.data['user'], self.driver_user.id)
+        self.assertEqual(response.data['routes'], [])
         self.active_driver.refresh_from_db()
         self.assertEqual(self.active_driver.phone, '+79991112233')
 
@@ -509,6 +510,13 @@ class RouteDriversReportViewsTestCase(APITestCase):
             shift_end='22:00',
         )
 
+    def test_driver_and_route_many_to_many_relation_uses_work_schedules(self):
+        self.assertCountEqual(self.first_driver.routes.all().distinct(), [self.route])
+        self.assertCountEqual(
+            self.route.drivers.all().distinct(),
+            [self.first_driver, self.second_driver, self.inactive_driver],
+        )
+
     def _create_route(self, route_number, is_active):
         return Route.objects.create(
             route_number=route_number,
@@ -550,6 +558,10 @@ class RouteDriversReportViewsTestCase(APITestCase):
         self.assertEqual(set(drivers), {self.first_driver.id, self.second_driver.id})
 
         first_driver_schedules = drivers[self.first_driver.id]['schedules']
+        self.assertEqual(
+            drivers[self.first_driver.id]['routes'],
+            [self.route.id],
+        )
         self.assertEqual(
             [schedule['work_date'] for schedule in first_driver_schedules],
             ['2026-12-01', '2026-12-02'],

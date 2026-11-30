@@ -13,6 +13,9 @@ class User(AbstractUser):
 
 class Driver(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
+    routes = models.ManyToManyField('Route', through='WorkSchedule', 
+                                    through_fields=('driver', 'route'), 
+                                    related_name='drivers')
     name = models.CharField(max_length=100)
     surname = models.CharField(max_length=100)
     patronymic = models.CharField(max_length=100, blank=True)
