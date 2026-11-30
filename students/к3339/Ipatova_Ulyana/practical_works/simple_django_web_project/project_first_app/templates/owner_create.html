@@ -1,0 +1,19 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание пользователя-автовладельца</title>
+</head>
+<body>
+    <h1>Создание пользователя-автовладельца</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% language "ru" %}
+            {{ form.as_p }}
+        {% endlanguage %}
+        <button type="submit">Создать пользователя</button>
+    </form>
+    <p><a href="{% url 'owner_list' %}">Вернуться к списку владельцев</a></p>
+</body>
+</html>
