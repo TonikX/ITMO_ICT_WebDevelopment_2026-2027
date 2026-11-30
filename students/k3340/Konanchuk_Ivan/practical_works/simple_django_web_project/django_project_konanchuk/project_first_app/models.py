@@ -24,8 +24,8 @@ class Car(models.Model):
 
 
 class Ownership(models.Model):
-    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE)
-    car = models.ForeignKey(Car, on_delete=models.CASCADE)
+    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE, related_name="ownerships")
+    car = models.ForeignKey(Car, on_delete=models.CASCADE, related_name="ownerships")
     start_date = models.DateField("Дата начала")
     end_date = models.DateField("Дата конца", null=True, blank=True)
 

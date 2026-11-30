@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1260" viewBox="0 0 1200 1260">
+  <rect x="0" y="0" width="1200" height="1260" fill="white" />
+  <text x="40" y="55" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#17623F" text-anchor="start">Учёт заказов на 3D-печать</text>
+  <text x="40" y="91" font-family="Arial, sans-serif" font-size="22" font-weight="normal" fill="#212921" text-anchor="start">Модель данных в IDEF1X  ·  Иван Конанчук, К3340</text>
+  <g id="User">
+    <text x="40" y="163" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#17623F" text-anchor="start">User</text>
+    <rect x="40" y="175" width="420" height="76" fill="white" stroke="#212921" stroke-width="2" />
+    <line x1="40" y1="213" x2="460" y2="213" stroke="#212921" stroke-width="2" />
+    <text x="53" y="201" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">id</text>
+    <text x="447" y="201" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer</text>
+    <text x="53" y="239" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">username (AK1)</text>
+    <text x="447" y="239" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">varchar(150)</text>
+  </g>
+  <g id="PrintOrder">
+    <text x="740" y="128" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#17623F" text-anchor="start">PrintOrder</text>
+    <rect x="740" y="140" width="420" height="228" fill="white" stroke="#212921" stroke-width="2" />
+    <line x1="740" y1="178" x2="1160" y2="178" stroke="#212921" stroke-width="2" />
+    <text x="753" y="166" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">id</text>
+    <text x="1147" y="166" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="753" y="204" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">client_id (FK)</text>
+    <text x="1147" y="204" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer</text>
+    <text x="753" y="242" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">operator_id (FK)</text>
+    <text x="1147" y="242" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer ?</text>
+    <text x="753" y="280" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">status</text>
+    <text x="1147" y="280" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">varchar(16)</text>
+    <text x="753" y="318" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">created_at</text>
+    <text x="1147" y="318" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">timestamptz</text>
+    <text x="753" y="356" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">completed_at</text>
+    <text x="1147" y="356" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">timestamptz ?</text>
+  </g>
+  <g id="Material">
+    <text x="40" y="518" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#17623F" text-anchor="start">Material</text>
+    <rect x="40" y="530" width="420" height="76" fill="white" stroke="#212921" stroke-width="2" />
+    <line x1="40" y1="568" x2="460" y2="568" stroke="#212921" stroke-width="2" />
+    <text x="53" y="556" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">id</text>
+    <text x="447" y="556" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="53" y="594" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">name (AK1)</text>
+    <text x="447" y="594" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">varchar(80)</text>
+  </g>
+  <g id="PrintOrderItem">
+    <text x="740" y="488" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#17623F" text-anchor="start">PrintOrderItem</text>
+    <rect x="740" y="500" width="420" height="190" fill="white" stroke="#212921" stroke-width="2" />
+    <line x1="740" y1="538" x2="1160" y2="538" stroke="#212921" stroke-width="2" />
+    <text x="753" y="526" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">id</text>
+    <text x="1147" y="526" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="753" y="564" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">order_id (FK)</text>
+    <text x="1147" y="564" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="753" y="602" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">material_id (FK)</text>
+    <text x="1147" y="602" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="753" y="640" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">part_name</text>
+    <text x="1147" y="640" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">varchar(150)</text>
+    <text x="753" y="678" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">quantity</text>
+    <text x="1147" y="678" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer</text>
+  </g>
+  <g id="Printer">
+    <text x="40" y="828" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#17623F" text-anchor="start">Printer</text>
+    <rect x="40" y="840" width="420" height="228" fill="white" stroke="#212921" stroke-width="2" />
+    <line x1="40" y1="878" x2="460" y2="878" stroke="#212921" stroke-width="2" />
+    <text x="53" y="866" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">id</text>
+    <text x="447" y="866" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="53" y="904" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">name (AK1)</text>
+    <text x="447" y="904" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">varchar(80)</text>
+    <text x="53" y="942" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">width_mm</text>
+    <text x="447" y="942" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer</text>
+    <text x="53" y="980" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">depth_mm</text>
+    <text x="447" y="980" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer</text>
+    <text x="53" y="1018" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">height_mm</text>
+    <text x="447" y="1018" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer</text>
+    <text x="53" y="1056" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">max_speed_mm_s</text>
+    <text x="447" y="1056" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer</text>
+  </g>
+  <g id="PrintJob">
+    <text x="740" y="828" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#17623F" text-anchor="start">PrintJob</text>
+    <rect x="740" y="840" width="420" height="190" fill="white" stroke="#212921" stroke-width="2" />
+    <line x1="740" y1="878" x2="1160" y2="878" stroke="#212921" stroke-width="2" />
+    <text x="753" y="866" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">id</text>
+    <text x="1147" y="866" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="753" y="904" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">item_id (FK)</text>
+    <text x="1147" y="904" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="753" y="942" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">printer_id (FK)</text>
+    <text x="1147" y="942" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">bigint</text>
+    <text x="753" y="980" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">printed_at</text>
+    <text x="1147" y="980" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">timestamptz</text>
+    <text x="753" y="1018" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">printed_qty</text>
+    <text x="1147" y="1018" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#4E5D52" text-anchor="end">integer</text>
+  </g>
+  <line x1="460" y1="197" x2="740" y2="197" stroke="#17623F" stroke-width="2.6" stroke-dasharray="9 6" />
+  <circle cx="740" cy="197" r="6" fill="#17623F" />
+  <text x="540" y="186" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#17623F" text-anchor="start">создаёт</text>
+  <line x1="460" y1="235" x2="740" y2="235" stroke="#17623F" stroke-width="2.6" stroke-dasharray="9 6" />
+  <circle cx="740" cy="235" r="6" fill="#17623F" />
+  <polygon points="460,235 469,229 478,235 469,241" fill="white" stroke="#17623F" stroke-width="2" />
+  <text x="526" y="224" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#17623F" text-anchor="start">берёт в работу</text>
+  <line x1="460" y1="585" x2="740" y2="585" stroke="#17623F" stroke-width="2.6" stroke-dasharray="9 6" />
+  <circle cx="740" cy="585" r="6" fill="#17623F" />
+  <text x="525" y="574" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#17623F" text-anchor="start">используется в</text>
+  <line x1="1080" y1="368" x2="1080" y2="500" stroke="#17623F" stroke-width="2.6" stroke-dasharray="9 6" />
+  <circle cx="1080" cy="500" r="6" fill="#17623F" />
+  <text x="1092" y="491" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#17623F" text-anchor="start">P</text>
+  <text x="975" y="436" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#17623F" text-anchor="start">содержит</text>
+  <line x1="1080" y1="690" x2="1080" y2="840" stroke="#17623F" stroke-width="2.6" stroke-dasharray="9 6" />
+  <circle cx="1080" cy="840" r="6" fill="#17623F" />
+  <text x="940" y="761" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#17623F" text-anchor="start">имеет запуски</text>
+  <line x1="460" y1="927" x2="740" y2="927" stroke="#17623F" stroke-width="2.6" stroke-dasharray="9 6" />
+  <circle cx="740" cy="927" r="6" fill="#17623F" />
+  <text x="530" y="916" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#17623F" text-anchor="start">выполняет</text>
+  <line x1="40" y1="1110" x2="1160" y2="1110" stroke="#B5C2B8" stroke-width="1" />
+  <text x="40" y="1146" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">Первичный ключ над чертой. FK: внешний ключ. AK1: альтернативный ключ. ?: допускает NULL.</text>
+  <text x="40" y="1181" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">Пунктир: внешний ключ не входит в первичный ключ дочерней таблицы. Точка стоит у дочерней таблицы.</text>
+  <text x="40" y="1216" font-family="Arial, sans-serif" font-size="20" font-weight="normal" fill="#212921" text-anchor="start">Точка: 0 или больше записей. Точка с P: 1 или больше. Ромб: родитель необязателен.</text>
+</svg>
