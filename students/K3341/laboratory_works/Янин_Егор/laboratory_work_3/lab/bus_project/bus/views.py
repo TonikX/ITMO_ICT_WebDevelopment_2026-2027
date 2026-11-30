@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.db import transaction
 from django.db.models import Count, Prefetch, Q
 from rest_framework.views import APIView
 from rest_framework import generics
@@ -122,6 +123,10 @@ class SalaryRateByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
 class WorkScheduleAPIView(generics.ListCreateAPIView):
     queryset = WorkSchedule.objects.all()
     serializer_class = WorkScheduleSerializer
+
+    @transaction.atomic
+    def post(self, request, *args, **kwargs):
+        return super().post(request, *args, **kwargs)
 
 
 class WorkScheduleByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
