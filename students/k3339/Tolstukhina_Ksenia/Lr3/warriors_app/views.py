@@ -1,8 +1,6 @@
 from rest_framework import generics
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from .models import Warrior, Skill, Profession
-from .serializers import WarriorSerializer, SkillSerializer, ProfessionSerializer, WarriorNestedSerializer
+from .models import Warrior, Skill
+from .serializers import WarriorSerializer, SkillSerializer, WarriorNestedSerializer
 
 
 # 1. Вывод полной информации о всех воинах и их профессиях и скилах

@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "djoser",
 
     "api",
+    "warriors_app",
 ]
 
 MIDDLEWARE = [
