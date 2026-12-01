@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о владельце</title>
+</head>
+<body>
+    <h1>Информация о владельце</h1>
+
+    <p><strong>Логин:</strong> {{ owner.username }}</p>
+    <p><strong>Имя:</strong> {{ owner.first_name }}</p>
+    <p><strong>Фамилия:</strong> {{ owner.last_name }}</p>
+    <p><strong>Email:</strong> {{ owner.email|default:"не указан" }}</p>
+
+    <p>
+        <strong>Дата рождения:</strong>
+        {% if owner.birth_date %}
+            {{ owner.birth_date|date:"d.m.Y" }}
+        {% else %}
+            не указана
+        {% endif %}
+    </p>
+
+    <p><strong>Номер паспорта:</strong> {{ owner.passport_number }}</p>
+    <p><strong>Домашний адрес:</strong> {{ owner.home_address }}</p>
+    <p><strong>Национальность:</strong> {{ owner.nationality }}</p>
+</body>
+</html>
