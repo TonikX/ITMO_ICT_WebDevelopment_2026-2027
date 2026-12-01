@@ -220,3 +220,7 @@ __marimo__/
 site/
 .venv/
 __pycache__/
+
+*.sqlite3
+
+.DS_Store
