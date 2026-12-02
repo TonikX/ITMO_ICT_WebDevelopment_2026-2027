@@ -216,3 +216,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.students/K3341/laboratory_works/Stepanova_Ekaterina/laboratory_work_2/django_project_ste/info.env
