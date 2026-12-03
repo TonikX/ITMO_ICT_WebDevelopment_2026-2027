@@ -190,6 +190,7 @@ for patient_name, doctor_name, cabinet_number, dt, service_names, payment_method
         date_time=appointment_datetime,
         defaults={
             "cabinet": cabinets[cabinet_number],
+            "status": Appointment.Status.COMPLETED,
             "diagnosis": "Первичный осмотр",
             "current_condition": "Стабильное",
             "recommendations": "Выполнять назначения врача"
@@ -222,6 +223,30 @@ for patient_name, doctor_name, cabinet_number, dt, service_names, payment_method
             }
         )
 
+
+# Записи на одну смену для проверки отмены и смены статусов.
+today = timezone.localdate()
+next_monday = today + timedelta(days=7 - today.weekday())
+demo_doctor = doctors["Соколова"]
+DoctorSchedule.objects.get_or_create(
+    doctor=demo_doctor,
+    date=next_monday,
+    defaults={
+        "is_working_day": True,
+        "start_time": time(9, 0),
+        "end_time": time(18, 0),
+        "break_start": time(13, 0),
+        "break_end": time(14, 0),
+    },
+)
+
+for hour in (10, 11, 12):
+    Appointment.objects.get_or_create(
+        medical_card=cards["Сидоров"],
+        doctor=demo_doctor,
+        date_time=timezone.make_aware(datetime.combine(next_monday, time(hour))),
+        defaults={"cabinet": cabinets["202"]},
+    )
 
 print("Тестовые данные добавлены!")
 print("Пациентов:", Patient.objects.count())

@@ -4,9 +4,10 @@ from django.db.models import Prefetch
 from django.db.models import Count, F, Sum, Value, DecimalField
 from django.db.models.functions import Coalesce, TruncDate
 from django.utils.dateparse import parse_date
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
-from rest_framework import status
+from rest_framework import serializers, status
 
 from .models import Patient, Doctor, Appointment, AppointmentService
 
@@ -16,6 +17,7 @@ MONEY = DecimalField(max_digits=14, decimal_places=2)
 
 # 1. Пациенты заданного врача
 @api_view(['GET'])
+@permission_classes([IsAdminUser])
 def doctor_patients(request):
     doctor_id = request.query_params.get('doctor_id')
 
@@ -60,6 +62,7 @@ def doctor_patients(request):
 
 # 2. Телефоны пациентов отоларинголога
 @api_view(['GET'])
+@permission_classes([IsAdminUser])
 def ent_patients(request):
     patients = (
         Patient.objects
@@ -119,6 +122,7 @@ def working_doctors(request):
 
 # 4. Количество приёмов по датам
 @api_view(['GET'])
+@permission_classes([IsAdminUser])
 def appointments_by_date(request):
     result = (
         Appointment.objects
@@ -133,6 +137,7 @@ def appointments_by_date(request):
 
 # 5. Стоимость лечения по дням и врачам
 @api_view(['GET'])
+@permission_classes([IsAdminUser])
 def treatment_costs(request):
     result = (
         AppointmentService.objects
@@ -168,6 +173,7 @@ def treatment_costs(request):
 
 # 6. Пациенты, оплатившие лечение
 @api_view(['GET'])
+@permission_classes([IsAdminUser])
 def paid_patients(request):
     patients = (
         Patient.objects
@@ -187,8 +193,15 @@ def paid_patients(request):
         for p in patients
     ])
 
+class DoctorReportFilters(serializers.Serializer):
+    specialty_id = serializers.IntegerField(min_value=1, required=False)
+    doctor_id = serializers.IntegerField(min_value=1, required=False)
+    payment = serializers.ChoiceField(choices=('paid', 'unpaid'), required=False)
+
+
 # 7. Отчёт о работе врачей за период
 @api_view(['GET'])
+@permission_classes([IsAdminUser])
 def doctors_report(request):
     start_raw = request.query_params.get('start_date', '')
     end_raw = request.query_params.get('end_date', '')
@@ -211,17 +224,32 @@ def doctors_report(request):
             status=status.HTTP_400_BAD_REQUEST
         )
 
+    filters = DoctorReportFilters(data=request.query_params)
+    filters.is_valid(raise_exception=True)
+    options = filters.validated_data
+
     appointments = (
         Appointment.objects
-        .filter(date_time__date__range=(start_date, end_date))
+        .filter(
+            date_time__date__range=(start_date, end_date),
+            status=Appointment.Status.COMPLETED,
+        )
         .select_related('medical_card__patient', 'payment')
         .prefetch_related('appointment_services__service')
         .order_by('date_time')
     )
 
+    if 'payment' in options:
+        appointments = appointments.filter(payment__isnull=options['payment'] == 'unpaid')
+
+    doctors = Doctor.objects.all()
+    if 'specialty_id' in options:
+        doctors = doctors.filter(specialty_id=options['specialty_id'])
+    if 'doctor_id' in options:
+        doctors = doctors.filter(pk=options['doctor_id'])
+
     doctors = (
-        Doctor.objects
-        .select_related('specialty')
+        doctors.select_related('specialty')
         .prefetch_related(
             Prefetch(
                 'appointments',
@@ -272,6 +300,7 @@ def doctors_report(request):
         clinic_income += doctor_income
 
         result.append({
+            "doctor_id": doctor.pk,
             "doctor": str(doctor),
             "specialty": doctor.specialty.name,
             "appointments_count": len(accepted_patients),

@@ -1,8 +1,17 @@
 
+from django.conf import settings
 from django.db import models
 from django.core.validators import MinValueValidator
 
 class Patient(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name='clinic_patient',
+        null=True,
+        blank=True,
+        verbose_name='учётная запись',
+    )
     last_name = models.CharField(max_length=100)
     first_name = models.CharField(max_length=100)
     middle_name = models.CharField(max_length=100, blank=True)
@@ -99,6 +108,16 @@ class DoctorSchedule(models.Model):
 
 
 class Appointment(models.Model):
+    class Status(models.TextChoices):
+        PLANNED = 'planned', 'Запланировано'
+        COMPLETED = 'completed', 'Завершён'
+        CANCELLED = 'cancelled', 'Отменён'
+
+    status = models.CharField(
+        max_length=12,
+        choices=Status.choices,
+        default=Status.PLANNED,
+    )
     medical_card = models.ForeignKey(
         MedicalCard,
         on_delete=models.PROTECT,
