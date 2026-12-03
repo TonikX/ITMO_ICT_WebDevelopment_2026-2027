@@ -222,3 +222,7 @@ __marimo__/
 
 # MkDocs
 site/
+
+# Node.js / Frontend
+node_modules/
+.vite/
