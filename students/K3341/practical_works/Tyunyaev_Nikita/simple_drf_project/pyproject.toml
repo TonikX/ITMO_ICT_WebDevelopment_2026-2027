@@ -1,0 +1,9 @@
+[project]
+name = "simple-drf-project"
+version = "0.1.0"
+description = "Практическая работа 3.2: Django REST Framework (Warriors API)"
+requires-python = ">=3.11"
+dependencies = [
+    "Django>=4.2,<5.0",
+    "djangorestframework>=3.15,<4.0",
+]

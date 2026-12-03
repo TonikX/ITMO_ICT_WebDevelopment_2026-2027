@@ -1,0 +1,20 @@
+[project]
+name = "airport-drf-api"
+version = "0.1.0"
+description = "Лабораторная работа №3: Информационная система аэропорта (Django REST Framework + Djoser + PostgreSQL)"
+requires-python = ">=3.11"
+dependencies = [
+    "Django>=4.2,<5.0",
+    "djangorestframework>=3.15,<4.0",
+    "djoser>=2.2.3",
+    "psycopg2-binary>=2.9.9",
+    "django-filter>=24.0",
+    "drf-spectacular>=0.27.0",
+    "django-cors-headers>=4.4.0",
+    "python-dotenv>=1.0.0",
+    "mkdocs>=1.6.0",
+    "mkdocs-material>=9.5.0",
+]
+
+[tool.setuptools]
+packages = ["airport_app", "config"]

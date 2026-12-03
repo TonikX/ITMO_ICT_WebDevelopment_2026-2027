@@ -1,0 +1,8 @@
+[project]
+name = "simple-django-web-project"
+version = "0.1.0"
+description = "Практическая работа 3.1: Запросы Django ORM (Автовладельцы и автомобили)"
+requires-python = ">=3.11"
+dependencies = [
+    "Django>=4.2,<5.0",
+]
