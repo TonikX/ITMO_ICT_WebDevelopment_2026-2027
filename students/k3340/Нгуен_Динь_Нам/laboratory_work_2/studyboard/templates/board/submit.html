@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Сдача работы{% endblock title %}
+
+{% block content %}
+    <a class="back-link" href="{% url 'assignment_detail' assignment.pk %}">
+    ← К заданию
+    </a>
+
+    <section class="panel">
+    <span class="subject-chip">{{ assignment.subject.name }}</span>
+
+    <h1>
+        {% if existing %}Изменить ответ{% else %}Сдать работу{% endif %}
+    </h1>
+
+    <p class="muted">{{ assignment.title }}</p>
+
+    <p>
+        Срок сдачи:
+        <strong>{{ assignment.deadline|date:"d.m.Y H:i" }}</strong>
+    </p>
+
+    {% if assignment.is_overdue %}
+        <div class="notice">
+        Срок сдачи прошёл. Работа будет отмечена как сданная с опозданием.
+        {{ assignment.penalty_info }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {% include "board/_fields.html" %}
+
+        <p class="help">
+        Ответ можно изменить до выставления оценки.
+        При повторной отправке время сдачи обновится.
+        </p>
+
+        <div class="form-actions">
+        <button class="button" type="submit">Отправить на проверку</button>
+        <a
+            class="button secondary"
+            href="{% url 'assignment_detail' assignment.pk %}"
+        >Отмена</a>
+        </div>
+    </form>
+    </section>
+{% endblock content %}
