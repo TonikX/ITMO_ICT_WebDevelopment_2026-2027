@@ -70,6 +70,9 @@ sock.close()
 [UDP-СЕРВЕР] Получено от ('127.0.0.1', 60791): Hello, server
 [UDP-КЛИЕНТ] Получено от ('127.0.0.1', 9001): Hello, client
 ```
+![Сервер UDP](img/task1_server.jpeg)
+
+![Клиент UDP](img/task1_client.jpeg)
 
 ---
 
@@ -148,6 +151,10 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
 
 **Результаты проверки:** (3, 4) → `c = 5.0000`; (5, 12) → `c = 13.0000`; («abc», 4) → `Ошибка: катеты должны быть числами`.
 
+![Клиент TCP](img/task2_client.jpeg)
+
+![Сервер TCP](img/task2_server.jpeg)
+
 ---
 
 ## Задание 3. Раздача HTML-страницы по HTTP
@@ -211,6 +218,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
 ```
 
 **Проверка:** открыть `http://127.0.0.1:8080` в браузере (или выполнить `curl -i http://127.0.0.1:8080`). Сервер отвечает `HTTP/1.1 200 OK`, и страница отображается.
+
+![Страница в браузере](img/task3_browser.jpeg)
 
 ---
 
@@ -339,6 +348,11 @@ finally:
 Alice видит:  *** Bob вошёл в чат ***   /   [Bob] здравствуй
 Bob видит:    [Alice] привет            /   *** Alice покинул чат ***
 ```
+![Клиент Abakar](img/task4_abakar.jpeg)
+
+![Клиент merab](img/task4_merab.jpeg)
+
+![Сервер чата](img/task4_server.jpeg)
 
 ---
 
@@ -474,10 +488,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
 
 **Результат проверки:** после отправки «Математика — 5», «Математика — 4», «Физика — 3» страница показывает:
 
-| Дисциплина | Оценки |
-|---|---|
-| Математика | 5, 4 |
-| Физика | 3 |
+![Журнал после добавления оценок](img/task5_result.jpeg)
 
 ---
 
