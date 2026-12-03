@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ assignment.title }}{% endblock title %}
+{% block content %}
+<a class="back-link" href="{% url 'assignment_list' %}"> ← Все задания </a>
+
+<article class="panel">
+  <span class="subject-chip">{{ assignment.subject.name }}</span>
+  <h1>{{ assignment.title }}</h1>
+
+  <p class="muted">
+    Преподаватель:
+    {{ assignment.teacher.get_full_name|default:assignment.teacher.username }}
+  </p>
+
+  <dl class="dates">
+    <div>
+      <dt>Дата выдачи</dt>
+      <dd>{{ assignment.issued_at|date:"d.m.Y H:i" }}</dd>
+    </div>
+    <div>
+      <dt>Срок сдачи</dt>
+      <dd>{{ assignment.deadline|date:"d.m.Y H:i" }}</dd>
+    </div>
+  </dl>
+
+  {% if assignment.is_overdue %}
+  <p class="notice">Срок сдачи этого задания уже прошёл.</p>
+  {% endif %}
+
+  <h2>Описание задания</h2>
+  <div class="prose">{{ assignment.description|linebreaks }}</div>
+
+  <h2>Информация о штрафах</h2>
+  <div class="prose">{{ assignment.penalty_info|linebreaks }}</div>
+
+  {% if user.is_staff %}
+  <p>Получено работ: <strong>{{ submission_count }}</strong></p>
+  {% endif %}
+</article>
+
+{% if not user.is_staff %}
+<section class="panel submission-section">
+  <h2>Ваша работа</h2>
+
+  {% if submission %}
+  <p class="muted">
+    Отправлено: {{ submission.submitted_at|date:"d.m.Y H:i" }}
+  </p>
+
+  {% if submission.is_late %}
+  <p class="notice">Работа сдана после срока.</p>
+  {% else %}
+  <p class="muted">Работа сдана в срок.</p>
+  {% endif %}
+
+  <div class="prose">{{ submission.answer|linebreaks }}</div>
+
+  {% if submission.grade != None %}
+  <div class="result">
+    <h3>Оценка: {{ submission.grade }}/10</h3>
+
+    <div class="prose">
+      {{ submission.feedback|default:"Комментарий не добавлен."|linebreaks }}
+    </div>
+
+    {% if submission.graded_by %}
+      {% with grader=submission.graded_by %}
+        <p class="muted">
+          Проверил: {{ grader.get_full_name|default:grader.username }}
+        </p>
+      {% endwith %}
+    {% endif %}
+
+    <p class="muted">После проверки изменение ответа недоступно.</p>
+  </div>
+  {% else %}
+  <p class="notice">Работа отправлена. Преподаватель ещё не выставил оценку.</p>
+
+  <a class="button secondary" href="{% url 'submit_assignment' assignment.pk %}"
+    >Изменить ответ</a
+  >
+  {% endif %} {% else %}
+  <p class="muted">Вы ещё не отправили решение этого задания.</p>
+
+  <a class="button" href="{% url 'submit_assignment' assignment.pk %}"
+    >Сдать работу</a
+  >
+  {% endif %}
+</section>
+{% endif %} 
+{% endblock content %}

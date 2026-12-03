@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Информация о пользователе</title>
+    </head>
+    <body>
+        <h1>{{ owner.last_name }} {{ owner.first_name }}</h1>
+
+        <p><strong>ID:</strong> {{ owner.id }}</p>
+        <p><strong>Логин:</strong> {{ owner.username }}</p>
+        <p><strong>Фамилия:</strong> {{ owner.last_name }}</p>
+        <p><strong>Имя:</strong> {{ owner.first_name }}</p>
+        <p>
+            <strong>Дата рождения:</strong>
+            {{ owner.birth_date|date:"d.m.Y"|default:"Не указана" }}
+        </p>
+        <p>
+            <strong>Номер паспорта:</strong>
+            {{ owner.passport_number|default:"Не указан" }}
+        </p>
+        <p>
+            <strong>Домашний адрес:</strong>
+            {{ owner.home_address|default:"Не указан" }}
+        </p>
+        <p>
+            <strong>Национальность:</strong>
+            {{ owner.nationality|default:"Не указана" }}
+        </p>
+
+        <p>
+            <a href="{% url 'owner_list' %}">Назад к списку пользователей</a>
+        </p>
+    </body>
+</html>

@@ -219,3 +219,12 @@ __marimo__/
 
 # task5 lab1
 grades.tmp
+
+# studyboard
+.env
+.venv*/
+.vscode/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-journal

@@ -8,3 +8,15 @@ nav:
   - Главная: index.md
   - ЛР1:
       - Отчёт: lr1/report.md
+  - ЛР2:
+      - Практическая работа 2.1: lr2/report_2_1.md
+      - Практическая работа 2.2: lr2/report_2_2.md
+      - Практическая работа 2.3: lr2/report_2_3.md
+      - TStudy — Доска домашних заданий: lr2/report_study_board.md
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
