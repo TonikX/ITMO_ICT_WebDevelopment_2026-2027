@@ -37,7 +37,7 @@ class SkillCreateView(APIView):
         return Response({"Success": "Скилл '{}' создан".format(skill_saved.title)})
 
 
-class WarriorListAPIView(generics.ListAPIView):
+class WarriorListAPIView(generics.ListCreateAPIView):
     serializer_class = WarriorSerializer
     queryset = Warrior.objects.all()
 

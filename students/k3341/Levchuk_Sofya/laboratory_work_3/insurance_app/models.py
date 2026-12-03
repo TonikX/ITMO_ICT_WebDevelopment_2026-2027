@@ -59,8 +59,7 @@ class Individual(models.Model):
     def age(self):
         """ полных лет на сегодня, вычисляется при обращении и в базе не хранится """
         today = date.today()
-        birthday_this_year = date(today.year, self.birth_date.month, self.birth_date.day)
-        if birthday_this_year > today:
+        if (today.month, today.day) < (self.birth_date.month, self.birth_date.day):
             return today.year - self.birth_date.year - 1
         return today.year - self.birth_date.year
 

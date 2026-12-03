@@ -10,3 +10,5 @@
 - [ЛР2. Простой сайт на Django](lr2/report.md)
 
 - [ЛР3. Реализация серверной части приложения средствами Django и Django REST Framework](lr3/report.md)
+
+- [ЛР4. Реализация клиентской части средствами Vue.js](lr4/report.md)
