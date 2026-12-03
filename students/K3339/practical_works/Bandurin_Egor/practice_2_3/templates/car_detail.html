@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ car.brand }} {{ car.model }} | Автомобили и владельцы{% endblock %}
+{% block content %}
+    <p class="back-link"><a href="{% url 'car_list' %}">К списку автомобилей</a></p>
+    <div class="page-heading">
+        <h1>{{ car.brand }} {{ car.model }}</h1>
+        <div class="actions">
+            <a class="button" href="{% url 'car_update' car.pk %}">Редактировать</a>
+            <a class="danger-link" href="{% url 'car_delete' car.pk %}">Удалить</a>
+        </div>
+    </div>
+    <dl class="owner-data">
+        <div><dt>Госномер</dt><dd class="number">{{ car.registration_number }}</dd></div>
+        <div><dt>Марка</dt><dd>{{ car.brand }}</dd></div>
+        <div><dt>Модель</dt><dd>{{ car.model }}</dd></div>
+        <div><dt>Цвет</dt><dd>{{ car.color|default:"Не указан" }}</dd></div>
+    </dl>
+    <section aria-labelledby="history-title">
+        <h2 id="history-title">История владения</h2>
+        {% if car.ownerships.all %}
+        <div class="table-scroll" role="region" aria-label="Владельцы автомобиля" tabindex="0">
+            <table>
+                <caption class="visually-hidden">Владельцы и периоды владения автомобилем</caption>
+                <thead><tr><th scope="col">Владелец</th><th scope="col">Начало</th><th scope="col">Окончание</th></tr></thead>
+                <tbody>
+                {% for ownership in car.ownerships.all %}
+                <tr>
+                    <td><a href="{{ ownership.owner.get_absolute_url }}">{{ ownership.owner }}</a></td>
+                    <td>{{ ownership.start_date|date:"d.m.Y" }}</td>
+                    <td>{{ ownership.end_date|date:"d.m.Y"|default:"По настоящее время" }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}<p>История владения пока не добавлена.</p>{% endif %}
+    </section>
+{% endblock %}

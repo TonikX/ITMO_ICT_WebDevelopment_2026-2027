@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Владельцы | Автомобили и владельцы{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <h1>Владельцы</h1>
+        <a class="button" href="{% url 'owner_create' %}">Добавить владельца</a>
+    </div>
+    {% if owners %}
+    <div class="table-scroll" role="region" aria-label="Список владельцев" tabindex="0">
+        <table>
+            <caption class="visually-hidden">Владельцы автомобилей</caption>
+            <thead><tr><th scope="col">Фамилия и имя</th><th scope="col">Дата рождения</th></tr></thead>
+            <tbody>
+            {% for owner in owners %}
+                <tr><td><a href="{{ owner.get_absolute_url }}">{{ owner }}</a></td><td>{{ owner.birth_date|date:"d.m.Y"|default:"Не указана" }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<p>Владельцев пока нет. Добавьте первого владельца.</p>{% endif %}
+{% endblock %}

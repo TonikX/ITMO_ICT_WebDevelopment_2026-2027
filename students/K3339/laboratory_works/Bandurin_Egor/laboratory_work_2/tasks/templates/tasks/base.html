@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Учебная доска{% endblock %}</title>
+  <link rel="stylesheet" href="{{ static('tasks/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <a class="brand" href="{{ url('tasks:list') }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="currentColor"/><path d="M8 8h6v14H8zm8 0h6v14h-6" fill="white"/></svg>Учебная доска</a>
+    {% if request.user.is_authenticated %}
+    <nav aria-label="Основная навигация">
+      <a href="{{ url('tasks:list') }}" {% if request.resolver_match.url_name == 'list' %}aria-current="page"{% endif %}>Задания</a>
+      {% if request.user.is_staff %}<a href="{{ url('tasks:review') }}" {% if request.resolver_match.url_name == 'review' %}aria-current="page"{% endif %}>Проверка ответов</a>{% else %}<a href="{{ url('tasks:mine') }}" {% if request.resolver_match.url_name == 'mine' %}aria-current="page"{% endif %}>Мои ответы</a>{% endif %}
+      <a href="{{ url('tasks:gradebook') }}" {% if request.resolver_match.url_name == 'gradebook' %}aria-current="page"{% endif %}>Журнал</a>
+    </nav>
+    <div class="account">
+      <span>{{ request.user }}<small>{{ 'Учитель' if request.user.is_staff else request.user.school_class }}</small></span>
+      <form method="post" action="{{ url('logout') }}">{{ csrf_input }}<button class="text-button" type="submit">Выйти</button></form>
+    </div>
+    {% else %}<nav aria-label="Аккаунт"><a href="{{ url('login') }}">Войти</a><a href="{{ url('tasks:signup') }}">Регистрация</a></nav>{% endif %}
+  </header>
+  <main id="main" class="{{ 'auth-main' if is_auth_form else '' }}">
+    {% for message in get_messages(request) %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>Учебная доска</span>{% if request.user.is_staff %}<a href="{{ url('admin:index') }}">Панель администратора</a>{% endif %}</footer>
+</body>
+</html>

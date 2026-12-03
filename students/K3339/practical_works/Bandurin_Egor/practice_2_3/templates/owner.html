@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ owner }} | Автомобили и владельцы{% endblock %}
+{% block content %}
+        <p class="back-link"><a href="{% url 'owner_list' %}">К списку пользователей</a></p>
+        <h1>{{ owner }}</h1>
+        <dl class="owner-data">
+            <div><dt>Логин</dt><dd>{{ owner.username }}</dd></div>
+            <div><dt>Фамилия</dt><dd>{{ owner.last_name }}</dd></div>
+            <div><dt>Имя</dt><dd>{{ owner.first_name }}</dd></div>
+            <div><dt>Дата рождения</dt><dd>{{ owner.birth_date|date:"d.m.Y"|default:"Не указана" }}</dd></div>
+        </dl>
+        {% if can_view_private %}
+        <section aria-labelledby="personal-title">
+            <h2 id="personal-title">Данные пользователя</h2>
+            <dl class="owner-data">
+                <div><dt>Номер паспорта</dt><dd class="number">{{ owner.passport_number|default:"Не указан" }}</dd></div>
+                <div><dt>Домашний адрес</dt><dd>{{ owner.home_address|default:"Не указан" }}</dd></div>
+                <div><dt>Национальность</dt><dd>{{ owner.nationality|default:"Не указана" }}</dd></div>
+            </dl>
+        </section>
+        {% endif %}
+        <section aria-labelledby="cars-title">
+            <h2 id="cars-title">История владения</h2>
+            {% if owner.ownerships.all %}
+            <div class="table-scroll" role="region" aria-label="История владения автомобилями" tabindex="0">
+                <table>
+                    <caption class="visually-hidden">Автомобили владельца и периоды владения</caption>
+                    <thead><tr><th scope="col">Автомобиль</th><th scope="col">Госномер</th><th scope="col">Цвет</th><th scope="col">Начало</th><th scope="col">Окончание</th></tr></thead>
+                    <tbody>
+                    {% for ownership in owner.ownerships.all %}
+                    <tr>
+                        <td><a href="{{ ownership.car.get_absolute_url }}">{{ ownership.car.brand }} {{ ownership.car.model }}</a></td>
+                        <td class="number">{{ ownership.car.registration_number }}</td>
+                        <td>{{ ownership.car.color|default:"Не указан" }}</td>
+                        <td><time datetime="{{ ownership.start_date|date:'Y-m-d' }}">{{ ownership.start_date|date:"d.m.Y" }}</time></td>
+                        <td>{% if ownership.end_date %}<time datetime="{{ ownership.end_date|date:'Y-m-d' }}">{{ ownership.end_date|date:"d.m.Y" }}</time>{% else %}По настоящее время{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}<p>Автомобили пока не добавлены.</p>{% endif %}
+        </section>
+        <section aria-labelledby="licenses-title">
+            <h2 id="licenses-title">Водительские удостоверения</h2>
+            {% for license in owner.licenses.all %}
+            <dl class="license-data">
+                <div><dt>Номер</dt><dd class="number">{{ license.number }}</dd></div>
+                <div><dt>Категория</dt><dd>{{ license.get_category_display }}</dd></div>
+                <div><dt>Дата выдачи</dt><dd>{{ license.issue_date|date:"d.m.Y" }}</dd></div>
+            </dl>
+            {% empty %}<p>Водительские удостоверения пока не добавлены.</p>{% endfor %}
+        </section>
+{% endblock %}

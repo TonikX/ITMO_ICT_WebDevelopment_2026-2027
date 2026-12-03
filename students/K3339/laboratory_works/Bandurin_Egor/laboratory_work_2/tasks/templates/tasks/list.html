@@ -1,0 +1,27 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Домашние задания | Учебная доска{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>Домашние задания</h1><p class="intro">{{ 'Задания классов и сроки сдачи' if request.user.is_staff else 'Всё, что нужно подготовить к занятиям' }}</p></div>
+  {% if request.user.is_staff %}<a class="button" href="{{ url('tasks:create') }}">Новое задание</a>{% else %}<span class="class-label">{{ request.user.school_class or 'Класс не выбран' }}</span>{% endif %}
+</div>
+<form method="get" class="filters" role="search">
+  <div class="search-field"><label for="search">Поиск</label><input id="search" name="q" value="{{ search }}" placeholder="Название, предмет или преподаватель"></div>
+  <div><label for="subject">Предмет</label><select id="subject" name="subject"><option value="">Все предметы</option>{% for item in subjects %}<option value="{{ item.pk }}" {% if subject == item.pk|string %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></div>
+  {% if request.user.is_staff %}<div><label for="group">Класс</label><select id="group" name="group"><option value="">Все классы</option>{% for item in classes %}<option value="{{ item.pk }}" {% if group == item.pk|string %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></div>{% endif %}
+  <div><label for="status">Срок</label><select id="status" name="status"><option value="">Все задания</option><option value="open" {% if status == 'open' %}selected{% endif %}>Срок не прошёл</option><option value="closed" {% if status == 'closed' %}selected{% endif %}>Срок прошёл</option></select></div>
+  <button class="button" type="submit">Найти</button>
+  <a class="reset-link" href="{{ url('tasks:list') }}">Сбросить</a>
+</form>
+<p class="result-count">Найдено заданий: {{ page.paginator.count }}</p>
+<div class="task-list">
+{% for task in page %}
+  <article class="task-row">
+    <div class="due-date"><span>Сдать до</span><strong>{{ task.due_at|datefmt('%d.%m') }}</strong><span>{{ task.due_at|datefmt('%H:%M') }}</span></div>
+    <div class="task-content"><p class="subject">{{ task.subject }}{% if request.user.is_staff %}<span class="group-inline">{{ task.school_class }}</span>{% endif %}</p><h2><a href="{{ task.get_absolute_url() }}">{{ task.title }}</a></h2><p class="task-excerpt">{{ task.text|truncate(140) }}</p><p class="muted meta">{{ task.teacher }} <span>Выдано {{ task.issued_at|datefmt('%d.%m.%Y') }}</span></p></div>
+    <div class="task-state">{% if task.pk in done_ids %}<span class="badge success">Ответ отправлен</span>{% elif task.is_overdue %}<span class="badge warning">Срок прошёл</span>{% else %}<span class="badge">Срок не прошёл</span>{% endif %}{% if task.late_penalty %}<small>Штраф: {{ task.late_penalty }} балл.</small>{% endif %}</div>
+  </article>
+{% else %}<div class="empty"><h2>Заданий не найдено</h2><p>Измените условия поиска{% if request.user.is_staff %} или создайте новое задание{% endif %}.</p></div>{% endfor %}
+</div>
+{% include 'tasks/pagination.html' %}
+{% endblock %}

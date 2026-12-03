@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | Автомобили и владельцы{% endblock %}
+{% block content %}
+    <h1>{{ page_title }}</h1>
+    <form method="post" class="edit-form">
+        {% csrf_token %}
+        {% if form.errors %}<p class="form-error" role="alert">Исправьте ошибки в форме и сохраните ещё раз.</p>{% endif %}
+        {{ form.as_div }}
+        <div class="actions">
+            <button type="submit" class="button">{{ submit_label }}</button>
+            <a href="{{ cancel_url }}">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

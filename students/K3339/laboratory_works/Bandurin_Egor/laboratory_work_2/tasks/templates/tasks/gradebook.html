@@ -1,0 +1,13 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Журнал оценок | Учебная доска{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Журнал оценок</h1><p class="intro">Результаты всех учеников {{ school_class or '' }}</p></div><span class="class-label">{{ school_class or 'Нет классов' }}</span></div>
+<form method="get" class="filters">
+{% if request.user.is_staff %}<div><label for="group">Класс</label><select id="group" name="group">{% for item in classes %}<option value="{{ item.pk }}" {% if school_class and item.pk == school_class.pk %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></div>{% endif %}
+<div class="search-field"><label for="subject">Предмет</label><select id="subject" name="subject"><option value="">Все предметы</option>{% for item in subjects %}<option value="{{ item.pk }}" {% if subject == item.pk|string %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></div><button class="button" type="submit">Показать</button></form>
+{% if rows and tasks %}
+<div class="table-scroll gradebook" role="region" aria-label="Оценки учеников класса" tabindex="0"><table><thead><tr><th scope="col">Ученик</th>{% for task in tasks %}<th scope="col"><a href="{{ task.get_absolute_url() }}">{{ task.title }}</a><small>{{ task.subject }}</small></th>{% endfor %}<th scope="col">Средняя</th></tr></thead><tbody>{% for row in rows %}<tr><th scope="row">{{ row.student }}</th>{% for cell in row.cells %}<td>{% if cell.submission %}{% if cell.submission.mark %}{% if cell.can_open %}<a class="mark" href="{{ cell.submission.get_absolute_url() }}">{{ cell.submission.final_mark }}</a>{% else %}<span class="mark">{{ cell.submission.final_mark }}</span>{% endif %}{% else %}<span class="badge warning">На проверке</span>{% endif %}{% else %}<span class="muted">Не сдано</span>{% endif %}</td>{% endfor %}<td class="average">{{ ('%.2f'|format(row.average))|replace('.', ',') if row.average is not none else 'Нет оценок' }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted table-note">В журнале показаны итоговые оценки с учётом штрафов за опоздание.</p>
+{% else %}<div class="sheet empty"><h2>Журнал пока пуст</h2><p>Здесь появятся ученики класса и выданные им задания.</p></div>{% endif %}
+{% include 'tasks/pagination.html' %}
+{% endblock %}

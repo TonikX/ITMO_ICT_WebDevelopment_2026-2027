@@ -1,0 +1,15 @@
+{% extends 'tasks/base.html' %}
+{% block title %}{{ page_title }} | Учебная доска{% endblock %}
+{% block content %}
+<div class="form-panel">
+  <h1>{{ page_title }}</h1>
+  <form method="post" class="edit-form">
+    {{ csrf_input }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% if form.errors %}<p class="form-error" role="alert">Исправьте ошибки в форме.</p>{% endif %}
+    {{ form.as_div() }}
+    <div class="actions"><button class="button" type="submit">{{ submit_label }}</button>{% if not is_auth_form %}<a href="{{ url('tasks:list') }}">Отмена</a>{% endif %}</div>
+  </form>
+  {% if is_auth_form %}<p class="form-bottom">{% if request.resolver_match.url_name == 'login' %}Ещё нет аккаунта? <a href="{{ url('tasks:signup') }}">Зарегистрироваться</a>{% else %}Уже есть аккаунт? <a href="{{ url('login') }}">Войти</a>{% endif %}</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,218 @@
+[
+{
+  "model": "project_first_app.owner",
+  "pk": 1,
+  "fields": {
+    "last_name": "Иванов",
+    "first_name": "Иван",
+    "birth_date": "1990-05-12",
+    "username": "owner_1",
+    "password": "!"
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 2,
+  "fields": {
+    "last_name": "Петрова",
+    "first_name": "Анна",
+    "birth_date": "1993-09-23",
+    "username": "owner_2",
+    "password": "!"
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 3,
+  "fields": {
+    "last_name": "Смирнов",
+    "first_name": "Алексей",
+    "birth_date": "1991-02-14",
+    "username": "owner_3",
+    "password": "!"
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 4,
+  "fields": {
+    "last_name": "Орлова",
+    "first_name": "Мария",
+    "birth_date": "1995-04-20",
+    "username": "owner_4",
+    "password": "!"
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 5,
+  "fields": {
+    "last_name": "Кузнецов",
+    "first_name": "Дмитрий",
+    "birth_date": "1988-11-03",
+    "username": "owner_5",
+    "password": "!"
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 6,
+  "fields": {
+    "last_name": "Соколова",
+    "first_name": "Елена",
+    "birth_date": "1997-07-09",
+    "username": "owner_6",
+    "password": "!"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 1,
+  "fields": {
+    "registration_number": "А123АА178",
+    "brand": "Toyota",
+    "model": "Corolla",
+    "color": "Белый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 2,
+  "fields": {
+    "registration_number": "В456ВВ178",
+    "brand": "Kia",
+    "model": "Rio",
+    "color": "Синий"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 3,
+  "fields": {
+    "registration_number": "Е789ЕЕ178",
+    "brand": "Skoda",
+    "model": "Octavia",
+    "color": "Серый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 4,
+  "fields": {
+    "registration_number": "К321КК178",
+    "brand": "Hyundai",
+    "model": "Solaris",
+    "color": "Красный"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 5,
+  "fields": {
+    "registration_number": "М111ММ178",
+    "brand": "Lada",
+    "model": "Vesta",
+    "color": "Серый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 6,
+  "fields": {
+    "registration_number": "Р222РР178",
+    "brand": "Renault",
+    "model": "Logan",
+    "color": "Белый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 7,
+  "fields": {
+    "registration_number": "С333СС178",
+    "brand": "Volkswagen",
+    "model": "Polo",
+    "color": "Серебристый"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 1,
+  "fields": {
+    "owner": 1,
+    "car": 1,
+    "start_date": "2020-01-01",
+    "end_date": "2022-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 2,
+  "fields": {
+    "owner": 2,
+    "car": 1,
+    "start_date": "2023-01-01",
+    "end_date": null
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 3,
+  "fields": {
+    "owner": 1,
+    "car": 2,
+    "start_date": "2021-03-01",
+    "end_date": "2024-06-30"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 4,
+  "fields": {
+    "owner": 2,
+    "car": 2,
+    "start_date": "2024-07-01",
+    "end_date": null
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 5,
+  "fields": {
+    "owner": 1,
+    "car": 3,
+    "start_date": "2024-06-01",
+    "end_date": null
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 6,
+  "fields": {
+    "owner": 2,
+    "car": 4,
+    "start_date": "2025-09-01",
+    "end_date": null
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 1,
+  "fields": {
+    "owner": 1,
+    "number": "7800123456",
+    "category": "B",
+    "issue_date": "2020-06-01"
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 2,
+  "fields": {
+    "owner": 2,
+    "number": "7800654321",
+    "category": "B",
+    "issue_date": "2021-08-15"
+  }
+}
+]

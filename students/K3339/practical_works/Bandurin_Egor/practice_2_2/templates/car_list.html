@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Автомобили | Автомобили и владельцы{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <h1>Автомобили</h1>
+        <a class="button" href="{% url 'car_create' %}">Добавить автомобиль</a>
+    </div>
+    {% if cars %}
+    <div class="table-scroll" role="region" aria-label="Список автомобилей" tabindex="0">
+        <table>
+            <caption class="visually-hidden">Автомобили и их государственные номера</caption>
+            <thead><tr><th scope="col">Автомобиль</th><th scope="col">Госномер</th><th scope="col">Цвет</th><th scope="col">Действия</th></tr></thead>
+            <tbody>
+            {% for car in cars %}
+            <tr>
+                <td><a href="{{ car.get_absolute_url }}">{{ car.brand }} {{ car.model }}</a></td>
+                <td class="number">{{ car.registration_number }}</td>
+                <td>{{ car.color|default:"Не указан" }}</td>
+                <td><a href="{% url 'car_update' car.pk %}" aria-label="Редактировать {{ car }}">Редактировать</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<p>Автомобилей пока нет. Добавьте первый автомобиль.</p>{% endif %}
+{% endblock %}

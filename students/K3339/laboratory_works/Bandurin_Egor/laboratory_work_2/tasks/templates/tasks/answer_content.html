@@ -1,0 +1,3 @@
+<div class="section-heading"><h2>Ответ ученика</h2>{% if submission.is_late %}<span class="badge warning">С опозданием</span>{% else %}<span class="badge success">В срок</span>{% endif %}</div>
+<p class="muted">{{ submission.student }}. Сдано {{ submission.submitted_at|datefmt }}</p>
+<div class="prose answer-text">{{ submission.answer }}</div>

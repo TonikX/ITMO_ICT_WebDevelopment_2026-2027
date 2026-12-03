@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Удалить автомобиль | Автомобили и владельцы{% endblock %}
+{% block content %}
+    <h1>Удалить автомобиль?</h1>
+    <p>{{ car }}</p>
+    <p>Вместе с автомобилем удалится его история владения. Записи владельцев сохранятся.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="button button-danger">Удалить автомобиль</button>
+            <a href="{{ car.get_absolute_url }}">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,21 @@
+site_name: Веб-программирование | Бандурин Егор, K3339
+site_description: Лабораторные и практические работы по веб-программированию
+theme:
+  name: material
+  language: ru
+extra:
+  generator: false
+nav:
+  - Главная: index.md
+  - Лабораторная работа 1: lr1/report.md
+  - Практика 2.1: practices/practice-21.md
+  - Практика 2.2: practices/practice-22.md
+  - Практика 2.3: practices/practice-23.md
+  - Лабораторная работа 2: lr2/report.md
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]

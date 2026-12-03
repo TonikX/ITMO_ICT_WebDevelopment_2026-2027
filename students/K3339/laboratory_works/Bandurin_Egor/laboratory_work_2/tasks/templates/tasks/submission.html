@@ -1,0 +1,8 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Ответ на задание | Учебная доска{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url('tasks:review') if request.user.is_staff else url('tasks:mine') }}">К ответам</a>
+<div class="page-heading"><div><p class="subject">{{ submission.task.subject }}</p><h1>{{ submission.task.title }}</h1></div>{% if request.user.is_staff %}<a class="button" href="{{ url('tasks:grade', pk=submission.pk) }}">{{ 'Изменить оценку' if submission.mark else 'Выставить оценку' }}</a>{% endif %}</div>
+<section class="sheet">{% include 'tasks/answer_content.html' %}</section>
+<section class="sheet"><h2>Результат проверки</h2>{% if submission.mark %}<p class="grade-line">Итоговая оценка <strong>{{ submission.final_mark }}</strong></p><p>До штрафа: {{ submission.mark }}.{% if submission.is_late and submission.task.late_penalty %} Снижение за опоздание: {{ submission.task.late_penalty }} балл., минимум 2.{% endif %}</p>{% if submission.feedback %}<div class="prose">{{ submission.feedback }}</div>{% endif %}<p class="muted">Проверил {{ submission.graded_by }}. {{ submission.graded_at|datefmt }}</p>{% else %}<p>Учитель ещё не проверил ответ. Оценка появится здесь и в журнале.</p>{% endif %}</section>
+{% endblock %}
