@@ -1,0 +1,13 @@
+site_name: Веб-программирование · Светлана Трусова · К3340
+theme:
+  name: material
+  language: ru
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      check_paths: true
+nav:
+  - Главная: index.md
+  - ЛР1. Работа с сокетами: lr1/report.md
