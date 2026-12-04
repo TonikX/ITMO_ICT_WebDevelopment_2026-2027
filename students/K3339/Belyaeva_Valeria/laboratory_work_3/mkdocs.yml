@@ -1,0 +1,16 @@
+docs_dir: ../docs/lr3
+site_name: 'Беляева Валерия · Веб-программирование · ЛР3'
+theme:
+  name: material
+  language: ru
+nav:
+  - ЛР3 — Завуч школы: index.md
+  - API: api.md
+  - LeetCode: leetcode.md
+markdown_extensions:
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
