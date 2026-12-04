@@ -1,0 +1,8 @@
+site_name: «Веб-программирование» — Газибагандов Шейхахмед, K3341
+site_description: Отчёт по лабораторной работе 1 — работа с сокетами
+site_url: https://redangry73.github.io/ITMO_ICT_WebDevelopment_2026-2027/
+theme:
+  name: material
+  language: ru
+nav:
+  - Отчёт ЛР1: index.md
