@@ -10,3 +10,12 @@ nav:
       - Отчёт: lr1/report.md
   - ЛР2:
       - Отчёт: lr2/report.md
+  - ЛР3:
+      - Отчёт: lr3/report.md
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
