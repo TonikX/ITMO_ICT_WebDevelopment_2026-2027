@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои бронирования{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Мои бронирования</h1>
+
+{% if reservations %}
+    <div class="table-responsive">
+        <table class="table table-hover bg-white shadow-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Тур</th>
+                    <th>Страна</th>
+                    <th>Период</th>
+                    <th>Человек</th>
+                    <th>Итого</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reservations %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'tour_detail' r.tour.pk %}">{{ r.tour.name }}</a>
+                        </td>
+                        <td>{{ r.tour.get_country_display }}</td>
+                        <td class="small">
+                            {{ r.tour.start_date|date:"d.m.Y" }} —
+                            {{ r.tour.end_date|date:"d.m.Y" }}
+                        </td>
+                        <td>{{ r.people_count }}</td>
+                        <td>{{ r.total_price }} ₽</td>
+                        <td>
+                            {% if r.status == 'confirmed' %}
+                                <span class="badge bg-success">Подтверждено</span>
+                            {% elif r.status == 'cancelled' %}
+                                <span class="badge bg-secondary">Отменено</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">
+                                    Ожидает подтверждения
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a href="{% url 'reservation_update' r.pk %}"
+                               class="btn btn-sm btn-outline-primary">Изменить</a>
+                            <a href="{% url 'reservation_delete' r.pk %}"
+                               class="btn btn-sm btn-outline-danger">Удалить</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        У вас пока нет бронирований.
+        <a href="{% url 'tour_list' %}" class="alert-link">Выбрать тур</a>
+    </div>
+{% endif %}
+{% endblock %}

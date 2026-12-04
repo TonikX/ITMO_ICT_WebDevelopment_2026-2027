@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ tour.name }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'tour_list' %}">Туры</a></li>
+        <li class="breadcrumb-item active">{{ tour.name }}</li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <h1 class="h3 mb-0">{{ tour.name }}</h1>
+            <span class="badge bg-info text-dark fs-6">
+                {{ tour.get_country_display }}
+            </span>
+        </div>
+
+        <p class="text-muted">Турагентство: <strong>{{ tour.agency }}</strong></p>
+        <p>{{ tour.description }}</p>
+
+        <div class="row g-3 mt-3">
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <div class="text-muted small">Период проведения</div>
+                    <div class="fw-bold">
+                        {{ tour.start_date|date:"d.m.Y" }} — {{ tour.end_date|date:"d.m.Y" }}
+                    </div>
+                    <div class="small text-muted">{{ tour.duration_days }} дней</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <div class="text-muted small">Стоимость</div>
+                    <div class="fw-bold fs-5">{{ tour.price }} ₽</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <div class="text-muted small">Условия оплаты</div>
+                    <div class="small">{{ tour.payment_terms }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ---------- Бронирование ---------- #}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h5">Бронирование</h2>
+
+        {% if my_reservation %}
+            <div class="alert alert-info mb-3">
+                У вас есть бронирование на этот тур:
+                <strong>{{ my_reservation.people_count }} чел.</strong>,
+                статус —
+                {% if my_reservation.status == 'confirmed' %}
+                    <span class="badge bg-success">Подтверждено</span>
+                {% elif my_reservation.status == 'cancelled' %}
+                    <span class="badge bg-secondary">Отменено</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Ожидает подтверждения</span>
+                {% endif %}
+            </div>
+            <a href="{% url 'reservation_update' my_reservation.pk %}"
+               class="btn btn-outline-primary btn-sm">Изменить</a>
+            <a href="{% url 'reservation_delete' my_reservation.pk %}"
+               class="btn btn-outline-danger btn-sm">Удалить</a>
+        {% else %}
+            <a href="{% url 'reservation_create' tour.pk %}"
+               class="btn btn-success">Забронировать тур</a>
+        {% endif %}
+
+        <a href="{% url 'review_create' tour.pk %}"
+           class="btn btn-outline-secondary">Оставить отзыв</a>
+    </div>
+</div>
+
+{# ---------- Отзывы ---------- #}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Отзывы</h2>
+            {% if reviews_count %}
+                <span class="badge bg-primary">
+                    Средняя оценка: {{ avg_rating }} / 10 ({{ reviews_count }})
+                </span>
+            {% endif %}
+        </div>
+
+        {% for review in reviews %}
+            <div class="border-bottom pb-3 mb-3">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ review.author }}</strong>
+                    <span class="badge bg-success">{{ review.rating }} / 10</span>
+                </div>
+                <div class="small text-muted mb-2">
+                    Дата тура: {{ review.tour_date|date:"d.m.Y" }} ·
+                    {{ review.get_comment_type_display }}
+                </div>
+                <p class="mb-0">{{ review.text }}</p>
+            </div>
+        {% empty %}
+            <p class="text-muted mb-0">Отзывов пока нет. Будьте первым!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+site_name: Веб-программирование. Субагио Сатрио. K3340
+site_description: Отчёты по лабораторным работам, дисциплина «Веб-программирование»
+site_author: Субагио Сатрио
+site_url: https://TioSatrio100.github.io/ITMO_ICT_WebDevelopment_2026-2027/
+repo_url: https://github.com/TioSatrio100/ITMO_ICT_WebDevelopment_2026-2027
+repo_name: TioSatrio100/ITMO_ICT_WebDevelopment_2026-2027
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Переключить на тёмную тему
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Переключить на светлую тему
+  features:
+    - navigation.top
+    - navigation.instant
+    - navigation.tracking
+    - content.code.copy
+    - content.code.annotate
+    - search.suggest
+    - search.highlight
+
+nav:
+  - Главная: index.md
+  - ЛР1. Сокеты: lr1/report.md
+  - ЛР2. Django: lr2/report.md
+  - Источники: references.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+
+plugins:
+  - search
+
+extra_css:
+  - stylesheets/extra.css
+
+strict: false

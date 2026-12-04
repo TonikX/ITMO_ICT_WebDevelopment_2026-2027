@@ -1,0 +1,27 @@
+/* Дополнительные стили поверх Bootstrap 5. */
+
+body {
+    min-height: 100vh;
+}
+
+.card {
+    border: none;
+    border-radius: .6rem;
+}
+
+.navbar-brand {
+    letter-spacing: .3px;
+}
+
+.table > :not(caption) > * > * {
+    padding: .65rem .75rem;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+footer {
+    border-top: 1px solid #e3e6ea;
+    background: #fff;
+}
