@@ -1,0 +1,95 @@
+Table parks_company {
+  id bigint [pk, increment]
+  name varchar(200) [not null]
+  legal_address varchar(300) [not null]
+  egrul_code varchar(13) [not null, unique]
+}
+
+Table parks_site {
+  id bigint [pk, increment]
+  name varchar(200) [not null]
+  address varchar(300) [not null]
+  is_serviced boolean [not null]
+  contract_details text [not null, note: 'Обязательное поле при is_serviced=true']
+}
+
+Table parks_decorator {
+  id bigint [pk, increment]
+  name varchar(200) [not null]
+  phone varchar(40) [not null]
+  address varchar(300) [not null]
+  education varchar(150) [not null]
+  institution varchar(200) [not null]
+  category varchar(10) [not null]
+}
+
+Table parks_site_decorators {
+  id bigint [pk, increment]
+  site_id bigint [not null, ref: > parks_site.id]
+  decorator_id bigint [not null, ref: > parks_decorator.id]
+
+  indexes {
+    (site_id, decorator_id) [unique]
+  }
+}
+
+Table parks_zone {
+  id bigint [pk, increment]
+  site_id bigint [not null, ref: > parks_site.id]
+  name varchar(150) [not null]
+
+  indexes {
+    (site_id, name) [unique]
+  }
+}
+
+Table parks_species {
+  id bigint [pk, increment]
+  name varchar(150) [not null, unique]
+  life_form varchar(100) [not null]
+  planting_period varchar(200) [not null]
+  flowering_period varchar(200) [not null]
+  characteristics text [not null]
+}
+
+Table parks_plant {
+  id bigint [pk, increment]
+  zone_id bigint [not null, ref: > parks_zone.id]
+  species_id bigint [not null, ref: > parks_species.id]
+  local_number integer [not null]
+  planted_on date [not null]
+  age_at_planting integer [not null]
+
+  indexes {
+    (zone_id, local_number) [unique]
+  }
+}
+
+Table parks_employee {
+  id bigint [pk, increment]
+  name varchar(200) [not null]
+  phone varchar(40) [not null]
+  address varchar(300) [not null]
+}
+
+Table parks_careassignment {
+  id bigint [pk, increment]
+  plant_id bigint [not null, ref: > parks_plant.id]
+  employee_id bigint [not null, ref: > parks_employee.id]
+  date date [not null]
+
+  indexes {
+    (plant_id, date) [unique]
+  }
+}
+
+Table parks_wateringrule {
+  id bigint [pk, increment]
+  species_id bigint [not null, ref: > parks_species.id]
+  min_age integer [not null]
+  max_age integer [not null]
+  season varchar(10) [not null]
+  every_days integer [not null]
+  time time [not null]
+  liters numeric(8,2) [not null]
+}
