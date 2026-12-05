@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Автомобили</h1>{% for car in cars %}<article><a href='/cars/{{ car.pk }}/'>{{ car }}</a></article>{% endfor %}{% endblock %}

@@ -1,0 +1,4 @@
+site_name: Веб-программирование
+nav:
+  - Главная: index.md
+  - ЛР2: lr2/report.md

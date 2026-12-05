@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Журнал оценок</h1>
+<form><select name="classroom">
+{% for item in classes %}<option value="{{ item.pk }}" {% if classroom and classroom.pk == item.pk %}selected{% endif %}>{{ item.name }}</option>{% endfor %}
+</select><button>Показать</button></form>
+<div class="scroll"><table>
+<tr><th>Ученик</th>{% for task in tasks %}<th>{{ task.subject }}<br>{{ task.title }}</th>{% endfor %}</tr>
+{% for row in rows %}<tr><td>{{ row.student }}</td>{% for mark in row.marks %}<td>{{ mark if mark is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{% endblock %}

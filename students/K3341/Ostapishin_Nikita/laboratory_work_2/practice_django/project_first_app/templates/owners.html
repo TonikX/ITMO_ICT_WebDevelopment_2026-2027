@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Владельцы</h1>{% for owner in owners %}<article><a href='/owner/{{ owner.pk }}'>{{ owner }}</a></article>{% endfor %}{% endblock %}

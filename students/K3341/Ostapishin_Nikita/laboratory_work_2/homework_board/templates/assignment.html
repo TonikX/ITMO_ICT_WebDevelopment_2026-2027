@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ task.title }}</h1>
+<p>{{ task.subject }} · {{ task.teacher }} · {{ task.classroom }}</p>
+<p>Дата выдачи: {{ task.issued_at }}. Срок: {{ task.deadline }}.</p>
+<p class="text">{{ task.text }}</p>
+<p>Штрафы: {{ task.penalties or 'Нет' }}</p>
+{% if request.user.is_staff %}
+<h2>Ответы учеников</h2>
+{% for item in answers %}
+<article><h3>{{ item.student }}</h3><p class="text">{{ item.text }}</p>
+<p>Оценка: {{ item.grade or 'Не проверено' }}</p>
+<a href="{{ url('grade_submission', args=[item.pk]) }}">Поставить оценку</a></article>
+{% else %}<p>Ответов нет.</p>{% endfor %}
+{% else %}
+<h2>Мой ответ</h2>
+{% if answer %}<p>Оценка: {{ answer.grade or 'Не проверено' }}</p>{% endif %}
+<form method="post"><input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">{{ form.as_p() }}<button>Отправить ответ</button></form>
+{% endif %}
+{% endblock %}

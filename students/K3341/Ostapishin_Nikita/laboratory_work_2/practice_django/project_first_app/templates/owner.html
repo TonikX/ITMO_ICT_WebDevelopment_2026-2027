@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>{{ owner }}</h1><p>{{ owner.birthday }} · {{ owner.passport }} · {{ owner.home_address }} · {{ owner.nationality }}</p>{% for car in owner.cars.all %}<article>{{ car }}</article>{% endfor %}{% endblock %}

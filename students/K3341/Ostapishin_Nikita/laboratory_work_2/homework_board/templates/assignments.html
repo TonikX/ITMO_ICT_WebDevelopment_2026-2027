@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Домашние задания</h1>
+<form method="get">
+<input name="search" value="{{ search }}" placeholder="Поиск">
+<select name="subject"><option value="">Все предметы</option>
+{% for item in subjects %}<option value="{{ item.pk }}" {% if subject == item.pk|string %}selected{% endif %}>{{ item.name }}</option>{% endfor %}
+</select><button>Найти</button>
+</form>
+{% for task in page %}
+<article>
+<h2><a href="{{ url('assignment_detail', args=[task.pk]) }}">{{ task.title }}</a></h2>
+<p>{{ task.subject }} · {{ task.classroom }} · {{ task.teacher }}</p>
+<p>Выдано {{ task.issued_at }}. Сдать до {{ task.deadline }}.</p>
+</article>
+{% else %}<p>Заданий нет. Нового ученика преподаватель добавляет в класс через админку.</p>{% endfor %}
+<p>
+{% if page.has_previous() %}<a href="?page={{ page.previous_page_number() }}&search={{ search|urlencode }}&subject={{ subject|urlencode }}">Назад</a>{% endif %}
+Страница {{ page.number }} из {{ page.paginator.num_pages }}
+{% if page.has_next() %}<a href="?page={{ page.next_page_number() }}&search={{ search|urlencode }}&subject={{ subject|urlencode }}">Далее</a>{% endif %}
+</p>
+{% endblock %}
