@@ -1,0 +1,5 @@
+Django>=5.2.8,<5.3
+djangorestframework>=3.16,<4
+djoser>=2.3.3,<3
+psycopg[binary]>=3.2,<4
+mkdocs-material>=9.5,<10
