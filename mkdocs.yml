@@ -10,6 +10,8 @@ nav:
       - Отчёт: lab2/report.md
   - ЛР3:
       - Отчёт: lab3/report.md
+  - ЛР4:
+      - Отчёт: lab4/report.md
 
 theme:
   name: material
