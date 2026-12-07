@@ -39,18 +39,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid #6b8f58; outline-offs
 .page-heading p { color: var(--muted); margin-top: 7px; }
 
 .registry-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: clamp(142px, 18vw, 240px);
   display: flex;
   align-items: flex-end;
   padding: clamp(19px, 3vw, 35px);
   border-radius: 15px;
-  color: white;
-  background: linear-gradient(90deg, #182f22db 0%, #23382b65 46%, transparent 75%),
-    #345340 url('./assets/lynx.webp') 65% 28% / cover no-repeat;
+  color: var(--ink);
+  background: #faeed7;
   margin-bottom: 18px;
 }
+.registry-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(66%, 580px);
+  z-index: -1;
+  background: url('./assets/zoo-drawing.webp') right 8% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 29%);
+}
 .hero-copy { display: grid; gap: 7px; }
-.hero-copy p { color: #ebf1df; font-size: .9rem; }
+.hero-copy p { color: #415547; font-size: .9rem; }
 
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
 .stat { display: flex; gap: 13px; align-items: center; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: #fdfdf9; padding: 14px 16px; }
@@ -90,16 +101,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid #6b8f58; outline-offs
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .wide-field { grid-column: 1 / -1; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
-.profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 
 .auth-layout { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .auth-photo { background: #233b30 url('./assets/lynx.webp') 81% center / cover no-repeat; }
 .auth-content { display: grid; place-items: center; padding: 35px 22px; }
 .auth-form { width: min(100%, 398px); }
 .auth-switch a { margin-left: 4px; font-weight: 650; }
+.password-toggle { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; color: var(--muted); }
+.password-toggle:hover { background: #e8eee4; color: var(--forest); }
 
 @media (max-width: 1100px) {
-  .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sections { grid-template-columns: 1fr; }
 }
 @media (max-width: 800px) {
@@ -121,7 +133,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #6b8f58; outline-offs
   .stat { display: block; padding: 9px; }
   .stat span { font-size: .75rem; }
   .panel-title { padding-inline: 12px; }
-  .registry-hero {
-    background-image: linear-gradient(90deg, #182f22e8, #23382b68 68%, transparent), url('./assets/lynx.webp');
+  .registry-hero::before {
+    left: 18%;
+    width: auto;
+    background-position: right 30%;
+    mask-image: linear-gradient(90deg, transparent, #000 58%);
+    opacity: .73;
   }
+  .registry-hero .hero-copy p { max-width: 185px; }
 }

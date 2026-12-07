@@ -4,12 +4,11 @@ import { api } from '../api.js'
 import { useLoad } from '../useLoad.js'
 import LoadState from '../components/LoadState.vue'
 
-const form = reactive({ email: '', username: '', usernamePassword: '', current: '', password: '', confirm: '' })
+const form = reactive({ username: '', usernamePassword: '', current: '', password: '', confirm: '' })
 const operation = ref('')
 const feedback = reactive({ section: '', message: '', error: false })
 const { data: user, loading, error, reload } = useLoad(async () => {
   const account = await api('auth/users/me/')
-  form.email = account.email
   form.username = account.username
   return account
 })
@@ -22,10 +21,7 @@ async function submit(section) {
   }
   operation.value = section
   try {
-    if (section === 'email') {
-      user.value = await api('auth/users/me/', { method: 'PATCH', body: { email: form.email.trim() } })
-      form.email = user.value.email
-    } else if (section === 'username') {
+    if (section === 'username') {
       const username = form.username.trim()
       await api('auth/users/set_username/', {
         method: 'POST', body: { new_username: username, current_password: form.usernamePassword },
@@ -52,11 +48,10 @@ async function submit(section) {
   <div class="page-heading"><div><h1>Профиль</h1><p>Учётные данные сотрудника</p></div></div>
   <LoadState :loading="loading" :error="error" @retry="reload" />
   <div v-if="user" class="profile-grid">
-    <section v-for="[section, title] in [['email', 'Электронная почта'], ['username', 'Имя пользователя'], ['password', 'Пароль']]" :key="section" class="panel panel-padding">
+    <section v-for="[section, title] in [['username', 'Имя пользователя'], ['password', 'Пароль']]" :key="section" class="panel panel-padding">
       <h2 class="mb-4">{{ title }}</h2>
       <form @submit.prevent="submit(section)">
-        <v-text-field v-if="section === 'email'" v-model="form.email" label="Электронная почта" type="email" autocomplete="email" />
-        <template v-else-if="section === 'username'">
+        <template v-if="section === 'username'">
           <v-text-field v-model="form.username" label="Новое имя пользователя" required maxlength="150" autocomplete="username" />
           <v-text-field v-model="form.usernamePassword" label="Текущий пароль" required type="password" autocomplete="current-password" />
         </template>

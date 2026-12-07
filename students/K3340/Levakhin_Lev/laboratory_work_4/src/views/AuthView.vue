@@ -3,10 +3,11 @@ import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { PawPrint } from '@lucide/vue'
 import { api, setToken } from '../api.js'
+import PasswordField from '../components/PasswordField.vue'
 
 const props = defineProps({ register: Boolean })
 const router = useRouter()
-const form = reactive({ username: '', password: '', email: '', confirmation: '' })
+const form = reactive({ username: '', password: '', confirmation: '' })
 const busy = ref(false)
 const error = ref('')
 
@@ -21,7 +22,7 @@ async function submit() {
   try {
     if (props.register) {
       await api('auth/users/', {
-        method: 'POST', authenticated: false, body: { ...credentials, email: form.email.trim() },
+        method: 'POST', authenticated: false, body: credentials,
       })
       await router.push({ path: '/login', query: { registered: '1' } })
     } else {
@@ -54,13 +55,12 @@ async function submit() {
         <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
         <form @submit.prevent="submit">
           <v-text-field v-model="form.username" label="Имя пользователя" required maxlength="150" autocomplete="username" />
-          <v-text-field v-if="register" v-model="form.email" label="Электронная почта" type="email" autocomplete="email" />
-          <v-text-field
-            v-model="form.password" label="Пароль" type="password" required
+          <PasswordField
+            v-model="form.password" label="Пароль" required
             :autocomplete="register ? 'new-password' : 'current-password'" :minlength="register ? 8 : undefined"
           />
-          <v-text-field
-            v-if="register" v-model="form.confirmation" label="Повторите пароль" type="password"
+          <PasswordField
+            v-if="register" v-model="form.confirmation" label="Повторите пароль"
             required autocomplete="new-password"
           />
           <v-btn type="submit" color="primary" size="large" block :loading="busy">{{ register ? 'Зарегистрироваться' : 'Войти' }}</v-btn>
