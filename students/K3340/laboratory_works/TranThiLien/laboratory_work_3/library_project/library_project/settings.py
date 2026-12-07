@@ -129,3 +129,7 @@ DJOSER = {
     'USER_CREATE_PASSWORD_RETYPE': False,
     'SERIALIZERS': {},
 }
+
+# Куда перенаправлять после входа и выхода в браузерном интерфейсе DRF
+LOGIN_REDIRECT_URL = '/api/rooms/'
+LOGOUT_REDIRECT_URL = '/api-auth/login/'
