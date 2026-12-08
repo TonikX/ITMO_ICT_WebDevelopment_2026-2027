@@ -1,0 +1,12 @@
+{
+  "name": "itmo-web-lab4",
+  "private": true,
+  "type": "module",
+  "workspaces": ["school_frontend", "practice_4_2"],
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "scripts": {
+    "dev": "npm run dev -w school_frontend",
+    "dev:practice": "npm run dev -w practice_4_2",
+    "build": "npm run build --workspaces"
+  }
+}

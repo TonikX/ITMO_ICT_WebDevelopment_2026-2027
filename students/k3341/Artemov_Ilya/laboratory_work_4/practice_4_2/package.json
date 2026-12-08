@@ -1,0 +1,8 @@
+{
+  "name": "practice_4_2",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": { "axios": "1.22.0", "vue": "3.5.47", "vue-router": "5.6.1" },
+  "devDependencies": { "@vitejs/plugin-vue": "6.1.1", "vite": "8.4.1" }
+}
