@@ -1,0 +1,9 @@
+# Зависимости и сборка
+node_modules/
+dist/
+
+# Служебные
+.DS_Store
+.idea/
+.vscode/
+*.local
