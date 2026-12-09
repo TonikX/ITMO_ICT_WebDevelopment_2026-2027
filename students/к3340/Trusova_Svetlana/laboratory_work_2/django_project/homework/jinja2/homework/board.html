@@ -1,0 +1,49 @@
+{% extends 'homework/base.html' %}
+{% from 'ui.html' import pagination, subject_select %}
+{% block title %}Задания · {{ brand }}{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Домашние задания</h1>
+    {% if user.is_authenticated and user.school_class %}<p>Класс {{ user.school_class }}</p>{% endif %}
+  </div>
+
+  <form class="filter panel" method="get" aria-label="Фильтр заданий">
+    <div class="field wide">
+      <label for="q">Поиск заданий</label>
+      <input type="search" name="q" id="q" value="{{ q }}" placeholder="Название или текст задания">
+    </div>
+    {{ subject_select(subjects, subject_id) }}
+    <div class="field">
+      <label for="status">Срок сдачи</label>
+      <select id="status" name="status">
+        <option value="">Любой</option>
+        <option value="open"{% if status == 'open' %} selected{% endif %}>Срок не истёк</option>
+        <option value="late"{% if status == 'late' %} selected{% endif %}>Просрочено</option>
+      </select>
+    </div>
+    <button class="button" type="submit">Найти</button>
+    {% if q or subject_id or status %}<a href="{{ url('homework:board') }}">Сбросить</a>{% endif %}
+  </form>
+
+  <div class="section-heading">Найдено заданий <strong>{{ page.paginator.count }}</strong></div>
+  <div class="cards">
+    {% for item in page %}
+      <article class="card">
+        <div class="card-top">
+          <span class="pill">{{ item.subject.name }}</span>
+          {% if item.issued_on > today %}<span class="status">Скоро</span>
+          {% elif item.due_on < today %}<span class="status late">Просрочено</span>{% endif %}
+        </div>
+        <h2><a href="{{ url('homework:assignment', args=[item.pk]) }}">{{ item.title }}</a></h2>
+        <p>{{ item.teacher.display_name }} · {{ item.school_class }}</p>
+        <footer>
+          <span>До {{ item.due_on|date_ru }}</span>
+          <a aria-label="Открыть задание {{ item.title }}" href="{{ url('homework:assignment', args=[item.pk]) }}">Открыть →</a>
+        </footer>
+      </article>
+    {% else %}
+      <div class="empty panel">Заданий по этим условиям пока нет.</div>
+    {% endfor %}
+  </div>
+  {{ pagination(page, query_string) }}
+{% endblock %}

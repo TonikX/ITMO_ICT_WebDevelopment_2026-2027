@@ -1,0 +1,12 @@
+{% extends 'practice/base.html' %}
+{% block content %}
+  <div class="page-heading"><h1>Владельцы автомобилей</h1></div>
+  <div class="table-wrap panel"><table>
+    <thead><tr><th>Владелец</th><th>Пользователь</th></tr></thead>
+    <tbody>
+      {% for owner in owners %}
+        <tr><th scope="row"><a href="{{ url('practice:owner_detail', args=[owner.pk]) }}">{{ owner.display_name }}</a></th><td>{{ owner.username }}</td></tr>
+      {% else %}<tr><td colspan="2">Владельцев пока нет.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+{% endblock %}

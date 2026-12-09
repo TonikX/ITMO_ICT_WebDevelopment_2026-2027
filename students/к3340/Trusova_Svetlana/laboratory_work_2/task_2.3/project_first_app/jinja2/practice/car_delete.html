@@ -1,0 +1,12 @@
+{% extends 'practice/base.html' %}
+{% block content %}
+  <section class="panel form-page">
+    <h1>Удаление автомобиля</h1>
+    <p>Удалить {{ object }} и связанные периоды владения?</p>
+    <form method="post">
+      {{ csrf_input }}
+      <button class="button" type="submit">Удалить</button>
+      <a class="button secondary" href="{{ url('practice:car_detail', args=[object.pk]) }}">Отмена</a>
+    </form>
+  </section>
+{% endblock %}
