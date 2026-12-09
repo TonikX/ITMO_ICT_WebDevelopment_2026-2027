@@ -27,11 +27,13 @@ python -m pip install -r requirements.txt
 export DJANGO_SECRET_KEY="$(python -c 'from secrets import token_urlsafe; print(token_urlsafe(48))')"
 ```
 
-Перед первым запуском `seed_data` задайте пароль демонстрационных аккаунтов через скрытый ввод.
+Если нужен вход под новыми демонстрационными аккаунтами, перед первым запуском `seed_data` задайте пароль через скрытый ввод.
 
 ```bash
 export DEMO_PASSWORD="$(python -c 'from getpass import getpass; print(getpass("Пароль для демо-аккаунтов: "))')"
 ```
+
+Также поддерживается переменная `TOUR_DEMO_PASSWORD`. Если обе переменные заданы, используется `DEMO_PASSWORD`. Если обе отсутствуют или пусты, команда заполнит базу и создаст новые демо-аккаунты с отключённым входом по паролю.
 
 ## Запуск на macOS с PostgreSQL
 

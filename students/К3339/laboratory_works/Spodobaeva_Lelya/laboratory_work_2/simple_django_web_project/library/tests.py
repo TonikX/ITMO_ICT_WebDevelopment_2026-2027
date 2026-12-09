@@ -298,20 +298,38 @@ class DataTests(TestCase):
                 tour_end_date=tour.end_date, rating=11, text="Отзыв"
             )
 
+    def test_seed_data_without_password_creates_accounts_without_login(self):
+        with patch.dict(os.environ, {"DEMO_PASSWORD": "", "TOUR_DEMO_PASSWORD": ""}):
+            call_command("seed_data", stdout=StringIO())
+
+        users = list(User.objects.all())
+        self.assertEqual(len(users), 3)
+        self.assertTrue(all(not user.has_usable_password() for user in users))
+
+    def test_seed_data_accepts_tour_demo_password(self):
+        with patch.dict(os.environ, {"DEMO_PASSWORD": "", "TOUR_DEMO_PASSWORD": PASSWORD}):
+            call_command("seed_data", stdout=StringIO())
+
+        users = list(User.objects.all())
+        self.assertEqual(len(users), 3)
+        self.assertTrue(all(user.check_password(PASSWORD) for user in users))
+
     def test_seed_data_is_idempotent(self):
-        with patch.dict(os.environ, {"DEMO_PASSWORD": PASSWORD}):
+        alternate_password = token_urlsafe(27)
+        with patch.dict(os.environ, {"DEMO_PASSWORD": PASSWORD, "TOUR_DEMO_PASSWORD": alternate_password}):
             call_command("seed_data", stdout=StringIO())
         reservation = Reservation.objects.filter(is_confirmed=False).first()
         reservation.is_confirmed = True
         reservation.save(update_fields=["is_confirmed"])
-        with patch.dict(os.environ):
-            os.environ.pop("DEMO_PASSWORD", None)
+        with patch.dict(os.environ, {"DEMO_PASSWORD": alternate_password, "TOUR_DEMO_PASSWORD": ""}):
+            call_command("seed_data", stdout=StringIO())
+        with patch.dict(os.environ, {"DEMO_PASSWORD": "", "TOUR_DEMO_PASSWORD": ""}):
             call_command("seed_data", stdout=StringIO())
 
         self.assertEqual(Tour.objects.count(), 12)
         self.assertEqual(Tour.objects.values("country").distinct().count(), 12)
         self.assertEqual(User.objects.count(), 3)
-        self.assertTrue(User.objects.get(username="tour_demo_anna").check_password(PASSWORD))
+        self.assertTrue(all(user.check_password(PASSWORD) for user in User.objects.all()))
         self.assertEqual(Reservation.objects.count(), 12)
         self.assertTrue(Reservation.objects.filter(is_confirmed=False).exists())
         self.assertTrue(Reservation.objects.filter(pk=reservation.pk, is_confirmed=True).exists())
