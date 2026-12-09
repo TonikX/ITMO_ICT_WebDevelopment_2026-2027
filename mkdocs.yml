@@ -11,3 +11,4 @@ markdown_extensions:
 nav:
   - Главная: index.md
   - ЛР1. Работа с сокетами: lr1/report.md
+  - ЛР2. Простой сайт на Django: lr2/report.md

@@ -1,0 +1,48 @@
+{% extends 'homework/base.html' %}
+{% from 'ui.html' import fields %}
+{% block title %}{{ assignment.title }} · {{ brand }}{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url('homework:board') }}">← Все задания</a>
+  <div class="detail-grid">
+    <section class="panel detail">
+      <span class="pill">{{ assignment.subject }}</span>
+      <h1>{{ assignment.title }}</h1>
+      <p class="muted">{{ assignment.teacher.display_name }} · {{ assignment.school_class }}</p>
+      <dl class="facts">
+        <div><dt>Выдано</dt><dd>{{ assignment.issued_on|date_ru }}</dd></div>
+        <div><dt>Сдать до</dt><dd>{{ assignment.due_on|date_ru }}</dd></div>
+      </dl>
+      <h2>Задание</h2>
+      <p class="long-text">{{ assignment.description }}</p>
+      <h2>Штрафы</h2>
+      <p class="long-text">{{ assignment.penalties or 'Штрафы не указаны.' }}</p>
+    </section>
+    <section class="panel detail">
+      {% if user.is_staff %}
+        <h2>Ответы учеников</h2>
+        <a class="button" href="{{ url('homework:review_queue') }}?assignment={{ assignment.pk }}">Посмотреть ответы</a>
+      {% else %}
+        <h2>Мой ответ</h2>
+        {% if submission %}
+          <p>Сдан {{ submission.submitted_at|datetime_ru }}{% if submission.late %} · после срока{% endif %}</p>
+          <p class="long-text answer">{{ submission.answer }}</p>
+          {% if submission.grade is not none %}
+            <p><strong>Оценка {{ submission.grade }}</strong></p>
+          {% else %}
+            <p class="muted">Ожидает проверки</p>
+          {% endif %}
+        {% elif can_submit %}
+          {% if assignment.due_on < today %}<div class="notice">Срок сдачи прошёл. Ответ будет отмечен как просроченный.</div>{% endif %}
+          <form method="post">
+            {{ csrf_input }}
+            {{ fields(form) }}
+            <button type="submit" class="button">Сдать задание</button>
+          </form>
+        {% elif not user.is_authenticated %}
+          <p>Войдите, чтобы отправить текстовый ответ.</p>
+          <a class="button" href="{{ url('homework:login') }}?next={{ request.path }}">Войти</a>
+        {% endif %}
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

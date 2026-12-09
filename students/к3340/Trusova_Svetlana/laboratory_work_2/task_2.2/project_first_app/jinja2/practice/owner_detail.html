@@ -1,0 +1,22 @@
+{% extends 'practice/base.html' %}
+{% block content %}
+  <a class="back" href="{{ url('practice:owners') }}">← Владельцы</a>
+  <section class="panel detail grade-page">
+    <h1>{{ owner.display_name }}</h1>
+    <p>Пользователь {{ owner.username }}</p>
+    {% if owner.pk == request.user.pk or request.user.is_staff %}
+      <h2>Водительские удостоверения</h2>
+      <ul>
+      {% for license in owner.driving_licenses.all() %}
+        <li>{{ license.number }} · {{ license.get_category_display() }} · {{ license.issued_on|date_ru }}</li>
+      {% else %}<li>Нет записей</li>{% endfor %}
+      </ul>
+    {% endif %}
+    <h2>История владения</h2>
+    <ul>
+    {% for period in periods %}
+      <li><a href="{{ url('practice:car_detail', args=[period.car_id]) }}">{{ period.car }}</a> · {{ period.started_on|date_ru }} — {{ period.ended_on|date_ru if period.ended_on else 'по настоящее время' }}</li>
+    {% else %}<li>Нет записей</li>{% endfor %}
+    </ul>
+  </section>
+{% endblock %}

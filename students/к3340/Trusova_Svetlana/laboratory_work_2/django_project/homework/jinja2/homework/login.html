@@ -1,0 +1,15 @@
+{% extends 'homework/base.html' %}
+{% from 'ui.html' import fields %}
+{% block title %}Вход · {{ brand }}{% endblock %}
+{% block content %}
+  <section class="panel form-page">
+    <h1>Вход</h1>
+    <form method="post">
+      {{ csrf_input }}
+      <input type="hidden" name="next" value="{{ next }}">
+      {{ fields(form) }}
+      <button class="button" type="submit">Войти</button>
+    </form>
+    <p class="muted">Впервые на сайте? <a href="{{ url('homework:register') }}">Зарегистрироваться</a></p>
+  </section>
+{% endblock %}

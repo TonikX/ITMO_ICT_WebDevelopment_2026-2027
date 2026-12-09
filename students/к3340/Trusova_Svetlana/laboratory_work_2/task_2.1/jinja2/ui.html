@@ -1,0 +1,38 @@
+{% macro fields(form) %}
+  {% for error in form.non_field_errors() %}<p role="alert" class="field-error">{{ error }}</p>{% endfor %}
+  {% for field in form %}
+    {% if field.is_hidden %}
+      {{ field }}
+    {% else %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+        {% for error in field.errors %}<p role="alert" class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
+
+{% macro pagination(page, query_string) %}
+  {% if page.paginator.num_pages > 1 %}
+    {% set suffix = '&' ~ query_string if query_string else '' %}
+    <nav class="pagination" aria-label="Страницы">
+      {% if page.has_previous() %}<a class="button secondary" href="?page={{ page.previous_page_number() }}{{ suffix }}">Назад</a>{% endif %}
+      <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+      {% if page.has_next() %}<a class="button secondary" href="?page={{ page.next_page_number() }}{{ suffix }}">Вперёд</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endmacro %}
+
+{% macro subject_select(subjects, subject_id) %}
+  <div class="field">
+    <label for="subject">Предмет</label>
+    <select name="subject" id="subject">
+      <option value="">Все предметы</option>
+      {% for subject in subjects %}
+        <option value="{{ subject.pk }}"{% if subject.pk == subject_id %} selected{% endif %}>{{ subject.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+{% endmacro %}
