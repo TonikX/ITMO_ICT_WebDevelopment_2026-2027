@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог воинов</title>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Каталог воинов</h1>
+    <button id="reload" type="button">Загрузить исходный список</button>
+    <p id="status" role="status"></p>
+    <p id="error" role="alert"></p>
+    <label for="search">Поиск по имени</label>
+    <input id="search" type="search">
+    <p id="count"></p>
+    <ul id="warriors"></ul>
+    <form id="warrior-form">
+      <fieldset id="form-fields" disabled>
+        <legend>Добавить воина</legend>
+        <label for="name">Имя</label>
+        <input id="name" name="name" required maxlength="120">
+        <label for="race">Раса</label>
+        <select id="race" name="race" required>
+          <option value="" disabled selected>Выберите расу</option>
+          <option value="s">student</option>
+          <option value="d">developer</option>
+          <option value="t">teamlead</option>
+        </select>
+        <button type="submit">Добавить</button>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>
