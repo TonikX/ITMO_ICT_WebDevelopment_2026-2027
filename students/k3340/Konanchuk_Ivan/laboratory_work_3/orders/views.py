@@ -9,11 +9,11 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 from rest_framework.permissions import SAFE_METHODS, IsAuthenticated
 from rest_framework.response import Response
 
-from .models import Material, Printer, PrintJob, PrintOrder, PrintOrderItem
+from .models import Material, PartModel, Printer, PrintJob, PrintOrder, PrintOrderItem
 from .permissions import IsOperator, is_operator
 from .serializers import (
     ItemSerializer, JobSerializer, MaterialSerializer, OperatorOrderSerializer,
-    OrderInputSerializer, OrderSerializer, PrinterSerializer,
+    OrderInputSerializer, OrderSerializer, PartModelSerializer, PrinterSerializer,
 )
 
 
@@ -49,12 +49,58 @@ class PrinterViewSet(CatalogViewSet):
     protected_message = "На принтере зарегистрированы запуски печати."
 
 
+class PartModelViewSet(viewsets.ModelViewSet):
+    lookup_value_converter = "int"
+    serializer_class = PartModelSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        queryset = PartModel.objects.select_related("owner")
+        if self.action == "list" and not is_operator(self.request.user):
+            return queryset.filter(owner=self.request.user)
+        return queryset
+
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if instance.owner_id != request.user.pk and not is_operator(request.user):
+            raise PermissionDenied("3D-модель принадлежит другому пользователю.")
+        return Response(self.get_serializer(instance).data)
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
+
+    @transaction.atomic
+    def update(self, request, *args, **kwargs):
+        instance = get_object_or_404(PartModel.objects.select_for_update().select_related("owner"), pk=kwargs["pk"])
+        if instance.owner_id != request.user.pk:
+            raise PermissionDenied("3D-модель принадлежит другому пользователю.")
+        if instance.order_items.exists():
+            raise Conflict("Нельзя изменить 3D-модель, которая используется в заказе.")
+        serializer = self.get_serializer(instance, data=request.data, partial=kwargs.get("partial", False))
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+
+    @transaction.atomic
+    def destroy(self, request, *args, **kwargs):
+        instance = get_object_or_404(PartModel.objects.select_for_update(), pk=kwargs["pk"])
+        if instance.owner_id != request.user.pk:
+            raise PermissionDenied("3D-модель принадлежит другому пользователю.")
+        try:
+            instance.delete()
+        except ProtectedError as error:
+            raise Conflict("3D-модель используется в позиции заказа.") from error
+        return Response(status=204)
+
+
 def order_cards(include_jobs=False):
-    items = PrintOrderItem.objects.select_related("material").annotate(
+    items = PrintOrderItem.objects.select_related("material", "part_model").annotate(
         printed_qty=Sum("jobs__printed_qty", default=0)
     ).order_by("id")
     if include_jobs:
-        items = items.prefetch_related(Prefetch("jobs", queryset=PrintJob.objects.select_related("printer")))
+        items = items.prefetch_related(
+            Prefetch("jobs", queryset=PrintJob.objects.select_related("printer", "item", "item__part_model"))
+        )
     return PrintOrder.objects.select_related("client", "operator").prefetch_related(Prefetch("items", queryset=items))
 
 
@@ -78,6 +124,15 @@ def active_order(pk, user):
     if order.operator_id != user.pk:
         raise PermissionDenied("Заказ взял другой оператор.")
     return order
+
+
+def lock_and_check_part_models(items, user):
+    model_ids = sorted({item["part_model"].pk for item in items})
+    locked = list(PartModel.objects.select_for_update().filter(pk__in=model_ids).order_by("pk"))
+    if len(locked) != len(model_ids):
+        raise ValidationError({"items": "Выбранная 3D-модель не найдена."})
+    if not is_operator(user) and any(part_model.owner_id != user.pk for part_model in locked):
+        raise PermissionDenied("Можно указывать только свои 3D-модели.")
 
 
 def save_items(order, items):
@@ -113,8 +168,10 @@ class OrderViewSet(viewsets.ViewSet):
     def create(self, request):
         payload = OrderInputSerializer(data=request.data)
         payload.is_valid(raise_exception=True)
+        items = payload.validated_data["items"]
+        lock_and_check_part_models(items, request.user)
         order = PrintOrder.objects.create(client=request.user)
-        save_items(order, payload.validated_data["items"])
+        save_items(order, items)
         return self.card(order, status=201)
 
     @transaction.atomic
@@ -122,8 +179,10 @@ class OrderViewSet(viewsets.ViewSet):
         order = editable_order(pk, request.user)
         payload = OrderInputSerializer(data=request.data)
         payload.is_valid(raise_exception=True)
+        items = payload.validated_data["items"]
+        lock_and_check_part_models(items, request.user)
         order.items.all().delete()
-        save_items(order, payload.validated_data["items"])
+        save_items(order, items)
         return self.card(order)
 
     partial_update = update
@@ -142,7 +201,8 @@ class OrderViewSet(viewsets.ViewSet):
     @action(detail=True)
     def items(self, request, pk):
         order = self.visible_order(request, pk)
-        return Response({"id": order.pk, "status": order.status, "items": ItemSerializer(order.items.all(), many=True).data})
+        items = order.items.select_related("part_model").order_by("id")
+        return Response({"id": order.pk, "status": order.status, "items": ItemSerializer(items, many=True).data})
 
     @action(detail=True)
     def materials(self, request, pk):
@@ -164,7 +224,7 @@ class OrderViewSet(viewsets.ViewSet):
     @action(detail=True, permission_classes=[IsOperator])
     def jobs(self, request, pk):
         order = get_object_or_404(PrintOrder, pk=pk)
-        jobs = PrintJob.objects.filter(item__order=order).select_related("printer", "item")
+        jobs = PrintJob.objects.filter(item__order=order).select_related("printer", "item", "item__part_model")
         return Response(JobSerializer(jobs, many=True).data)
 
     @jobs.mapping.post
@@ -176,6 +236,14 @@ class OrderViewSet(viewsets.ViewSet):
         item = payload.validated_data["item"]
         if item.order_id != order.pk:
             raise ValidationError({"item_id": "Позиция не принадлежит заказу."})
+        part_model = item.part_model
+        printer = payload.validated_data["printer"]
+        if (
+            part_model.width_mm > printer.width_mm
+            or part_model.depth_mm > printer.depth_mm
+            or part_model.height_mm > printer.height_mm
+        ):
+            raise ValidationError({"printer_id": "Габариты 3D-модели превышают рабочую область выбранного принтера."})
         if not order.created_at <= payload.validated_data["printed_at"] <= timezone.now():
             raise ValidationError({"printed_at": "Укажите время между созданием заказа и текущим моментом."})
         total = item.jobs.aggregate(total=Sum("printed_qty", default=0))["total"]

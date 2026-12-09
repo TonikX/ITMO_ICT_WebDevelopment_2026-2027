@@ -1,7 +1,7 @@
 from djoser.serializers import UserSerializer
 from rest_framework import serializers
 
-from .models import Material, Printer, PrintJob, PrintOrder, PrintOrderItem
+from .models import Material, PartModel, Printer, PrintJob, PrintOrder, PrintOrderItem
 from .permissions import is_operator
 
 
@@ -21,6 +21,29 @@ class MaterialSerializer(serializers.ModelSerializer):
         fields = ("id", "name")
 
 
+class PartModelSummarySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PartModel
+        fields = (
+            "id", "name", "file_format", "file_url",
+            "width_mm", "depth_mm", "height_mm",
+            "layer_height_mm", "infill_percent",
+        )
+
+
+class PartModelSerializer(PartModelSummarySerializer):
+    owner_id = serializers.IntegerField(read_only=True)
+    owner_username = serializers.CharField(source="owner.username", read_only=True)
+
+    class Meta(PartModelSummarySerializer.Meta):
+        fields = ("id", "owner_id", "owner_username") + PartModelSummarySerializer.Meta.fields[1:]
+
+    def validate(self, attrs):
+        if {"owner", "owner_id"}.intersection(self.initial_data):
+            raise serializers.ValidationError("Владельца 3D-модели назначает система.")
+        return attrs
+
+
 class PrinterSerializer(serializers.ModelSerializer):
     class Meta:
         model = Printer
@@ -30,24 +53,38 @@ class PrinterSerializer(serializers.ModelSerializer):
 class JobSerializer(serializers.ModelSerializer):
     item_id = serializers.PrimaryKeyRelatedField(source="item", queryset=PrintOrderItem.objects.all())
     printer_id = serializers.PrimaryKeyRelatedField(source="printer", queryset=Printer.objects.all())
-    part_name = serializers.CharField(source="item.part_name", read_only=True)
+    part_model_id = serializers.IntegerField(source="item.part_model_id", read_only=True)
+    part_name = serializers.CharField(source="item.part_model.name", read_only=True)
     printer_name = serializers.CharField(source="printer.name", read_only=True)
 
     class Meta:
         model = PrintJob
-        fields = ("id", "item_id", "part_name", "printer_id", "printer_name", "printed_at", "printed_qty")
+        fields = (
+            "id", "item_id", "part_model_id", "part_name",
+            "printer_id", "printer_name", "printed_at", "printed_qty",
+        )
 
 
-class ItemSerializer(serializers.ModelSerializer):
+class OrderItemInputSerializer(serializers.ModelSerializer):
+    part_model_id = serializers.PrimaryKeyRelatedField(source="part_model", queryset=PartModel.objects.all())
     material_id = serializers.PrimaryKeyRelatedField(source="material", queryset=Material.objects.all())
 
     class Meta:
         model = PrintOrderItem
-        fields = ("id", "part_name", "material_id", "quantity")
+        fields = ("part_model_id", "material_id", "quantity")
+
+
+class ItemSerializer(serializers.ModelSerializer):
+    material_id = serializers.IntegerField(read_only=True)
+    part_model = PartModelSummarySerializer(read_only=True)
+
+    class Meta:
+        model = PrintOrderItem
+        fields = ("id", "material_id", "quantity", "part_model")
 
 
 class OrderInputSerializer(serializers.Serializer):
-    items = ItemSerializer(many=True, allow_empty=False)
+    items = OrderItemInputSerializer(many=True, allow_empty=False)
 
     def validate(self, attrs):
         forbidden = {"client_id", "operator_id", "status", "created_at", "completed_at"}

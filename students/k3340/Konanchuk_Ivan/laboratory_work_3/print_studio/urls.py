@@ -2,10 +2,11 @@ from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
 from orders import reports
-from orders.views import MaterialViewSet, OrderViewSet, PrinterViewSet
+from orders.views import MaterialViewSet, OrderViewSet, PartModelViewSet, PrinterViewSet
 
 router = SimpleRouter(use_regex_path=False)
 router.register("orders", OrderViewSet, basename="order")
+router.register("part-models", PartModelViewSet, basename="part-model")
 router.register("materials", MaterialViewSet)
 router.register("printers", PrinterViewSet)
 

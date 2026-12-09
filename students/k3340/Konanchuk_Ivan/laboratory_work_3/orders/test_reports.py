@@ -1,11 +1,12 @@
 from datetime import datetime, timedelta
+from decimal import Decimal
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
-from .models import Material, Printer, PrintOrder
+from .models import Material, PartModel, Printer, PrintOrder
 from .permissions import OPERATORS_GROUP_NAME
 
 
@@ -24,11 +25,17 @@ class ReportTests(APITestCase):
     def setUp(self):
         self.client.force_authenticate(self.operator)
 
+    def make_model(self, name):
+        return PartModel.objects.create(
+            owner=self.operator, name=name, file_format="STL", file_url=f"models/{name}.stl",
+            width_mm=50, depth_mm=50, height_mm=30, layer_height_mm=Decimal("0.20"), infill_percent=20,
+        )
+
     def completed(self, created, completed, parts):
         order = PrintOrder.objects.create(client=self.operator, operator=self.operator, status="completed",
                                           created_at=created, completed_at=completed)
         for name, material, quantity in parts:
-            item = order.items.create(part_name=name, material=material, quantity=quantity)
+            item = order.items.create(part_model=self.make_model(name), material=material, quantity=quantity)
             item.jobs.create(printer=self.printer, printed_at=completed, printed_qty=quantity)
 
     def check_reports(self, start, end, statuses, counts, quantities, completed_count, hours):
@@ -62,7 +69,7 @@ class ReportTests(APITestCase):
         PrintOrder.objects.create(client=self.operator, created_at=self.end)
         active = PrintOrder.objects.create(client=self.operator, operator=self.operator, status="in_progress",
                                            created_at=self.start)
-        item = active.items.create(part_name="В", material=self.pla, quantity=2)
+        item = active.items.create(part_model=self.make_model("В"), material=self.pla, quantity=2)
         item.jobs.create(printer=self.printer, printed_at=self.start, printed_qty=1)
         self.check_reports("2026-11-01T00:00:00", "2026-12-01T00:00:00+03:00",
                            [0, 1, 1], [1, 1, 0], [5, 0, 0], 1, 6)
