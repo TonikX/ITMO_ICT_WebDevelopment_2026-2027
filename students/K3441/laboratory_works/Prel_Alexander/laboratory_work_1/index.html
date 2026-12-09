@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛР1 · HTTP на сокетах</title>
+  <style>
+    body { margin: 0; background: #f0f4f8; color: #183046; font: 18px/1.65 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 8vh auto; padding: 40px; background: white; border-radius: 16px; }
+    .tag { color: #246f67; font-weight: 700; letter-spacing: .05em; }
+    h1 { font-size: 36px; line-height: 1.2; }
+    code { background: #edf3f6; padding: 3px 6px; border-radius: 4px; }
+    @media (max-width: 600px) { main { margin: 20px; padding: 24px; } h1 { font-size: 28px; } }
+  </style>
+</head>
+<body><main>
+  <p class="tag">ЛР1 / ЗАДАНИЕ 3</p>
+  <h1>Страница получена через сокет</h1>
+  <p>Прель Александр · К3441</p>
+  <p>Браузер отправил HTTP-запрос. Python-сервер прочитал файл <code>index.html</code>
+     и вернул ответ со статусом <code>200 OK</code>.</p>
+  <p>HTML передан в UTF-8. Заголовок <code>Content-Length</code> содержит длину тела
+     в байтах, включая русские символы.</p>
+  <p>Сервер написан на стандартной библиотеке <code>socket</code>.</p>
+</main></body>
+</html>

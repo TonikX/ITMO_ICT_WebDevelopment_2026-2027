@@ -1,0 +1,8 @@
+.local/
+.venv*/
+__pycache__/
+*.py[cod]
+data/
+site/
+staticfiles/
+.DS_Store
