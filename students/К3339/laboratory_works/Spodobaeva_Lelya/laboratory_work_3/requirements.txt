@@ -1,0 +1,8 @@
+Django==5.2.19
+djangorestframework==3.17.2
+djoser==2.3.5
+psycopg[binary]==3.3.9
+python-dotenv==1.2.4
+python-dateutil==2.9.0.post0
+mkdocs==1.6.1
+mkdocs-material==9.8.2
