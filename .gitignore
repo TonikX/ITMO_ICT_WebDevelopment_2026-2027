@@ -216,3 +216,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS
+.DS_Store
+
+# Local database backups
+*.dump
+*.backup
+
+# Local environment secrets
+.env.*
+!.env.example
+
+# Vue.js / Node.js
+node_modules/
+
+# MkDocs generated files in nested projects
+site/
