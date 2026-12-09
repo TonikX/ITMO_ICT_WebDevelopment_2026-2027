@@ -6,10 +6,10 @@
 
 ## Структура файлов
 
-Код лабораторной работы находится в папке:
+Версия сайта, описанная в отчёте, находится в ветке [lab2 личного форка](https://github.com/lalalalalalalalalalalalalata-del/ITMO_ICT_WebDevelopment_2026-2027/tree/lab2/students/%D0%9A3339/laboratory_works/Spodobaeva_Lelya/laboratory_work_2). Для запуска ниже используйте рабочую копию этой ветки.
 
 ```text
-students/К3339/Spodobaeva_Lelya/laboratory_work_2/
+students/К3339/laboratory_works/Spodobaeva_Lelya/laboratory_work_2/
 ```
 
 Работу выполнила: Леля Сподобаева, группа К3339.
@@ -21,7 +21,7 @@ students/К3339/Spodobaeva_Lelya/laboratory_work_2/
 Файлы проекта:
 
 ```text
-students/К3339/Spodobaeva_Lelya/laboratory_work_2/simple_django_web_project/
+students/К3339/laboratory_works/Spodobaeva_Lelya/laboratory_work_2/simple_django_web_project/
 ```
 
 Основные части проекта:
@@ -168,13 +168,14 @@ export POSTGRES_PORT=5432
 
 При отключении `USE_POSTGRES` используется SQLite.
 
-Команда `seed_data` добавляет 12 туров в разных странах, три демонстрационных аккаунта, подтверждённые и ожидающие подтверждения бронирования, а также отзывы с оценками от 1 до 10. Повторный запуск команды сохраняет существующие записи и статусы.
+Команда `seed_data` добавляет 12 туров в разных странах, три демонстрационных аккаунта, подтверждённые и ожидающие подтверждения бронирования, а также отзывы с оценками от 1 до 10. Повторный запуск команды сохраняет существующие записи и статусы. Для входа в новые демонстрационные аккаунты задайте `DEMO_PASSWORD` до первого заполнения базы.
 
 ## Запуск
 
 ```bash
-cd students/К3339/Spodobaeva_Lelya/laboratory_work_2
+cd students/К3339/laboratory_works/Spodobaeva_Lelya/laboratory_work_2
 python3 -m pip install -r requirements.txt
+export DJANGO_SECRET_KEY="$(python3 -c 'from secrets import token_urlsafe; print(token_urlsafe(48))')"
 cd simple_django_web_project
 python3 manage.py migrate
 python3 manage.py seed_data

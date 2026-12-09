@@ -41,6 +41,12 @@ laboratory_work_2/
 pip install -r requirements.txt
 ```
 
+Перед запуском Django задайте `DJANGO_SECRET_KEY` в окружении. Для новой локальной установки можно сгенерировать ключ. При дальнейших запусках используйте тот же ключ.
+
+```bash
+export DJANGO_SECRET_KEY="$(python3 -c 'from secrets import token_urlsafe; print(token_urlsafe(48))')"
+```
+
 2. Перейти в папку проекта:
 
 ```bash
@@ -59,10 +65,11 @@ python3 manage.py migrate
 export USE_POSTGRES=1
 export POSTGRES_DB=tour_agency
 export POSTGRES_USER=postgres
-export POSTGRES_PASSWORD=postgres
 export POSTGRES_HOST=localhost
 export POSTGRES_PORT=5432
 ```
+
+Если PostgreSQL запрашивает пароль, задайте `POSTGRES_PASSWORD` в окружении или используйте `~/.pgpass`.
 
 4. Запустить сервер:
 
