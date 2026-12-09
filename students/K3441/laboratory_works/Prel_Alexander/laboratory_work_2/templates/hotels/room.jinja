@@ -1,0 +1,15 @@
+{% extends 'base.jinja' %}{% block title %}{{ room.hotel.name }} · {{ room.number }}{% endblock %}
+{% block content %}<a href="{{ url('home') }}">← Все номера</a>
+<div class="heading-row"><div><p class="eyebrow">{{ room.hotel.city }} · {{ room.get_room_type_display() }}</p><h1>{{ room.hotel.name }} · №{{ room.number }}</h1></div>
+{% if average_rating %}<span class="rating">★ {{ '%.1f'|format(average_rating) }} / 10</span>{% endif %}</div>
+<div class="detail-grid"><section class="panel"><h2>О номере</h2><p>{{ room.description }}</p>
+<div class="chips">{% for item in room.amenities.all() %}<span>{{ item.name }}</span>{% endfor %}</div>
+<h2>Об отеле</h2><p>{{ room.hotel.description }}</p><dl class="facts"><dt>Адрес</dt><dd>{{ room.hotel.address }}</dd><dt>Владелец</dt><dd>{{ room.hotel.owner_name }}</dd></dl></section>
+<aside class="panel booking-card"><span class="eyebrow">ВАШЕ ПРОЖИВАНИЕ</span><h2>{{ '%.0f'|format(room.price) }} ₽ <small>/ ночь</small></h2><p>До {{ room.capacity }} гостей · {{ room.get_room_type_display() }}</p>
+<a class="button wide" href="{{ url('hotels:booking_create', args=[room.pk]) }}">Выбрать даты и забронировать</a><p class="help">Заезд и выезд в разные дни. Стоимость рассчитывается за количество ночей. Онлайн-оплата не требуется.</p></aside></div>
+<div class="heading-row reviews-heading"><div><span class="eyebrow">ВПЕЧАТЛЕНИЯ ГОСТЕЙ</span><h2>Отзывы о номере ({{ page_obj.paginator.count }})</h2></div>
+<a class="button" href="{{ url('hotels:review_create', args=[room.pk]) }}">Оставить отзыв</a></div>
+{% for review in page_obj %}<article class="panel review"><div class="heading-row"><strong>{{ review.user.get_full_name() or review.user.username }}</strong><span class="rating">{{ review.rating }} / 10</span></div>
+<p class="muted">Проживание: {{ review.stay_start.strftime('%d.%m.%Y') }} — {{ review.stay_end.strftime('%d.%m.%Y') }}</p><p class="review-text">{{ review.text }}</p></article>
+{% else %}<div class="panel"><p>Здесь пока нет отзывов. Поделитесь впечатлениями после поездки.</p></div>{% endfor %}
+{% include 'pagination.jinja' %}{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.jinja' %}{% block title %}Управление бронированиями{% endblock %}
+{% block content %}<p class="eyebrow">ДЛЯ АДМИНИСТРАТОРА</p><h1>Управление бронированиями</h1><p class="muted">Заселяйте гостя в период бронирования. Для выселения он должен быть заселён.</p>
+{% include 'hotels/staff_filters.jinja' %}<div class="table-wrap"><table><thead><tr><th>Гость</th><th>Отель / номер</th><th>Даты</th><th>Состояние</th><th>Действия</th></tr></thead><tbody>
+{% for booking in page_obj %}<tr><td>{{ booking.user }}<br><small>Бронь №{{ booking.pk }} · гостей {{ booking.guests }}</small></td><td>{{ booking.room.hotel.name }}<br>№{{ booking.room.number }}</td><td>{{ booking.check_in.strftime('%d.%m.%Y') }}<br>{{ booking.check_out.strftime('%d.%m.%Y') }}</td><td><span class="badge">{{ booking.get_status_display() }}</span></td>
+<td>{% if booking.status == 'checked_in' or (booking.status == 'booked' and booking.check_in <= today and booking.check_out > today) %}<form method="post" action="{{ url('hotels:change_status', args=[booking.pk]) }}">{{ csrf_input }}
+{% if booking.status == 'booked' %}<button class="small" name="action" value="checked_in">Заселить</button>{% else %}<button class="small" name="action" value="checked_out">Выселить</button>{% endif %}</form>{% endif %}
+{% if request.user.is_superuser or perms.hotels.change_booking %}<a href="{{ url('admin:hotels_booking_change', args=[booking.pk]) }}">Открыть в Admin</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">Бронирований по этим условиям нет.</td></tr>{% endfor %}</tbody></table></div>{% include 'pagination.jinja' %}{% endblock %}

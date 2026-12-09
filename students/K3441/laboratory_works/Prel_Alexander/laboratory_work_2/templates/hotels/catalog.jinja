@@ -1,0 +1,22 @@
+{% extends 'base.jinja' %}
+{% block title %}Найти номер{% endblock %}
+{% block content %}
+<section class="catalog-hero"><div><span class="eyebrow">БЛИЖЕ К НОВЫМ ВПЕЧАТЛЕНИЯМ</span>
+<h1>Ваше место<br>для хорошего отдыха.</h1><p>Выберите город, найдите удобный номер и спланируйте поездку.</p></div>
+<div class="hero-note"><span class="sun" aria-hidden="true">☀</span><strong>Остановитесь.<br>Выдохните.<br>Вы уже на месте.</strong><span>Маленькие путешествия — большие воспоминания.</span></div></section>
+<section class="panel search-panel" aria-label="Поиск номеров"><form method="get">
+{{ form.non_field_errors() }}<div class="filter-grid">{% for field in form %}<div>{{ field.label_tag() }}{{ field }}{{ field.errors }}</div>{% endfor %}</div>
+<div class="actions"><button>Подобрать номер</button><a href="{{ url('home') }}">Сбросить фильтры</a><span class="muted">Даты учитывают уже занятые номера</span></div>
+</form></section>
+<div class="heading-row"><div><span class="eyebrow">КОЛЛЕКЦИЯ МЕСТ</span><h2>Номера для вашей поездки</h2></div><span class="count">Найдено: {{ page_obj.paginator.count }}</span></div>
+<div class="cards room-cards">{% for room in page_obj %}<article class="card room-card">
+<div class="room-art art-{{ room.room_type }}" aria-hidden="true"><div class="arch"><span>{{ room.hotel.city }}</span></div><span class="art-label">{{ room.get_room_type_display() }}</span></div>
+<div class="room-body"><span class="eyebrow">{{ room.hotel.city }} · ДО {{ room.capacity }} ГОСТЕЙ</span>
+<h2><a href="{{ url('hotels:room_detail', args=[room.pk]) }}">{{ room.hotel.name }}</a></h2>
+<p>{{ room.get_room_type_display() }} · номер {{ room.number }}</p><div class="chips">{% for item in room.amenities.all() %}<span>{{ item.name }}</span>{% endfor %}</div>
+<div class="room-bottom"><span><strong>{{ '%.0f'|format(room.price) }} ₽</strong><small> / ночь</small></span>
+<span>{% if room.average_rating %}★ {{ '%.1f'|format(room.average_rating) }} / 10{% else %}Новый номер{% endif %}</span></div>
+<a class="button wide" href="{{ url('hotels:room_detail', args=[room.pk]) }}">Посмотреть номер →</a></div></article>
+{% else %}<div class="panel empty"><h2>Номеров не найдено</h2><p>Измените даты или смягчите условия поиска.</p></div>{% endfor %}</div>
+{% include 'pagination.jinja' %}
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.jinja' %}{% block title %}{{ object }}{% endblock %}
+{% block content %}<p class="eyebrow">АВТОМОБИЛЬ · DETAILVIEW</p><h1>{{ object.brand }} {{ object.model_name }}</h1><p>{{ object.license_plate }} · {{ object.color }}</p>
+<div class="actions"><a class="button" href="{{ url('practice:car_update', args=[object.pk]) }}">Редактировать</a><a href="{{ url('practice:car_delete', args=[object.pk]) }}">Удалить</a></div>
+<h2>Владельцы</h2><div class="table-wrap"><table><thead><tr><th>Владелец</th><th>С</th><th>По</th></tr></thead><tbody>{% for record in object.ownerships.all() %}<tr><td>{{ record.owner }}</td><td>{{ record.start_date|date_ru }}</td><td>{{ record.end_date|date_ru if record.end_date else 'По настоящее время' }}</td></tr>{% else %}<tr><td colspan="3">История пуста.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

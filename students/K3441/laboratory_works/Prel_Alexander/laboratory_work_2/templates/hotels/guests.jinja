@@ -1,0 +1,6 @@
+{% extends 'base.jinja' %}{% block title %}Постояльцы за месяц{% endblock %}
+{% block content %}<p class="eyebrow">ОТЧЁТ ДЛЯ АДМИНИСТРАТОРА</p><h1>Постояльцы за месяц</h1><p class="muted">Последние 30 суток: {{ start.strftime('%d.%m.%Y %H:%M') }} — {{ end.strftime('%d.%m.%Y %H:%M') }}. Включены гости, фактически проживавшие хотя бы часть этого периода.</p>
+{% include 'hotels/staff_filters.jinja' %}<div class="table-wrap"><table><thead><tr><th>Гость</th><th>Отель / номер</th><th>Заселение</th><th>Выселение</th><th>Гостей</th></tr></thead><tbody>
+{% for booking in page_obj %}<tr><td>{{ booking.user }}<br><small>Бронь №{{ booking.pk }}</small></td><td>{{ booking.room.hotel.name }}<br>№{{ booking.room.number }}</td>
+<td>{{ booking.checked_in_at.astimezone(start.tzinfo).strftime('%d.%m.%Y %H:%M') }}</td><td>{% if booking.checked_out_at %}{{ booking.checked_out_at.astimezone(start.tzinfo).strftime('%d.%m.%Y %H:%M') }}{% else %}Проживает{% endif %}</td><td>{{ booking.guests }}</td></tr>
+{% else %}<tr><td colspan="5">Постояльцев за период не найдено.</td></tr>{% endfor %}</tbody></table></div>{% include 'pagination.jinja' %}{% endblock %}

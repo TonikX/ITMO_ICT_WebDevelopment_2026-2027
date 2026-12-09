@@ -1,0 +1,7 @@
+{% extends 'base.jinja' %}{% block title %}{{ owner }}{% endblock %}
+{% block content %}<p class="eyebrow">КАРТОЧКА АВТОВЛАДЕЛЬЦА · FBV</p><h1>{{ owner }}</h1>
+<div class="panel"><dl class="facts"><dt>Дата рождения</dt><dd>{{ owner.birth_date|date_ru }}</dd><dt>Паспорт</dt><dd>{{ owner.passport_number or '—' }}</dd><dt>Адрес</dt><dd>{{ owner.home_address or '—' }}</dd><dt>Национальность</dt><dd>{{ owner.nationality or '—' }}</dd></dl></div>
+<h2>История владения</h2><div class="table-wrap"><table><thead><tr><th>Автомобиль</th><th>Начало</th><th>Окончание</th></tr></thead><tbody>
+{% for record in owner.ownerships.all() %}<tr><td><a href="{{ url('practice:car_detail', args=[record.car_id]) }}">{{ record.car }}</a></td><td>{{ record.start_date|date_ru }}</td><td>{{ record.end_date|date_ru if record.end_date else 'По настоящее время' }}</td></tr>{% else %}<tr><td colspan="3">Нет записей.</td></tr>{% endfor %}</tbody></table></div>
+<h2>Водительские удостоверения</h2><ul>{% for license in owner.driver_licenses.all() %}<li>{{ license.number }} · {{ license.category }} · {{ license.issued_at|date_ru }}</li>{% else %}<li>Нет удостоверений.</li>{% endfor %}</ul>
+<a href="{{ url('practice:owner_list') }}">← Все владельцы</a>{% endblock %}

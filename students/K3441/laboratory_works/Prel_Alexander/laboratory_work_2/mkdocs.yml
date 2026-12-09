@@ -1,0 +1,12 @@
+site_name: ЛР2 · Прель Александр · К3441
+use_directory_urls: false
+theme:
+  name: mkdocs
+  locale: ru
+nav:
+  - index.md
+  - report.md
+  - guide.md
+  - evidence.md
+  - source.md
+  - practices.md

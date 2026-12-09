@@ -1,0 +1,3 @@
+{% extends 'base.jinja' %}{% block title %}Удаление бронирования{% endblock %}
+{% block content %}<div class="panel narrow"><h1>Удалить бронирование?</h1><p>{{ booking.room }} · {{ booking.check_in.strftime('%d.%m.%Y') }} — {{ booking.check_out.strftime('%d.%m.%Y') }}</p>
+<p>Номер станет доступен другим гостям на эти даты.</p><form method="post">{{ csrf_input }}<div class="actions"><button class="danger">Удалить бронирование</button><a href="{{ url('hotels:my_bookings') }}">Сохранить бронь</a></div></form></div>{% endblock %}

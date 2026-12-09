@@ -1,0 +1,5 @@
+{% extends 'base.jinja' %}{% block title %}Автомобили{% endblock %}
+{% block content %}<p class="eyebrow">ПРАКТИКА 2.2 · CBV</p><div class="heading-row"><h1>Автомобили</h1><a class="button" href="{{ url('practice:car_create') }}">Добавить автомобиль</a></div>
+<form class="filters"><label>Поиск<input name="q" value="{{ request.GET.get('q', '') }}" placeholder="Марка, модель, госномер"></label><label>Цвет<input name="color" value="{{ request.GET.get('color', '') }}" placeholder="Например, белый"></label><button>Найти</button><a href="{{ url('practice:car_list') }}">Сбросить</a></form>
+<div class="cards">{% for car in object_list %}<article class="card"><span class="eyebrow">{{ car.license_plate }}</span><h2><a href="{{ url('practice:car_detail', args=[car.pk]) }}">{{ car.brand }} {{ car.model_name }}</a></h2><p>{{ car.color or 'Цвет не указан' }}</p><div class="actions"><a href="{{ url('practice:car_update', args=[car.pk]) }}">Редактировать</a><a href="{{ url('practice:car_delete', args=[car.pk]) }}">Удалить</a></div></article>{% else %}<p>Автомобили не найдены.</p>{% endfor %}</div>
+{% include 'pagination.jinja' %}{% endblock %}
