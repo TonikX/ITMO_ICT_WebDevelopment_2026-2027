@@ -1,0 +1,6 @@
+Django==5.1.7
+djangorestframework==3.16.0
+djoser==2.3.5
+drf-spectacular==0.30.0
+psycopg2-binary==2.9.13
+django-cors-headers==4.7.0
