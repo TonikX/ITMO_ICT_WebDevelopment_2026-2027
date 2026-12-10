@@ -11,3 +11,4 @@ __pycache__/
 Lr1/task5_grades/grades.json
 Lr1/task5_grades/grades.json.*.tmp
 !/TODO.md
+/openspec/
