@@ -3,7 +3,7 @@ from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
-from django.db.models import F, Q
+from django.db.models import Avg, F, Q
 
 
 class User(AbstractUser):
@@ -69,6 +69,20 @@ class RoomType(models.Model):
 
     def __str__(self):
         return f'{self.hotel.name}: {self.name}'
+
+    def get_reviews(self):
+        """Отзывы о номерах этого типа.
+        Переход по связям через __: review -> reservation -> room -> room_type.
+        select_related сразу подтягивает бронь, автора и номер (JOIN)."""
+        return (
+            Review.objects
+            .filter(reservation__room__room_type=self)
+            .select_related('reservation__user', 'reservation__room')
+        )
+
+    def avg_rating(self):
+        """Средняя оценка (SELECT AVG(rating) ...) или None, если отзывов нет."""
+        return self.get_reviews().aggregate(avg=Avg('rating'))['avg']
 
 
 class AmenityInRoom(models.Model):
@@ -187,6 +201,13 @@ class Reservation(models.Model):
     def total_price(self):
         """Стоимость: ночи × цена за ночь типа номера"""
         return self.nights * self.room.room_type.price
+
+    @property
+    def has_review(self):
+        """Есть ли отзыв к брони.
+        Если отзыва нет, обращение reservation.review выбрасывает исключение,
+        а hasattr() превращает это в обычное True/False."""
+        return hasattr(self, 'review')
 
     def __str__(self):
         return (f'{self.user} — {self.room} '

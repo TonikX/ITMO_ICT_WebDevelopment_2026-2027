@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.utils import timezone
 
-from .models import Reservation, User
+from .models import Amenity, Reservation, Review, User
 
 
 class BootstrapFormMixin:
@@ -40,7 +40,8 @@ class LoginForm(BootstrapFormMixin, AuthenticationForm):
 
 
 class ReservationForm(BootstrapFormMixin, forms.ModelForm):
-    """Бронирование. Пользователь и статус в форму НЕ входят:
+    """Бронирование
+    Пользователь и статус в форму НЕ входят:
     пользователя подставляет view из request.user, статус по умолчанию 'booked'."""
 
     class Meta:
@@ -65,3 +66,55 @@ class ReservationForm(BootstrapFormMixin, forms.ModelForm):
         if check_in < timezone.localdate():
             raise forms.ValidationError('Дата заезда не может быть в прошлом.')
         return check_in
+
+
+class HotelFilterForm(BootstrapFormMixin, forms.Form):
+    """Поиск и фильтры списка отелей. Обычная Form (не ModelForm):
+    она ничего не сохраняет, а только проверяет GET-параметры из адреса.
+    Все поля необязательные: пустое поле = фильтр не применяется."""
+
+    SORT_CHOICES = [
+        ('name', 'По названию'),
+        ('price', 'Сначала дешёвые'),
+        ('-price', 'Сначала дорогие'),
+    ]
+
+    q = forms.CharField(
+        label='Поиск', required=False,
+        widget=forms.TextInput(attrs={'placeholder': 'Название, адрес или владелец'}),
+    )
+    max_price = forms.DecimalField(
+        label='Цена до, ₽', required=False, min_value=0,
+        widget=forms.NumberInput(attrs={'placeholder': 'любая', 'step': 100}),
+    )
+    guests = forms.IntegerField(
+        label='Гостей', required=False, min_value=1, max_value=5,
+        widget=forms.NumberInput(attrs={'placeholder': 'любое'}),
+    )
+    amenity = forms.ModelChoiceField(
+        label='Удобство', required=False, queryset=Amenity.objects.all(),
+        empty_label='Любое',
+    )
+    sort = forms.ChoiceField(label='Сортировка', required=False, choices=SORT_CHOICES)
+
+
+class ReviewForm(BootstrapFormMixin, forms.ModelForm):
+    """Отзыв. Бронь в форму НЕ входит: её подставляет view.
+    Автор и период проживания берутся из брони."""
+
+    class Meta:
+        model = Review
+        fields = ['rating', 'text']
+        labels = {
+            'rating': 'Оценка',
+            'text': 'Ваш отзыв',
+        }
+        help_texts = {
+            'rating': '1 — ужасно, 10 — отлично',
+        }
+        widgets = {
+            # выпадающий список от 10 до 1 (миксин даст ему класс form-select)
+            'rating': forms.Select(choices=[(i, i) for i in range(10, 0, -1)]),
+            'text': forms.Textarea(attrs={'rows': 5,
+                                          'placeholder': 'Что понравилось, что нет?'}),
+        }

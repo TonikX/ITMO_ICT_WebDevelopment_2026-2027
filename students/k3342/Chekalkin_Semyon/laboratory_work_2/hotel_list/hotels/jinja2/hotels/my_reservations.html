@@ -1,4 +1,5 @@
 {% extends "hotels/base.html" %}
+{% from "hotels/_pagination.html" import render_pagination %}
 
 {% block title %}Мои бронирования{% endblock %}
 
@@ -59,6 +60,14 @@
                                         <button type="submit" class="btn btn-sm btn-outline-danger"
                                                 onclick="return confirm('Отменить бронь?')">Отменить</button>
                                     </form>
+                                {# Отзыв можно оставить только после выселения, и только один #}
+                                {% elif r.status == 'checked_out' %}
+                                    {% if r.has_review %}
+                                        <span class="badge text-bg-light border">Отзыв: {{ r.review.rating }}/10</span>
+                                    {% else %}
+                                        <a href="{{ url('hotels:review_create', args=[r.pk]) }}"
+                                           class="btn btn-sm btn-outline-success">Оставить отзыв</a>
+                                    {% endif %}
                                 {% endif %}
                             </td>
                         </tr>
@@ -66,6 +75,7 @@
                 </tbody>
             </table>
         </div>
+        {{ render_pagination(page_obj, request) }}
     {% else %}
         <div class="alert alert-info">
             У вас пока нет бронирований.

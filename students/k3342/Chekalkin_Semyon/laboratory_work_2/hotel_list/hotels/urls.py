@@ -1,17 +1,17 @@
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
-from django.views.generic import TemplateView
 
 from .forms import LoginForm
 from .views import (
-    HotelDetailView, HotelListView, MyReservationsView, ReservationCancelView,
-    ReservationCreateView, ReservationUpdateView, SignUpView,
+    GuestListView, HomeView, HotelDetailView, HotelListView, MyReservationsView, ReservationCancelView,
+    ReservationCreateView, ReservationStatusView, ReservationUpdateView, ReviewCreateView,
+    ReviewDeleteView, SignUpView, StaffReservationListView,
 )
 
 app_name = 'hotels'
 
 urlpatterns = [
-    path('', TemplateView.as_view(template_name='hotels/home.html'), name='home'),
+    path('', HomeView.as_view(), name='home'),
     path('hotels/', HotelListView.as_view(), name='hotel_list'),
     path('hotels/<int:pk>/', HotelDetailView.as_view(), name='hotel_detail'),
 
@@ -32,4 +32,20 @@ urlpatterns = [
          name='reservation_update'),
     path('reservations/<int:pk>/cancel/', ReservationCancelView.as_view(),
          name='reservation_cancel'),
+
+    # Постояльцы за последний месяц (только для администраторов)
+    path('guests/', GuestListView.as_view(), name='guests'),
+
+    # Отзывы
+    path('reservations/<int:pk>/review/', ReviewCreateView.as_view(),
+         name='review_create'),
+
+    # Только для администраторов: управление бронями и модерация отзывов
+    path('staff/reservations/', StaffReservationListView.as_view(),
+         name='staff_reservations'),
+    # <str:action>: check_in / check_out / cancel
+    path('staff/reservations/<int:pk>/<str:action>/', ReservationStatusView.as_view(),
+         name='reservation_status'),
+    path('staff/reviews/<int:pk>/delete/', ReviewDeleteView.as_view(),
+         name='review_delete'),
 ]

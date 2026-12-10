@@ -8,11 +8,30 @@
 
     {# Информация об отеле #}
     <div class="mb-5">
+        {# Обложка того же цвета, что на карточке в списке (стиль .hotel-cover из style.css) #}
+        <div class="hotel-cover rounded-3 mb-3" style="--hue: {{ (hotel.pk * 47) % 360 }}; height: 160px">
+            <i class="bi bi-building"></i>
+        </div>
         <h1>{{ hotel.name }}</h1>
-        <p class="text-muted mb-1">{{ hotel.address }}</p>
-        <p class="text-muted">Владелец: {{ hotel.owner }}</p>
+        <p class="text-muted mb-1"><i class="bi bi-geo-alt me-1"></i>{{ hotel.address }}</p>
+        <p class="text-muted"><i class="bi bi-person-badge me-1"></i>Владелец: {{ hotel.owner }}</p>
         {% if hotel.description %}
             <p class="lead">{{ hotel.description }}</p>
+        {% endif %}
+        {# Панель администратора: видна только при is_staff #}
+        {% if request.user.is_staff %}
+            <div class="d-flex flex-wrap gap-2 p-2 border rounded bg-body-tertiary">
+                <span class="badge text-bg-dark align-self-center">Админ</span>
+                <a href="{{ url('hotels:staff_reservations') }}?hotel={{ hotel.pk }}" class="btn btn-sm btn-outline-dark">
+                    Брони отеля
+                </a>
+                <a href="{{ url('hotels:guests') }}?hotel={{ hotel.pk }}" class="btn btn-sm btn-outline-dark">
+                    Постояльцы отеля за месяц
+                </a>
+                <a href="{{ url('admin:hotels_hotel_change', args=[hotel.pk]) }}" class="btn btn-sm btn-outline-secondary">
+                    Изменить отель в админке
+                </a>
+            </div>
         {% endif %}
     </div>
 
@@ -22,10 +41,19 @@
     {# room_types: related_name из модели RoomType #}
     <div class="row row-cols-1 row-cols-lg-2 g-4">
         {% for rt in hotel.room_types.all() %}
+            {# Отзывы и средняя оценка этого типа номера (методы модели RoomType) #}
+            {% set reviews = rt.get_reviews() %}
+            {% set avg = rt.avg_rating() %}
             <div class="col">
-                <div class="card h-100">
+                {# id нужен для якоря: после отзыва страница прокрутится к этой карточке #}
+                <div class="card h-100" id="room-type-{{ rt.pk }}">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <span class="fw-semibold">{{ rt.name }}</span>
+                        <span>
+                            <span class="fw-semibold">{{ rt.name }}</span>
+                            {% if avg %}
+                                <span class="badge text-bg-warning ms-2">★ {{ "%.1f"|format(avg) }} / 10</span>
+                            {% endif %}
+                        </span>
                         {# "%.0f"|format: цена без копеек, 3500.00 -> 3500 #}
                         <span class="badge text-bg-primary fs-6">{{ "%.0f"|format(rt.price) }} ₽ / ночь</span>
                     </div>
@@ -48,11 +76,51 @@
                                 <span class="text-muted small">не указаны</span>
                             {% endfor %}
                         </div>
+
+                        {# Отзывы: автор, период проживания, оценка, текст.
+                           Автор и период берутся из брони, на которую ссылается отзыв. #}
+                        <h6 class="mt-4">Отзывы{% if reviews %} <span class="text-muted fw-normal">({{ reviews|length }})</span>{% endif %}</h6>
+                        {% for review in reviews %}
+                            {% set res = review.reservation %}
+                            {% set color = 'success' if review.rating >= 8 else ('warning' if review.rating >= 5 else 'danger') %}
+                            <div class="border rounded p-2 mb-2">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        {# get_full_name() пустой, если имя не заполнено, тогда показываем логин #}
+                                        <strong>{{ res.user.get_full_name() or res.user.username }}</strong>
+                                        <div class="small text-muted">
+                                            проживал(а) {{ res.check_in_date.strftime('%d.%m.%Y') }} –
+                                            {{ res.check_out_date.strftime('%d.%m.%Y') }},
+                                            номер №{{ res.room.room_number }}
+                                        </div>
+                                    </div>
+                                    <span class="badge text-bg-{{ color }}">{{ review.rating }}/10</span>
+                                </div>
+                                <p class="mb-1 mt-2">{{ review.text }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small text-muted">{{ localtime(review.created_at).strftime('%d.%m.%Y') }}</span>
+                                    {# Модерация: удалить отзыв может только администратор #}
+                                    {% if request.user.is_staff %}
+                                        <form method="post" action="{{ url('hotels:review_delete', args=[review.pk]) }}">
+                                            {{ csrf_input }}
+                                            <button type="submit" class="btn btn-sm btn-link text-danger p-0"
+                                                    onclick="return confirm('Удалить отзыв?')">Удалить</button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% else %}
+                            <p class="text-muted small mb-0">Отзывов пока нет.</p>
+                        {% endfor %}
                     </div>
                     <div class="card-footer bg-transparent border-0 pb-3">
                         {# Гостя LoginRequiredMixin отправит на вход и потом вернёт сюда #}
                         <a href="{{ url('hotels:reservation_create', args=[rt.pk]) }}"
                            class="btn btn-outline-primary">Забронировать</a>
+                        {% if request.user.is_staff %}
+                            <a href="{{ url('admin:hotels_roomtype_change', args=[rt.pk]) }}"
+                               class="btn btn-outline-secondary">Изменить тип</a>
+                        {% endif %}
                     </div>
                 </div>
             </div>

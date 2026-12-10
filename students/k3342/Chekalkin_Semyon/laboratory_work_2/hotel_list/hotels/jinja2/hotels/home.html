@@ -1,12 +1,95 @@
 {% extends "hotels/base.html" %}
+{% from "hotels/_hotel_card.html" import hotel_card %}
 
 {% block title %}Главная{% endblock %}
 
 {% block content %}
-  {# Блок-приветствие: светлый фон, отступы, скруглённые углы #}
-  <div class="p-5 mb-4 bg-body-tertiary rounded-3">
-    <h1 class="display-5 fw-bold">Добро пожаловать</h1>
-    <p class="fs-5 col-md-8">Выберите отель, посмотрите типы номеров, цены и удобства и забронируйте подходящий номер.</p>
-    <a href="{{ url('hotels:hotel_list') }}" class="btn btn-primary btn-lg">Смотреть отели</a>
-  </div>
+    {# ---------- Баннер с быстрым поиском ---------- #}
+    <section class="hero p-4 p-md-5 mb-5 shadow">
+        <h1 class="display-5 fw-bold mb-3">Найдите отель для поездки</h1>
+        <p class="fs-5 mb-4 col-lg-8 opacity-75">
+            Сравнивайте типы номеров, цены и удобства, читайте отзывы гостей и бронируйте онлайн.
+        </p>
+        {# Форма ведёт на список отелей с GET-параметрами (?q=...&guests=...) — там уже есть фильтры #}
+        <form method="get" action="{{ url('hotels:hotel_list') }}" class="row g-2 col-lg-9">
+            <div class="col-12 col-md-7">
+                <input type="search" name="q" class="form-control form-control-lg"
+                       placeholder="Город, название или адрес" aria-label="Поиск">
+            </div>
+            <div class="col-6 col-md-2">
+                <select name="guests" class="form-select form-select-lg" aria-label="Гостей">
+                    {% for n in guest_choices %}
+                        <option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }} гост.</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-6 col-md-3 d-grid">
+                <button type="submit" class="btn btn-warning btn-lg fw-semibold">
+                    <i class="bi bi-search me-1"></i>Найти
+                </button>
+            </div>
+        </form>
+    </section>
+
+    {# ---------- Статистика ---------- #}
+    <section class="row row-cols-2 row-cols-md-4 g-3 mb-5 text-center">
+        <div class="col"><div class="card card-body h-100">
+            <div class="stat-number">{{ stats.hotels }}</div><div class="text-muted">отелей</div>
+        </div></div>
+        <div class="col"><div class="card card-body h-100">
+            <div class="stat-number">{{ stats.rooms }}</div><div class="text-muted">номеров</div>
+        </div></div>
+        <div class="col"><div class="card card-body h-100">
+            <div class="stat-number">{{ stats.reviews }}</div><div class="text-muted">отзывов</div>
+        </div></div>
+        <div class="col"><div class="card card-body h-100">
+            <div class="stat-number">
+                {% if stats.avg_rating %}{{ "%.1f"|format(stats.avg_rating) }}{% else %}—{% endif %}
+            </div>
+            <div class="text-muted">средняя оценка</div>
+        </div></div>
+    </section>
+
+    {# ---------- Лучшие отели по отзывам ---------- #}
+    {% if top_hotels %}
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0"><i class="bi bi-trophy text-warning me-2"></i>Лучшие по отзывам</h2>
+                <a href="{{ url('hotels:hotel_list') }}">Все отели <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for hotel in top_hotels %}
+                    <div class="col">{{ hotel_card(hotel, request) }}</div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {# ---------- Как это работает ---------- #}
+    <section class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+        <div class="col"><div class="card card-body h-100">
+            <i class="bi bi-search fs-2 text-primary mb-2"></i>
+            <h3 class="h6">1. Выберите отель</h3>
+            <p class="text-muted small mb-0">Поиск по городу и названию, фильтры по цене, числу гостей и удобствам.</p>
+        </div></div>
+        <div class="col"><div class="card card-body h-100">
+            <i class="bi bi-calendar-check fs-2 text-primary mb-2"></i>
+            <h3 class="h6">2. Забронируйте номер</h3>
+            <p class="text-muted small mb-0">Выберите даты — сайт проверит, что номер свободен. Бронь можно изменить или отменить.</p>
+        </div></div>
+        <div class="col"><div class="card card-body h-100">
+            <i class="bi bi-chat-heart fs-2 text-primary mb-2"></i>
+            <h3 class="h6">3. Оставьте отзыв</h3>
+            <p class="text-muted small mb-0">После выезда поделитесь впечатлениями и поставьте оценку от 1 до 10.</p>
+        </div></div>
+    </section>
+
+    {% if not request.user.is_authenticated %}
+        <div class="text-center mb-3">
+            <a href="{{ url('hotels:signup') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-person-plus me-1"></i>Зарегистрироваться
+            </a>
+            <a href="{{ url('hotels:login') }}" class="btn btn-link btn-lg">Уже есть аккаунт</a>
+        </div>
+    {% endif %}
 {% endblock %}
