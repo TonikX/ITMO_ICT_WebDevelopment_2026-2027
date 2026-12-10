@@ -1,0 +1,15 @@
+site_name: Веб-программирование. Зимин Михаил. K3341
+
+theme:
+  name: material
+  language: ru
+
+nav:
+  - Главная: index.md
+  - Отчёт по ЛР № 1: lr1/report.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
