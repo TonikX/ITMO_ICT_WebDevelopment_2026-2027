@@ -1,0 +1,15 @@
+{% extends "base.jinja" %}
+{% block title %}{{ title }} · Табло рейсов{% endblock %}
+{% block content %}
+  <div class="form-area">
+    {% if flight %}<a class="back" href="{{ url('flight_detail', args=[flight.pk]) }}">Вернуться к рейсу {{ flight.number }}</a>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if description %}<p>{{ description }}</p>{% endif %}
+    <form method="post" class="form-panel">
+      {{ csrf_input }}
+      {% if form %}{{ form.as_p() }}{% endif %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit">{{ button|default('Сохранить') }}</button>
+    </form>
+  </div>
+{% endblock %}
