@@ -126,7 +126,7 @@ class MyHTTPServer:
 
             self.grades[discipline].append(grade)
 
-            print(f"Добавлена оценка: {discipline} — {grade}")
+            print(f"Добавлена оценка: {discipline} - {grade}")
 
             page = self.create_page("Оценка добавлена")
 
