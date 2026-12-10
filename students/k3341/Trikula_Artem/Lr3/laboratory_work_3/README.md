@@ -47,9 +47,20 @@ poetry run python Lr3/laboratory_work_3/manage.py runserver 127.0.0.1:8000
 
 Повторное заполнение базы в исходном состоянии сохраняет записи и их ключи. Операции записи меняют состояние: повторная регистрация с тем же именем может вернуть `400`, а повторное удаление той же записи — `404`. Некоторые запасные записи используются как внешние ключи в примерах создания, поэтому удаляйте их после операций, которые на них ссылаются. Для полного прогона сначала подготовьте чистую учебную базу `lr3_airport_demo` и повторите миграции и заполнение. Существующую учебную базу с нужными результатами можно сохранить под другим именем перед созданием новой.
 
+## Справочник MkDocs
+
+Из корня каталога студента выполните:
+
+```powershell
+poetry run mkdocs serve -f Lr3/laboratory_work_3/mkdocs.yml -a 127.0.0.1:8001
+```
+
+Откройте [справочник API и исходного кода](http://127.0.0.1:8001/). Страницы сгруппированы по ресурсам, операциям с билетами, аналитике и аутентификации. Исходники открываются по модулям в сворачиваемых блоках.
+
 ## Проверки
 
 ```powershell
+poetry run mkdocs build --strict -f Lr3/laboratory_work_3/mkdocs.yml
 poetry run python Lr3/laboratory_work_3/manage.py spectacular --file schema.yaml --validate --fail-on-warn
 poetry run python Lr3/laboratory_work_3/manage.py test airport
 poetry run ruff check Lr3/laboratory_work_3
