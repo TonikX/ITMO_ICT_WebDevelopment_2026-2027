@@ -1,0 +1,298 @@
+[
+  {
+    "model": "fleet.driverclass",
+    "pk": 1,
+    "fields": {
+      "description": "Класс 1"
+    }
+  },
+  {
+    "model": "fleet.driverclass",
+    "pk": 2,
+    "fields": {
+      "description": "Класс 2"
+    }
+  },
+  {
+    "model": "fleet.driverclass",
+    "pk": 3,
+    "fields": {
+      "description": "Класс 3"
+    }
+  },
+  {
+    "model": "fleet.payrate",
+    "pk": 1,
+    "fields": {
+      "driver_class": 1,
+      "min_years": 0,
+      "amount": "70000.00"
+    }
+  },
+  {
+    "model": "fleet.payrate",
+    "pk": 2,
+    "fields": {
+      "driver_class": 1,
+      "min_years": 10,
+      "amount": "85000.00"
+    }
+  },
+  {
+    "model": "fleet.payrate",
+    "pk": 3,
+    "fields": {
+      "driver_class": 2,
+      "min_years": 0,
+      "amount": "60000.00"
+    }
+  },
+  {
+    "model": "fleet.payrate",
+    "pk": 4,
+    "fields": {
+      "driver_class": 3,
+      "min_years": 0,
+      "amount": "52000.00"
+    }
+  },
+  {
+    "model": "fleet.bustype",
+    "pk": 1,
+    "fields": {
+      "name": "Городской",
+      "capacity": 90
+    }
+  },
+  {
+    "model": "fleet.bustype",
+    "pk": 2,
+    "fields": {
+      "name": "Малый",
+      "capacity": 28
+    }
+  },
+  {
+    "model": "fleet.bus",
+    "pk": 1,
+    "fields": {
+      "plate": "А101ВС78",
+      "bus_type": 1,
+      "retired_on": null
+    }
+  },
+  {
+    "model": "fleet.bus",
+    "pk": 2,
+    "fields": {
+      "plate": "А102ВС78",
+      "bus_type": 1,
+      "retired_on": null
+    }
+  },
+  {
+    "model": "fleet.bus",
+    "pk": 3,
+    "fields": {
+      "plate": "А103ВС78",
+      "bus_type": 2,
+      "retired_on": null
+    }
+  },
+  {
+    "model": "fleet.route",
+    "pk": 1,
+    "fields": {
+      "start_stop": "Вокзал",
+      "end_stop": "Площадь",
+      "opens_at": "06:00",
+      "closes_at": "23:00",
+      "interval_minutes": 12,
+      "duration_minutes": 40,
+      "route_number": "12"
+    }
+  },
+  {
+    "model": "fleet.route",
+    "pk": 2,
+    "fields": {
+      "start_stop": "Парк",
+      "end_stop": "Университет",
+      "opens_at": "07:00",
+      "closes_at": "22:00",
+      "interval_minutes": 15,
+      "duration_minutes": 35,
+      "route_number": "25"
+    }
+  },
+  {
+    "model": "fleet.driver",
+    "pk": 1,
+    "fields": {
+      "last_name": "Орлов",
+      "first_name": "Иван",
+      "middle_name": "",
+      "birth_date": "1986-02-14",
+      "passport_series": "0000",
+      "passport_number": "000001",
+      "issued_on": "2016-01-10",
+      "issued_by": "Учебный пример",
+      "driver_class": 1,
+      "experience_from": "2010-03-01",
+      "dismissed_on": null,
+      "bus": 1,
+      "route": 1
+    }
+  },
+  {
+    "model": "fleet.driver",
+    "pk": 2,
+    "fields": {
+      "last_name": "Волкова",
+      "first_name": "Анна",
+      "middle_name": "",
+      "birth_date": "1991-04-20",
+      "passport_series": "0000",
+      "passport_number": "000002",
+      "issued_on": "2016-01-10",
+      "issued_by": "Учебный пример",
+      "driver_class": 2,
+      "experience_from": "2016-05-01",
+      "dismissed_on": null,
+      "bus": 3,
+      "route": 2
+    }
+  },
+  {
+    "model": "fleet.driver",
+    "pk": 3,
+    "fields": {
+      "last_name": "Белов",
+      "first_name": "Олег",
+      "middle_name": "",
+      "birth_date": "1996-07-07",
+      "passport_series": "0000",
+      "passport_number": "000003",
+      "issued_on": "2016-01-10",
+      "issued_by": "Учебный пример",
+      "driver_class": 3,
+      "experience_from": "2020-08-01",
+      "dismissed_on": null,
+      "bus": 2,
+      "route": 1
+    }
+  },
+  {
+    "model": "fleet.workschedule",
+    "pk": 1,
+    "fields": {
+      "route": 1,
+      "date": "2026-12-07",
+      "shift_number": 1,
+      "planned_bus": 1,
+      "planned_driver": 1,
+      "result": "operated",
+      "actual_driver": 1,
+      "actual_bus": 1
+    }
+  },
+  {
+    "model": "fleet.workschedule",
+    "pk": 2,
+    "fields": {
+      "route": 1,
+      "date": "2026-12-07",
+      "shift_number": 2,
+      "planned_bus": 3,
+      "planned_driver": 2,
+      "result": "operated",
+      "actual_driver": 2,
+      "actual_bus": 3
+    }
+  },
+  {
+    "model": "fleet.workschedule",
+    "pk": 3,
+    "fields": {
+      "route": 2,
+      "date": "2026-12-07",
+      "shift_number": 1,
+      "planned_bus": 2,
+      "planned_driver": 3,
+      "result": "operated",
+      "actual_driver": 3,
+      "actual_bus": 2
+    }
+  },
+  {
+    "model": "fleet.workschedule",
+    "pk": 4,
+    "fields": {
+      "route": 2,
+      "date": "2026-12-08",
+      "shift_number": 1,
+      "planned_bus": 1,
+      "planned_driver": 1,
+      "result": "operated",
+      "actual_driver": 1,
+      "actual_bus": 2
+    }
+  },
+  {
+    "model": "fleet.workschedule",
+    "pk": 5,
+    "fields": {
+      "route": 1,
+      "date": "2026-12-08",
+      "shift_number": 2,
+      "planned_bus": 3,
+      "planned_driver": 2,
+      "result": "operated",
+      "actual_driver": 2,
+      "actual_bus": 3
+    }
+  },
+  {
+    "model": "fleet.workschedule",
+    "pk": 6,
+    "fields": {
+      "route": 1,
+      "date": "2026-12-09",
+      "shift_number": 1,
+      "planned_bus": 1,
+      "planned_driver": 1
+    }
+  },
+  {
+    "model": "fleet.workschedule",
+    "pk": 7,
+    "fields": {
+      "date": "2026-12-09",
+      "shift_number": 1,
+      "route": 1,
+      "planned_driver": 3,
+      "planned_bus": 2,
+      "result": "cancelled"
+    }
+  },
+  {
+    "model": "fleet.serviceabsence",
+    "pk": 1,
+    "fields": {
+      "reason": "breakdown",
+      "driver": null,
+      "note": "Ремонт двигателя",
+      "schedule": 4
+    }
+  },
+  {
+    "model": "fleet.serviceabsence",
+    "pk": 2,
+    "fields": {
+      "reason": "no_driver",
+      "driver": 3,
+      "note": "Больничный",
+      "schedule": 7
+    }
+  }
+]
