@@ -1,0 +1,47 @@
+{#
+  Макрос пагинации (Bootstrap). Подключение:
+      {% from "hotels/_pagination.html" import render_pagination %}
+      {{ render_pagination(page_obj, request) }}
+  page_obj даёт ListView, если у него задан paginate_by.
+  page_url() (из hotel_list/jinja2.py) сохраняет в ссылке текущие фильтры.
+#}
+{% macro render_pagination(page_obj, request) %}
+    {% if page_obj.has_other_pages() %}
+        <nav aria-label="Страницы" class="mt-4">
+            <ul class="pagination justify-content-center flex-wrap">
+                {# «Назад» #}
+                {% if page_obj.has_previous() %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ page_url(request, page_obj.previous_page_number()) }}">&laquo; Назад</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">&laquo; Назад</span></li>
+                {% endif %}
+
+                {# Номера страниц: 1 … 4 5 [6] 7 8 … 20 (длинный список сокращается многоточием) #}
+                {% for n in page_obj.paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1) %}
+                    {% if n == page_obj.number %}
+                        <li class="page-item active" aria-current="page"><span class="page-link">{{ n }}</span></li>
+                    {% elif n == page_obj.paginator.ELLIPSIS %}
+                        <li class="page-item disabled"><span class="page-link">{{ n }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="{{ page_url(request, n) }}">{{ n }}</a></li>
+                    {% endif %}
+                {% endfor %}
+
+                {# «Вперёд» #}
+                {% if page_obj.has_next() %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ page_url(request, page_obj.next_page_number()) }}">Вперёд &raquo;</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">Вперёд &raquo;</span></li>
+                {% endif %}
+            </ul>
+            <p class="text-center text-muted small mb-0">
+                Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+                · записи {{ page_obj.start_index() }}–{{ page_obj.end_index() }} из {{ page_obj.paginator.count }}
+            </p>
+        </nav>
+    {% endif %}
+{% endmacro %}

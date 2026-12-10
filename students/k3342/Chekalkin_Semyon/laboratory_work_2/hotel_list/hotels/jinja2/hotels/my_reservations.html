@@ -1,0 +1,85 @@
+{% extends "hotels/base.html" %}
+{% from "hotels/_pagination.html" import render_pagination %}
+
+{% block title %}Мои бронирования{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">Мои бронирования</h1>
+
+    {# Цвет «таблетки» статуса: значение в БД -> класс Bootstrap #}
+    {% set status_colors = {
+        'booked': 'primary',
+        'checked_in': 'success',
+        'checked_out': 'secondary',
+        'cancelled': 'danger',
+    } %}
+
+    {% if object_list %}
+        {# table-responsive: на телефоне таблица прокручивается вбок, а не ломает страницу #}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Отель</th>
+                        <th>Номер</th>
+                        <th>Заезд</th>
+                        <th>Выезд</th>
+                        <th class="text-end">Ночей</th>
+                        <th class="text-end">Сумма</th>
+                        <th>Статус</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in object_list %}
+                        <tr>
+                            <td>
+                                <a href="{{ url('hotels:hotel_detail', args=[r.room.room_type.hotel.pk]) }}">
+                                    {{ r.room.room_type.hotel.name }}
+                                </a>
+                                <div class="small text-muted">{{ r.room.room_type.name }}</div>
+                            </td>
+                            <td>№{{ r.room.room_number }}</td>
+                            {# В Jinja2 нет фильтра date: вызываем метод Python strftime #}
+                            <td>{{ r.check_in_date.strftime('%d.%m.%Y') }}</td>
+                            <td>{{ r.check_out_date.strftime('%d.%m.%Y') }}</td>
+                            <td class="text-end">{{ r.nights }}</td>
+                            <td class="text-end">{{ "%.0f"|format(r.total_price) }} ₽</td>
+                            <td>
+                                {# get_status_display() - подпись по-русски; метод, поэтому со скобками #}
+                                <span class="badge text-bg-{{ status_colors[r.status] }}">{{ r.get_status_display() }}</span>
+                            </td>
+                            <td class="text-end text-nowrap">
+                                {# Изменять и отменять можно только бронь в статусе «Забронирован» #}
+                                {% if r.status == 'booked' %}
+                                    <a href="{{ url('hotels:reservation_update', args=[r.pk]) }}"
+                                       class="btn btn-sm btn-outline-primary">Изменить</a>
+                                    <form method="post" action="{{ url('hotels:reservation_cancel', args=[r.pk]) }}"
+                                          class="d-inline">
+                                        {{ csrf_input }}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Отменить бронь?')">Отменить</button>
+                                    </form>
+                                {# Отзыв можно оставить только после выселения, и только один #}
+                                {% elif r.status == 'checked_out' %}
+                                    {% if r.has_review %}
+                                        <span class="badge text-bg-light border">Отзыв: {{ r.review.rating }}/10</span>
+                                    {% else %}
+                                        <a href="{{ url('hotels:review_create', args=[r.pk]) }}"
+                                           class="btn btn-sm btn-outline-success">Оставить отзыв</a>
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {{ render_pagination(page_obj, request) }}
+    {% else %}
+        <div class="alert alert-info">
+            У вас пока нет бронирований.
+            <a href="{{ url('hotels:hotel_list') }}" class="alert-link">Выбрать отель</a>
+        </div>
+    {% endif %}
+{% endblock %}
