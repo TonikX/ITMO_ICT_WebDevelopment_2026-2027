@@ -1,10 +1,33 @@
+
 site_name: Web-Programming Course
 
-docs_dir: student/K3341/Muldiyarov_Arseniy/laboratory_work_1
+docs_dir: docs
 
 theme:
   name: material
   language: ru
+  palette:
+    primary: blue grey
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
   - Лабораторная работа 1: index.md
+  - Лабораторная работа 2:
+      - О работе: lr2/index.md
+      - Практика 2.1: lr2/practice_2_1.md
+      - Практика 2.2: lr2/practice_2_2.md
+      - Практика 2.3: lr2/practice_2_3.md
+      - Модель данных: lr2/lab_model.md
+      - Интерфейсы сайта: lr2/lab_interfaces.md
+      - Запуск проекта: lr2/lab_run.md
