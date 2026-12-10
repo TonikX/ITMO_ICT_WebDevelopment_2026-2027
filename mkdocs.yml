@@ -13,6 +13,10 @@ nav:
       - Практическая работа 2.2: lr2/report_2_2.md
       - Практическая работа 2.3: lr2/report_2_3.md
       - TStudy — Доска домашних заданий: lr2/report_study_board.md
+  - ЛР3:
+      - Практическая работа 3.1: lr3/report_3_1.md
+      - Практическая работа 3.2: lr3/report_3_2.md
+      - Администратор гостиницы: lr3/report_hotel.md
 
 markdown_extensions:
   - pymdownx.superfences:
