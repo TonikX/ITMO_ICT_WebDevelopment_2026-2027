@@ -21,14 +21,31 @@ function timeRange(start, end, fallback) {
   return start && end ? `${start.slice(0, 5)}–${end.slice(0, 5)}` : fallback
 }
 
-const scheduleRows = computed(() =>
-  schedules.value
-    .map((shift) => {
-      const weekday = new Date(`${shift.date}T00:00:00Z`).getUTCDay()
-      return { ...shift, day: weekdays[(weekday + 6) % 7] }
-    })
-    .filter((shift) => !day.value || shift.day === day.value),
-)
+const scheduleRows = computed(() => {
+  const now = new Date()
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0'),
+  ].join('-')
+
+  const rows = schedules.value
+      .map((shift) => {
+        const weekday = new Date(`${shift.date}T00:00:00Z`).getUTCDay()
+        return { ...shift, day: weekdays[(weekday + 6) % 7] }
+      })
+      .filter((shift) => !day.value || shift.day === day.value)
+
+  const upcoming = rows
+      .filter((shift) => shift.date >= today)
+      .sort((a, b) => a.date.localeCompare(b.date))
+
+  const past = rows
+      .filter((shift) => shift.date < today)
+      .sort((a, b) => b.date.localeCompare(a.date))
+
+  return [...upcoming, ...past]
+})
 
 onMounted(async () => {
   try {

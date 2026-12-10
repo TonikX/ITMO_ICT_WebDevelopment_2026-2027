@@ -16,7 +16,7 @@ const visibleAppointments = computed(() => {
     (appointment) => !date.value || appointment.date_time.startsWith(date.value),
   )
   return [
-    ...matching.filter(isPlanned),
+    ...matching.filter((appointment) => isPlanned(appointment)),
     ...matching.filter((appointment) => !isPlanned(appointment)),
   ]
 })
@@ -65,6 +65,36 @@ async function changeStatus(appointment, status) {
     const index = appointments.value.findIndex((item) => item.id === updated.id)
     appointments.value[index] = updated
     cancelId.value = null
+  } catch (requestError) {
+    error.value = requestError.message
+    if ([400, 404, 409].includes(requestError.status)) await loadAppointments()
+  } finally {
+    pendingId.value = null
+  }
+}
+
+function canRecordPayment(appointment) {
+  return isStaff.value && appointment.status === 'completed' && !appointment.is_paid
+}
+
+async function recordPayment(appointment) {
+  if (pendingId.value !== null) return
+
+  pendingId.value = appointment.id
+  error.value = ''
+
+  try {
+    await api('/api/payments/', {
+      method: 'POST',
+      data: {
+        appointment: appointment.id,
+        amount: totalCost(appointment.appointment_services).toFixed(2),
+        date_time: new Date().toISOString(),
+        payment_method: 'Не указан',
+      },
+    })
+
+    appointment.is_paid = true
   } catch (requestError) {
     error.value = requestError.message
     if ([400, 404, 409].includes(requestError.status)) await loadAppointments()
@@ -211,12 +241,20 @@ onMounted(loadAppointments)
                   </div>
                 </div>
 
-                <span
-                    v-if="!isPlanned(appointment)"
-                    class="muted"
+                <VBtn
+                    v-if="canRecordPayment(appointment)"
+                    type="button"
+                    size="small"
+                    variant="outlined"
+                    color="secondary"
+                    :loading="pendingId === appointment.id"
+                    :disabled="pendingId !== null"
+                    @click="recordPayment(appointment)"
                 >
-                    —
-                  </span>
+                  Подтвердить оплату
+                </VBtn>
+
+                <span v-else-if="!isPlanned(appointment)" class="muted">—</span>
               </div>
             </td>
           </tr>
