@@ -6,6 +6,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import Prefetch, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -15,6 +16,7 @@ from .serializers import (
     FlightDetailSerializer,
     RouteDetailSerializer,
     SeatAssignmentSerializer,
+    TicketSerializer,
 )
 
 
@@ -366,6 +368,7 @@ class TicketViewSet(AirportViewSet):
         instance.delete()
         release_seat(seat_id)
 
+    @extend_schema(request=SeatAssignmentSerializer, responses=TicketSerializer)
     @action(detail=True, methods=["post"], url_path="assign-seat")
     @atomic_write
     def assign_seat(self, request, pk=None):
@@ -402,6 +405,7 @@ class TicketViewSet(AirportViewSet):
         release_seat(old_seat_id)
         return Response(self.get_serializer(ticket).data)
 
+    @extend_schema(request=None, responses=TicketSerializer)
     @action(detail=True, methods=["post"])
     @atomic_write
     def cancel(self, request, pk=None):

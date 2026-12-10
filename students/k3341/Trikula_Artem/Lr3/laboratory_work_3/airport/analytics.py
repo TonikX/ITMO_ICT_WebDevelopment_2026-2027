@@ -3,6 +3,7 @@
 from django.db.models import Count, F, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serializer
 from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -11,7 +12,39 @@ from . import models
 from .serializers import FlightSeatSerializer
 from .views import active_employments
 
+FlownModel = inline_serializer(
+    "FlownModel",
+    fields={
+        "model_id": serializers.IntegerField(),
+        "manufacturer": serializers.CharField(),
+        "model": serializers.CharField(),
+        "flight_count": serializers.IntegerField(),
+    },
+    many=True,
+)
 
+FleetModel = inline_serializer(
+    "FleetModel",
+    fields={
+        "model_id": serializers.IntegerField(allow_null=True),
+        "manufacturer": serializers.CharField(allow_null=True),
+        "model_name": serializers.CharField(allow_null=True),
+        "model_type": serializers.CharField(allow_null=True),
+        "nominal_capacity": serializers.IntegerField(allow_null=True),
+        "cruise_speed": serializers.IntegerField(allow_null=True),
+        "model_description": serializers.CharField(allow_null=True),
+        "count": serializers.IntegerField(),
+    },
+    many=True,
+)
+
+
+@extend_schema(
+    responses=inline_serializer(
+        "MostFlownModels",
+        fields={"route_id": serializers.IntegerField(), "models": FlownModel},
+    )
+)
 @api_view(["GET"])
 def most_flown_models(request, route_id):
     """Возвращает все модели самолётов с максимальным числом вылетов на маршруте
@@ -58,6 +91,20 @@ class LoadThresholdSerializer(serializers.Serializer):
     )
 
 
+@extend_schema(
+    parameters=[
+        OpenApiParameter(
+            "percent",
+            {"type": "number", "minimum": 0, "maximum": 100},
+            required=True,
+            description="Порог загрузки от 0 до 100",
+        )
+    ],
+    responses=inline_serializer(
+        "RoutesBelowLoad",
+        fields={"route_ids": serializers.ListField(child=serializers.IntegerField())},
+    ),
+)
 @api_view(["GET"])
 def routes_below_load(request):
     """Возвращает маршруты, где хотя бы один рейс имеет загрузку строго ниже заданной
@@ -93,6 +140,17 @@ def routes_below_load(request):
     return Response({"route_ids": route_ids})
 
 
+@extend_schema(
+    responses=inline_serializer(
+        "FreeSeats",
+        fields={
+            "flight_number": serializers.CharField(),
+            "has_free_seats": serializers.BooleanField(),
+            "count": serializers.IntegerField(),
+            "seats": FlightSeatSerializer(many=True),
+        },
+    )
+)
 @api_view(["GET"])
 def free_seats(request, flight_number):
     """Возвращает свободные места рейса в порядке ряда и обозначения
@@ -122,6 +180,12 @@ def free_seats(request, flight_number):
     )
 
 
+@extend_schema(
+    responses=inline_serializer(
+        "AircraftUnderRepair",
+        fields={"count": serializers.IntegerField()},
+    )
+)
 @api_view(["GET"])
 def aircraft_under_repair(request):
     """Считает уникальные самолёты, находящиеся в ремонте на текущий момент
@@ -142,6 +206,15 @@ def aircraft_under_repair(request):
     return Response({"count": count})
 
 
+@extend_schema(
+    responses=inline_serializer(
+        "ActiveEmployeeCount",
+        fields={
+            "company_id": serializers.IntegerField(),
+            "count": serializers.IntegerField(),
+        },
+    )
+)
 @api_view(["GET"])
 def active_employee_count(request, company_id):
     """Считает уникальных сотрудников с действующим трудоустройством на текущую дату
@@ -166,6 +239,16 @@ def active_employee_count(request, company_id):
     return Response({"company_id": company_id, "count": count})
 
 
+@extend_schema(
+    responses=inline_serializer(
+        "FleetReport",
+        fields={
+            "company_id": serializers.IntegerField(),
+            "total": serializers.IntegerField(),
+            "models": FleetModel,
+        },
+    )
+)
 @api_view(["GET"])
 def fleet_report(request, company_id):
     """Группирует самолёты компании по моделям и считает их общее количество

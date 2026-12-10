@@ -19,6 +19,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "djoser",
+    "drf_spectacular",
+    "drf_spectacular_sidecar",
     "airport",
 ]
 ROOT_URLCONF = "airport_project.urls"
@@ -55,7 +57,35 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.TokenAuthentication",
     ],
 }
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "API аэропорта",
+    "DESCRIPTION": "Интерактивный справочник лабораторной работы № 3",
+    "VERSION": "1.0.0",
+    "SWAGGER_UI_DIST": "SIDECAR",
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "POSTPROCESSING_HOOKS": [
+        "drf_spectacular.hooks.postprocess_schema_enums",
+        "airport.openapi.document_operations",
+    ],
+    "ENUM_NAME_OVERRIDES": {
+        "FlightStatus": ["planned", "departed", "arrived", "cancelled"],
+        "FlightSeatStatus": ["available", "occupied", "blocked"],
+        "OfficeStatus": ["open", "closed"],
+        "TicketServiceStatus": ["pending", "provided", "cancelled"],
+    },
+}
+
+if DEBUG and DATABASES["default"]["NAME"] == "lr3_airport_demo":
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    DJOSER = {
+        "PASSWORD_RESET_CONFIRM_URL": "demo/reset-password/{uid}/{token}",
+        "USERNAME_RESET_CONFIRM_URL": "demo/reset-username/{uid}/{token}",
+    }
