@@ -1,0 +1,8 @@
+site_name: ЛР4. Интерфейс администратора гостиницы
+site_author: Прель Александр, К3441
+theme:
+  name: mkdocs
+  locale: ru
+use_directory_urls: false
+nav:
+  - Отчёт: index.md
