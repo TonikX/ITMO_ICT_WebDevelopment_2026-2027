@@ -1,0 +1,24 @@
+{% extends "practice/base.html" %}
+{% block content %}
+  <h1>{{ owner }}</h1>
+  <p>Дата рождения {{ owner.birth_date|date:"d.m.Y"|default:"—" }}</p>
+  <p>Номер паспорта {{ owner.passport_number|default:"—" }}</p>
+  <p>Адрес {{ owner.address|default:"—" }}</p>
+  <p>Национальность {{ owner.nationality|default:"—" }}</p>
+  <h2>Периоды владения</h2>
+  <ul>
+    {% for period in periods %}
+      <li>{{ period.car }} · {{ period.start_date|date:"d.m.Y" }} — {{ period.end_date|date:"d.m.Y"|default:"по настоящее время" }}</li>
+    {% empty %}
+      <li>Периодов владения нет.</li>
+    {% endfor %}
+  </ul>
+  <h2>Водительские удостоверения</h2>
+  <ul>
+    {% for license in owner.driverlicense_set.all %}
+      <li>{{ license.number }} · {{ license.category }} · {{ license.issue_date|date:"d.m.Y" }}</li>
+    {% empty %}
+      <li>Удостоверений нет.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
