@@ -1,0 +1,18 @@
+site_name: Лабораторные работы по Web-программированию
+site_description: Отчёты по лабораторным работам Максима Суховарова
+repo_url: https://github.com/hideomiamoto/ITMO_ICT_WebDevelopment_2026-2027
+repo_name: hideomiamoto/ITMO_ICT_WebDevelopment_2026-2027
+edit_uri: edit/main/students/k3340/laboratory_works/Sukhovarov_Maxim/docs/
+
+docs_dir: docs
+site_dir: site
+strict: true
+
+theme:
+  name: mkdocs
+  locale: ru
+
+nav:
+  - Главная: index.md
+  - Лабораторные работы:
+      - Лабораторная работа №1: laboratory_work_1/index.md
