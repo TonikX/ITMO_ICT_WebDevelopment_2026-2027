@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1069" width="1536" height="1069" role="img" aria-labelledby="title desc">
+  <title id="title">Модель базы данных гостиницы. Прель Александр, К3441.</title>
+  <desc id="desc">Семь предметных таблиц PostgreSQL. У номера есть этаж и тип. Проживание связывает клиента с номером, расписание уборки связывает сотрудника с этажом. Все шесть внешних ключей обязательны.</desc>
+  <rect x="0" y="0" width="1536" height="1069" rx="0" fill="#fafbf9" stroke="none" />
+  <text x="48" y="37" fill="#366351" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="start">ЛР3  /  Веб-программирование</text>
+  <text x="48" y="89" fill="#192e38" font-family="Georgia, Times New Roman, serif" font-size="46" font-weight="600" text-anchor="start">Модель базы данных гостиницы</text>
+  <text x="49" y="119" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Вариант 1 · Администратор гостиницы</text>
+  <text x="1488" y="70" fill="#192e38" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" text-anchor="end">Прель Александр</text>
+  <text x="1488" y="100" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="end">ИТМО · К3441</text>
+  <line x1="48" y1="136" x2="1488" y2="136" stroke="#bccac6" stroke-width="1" />
+  <path d="M 448 239 H 502 V 286 H 568" fill="none" stroke="#42616b" stroke-width="2" stroke-linejoin="round" />
+  <text x="464" y="232" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">1</text>
+  <text x="542" y="279" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">0..N</text>
+  <path d="M 448 481 H 515 V 311 H 568" fill="none" stroke="#42616b" stroke-width="2" stroke-linejoin="round" />
+  <text x="464" y="474" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">1</text>
+  <text x="542" y="304" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">0..N</text>
+  <path d="M 448 481 H 505 V 676 H 568" fill="none" stroke="#42616b" stroke-width="2" stroke-linejoin="round" />
+  <text x="542" y="669" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">0..N</text>
+  <path d="M 448 686 H 515 V 701 H 568" fill="none" stroke="#42616b" stroke-width="2" stroke-linejoin="round" />
+  <text x="464" y="679" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">1</text>
+  <text x="542" y="694" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">0..N</text>
+  <path d="M 968 261 H 1029 V 286 H 1088" fill="none" stroke="#42616b" stroke-width="2" stroke-linejoin="round" />
+  <text x="984" y="254" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">1</text>
+  <text x="1062" y="279" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">0..N</text>
+  <path d="M 1088 626 H 1030 V 311 H 1088" fill="none" stroke="#42616b" stroke-width="2" stroke-linejoin="round" />
+  <text x="1072" y="619" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">1</text>
+  <text x="1062" y="304" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" text-anchor="middle">0..N</text>
+  <rect x="48" y="156" width="400" height="210" rx="10" fill="#ffffff" stroke="#a3b4ba" />
+  <rect x="49" y="157" width="398" height="63" rx="9" fill="#e6f3ef" stroke="none" />
+  <rect x="49" y="204" width="398" height="16" rx="0" fill="#e6f3ef" stroke="none" />
+  <text x="64" y="185" fill="#136050" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Тип номера</text>
+  <text x="65" y="208" fill="#136050" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start">hotel_api_roomtype</text>
+  <rect x="59" y="230" width="31" height="18" rx="4" fill="#e3ebe9" stroke="none" />
+  <text x="74.5" y="243" fill="#254b42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PK</text>
+  <text x="107" y="244" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">id</text>
+  <text x="434" y="244" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="62" y1="252" x2="434" y2="252" stroke="#edf0ef" stroke-width="1" />
+  <rect x="59" y="255" width="31" height="18" rx="4" fill="#f0e9f5" stroke="none" />
+  <text x="74.5" y="268" fill="#624379" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">UQ</text>
+  <text x="107" y="269" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">title</text>
+  <text x="434" y="269" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(100)</text>
+  <line x1="62" y1="277" x2="434" y2="277" stroke="#edf0ef" stroke-width="1" />
+  <rect x="59" y="280" width="31" height="18" rx="4" fill="#f0e9f5" stroke="none" />
+  <text x="74.5" y="293" fill="#624379" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">UQ</text>
+  <text x="107" y="294" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">capacity</text>
+  <text x="434" y="294" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">smallint</text>
+  <line x1="62" y1="302" x2="434" y2="302" stroke="#edf0ef" stroke-width="1" />
+  <text x="107" y="319" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">daily_rate</text>
+  <text x="434" y="319" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">numeric(10,2)</text>
+  <line x1="62" y1="333" x2="434" y2="333" stroke="#d0dcd7" stroke-width="1" />
+  <text x="63" y="355" fill="#136050" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">От 1 до 3 мест. Суточный тариф больше нуля.</text>
+  <rect x="48" y="398" width="400" height="185" rx="10" fill="#ffffff" stroke="#a3b4ba" />
+  <rect x="49" y="399" width="398" height="63" rx="9" fill="#e6f3ef" stroke="none" />
+  <rect x="49" y="446" width="398" height="16" rx="0" fill="#e6f3ef" stroke="none" />
+  <text x="64" y="427" fill="#136050" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Этаж</text>
+  <text x="65" y="450" fill="#136050" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start">hotel_api_floor</text>
+  <rect x="59" y="472" width="31" height="18" rx="4" fill="#e3ebe9" stroke="none" />
+  <text x="74.5" y="485" fill="#254b42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PK</text>
+  <text x="107" y="486" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">id</text>
+  <text x="434" y="486" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="62" y1="494" x2="434" y2="494" stroke="#edf0ef" stroke-width="1" />
+  <rect x="59" y="497" width="31" height="18" rx="4" fill="#f0e9f5" stroke="none" />
+  <text x="74.5" y="510" fill="#624379" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">UQ</text>
+  <text x="107" y="511" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">number</text>
+  <text x="434" y="511" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">smallint</text>
+  <line x1="62" y1="519" x2="434" y2="519" stroke="#edf0ef" stroke-width="1" />
+  <text x="107" y="536" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">description</text>
+  <text x="434" y="536" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(200)</text>
+  <line x1="62" y1="550" x2="434" y2="550" stroke="#d0dcd7" stroke-width="1" />
+  <text x="63" y="572" fill="#136050" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Номер этажа — положительное целое.</text>
+  <rect x="48" y="603" width="400" height="260" rx="10" fill="#ffffff" stroke="#a3b4ba" />
+  <rect x="49" y="604" width="398" height="63" rx="9" fill="#fcf1df" stroke="none" />
+  <rect x="49" y="651" width="398" height="16" rx="0" fill="#fcf1df" stroke="none" />
+  <text x="64" y="632" fill="#80500e" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Сотрудник</text>
+  <text x="65" y="655" fill="#80500e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start">hotel_api_employee</text>
+  <rect x="59" y="677" width="31" height="18" rx="4" fill="#e3ebe9" stroke="none" />
+  <text x="74.5" y="690" fill="#254b42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PK</text>
+  <text x="107" y="691" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">id</text>
+  <text x="434" y="691" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="62" y1="699" x2="434" y2="699" stroke="#edf0ef" stroke-width="1" />
+  <text x="107" y="716" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">last_name</text>
+  <text x="434" y="716" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(80)</text>
+  <line x1="62" y1="724" x2="434" y2="724" stroke="#edf0ef" stroke-width="1" />
+  <text x="107" y="741" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">first_name</text>
+  <text x="434" y="741" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(80)</text>
+  <line x1="62" y1="749" x2="434" y2="749" stroke="#edf0ef" stroke-width="1" />
+  <text x="107" y="766" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">patronymic</text>
+  <text x="434" y="766" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(80)</text>
+  <line x1="62" y1="774" x2="434" y2="774" stroke="#edf0ef" stroke-width="1" />
+  <text x="107" y="791" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">hired_on</text>
+  <text x="434" y="791" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">date</text>
+  <line x1="62" y1="799" x2="434" y2="799" stroke="#edf0ef" stroke-width="1" />
+  <rect x="59" y="802" width="40" height="18" rx="4" fill="#f2f3f3" stroke="none" />
+  <text x="79.0" y="815" fill="#46545a" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">NULL</text>
+  <text x="107" y="816" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">dismissed_on</text>
+  <text x="434" y="816" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">date</text>
+  <line x1="62" y1="830" x2="434" y2="830" stroke="#d0dcd7" stroke-width="1" />
+  <text x="63" y="852" fill="#80500e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Дата увольнения позже даты приёма.</text>
+  <rect x="568" y="178" width="400" height="235" rx="10" fill="#ffffff" stroke="#a3b4ba" />
+  <rect x="569" y="179" width="398" height="63" rx="9" fill="#e6f3ef" stroke="none" />
+  <rect x="569" y="226" width="398" height="16" rx="0" fill="#e6f3ef" stroke="none" />
+  <text x="584" y="207" fill="#136050" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Номер</text>
+  <text x="585" y="230" fill="#136050" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start">hotel_api_room</text>
+  <rect x="579" y="252" width="31" height="18" rx="4" fill="#e3ebe9" stroke="none" />
+  <text x="594.5" y="265" fill="#254b42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PK</text>
+  <text x="627" y="266" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">id</text>
+  <text x="954" y="266" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="582" y1="274" x2="954" y2="274" stroke="#edf0ef" stroke-width="1" />
+  <rect x="579" y="277" width="31" height="18" rx="4" fill="#e2edf6" stroke="none" />
+  <text x="594.5" y="290" fill="#204b70" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FK</text>
+  <text x="627" y="291" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">room_type_id</text>
+  <text x="954" y="291" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="582" y1="299" x2="954" y2="299" stroke="#edf0ef" stroke-width="1" />
+  <rect x="579" y="302" width="31" height="18" rx="4" fill="#e2edf6" stroke="none" />
+  <text x="594.5" y="315" fill="#204b70" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FK</text>
+  <text x="627" y="316" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">floor_id</text>
+  <text x="954" y="316" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="582" y1="324" x2="954" y2="324" stroke="#edf0ef" stroke-width="1" />
+  <rect x="579" y="327" width="31" height="18" rx="4" fill="#f0e9f5" stroke="none" />
+  <text x="594.5" y="340" fill="#624379" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">UQ</text>
+  <text x="627" y="341" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">number</text>
+  <text x="954" y="341" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(20)</text>
+  <line x1="582" y1="349" x2="954" y2="349" stroke="#edf0ef" stroke-width="1" />
+  <text x="627" y="366" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">phone</text>
+  <text x="954" y="366" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(40)</text>
+  <line x1="582" y1="380" x2="954" y2="380" stroke="#d0dcd7" stroke-width="1" />
+  <text x="583" y="402" fill="#136050" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">У каждого номера один тип и один этаж.</text>
+  <rect x="568" y="568" width="400" height="280" rx="10" fill="#ffffff" stroke="#a3b4ba" />
+  <rect x="569" y="569" width="398" height="63" rx="9" fill="#fcf1df" stroke="none" />
+  <rect x="569" y="616" width="398" height="16" rx="0" fill="#fcf1df" stroke="none" />
+  <text x="584" y="597" fill="#80500e" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Расписание уборки</text>
+  <text x="585" y="620" fill="#80500e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start">hotel_api_cleaningschedule</text>
+  <rect x="579" y="642" width="31" height="18" rx="4" fill="#e3ebe9" stroke="none" />
+  <text x="594.5" y="655" fill="#254b42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PK</text>
+  <text x="627" y="656" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">id</text>
+  <text x="954" y="656" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="582" y1="664" x2="954" y2="664" stroke="#edf0ef" stroke-width="1" />
+  <rect x="579" y="667" width="31" height="18" rx="4" fill="#e2edf6" stroke="none" />
+  <text x="594.5" y="680" fill="#204b70" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FK</text>
+  <text x="627" y="681" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">floor_id</text>
+  <text x="954" y="681" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="582" y1="689" x2="954" y2="689" stroke="#edf0ef" stroke-width="1" />
+  <rect x="579" y="692" width="31" height="18" rx="4" fill="#e2edf6" stroke="none" />
+  <text x="594.5" y="705" fill="#204b70" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FK</text>
+  <text x="627" y="706" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">employee_id</text>
+  <text x="954" y="706" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="582" y1="714" x2="954" y2="714" stroke="#edf0ef" stroke-width="1" />
+  <text x="627" y="731" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">weekday</text>
+  <text x="954" y="731" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">smallint</text>
+  <line x1="582" y1="739" x2="954" y2="739" stroke="#edf0ef" stroke-width="1" />
+  <text x="627" y="756" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">effective_from</text>
+  <text x="954" y="756" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">date</text>
+  <line x1="582" y1="764" x2="954" y2="764" stroke="#edf0ef" stroke-width="1" />
+  <rect x="579" y="767" width="40" height="18" rx="4" fill="#f2f3f3" stroke="none" />
+  <text x="599.0" y="780" fill="#46545a" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">NULL</text>
+  <text x="627" y="781" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">effective_to</text>
+  <text x="954" y="781" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">date</text>
+  <line x1="582" y1="795" x2="954" y2="795" stroke="#d0dcd7" stroke-width="1" />
+  <text x="583" y="817" fill="#80500e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Дни недели от 0 (пн) до 6 (вс).</text>
+  <text x="583" y="837" fill="#80500e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Дата окончания в период действия не входит.</text>
+  <rect x="1088" y="178" width="400" height="280" rx="10" fill="#ffffff" stroke="#a3b4ba" />
+  <rect x="1089" y="179" width="398" height="63" rx="9" fill="#e9eff9" stroke="none" />
+  <rect x="1089" y="226" width="398" height="16" rx="0" fill="#e9eff9" stroke="none" />
+  <text x="1104" y="207" fill="#284f84" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Проживание</text>
+  <text x="1105" y="230" fill="#284f84" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start">hotel_api_stay</text>
+  <rect x="1099" y="252" width="31" height="18" rx="4" fill="#e3ebe9" stroke="none" />
+  <text x="1114.5" y="265" fill="#254b42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PK</text>
+  <text x="1147" y="266" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">id</text>
+  <text x="1474" y="266" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="1102" y1="274" x2="1474" y2="274" stroke="#edf0ef" stroke-width="1" />
+  <rect x="1099" y="277" width="31" height="18" rx="4" fill="#e2edf6" stroke="none" />
+  <text x="1114.5" y="290" fill="#204b70" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FK</text>
+  <text x="1147" y="291" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">room_id</text>
+  <text x="1474" y="291" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="1102" y1="299" x2="1474" y2="299" stroke="#edf0ef" stroke-width="1" />
+  <rect x="1099" y="302" width="31" height="18" rx="4" fill="#e2edf6" stroke="none" />
+  <text x="1114.5" y="315" fill="#204b70" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FK</text>
+  <text x="1147" y="316" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">client_id</text>
+  <text x="1474" y="316" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="1102" y1="324" x2="1474" y2="324" stroke="#edf0ef" stroke-width="1" />
+  <text x="1147" y="341" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">check_in</text>
+  <text x="1474" y="341" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">timestamptz</text>
+  <line x1="1102" y1="349" x2="1474" y2="349" stroke="#edf0ef" stroke-width="1" />
+  <rect x="1099" y="352" width="40" height="18" rx="4" fill="#f2f3f3" stroke="none" />
+  <text x="1119.0" y="365" fill="#46545a" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">NULL</text>
+  <text x="1147" y="366" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">check_out</text>
+  <text x="1474" y="366" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">timestamptz</text>
+  <line x1="1102" y1="374" x2="1474" y2="374" stroke="#edf0ef" stroke-width="1" />
+  <text x="1147" y="391" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">daily_rate</text>
+  <text x="1474" y="391" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">numeric(10,2)</text>
+  <line x1="1102" y1="405" x2="1474" y2="405" stroke="#d0dcd7" stroke-width="1" />
+  <text x="1103" y="427" fill="#284f84" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Тариф за гостя фиксируется при заселении.</text>
+  <text x="1103" y="447" fill="#284f84" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">NULL в check_out означает открытое проживание.</text>
+  <rect x="1088" y="543" width="400" height="285" rx="10" fill="#ffffff" stroke="#a3b4ba" />
+  <rect x="1089" y="544" width="398" height="63" rx="9" fill="#e9eff9" stroke="none" />
+  <rect x="1089" y="591" width="398" height="16" rx="0" fill="#e9eff9" stroke="none" />
+  <text x="1104" y="572" fill="#284f84" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Клиент</text>
+  <text x="1105" y="595" fill="#284f84" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start">hotel_api_client</text>
+  <rect x="1099" y="617" width="31" height="18" rx="4" fill="#e3ebe9" stroke="none" />
+  <text x="1114.5" y="630" fill="#254b42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PK</text>
+  <text x="1147" y="631" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="600" text-anchor="start">id</text>
+  <text x="1474" y="631" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">bigint</text>
+  <line x1="1102" y1="639" x2="1474" y2="639" stroke="#edf0ef" stroke-width="1" />
+  <rect x="1099" y="642" width="31" height="18" rx="4" fill="#f0e9f5" stroke="none" />
+  <text x="1114.5" y="655" fill="#624379" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">UQ</text>
+  <text x="1147" y="656" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">passport_number</text>
+  <text x="1474" y="656" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(30)</text>
+  <line x1="1102" y1="664" x2="1474" y2="664" stroke="#edf0ef" stroke-width="1" />
+  <text x="1147" y="681" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">last_name</text>
+  <text x="1474" y="681" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(80)</text>
+  <line x1="1102" y1="689" x2="1474" y2="689" stroke="#edf0ef" stroke-width="1" />
+  <text x="1147" y="706" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">first_name</text>
+  <text x="1474" y="706" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(80)</text>
+  <line x1="1102" y1="714" x2="1474" y2="714" stroke="#edf0ef" stroke-width="1" />
+  <text x="1147" y="731" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">patronymic</text>
+  <text x="1474" y="731" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(80)</text>
+  <line x1="1102" y1="739" x2="1474" y2="739" stroke="#edf0ef" stroke-width="1" />
+  <text x="1147" y="756" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">city</text>
+  <text x="1474" y="756" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(100)</text>
+  <line x1="1102" y1="764" x2="1474" y2="764" stroke="#edf0ef" stroke-width="1" />
+  <text x="1147" y="781" fill="#192e38" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="start">home_address</text>
+  <text x="1474" y="781" fill="#425862" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="400" text-anchor="end">varchar(250)</text>
+  <line x1="1102" y1="795" x2="1474" y2="795" stroke="#d0dcd7" stroke-width="1" />
+  <text x="1103" y="817" fill="#284f84" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Периоды проживания одного гостя не пересекаются.</text>
+  <circle cx="568" cy="286" r="3.4" fill="#42616b" />
+  <circle cx="568" cy="311" r="3.4" fill="#42616b" />
+  <circle cx="568" cy="676" r="3.4" fill="#42616b" />
+  <circle cx="568" cy="701" r="3.4" fill="#42616b" />
+  <circle cx="1088" cy="286" r="3.4" fill="#42616b" />
+  <circle cx="1088" cy="311" r="3.4" fill="#42616b" />
+  <line x1="48" y1="878" x2="1488" y2="878" stroke="#a2b8ad" stroke-width="1" />
+  <text x="48" y="913" fill="#192e38" font-family="Georgia, Times New Roman, serif" font-size="22" font-weight="600" text-anchor="start">Обозначения</text>
+  <rect x="230" y="898" width="31" height="18" rx="4" fill="#e3ebe9" stroke="none" />
+  <text x="245.5" y="911" fill="#254b42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PK</text>
+  <text x="269" y="913" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">первичный ключ</text>
+  <rect x="439" y="898" width="31" height="18" rx="4" fill="#e2edf6" stroke="none" />
+  <text x="454.5" y="911" fill="#204b70" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FK</text>
+  <text x="478" y="913" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">внешний ключ</text>
+  <rect x="631" y="898" width="31" height="18" rx="4" fill="#f0e9f5" stroke="none" />
+  <text x="646.5" y="911" fill="#624379" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">UQ</text>
+  <text x="670" y="913" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">уникальное значение</text>
+  <rect x="900" y="898" width="40" height="18" rx="4" fill="#f2f3f3" stroke="none" />
+  <text x="920.0" y="911" fill="#46545a" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">NULL</text>
+  <text x="948" y="913" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">допускается NULL</text>
+  <text x="48" y="951" fill="#192e38" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Связи 1 : N</text>
+  <text x="247" y="951" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Каждая дочерняя запись ссылается на одну родительскую. У родительской записи может быть от нуля до многих дочерних.</text>
+  <text x="48" y="981" fill="#192e38" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Связи M : N</text>
+  <text x="247" y="981" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Клиенты и номера связаны через Stay. Сотрудники и этажи связаны через CleaningSchedule.</text>
+  <text x="48" y="1011" fill="#192e38" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Пустые значения</text>
+  <text x="247" y="1011" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Столбцы без метки NULL обязательны в БД. Для description и patronymic допустима пустая строка.</text>
+  <text x="48" y="1041" fill="#192e38" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Правила модели</text>
+  <text x="247" y="1041" fill="#425862" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Число гостей ограничено вместимостью номера. На один день недели у сотрудника действует одно назначение на этаж.</text>
+</svg>
