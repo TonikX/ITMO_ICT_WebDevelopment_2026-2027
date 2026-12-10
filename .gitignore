@@ -216,3 +216,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+__MACOSX/
+._*
+
+# Local databases
+*.sqlite3
+*.sqlite3-journal
+
+# MkDocs build directories
+site/

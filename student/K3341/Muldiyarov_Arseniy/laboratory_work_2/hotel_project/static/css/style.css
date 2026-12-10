@@ -1,0 +1,81 @@
+:root {
+    --main: #1f4e5f;
+    --main-light: #e8f0f2;
+    --accent: #d9a441;
+}
+
+body {
+    background: #f6f8f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar-hotel {
+    background: var(--main);
+}
+
+.btn-main {
+    background: var(--main);
+    color: #fff;
+}
+.btn-main:hover {
+    background: #163a47;
+    color: #fff;
+}
+
+.hotel-card {
+    border: none;
+    border-left: 4px solid var(--main);
+}
+
+.stars {
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.price {
+    font-weight: 600;
+    color: var(--main);
+}
+
+.filter-box {
+    background: var(--main-light);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.badge-amenity {
+    background: #fff;
+    color: #333;
+    border: 1px solid #ccd;
+    font-weight: normal;
+}
+
+.rating {
+    display: inline-block;
+    min-width: 2.2em;
+    text-align: center;
+    background: var(--main);
+    color: #fff;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-weight: 600;
+}
+
+.page-link {
+    color: var(--main);
+}
+.page-item.active .page-link {
+    background: var(--main);
+    border-color: var(--main);
+}
+
+footer {
+    color: #888;
+    font-size: 0.9em;
+}

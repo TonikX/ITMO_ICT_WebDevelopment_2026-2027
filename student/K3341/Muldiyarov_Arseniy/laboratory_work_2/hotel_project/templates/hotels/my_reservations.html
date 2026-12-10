@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои бронирования{% endblock %}
+
+{% block content %}
+<h1>Мои бронирования</h1>
+
+<form method="get" class="mb-3 d-flex gap-2" style="max-width: 400px">
+    <select name="status" class="form-select">
+        <option value="">Все статусы</option>
+        {% for val, name in statuses %}
+            <option value="{{ val }}" {% if filters.status == val %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-main">Показать</button>
+</form>
+
+<div class="table-responsive">
+<table class="table bg-white align-middle">
+    <thead class="table-light">
+    <tr>
+        <th>Отель</th>
+        <th>Номер</th>
+        <th>Даты</th>
+        <th>Гостей</th>
+        <th>Сумма</th>
+        <th>Статус</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for r in reservations %}
+        <tr>
+            <td><a href="{% url 'hotel_detail' r.room.hotel.pk %}">{{ r.room.hotel.name }}</a></td>
+            <td><a href="{% url 'room_detail' r.room.pk %}">{{ r.room.number }}</a> ({{ r.room.room_type.name }})</td>
+            <td>{{ r.date_from|date:"d.m.Y" }} - {{ r.date_to|date:"d.m.Y" }}<br><span class="small text-muted">{{ r.nights }} ноч.</span></td>
+            <td>{{ r.guests_count }}</td>
+            <td>{{ r.total_price|floatformat:0 }} руб.</td>
+            <td>
+                <span class="badge {% if r.status == 'booked' %}bg-primary{% elif r.status == 'checked_in' %}bg-success{% elif r.status == 'checked_out' %}bg-secondary{% else %}bg-danger{% endif %}">
+                    {{ r.get_status_display }}
+                </span>
+            </td>
+            <td class="text-end">
+                {% if r.can_edit %}
+                    <a href="{% url 'reservation_edit' r.pk %}" class="btn btn-sm btn-outline-secondary">Изменить</a>
+                    <a href="{% url 'reservation_delete' r.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="7">Бронирований нет. <a href="{% url 'hotel_list' %}">Выбрать отель</a></td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}
