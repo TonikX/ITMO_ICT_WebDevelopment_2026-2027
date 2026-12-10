@@ -1,9 +1,6 @@
-"""Run in the practice 2.1 Django shell against the dedicated practice database."""
-
 from datetime import date
 
 from django.db import transaction
-from django.db.models import Count, Max, Min
 from project_first_app.models import Car, CarOwner, DriverLicense, Ownership
 
 OWNERS = (
@@ -80,7 +77,7 @@ def show(label, value):
     print(f"{label}: {value}")
 
 
-def run():
+def create_objects():
     owners, cars = seed()
     owner_rows = CarOwner.objects.filter(pk__in=[owner.pk for owner in owners.values()])
     car_rows = Car.objects.filter(pk__in=[car.pk for car in cars.values()])
@@ -101,53 +98,4 @@ def run():
             )
         ),
     )
-
-    show("B1. Toyota", list(car_rows.filter(brand="Toyota")))
-    show("B2. Олег", list(owner_rows.filter(first_name="Олег")))
-    license = licenses.get(owner_id=owners[1].pk)
-    show("B3. Удостоверение по ID владельца", repr(license))
-    show(
-        "B4. Владельцы красных машин",
-        list(owner_rows.filter(cars__color="красный").distinct()),
-    )
-    show(
-        "B5. Начало владения в 2010 году",
-        list(owner_rows.filter(ownerships__start_date__year=2010).distinct()),
-    )
-
-    show(
-        "C1. Самая ранняя выдача",
-        licenses.aggregate(earliest=Min("issued_on"))["earliest"],
-    )
-    show(
-        "C2. Последнее начало владения Corolla",
-        ownerships.filter(car__model_name="Corolla").aggregate(
-            latest=Max("start_date")
-        )["latest"],
-    )
-    show(
-        "C3. Автомобили по владельцам",
-        list(
-            owner_rows.annotate(car_count=Count("cars", distinct=True))
-            .order_by("username")
-            .values_list("username", "car_count")
-        ),
-    )
-    show(
-        "C4. Автомобили по маркам",
-        list(
-            car_rows.values("brand").annotate(car_count=Count("pk")).order_by("brand")
-        ),
-    )
-    show(
-        "C5. Владельцы по дате выдачи",
-        list(
-            owner_rows.annotate(first_issued_on=Min("licenses__issued_on"))
-            .order_by("first_issued_on", "pk")
-            .values_list("username", "first_issued_on")
-            .distinct()
-        ),
-    )
-
-
-run()
+    return owners, owner_rows, car_rows, licenses, ownerships
