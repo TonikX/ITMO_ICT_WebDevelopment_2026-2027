@@ -1,3 +1,5 @@
+"""Проверка бронирования места конкурентными запросами"""
+
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 
@@ -10,11 +12,19 @@ from .fixtures import AirportData
 
 
 class ConcurrentBookingTests(AirportData, TransactionTestCase):
+    """Проверяет согласованность записей при параллельной работе клиентов"""
+
     def test_one_seat_can_be_booked_only_once(self):
+        """Проверяет, что из двух одновременных запросов одно место получает только один"""
         barrier = Barrier(2, timeout=10)
         payload = self.ticket_payload(seat=self.seat.pk)
 
         def book():
+            """Отправляет запрос бронирования после синхронизации потоков
+
+            :return: Код статуса ответа API
+            :rtype: int
+            """
             try:
                 barrier.wait()
                 return (

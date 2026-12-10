@@ -1,3 +1,5 @@
+"""Общие данные и вспомогательные методы для тестов аэропорта"""
+
 from datetime import timedelta
 
 from django.utils import timezone
@@ -8,7 +10,10 @@ API = "/api/airport/"
 
 
 class AirportData:
+    """Подготавливает связанный набор объектов для сценариев API"""
+
     def setUp(self):
+        """Создаёт компании, аэропорты, самолёты, рейс, место, пассажира и заказ"""
         super().setUp()
         now = timezone.now()
         self.now = now
@@ -83,6 +88,17 @@ class AirportData:
         )
 
     def make_flight(self, number, aircraft, flown=True):
+        """Создаёт рейс на тестовом маршруте
+
+        :param number: Номер нового рейса
+        :type number: str
+        :param aircraft: Самолёт для рейса
+        :type aircraft: Aircraft
+        :param flown: Указать фактический вылет, по умолчанию ``True``
+        :type flown: bool
+        :return: Созданный рейс
+        :rtype: Flight
+        """
         return models.Flight.objects.create(
             flight_number=number,
             route=self.route,
@@ -95,6 +111,13 @@ class AirportData:
         )
 
     def ticket_payload(self, **overrides):
+        """Готовит тело запроса на создание билета
+
+        :param overrides: Поля, заменяющие значения по умолчанию
+        :type overrides: dict
+        :return: Данные для запроса создания билета
+        :rtype: dict
+        """
         return {
             "flight": self.flight.pk,
             "order": self.order.pk,
@@ -104,4 +127,11 @@ class AirportData:
         }
 
     def endpoint(self, url):
+        """Добавляет базовый путь API к относительному адресу ресурса
+
+        :param url: Путь относительно префикса API
+        :type url: str
+        :return: Путь для тестового HTTP-запроса
+        :rtype: str
+        """
         return API + url

@@ -1,8 +1,12 @@
+"""Модели компаний, аэропортов, самолётов и ремонтов"""
+
 from django.db import models
 from django.db.models import F, Q
 
 
 class Company(models.Model):
+    """Компания, владеющая объектами аэропорта и самолётами"""
+
     company_id = models.BigAutoField(primary_key=True)
     name = models.CharField(max_length=150)
     short_name = models.CharField(max_length=80)
@@ -13,6 +17,8 @@ class Company(models.Model):
 
 
 class Airport(models.Model):
+    """Аэропорт с местоположением и часовым поясом"""
+
     airport_id = models.BigAutoField(primary_key=True)
     company = models.ForeignKey("Company", on_delete=models.PROTECT)
     name = models.CharField(max_length=150)
@@ -27,6 +33,8 @@ class Airport(models.Model):
 
 
 class AircraftModel(models.Model):
+    """Типовая модель самолёта с техническими характеристиками"""
+
     model_id = models.BigAutoField(primary_key=True)
     manufacturer = models.CharField(max_length=100)
     model = models.CharField(max_length=100)
@@ -45,6 +53,8 @@ class AircraftModel(models.Model):
 
 
 class Aircraft(models.Model):
+    """Отдельный самолёт, идентифицируемый бортовым номером"""
+
     tail_number = models.CharField(max_length=24, primary_key=True)
     company = models.ForeignKey("Company", on_delete=models.PROTECT)
     model = models.ForeignKey(
@@ -61,6 +71,8 @@ class Aircraft(models.Model):
 
 
 class AircraftRepair(models.Model):
+    """Период ремонта отдельного самолёта"""
+
     repair_id = models.BigAutoField(primary_key=True)
     aircraft = models.ForeignKey(
         "Aircraft", on_delete=models.PROTECT, db_column="tail_number"

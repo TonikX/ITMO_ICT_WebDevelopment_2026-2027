@@ -1,8 +1,12 @@
+"""Проверки регистрации и токенной аутентификации аэропорта"""
+
 from django.contrib.auth import get_user_model
 from rest_framework.test import APITestCase
 
 
 class AirportAuthTests(APITestCase):
+    """Проверяет жизненный цикл учётных записей и токенов"""
+
     users_url = "/api/airport/auth/users/"
     profile_url = "/api/airport/auth/users/me/"
     login_url = "/api/airport/auth/token/login/"
@@ -10,6 +14,7 @@ class AirportAuthTests(APITestCase):
     password = "Maple-river!73-moon"
 
     def test_registration_validates_and_hashes_password(self):
+        """Проверяет регистрацию, хеширование пароля и отказ при дубликате имени или слабом пароле"""
         credentials = {"username": "airport_user", "password": self.password}
         response = self.client.post(self.users_url, credentials)
         self.assertEqual(response.status_code, 201, response.data)
@@ -31,6 +36,7 @@ class AirportAuthTests(APITestCase):
         self.assertEqual(get_user_model().objects.count(), 1)
 
     def test_login_profile_isolation_and_token_revocation(self):
+        """Проверяет вход, разделение профилей двух пользователей и отзыв токена"""
         self.assertEqual(self.client.get(self.profile_url).status_code, 401)
         self.client.credentials(HTTP_AUTHORIZATION="Token unknown")
         self.assertEqual(self.client.get(self.profile_url).status_code, 401)
@@ -69,6 +75,7 @@ class AirportAuthTests(APITestCase):
         self.assertEqual(self.client.get(self.profile_url).status_code, 200)
 
     def test_airport_api_accepts_anonymous_requests_and_recognizes_tokens(self):
+        """Проверяет анонимный доступ и распознавание токена в API аэропорта"""
         companies_url = "/api/airport/companies/"
         self.assertEqual(self.client.get(companies_url).status_code, 200)
         analytics = self.client.get("/api/airport/analytics/aircraft-under-repair/")

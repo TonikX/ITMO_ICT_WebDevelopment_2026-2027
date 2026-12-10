@@ -1,3 +1,5 @@
+"""Проверки ограничений целостности аэропорта"""
+
 from django.db import IntegrityError, transaction
 from rest_framework.test import APITestCase
 
@@ -6,7 +8,10 @@ from .fixtures import AirportData
 
 
 class DatabaseConstraintTests(AirportData, APITestCase):
+    """Проверяет запреты на несогласованные связи между ресурсами"""
+
     def test_cross_resource_database_constraints(self):
+        """Проверяет ограничения для мест, паспортов и экипажей, а также проверку времени рейса"""
         other_flight = self.make_flight("A2", self.aircraft[1])
         with self.assertRaises(IntegrityError), transaction.atomic():
             models.Ticket.objects.create(

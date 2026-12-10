@@ -1,10 +1,15 @@
+"""Проверки отмены бронирования и освобождения мест"""
+
 from rest_framework.test import APITestCase
 
 from .fixtures import AirportData
 
 
 class BookingTests(AirportData, APITestCase):
+    """Проверяет влияние бронирования и отмены на доступность мест"""
+
     def test_cancel_releases_seat_and_changes_load(self):
+        """Проверяет освобождение места и изменение расчётной загрузки после отмены билета"""
         endpoint = self.endpoint("tickets/")
         response = self.client.post(
             endpoint, self.ticket_payload(seat=self.seat.pk), format="json"

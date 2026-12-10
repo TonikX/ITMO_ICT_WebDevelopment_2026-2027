@@ -1,3 +1,5 @@
+"""Настройки Django, PostgreSQL и токенной аутентификации API аэропорта"""
+
 import os
 from pathlib import Path
 

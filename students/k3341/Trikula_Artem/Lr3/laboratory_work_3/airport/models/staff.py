@@ -1,9 +1,13 @@
+"""Модели сотрудников, трудоустройства, должностей и экипажей"""
+
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import F, Q
 
 
 class Employee(models.Model):
+    """Сотрудник с квалификацией, стажем и текущим работодателем"""
+
     employee_id = models.BigAutoField(primary_key=True)
     full_name = models.CharField(max_length=180)
     age = models.PositiveIntegerField()
@@ -25,6 +29,8 @@ class Employee(models.Model):
 
 
 class EmployeePassport(models.Model):
+    """Паспорт сотрудника с возможной связью с записью пассажира"""
+
     passport_id = models.BigAutoField(primary_key=True)
     employee = models.ForeignKey(
         "Employee", on_delete=models.PROTECT, related_name="passports"
@@ -47,6 +53,8 @@ class EmployeePassport(models.Model):
 
 
 class Employment(models.Model):
+    """Период работы сотрудника в компании"""
+
     pk = models.CompositePrimaryKey("employee_id", "company_id", "hired_on")
     employee = models.ForeignKey("Employee", on_delete=models.PROTECT)
     company = models.ForeignKey("Company", on_delete=models.PROTECT)
@@ -65,6 +73,8 @@ class Employment(models.Model):
 
 
 class JobPosition(models.Model):
+    """Должность с требованиями к образованию и базовой ставкой"""
+
     position_id = models.BigAutoField(primary_key=True)
     name = models.CharField(max_length=120)
     description = models.TextField()
@@ -78,6 +88,8 @@ class JobPosition(models.Model):
 
 
 class EmployeePosition(models.Model):
+    """Период работы сотрудника на должности"""
+
     pk = models.CompositePrimaryKey("employee_id", "position_id", "started_on")
     employee = models.ForeignKey("Employee", on_delete=models.PROTECT)
     position = models.ForeignKey("JobPosition", on_delete=models.PROTECT)
@@ -95,6 +107,8 @@ class EmployeePosition(models.Model):
 
 
 class Crew(models.Model):
+    """Экипаж, который может назначаться на рейсы"""
+
     crew_id = models.BigAutoField(primary_key=True)
     name = models.CharField(max_length=120)
 
@@ -103,6 +117,8 @@ class Crew(models.Model):
 
 
 class CrewMember(models.Model):
+    """Участие сотрудника в экипаже с указанием роли"""
+
     pk = models.CompositePrimaryKey("crew_id", "employee_id")
     crew = models.ForeignKey(
         "Crew", on_delete=models.PROTECT, related_name="memberships"

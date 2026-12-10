@@ -1,3 +1,5 @@
+"""Маршруты ресурсов, операций с билетами, аналитики и отчётов аэропорта"""
+
 from datetime import date
 
 from django.urls import include, path, register_converter
@@ -15,12 +17,29 @@ from .views import (
 
 
 class DateConverter:
+    """Преобразует даты из сегментов URL для поиска по составным ключам"""
+
     regex = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
 
     def to_python(self, value):
+        """Разбирает дату в формате ``ГГГГ-ММ-ДД``
+
+        :param value: Сегмент пути с датой
+        :type value: str
+        :raises ValueError: Некорректная календарная дата
+        :return: Календарная дата
+        :rtype: date
+        """
         return date.fromisoformat(value)
 
     def to_url(self, value):
+        """Форматирует дату для подстановки в URL
+
+        :param value: Календарная дата
+        :type value: date
+        :return: Дата в формате ISO 8601
+        :rtype: str
+        """
         return value.isoformat()
 
 

@@ -1,9 +1,13 @@
+"""Модели маршрутов, рейсов, остановок, мест и назначений экипажа"""
+
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import F, Q
 
 
 class Route(models.Model):
+    """Маршрут между аэропортами с расписанием и периодом действия"""
+
     route_id = models.BigAutoField(primary_key=True)
     origin = models.ForeignKey(
         "Airport", on_delete=models.PROTECT, related_name="outbound_routes"
@@ -38,6 +42,8 @@ class Route(models.Model):
 
 
 class RouteAircraftModel(models.Model):
+    """Допуск модели самолёта к выполнению рейсов по маршруту"""
+
     pk = models.CompositePrimaryKey("route_id", "model_id")
     route = models.ForeignKey("Route", on_delete=models.PROTECT)
     model = models.ForeignKey("AircraftModel", on_delete=models.PROTECT)
@@ -47,6 +53,8 @@ class RouteAircraftModel(models.Model):
 
 
 class Flight(models.Model):
+    """Рейс по маршруту с плановым и фактическим временем движения"""
+
     flight_number = models.CharField(max_length=24, primary_key=True)
     route = models.ForeignKey("Route", on_delete=models.PROTECT, related_name="flights")
     aircraft = models.ForeignKey(
@@ -101,6 +109,8 @@ class Flight(models.Model):
 
 
 class FlightStop(models.Model):
+    """Промежуточная остановка рейса с порядковым номером"""
+
     pk = models.CompositePrimaryKey("flight_id", "stop_number")
     flight = models.ForeignKey(
         "Flight",
@@ -126,6 +136,8 @@ class FlightStop(models.Model):
 
 
 class FlightSeat(models.Model):
+    """Место в салоне конкретного рейса с тарифом и статусом"""
+
     seat_id = models.BigAutoField(primary_key=True)
     flight = models.ForeignKey(
         "Flight",
@@ -162,6 +174,8 @@ class FlightSeat(models.Model):
 
 
 class FlightCrew(models.Model):
+    """Назначение сотрудника в экипаж конкретного рейса"""
+
     pk = models.CompositePrimaryKey("flight_id", "employee_id")
     flight = models.ForeignKey(
         "Flight",

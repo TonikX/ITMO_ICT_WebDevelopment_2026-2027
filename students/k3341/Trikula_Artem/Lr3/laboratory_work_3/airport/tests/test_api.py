@@ -1,3 +1,5 @@
+"""Проверки маршрутов CRUD, вложенных ресурсов и допуска экипажа"""
+
 from datetime import timedelta
 
 from rest_framework.test import APITestCase
@@ -7,7 +9,10 @@ from .fixtures import AirportData
 
 
 class AirportAPITests(AirportData, APITestCase):
+    """Проверяет получение ресурсов и кадровые операции через API"""
+
     def test_router_and_nested_objects(self):
+        """Проверяет маршрутизацию ресурсов и выдачу связанных объектов"""
         path = self.endpoint("route-aircraft-models/")
         key = {"route": self.route.pk, "model": self.aircraft_models[0].pk}
         response = self.client.post(path, key, format="json")
@@ -54,6 +59,7 @@ class AirportAPITests(AirportData, APITestCase):
         )
 
     def test_employment_and_crew_clearance(self):
+        """Проверяет трудоустройство, членство в экипаже и изменение допуска к рейсу"""
         employee = models.Employee.objects.create(
             full_name="Учебный сотрудник",
             age=37,

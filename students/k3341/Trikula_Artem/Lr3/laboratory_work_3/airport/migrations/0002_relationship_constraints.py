@@ -1,7 +1,11 @@
+"""Ограничения согласованности связей между объектами аэропорта"""
+
 from django.db import migrations
 
 
 class Migration(migrations.Migration):
+    """Добавляет ограничения базы данных для связанных ресурсов аэропорта"""
+
     dependencies = [("airport", "0001_initial")]
     operations = [
         migrations.RunSQL(

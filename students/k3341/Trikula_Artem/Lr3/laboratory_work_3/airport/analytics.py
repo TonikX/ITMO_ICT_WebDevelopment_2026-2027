@@ -1,3 +1,5 @@
+"""Представления аналитики рейсов, персонала и флота"""
+
 from django.db.models import Count, F, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -12,6 +14,16 @@ from .views import active_employments
 
 @api_view(["GET"])
 def most_flown_models(request, route_id):
+    """Возвращает все модели самолётов с максимальным числом вылетов на маршруте
+
+    :param request: Входящий HTTP-запрос
+    :type request: Request
+    :param route_id: Первичный ключ маршрута
+    :type route_id: int
+    :raises Http404: Маршрут не найден
+    :return: Номер маршрута и модели с числом вылетов
+    :rtype: Response
+    """
     get_object_or_404(models.Route, pk=route_id)
     counts = (
         models.Flight.objects.filter(
@@ -39,6 +51,8 @@ def most_flown_models(request, route_id):
 
 
 class LoadThresholdSerializer(serializers.Serializer):
+    """Проверяет процент загрузки в диапазоне от 0 до 100"""
+
     percent = serializers.DecimalField(
         max_digits=7, decimal_places=4, min_value=0, max_value=100
     )
@@ -46,6 +60,16 @@ class LoadThresholdSerializer(serializers.Serializer):
 
 @api_view(["GET"])
 def routes_below_load(request):
+    """Возвращает маршруты, где хотя бы один рейс имеет загрузку строго ниже заданной
+
+    Учитывает оплаченные и неотменённые билеты на рейсах с положительной вместимостью
+
+    :param request: Входящий HTTP-запрос
+    :type request: Request
+    :raises ValidationError: Параметр ``percent`` отсутствует или некорректен
+    :return: Уникальные идентификаторы маршрутов
+    :rtype: Response
+    """
     params = LoadThresholdSerializer(data=request.query_params)
     params.is_valid(raise_exception=True)
     threshold = params.validated_data["percent"]
@@ -71,6 +95,16 @@ def routes_below_load(request):
 
 @api_view(["GET"])
 def free_seats(request, flight_number):
+    """Возвращает свободные места рейса в порядке ряда и обозначения
+
+    :param request: Входящий HTTP-запрос
+    :type request: Request
+    :param flight_number: Номер рейса
+    :type flight_number: str
+    :raises Http404: Рейс не найден
+    :return: Номер рейса, список свободных мест, их количество и признак наличия
+    :rtype: Response
+    """
     flight = get_object_or_404(models.Flight, pk=flight_number)
     seats = FlightSeatSerializer(
         flight.seats.filter(status="available", ticket__isnull=True).order_by(
@@ -90,6 +124,13 @@ def free_seats(request, flight_number):
 
 @api_view(["GET"])
 def aircraft_under_repair(request):
+    """Считает уникальные самолёты, находящиеся в ремонте на текущий момент
+
+    :param request: Входящий HTTP-запрос
+    :type request: Request
+    :return: Количество самолётов в ремонте
+    :rtype: Response
+    """
     now = timezone.now()
     count = (
         models.AircraftRepair.objects.filter(started_at__lte=now)
@@ -103,6 +144,16 @@ def aircraft_under_repair(request):
 
 @api_view(["GET"])
 def active_employee_count(request, company_id):
+    """Считает уникальных сотрудников с действующим трудоустройством на текущую дату
+
+    :param request: Входящий HTTP-запрос
+    :type request: Request
+    :param company_id: Первичный ключ компании
+    :type company_id: int
+    :raises Http404: Компания не найдена
+    :return: Идентификатор компании и число сотрудников
+    :rtype: Response
+    """
     company = get_object_or_404(models.Company, pk=company_id)
     count = (
         active_employments(
@@ -117,6 +168,18 @@ def active_employee_count(request, company_id):
 
 @api_view(["GET"])
 def fleet_report(request, company_id):
+    """Группирует самолёты компании по моделям и считает их общее количество
+
+    Самолёты без указанной модели образуют отдельную группу в конце списка
+
+    :param request: Входящий HTTP-запрос
+    :type request: Request
+    :param company_id: Первичный ключ компании
+    :type company_id: int
+    :raises Http404: Компания не найдена
+    :return: Идентификатор компании, количество самолётов и разбивка по моделям
+    :rtype: Response
+    """
     get_object_or_404(models.Company, pk=company_id)
     fleet = (
         models.Aircraft.objects.filter(company_id=company_id)

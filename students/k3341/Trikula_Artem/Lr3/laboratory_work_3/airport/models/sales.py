@@ -1,9 +1,13 @@
+"""Модели пассажиров, заказов, билетов и дополнительных услуг"""
+
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
 
 
 class Passenger(models.Model):
+    """Пассажир, на которого оформляются перевозочные документы"""
+
     passenger_id = models.BigAutoField(primary_key=True)
     full_name = models.CharField(max_length=180)
     age = models.PositiveIntegerField()
@@ -13,6 +17,8 @@ class Passenger(models.Model):
 
 
 class PassengerPassport(models.Model):
+    """Паспорт пассажира для оформления билета"""
+
     passport_id = models.BigAutoField(primary_key=True)
     passenger = models.ForeignKey(
         "Passenger", on_delete=models.PROTECT, related_name="passports"
@@ -27,6 +33,8 @@ class PassengerPassport(models.Model):
 
 
 class TicketOffice(models.Model):
+    """Касса, в которой оформляют заказы"""
+
     office_number = models.CharField(max_length=24, primary_key=True)
     address = models.CharField(max_length=250)
     status = models.CharField(
@@ -38,6 +46,8 @@ class TicketOffice(models.Model):
 
 
 class BookingOrder(models.Model):
+    """Заказ с датами бронирования и оплаты и стоимостью услуг"""
+
     order_id = models.BigAutoField(primary_key=True)
     office = models.ForeignKey(
         "TicketOffice", on_delete=models.PROTECT, db_column="office_number"
@@ -59,6 +69,8 @@ class BookingOrder(models.Model):
 
 
 class Ticket(models.Model):
+    """Билет на рейс с ценой, пассажирским документом и возможным местом"""
+
     ticket_id = models.BigAutoField(primary_key=True)
     order = models.ForeignKey(
         "BookingOrder", on_delete=models.PROTECT, related_name="tickets"
@@ -98,6 +110,8 @@ class Ticket(models.Model):
 
 
 class Service(models.Model):
+    """Дополнительная услуга с тарифом и ограничением количества"""
+
     service_id = models.BigAutoField(primary_key=True)
     name = models.CharField(max_length=120)
     description = models.TextField()
@@ -112,6 +126,8 @@ class Service(models.Model):
 
 
 class TicketService(models.Model):
+    """Количество единиц дополнительной услуги в билете"""
+
     pk = models.CompositePrimaryKey("ticket_id", "service_id")
     ticket = models.ForeignKey(
         "Ticket", on_delete=models.PROTECT, related_name="services"

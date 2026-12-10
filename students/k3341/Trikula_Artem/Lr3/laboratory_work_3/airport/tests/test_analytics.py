@@ -1,3 +1,5 @@
+"""Проверки аналитики загрузки, ремонта и флота"""
+
 from datetime import timedelta
 
 from rest_framework.test import APITestCase
@@ -7,7 +9,10 @@ from .fixtures import AirportData
 
 
 class AnalyticsTests(AirportData, APITestCase):
+    """Проверяет правила группировки и фильтрации в аналитических ответах"""
+
     def test_analytics_ties_repairs_and_fleet(self):
+        """Проверяет равенство лидеров по числу вылетов, подсчёт ремонтов и группировку флота"""
         self.make_flight("A2", self.aircraft[1])
         self.make_flight("A3", self.aircraft[0], flown=False)
         path = self.endpoint(f"analytics/routes/{self.route.pk}/most-flown-models/")
@@ -49,6 +54,7 @@ class AnalyticsTests(AirportData, APITestCase):
         self.assertIsNone(report["models"][-1]["model_id"])
 
     def test_load_skips_unpaid_and_unknown_capacity(self):
+        """Проверяет исключение неоплаченных билетов и рейсов без положительной вместимости"""
         self.order.paid_at = None
         self.order.save(update_fields=["paid_at"])
         models.Ticket.objects.create(

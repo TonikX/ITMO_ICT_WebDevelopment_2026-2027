@@ -1,3 +1,5 @@
+"""Публичные модели аэропорта из модулей флота, рейсов, продаж и кадров"""
+
 from .fleet import Aircraft, AircraftModel, AircraftRepair, Airport, Company
 from .flights import (
     Flight,

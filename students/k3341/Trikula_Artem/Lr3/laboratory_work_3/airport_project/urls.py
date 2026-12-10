@@ -1,3 +1,5 @@
+"""Корневые маршруты API аэропорта и аутентификации Djoser"""
+
 from django.urls import include, path
 
 urlpatterns = [
