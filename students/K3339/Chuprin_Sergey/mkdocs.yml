@@ -26,3 +26,8 @@ nav:
       - Модель данных: lr_3/models.md
       - Реализация: lr_3/implementation.md
       - Интерфейсы API: lr_3/interfaces.md
+  - Лабораторная работа №4:
+      - Описание: lr_4/index.md
+      - Реализация: lr_4/implementation.md
+      - Интерфейсы: lr_4/interfaces.md
+      - Проверка работы: lr_4/verification.md
