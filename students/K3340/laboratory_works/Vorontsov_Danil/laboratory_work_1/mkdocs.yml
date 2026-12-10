@@ -1,0 +1,15 @@
+site_name: 'Веб-программирование. Лабораторная работа № 1'
+theme:
+  name: material
+  language: ru
+  features:
+    - content.code.copy
+nav:
+  - Работа с сокетами: index.md
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: [code]
+      check_paths: true
