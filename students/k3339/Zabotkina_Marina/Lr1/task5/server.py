@@ -9,7 +9,7 @@ class MyHTTPServer:
         self.host = host
         self.port = port
         self.name = name
-        self.grades = []
+        self.grades = {}
 
     def serve_forever(self):
         server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -70,18 +70,19 @@ class MyHTTPServer:
                 if "=" in pair:
                     k, v = pair.split("=", 1)
                     if k == "subject":
-                        # Раскодируем русские буквы
-                        subject = unquote(v.replace("+", " "))
+                        subject = unquote(v.replace("+", " ")).strip()
                     elif k == "grade":
-                        grade = v
+                        grade = v.strip()
 
             if subject and grade:
-                self.grades.append({"subject": subject, "grade": grade})
+                if subject not in self.grades:
+                    self.grades[subject] = []
+                self.grades[subject].append(grade)
                 print(f"[POST] {subject} -> {grade}")
 
         rows = ""
-        for item in self.grades:
-            rows += f"<tr><td>{item['subject']}</td><td>{item['grade']}</td></tr>"
+        for subject, grades_list in self.grades.items():
+            rows += f"<tr><td>{subject}</td><td>{', '.join(grades_list)}</td></tr>"
 
         if not rows:
             rows = "<tr><td colspan='2'>Записей пока нет</td></tr>"
