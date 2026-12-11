@@ -1,0 +1,7 @@
+site_name: ЛР1 · Работа с сокетами
+site_description: Отчёт по веб-программированию, номер 18, вариант 2
+nav:
+  - Отчёт: index.md
+theme:
+  name: mkdocs
+  locale: ru
