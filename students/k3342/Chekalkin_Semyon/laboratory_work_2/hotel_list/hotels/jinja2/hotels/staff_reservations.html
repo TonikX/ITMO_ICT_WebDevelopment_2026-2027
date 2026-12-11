@@ -1,0 +1,107 @@
+{% extends "hotels/base.html" %}
+{% from "hotels/_pagination.html" import render_pagination %}
+
+{% block title %}Управление бронями{% endblock %}
+
+{# Одна POST-кнопка смены статуса. Макрос, чтобы не повторять форму три раза.
+   next = текущий адрес с фильтрами: после действия вернёмся на ту же страницу. #}
+{% macro status_button(r, action, label, css, question) %}
+    <form method="post" action="{{ url('hotels:reservation_status', args=[r.pk, action]) }}" class="d-inline">
+        {{ csrf_input }}
+        <input type="hidden" name="next" value="{{ request.get_full_path() }}">
+        <button type="submit" class="btn btn-sm {{ css }}" onclick="return confirm('{{ question }}')">{{ label }}</button>
+    </form>
+{% endmacro %}
+
+{% block content %}
+    {% set status_colors = {
+        'booked': 'primary',
+        'checked_in': 'success',
+        'checked_out': 'secondary',
+        'cancelled': 'danger',
+    } %}
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <h1 class="h3 mb-1">Управление бронями</h1>
+            <p class="text-muted mb-0">Все брони всех пользователей. Заселение и выселение прямо на сайте.</p>
+        </div>
+
+        {# Поиск и фильтры: method="get", выбор попадает в адрес (?q=ivan&status=booked&hotel=2) #}
+        <form method="get" class="d-flex flex-wrap gap-2">
+            <input type="search" name="q" value="{{ q }}" class="form-control" style="max-width: 16rem"
+                   placeholder="Гость или № комнаты" aria-label="Поиск">
+            <select name="status" class="form-select" aria-label="Статус">
+                <option value="">Все статусы</option>
+                {% for value, label in statuses %}
+                    <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <select name="hotel" class="form-select" aria-label="Отель">
+                <option value="">Все отели</option>
+                {% for h in hotels %}
+                    <option value="{{ h.pk }}" {% if h.pk == selected_hotel %}selected{% endif %}>{{ h.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Показать</button>
+        </form>
+    </div>
+
+    {# paginator.count — всего найдено (object_list с пагинацией — только текущая страница) #}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="badge text-bg-light border fs-6">Найдено: {{ paginator.count }}</span>
+        {% if q or selected_status or selected_hotel %}
+            <a href="{{ url('hotels:staff_reservations') }}" class="btn btn-sm btn-link">Сбросить фильтры</a>
+        {% endif %}
+    </div>
+
+    {% if object_list %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Гость</th>
+                        <th>Отель / номер</th>
+                        <th>Заезд</th>
+                        <th>Выезд</th>
+                        <th>Статус</th>
+                        <th class="text-end">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in object_list %}
+                        <tr>
+                            <td>
+                                {{ r.user.get_full_name() or r.user.username }}
+                                <div class="small text-muted">{{ r.user.username }}</div>
+                            </td>
+                            <td>
+                                {{ r.room.room_type.hotel.name }}
+                                <div class="small text-muted">№{{ r.room.room_number }}, {{ r.room.room_type.name }}</div>
+                            </td>
+                            <td>{{ r.check_in_date.strftime('%d.%m.%Y') }}</td>
+                            <td>{{ r.check_out_date.strftime('%d.%m.%Y') }}</td>
+                            <td><span class="badge text-bg-{{ status_colors[r.status] }}">{{ r.get_status_display() }}</span></td>
+                            <td class="text-end text-nowrap">
+                                {# Кнопки зависят от текущего статуса: доступны только разрешённые переходы #}
+                                {% if r.status == 'booked' %}
+                                    {{ status_button(r, 'check_in', 'Заселить', 'btn-success', 'Заселить гостя?') }}
+                                    {{ status_button(r, 'cancel', 'Отменить', 'btn-outline-danger', 'Отменить бронь?') }}
+                                {% elif r.status == 'checked_in' %}
+                                    {{ status_button(r, 'check_out', 'Выселить', 'btn-secondary', 'Выселить гостя?') }}
+                                {% else %}
+                                    <span class="text-muted small">—</span>
+                                {% endif %}
+                                <a href="{{ url('admin:hotels_reservation_change', args=[r.pk]) }}"
+                                   class="btn btn-sm btn-link">в админке</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {{ render_pagination(page_obj, request) }}
+    {% else %}
+        <div class="alert alert-info">Броней с такими условиями нет.</div>
+    {% endif %}
+{% endblock %}

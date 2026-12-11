@@ -1,0 +1,28 @@
+# Локальные файлы, не часть сдачи
+_local/
+
+# Виртуальное окружение
+.venv/
+venv/
+
+# Секреты (пароль БД, SECRET_KEY)
+.env
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Django: локальная БД, логи, собранная статика, загрузки пользователей
+db.sqlite3
+*.log
+staticfiles/
+media/
+
+# Сборка MkDocs
+site/
+
+# IDE и ОС
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
