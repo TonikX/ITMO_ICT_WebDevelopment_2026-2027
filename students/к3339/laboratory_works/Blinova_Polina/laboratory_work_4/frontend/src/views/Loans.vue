@@ -48,6 +48,13 @@ const columns = [
   { key: 'status', label: 'Статус', display: row => statuses[row.status] || row.status },
 ]
 
+// datetime-local показывает местное время без часового пояса.
+// Для max приводим текущий момент к той же форме местного времени.
+function localDateTimeValue(date = new Date()) {
+  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60_000)
+  return localDate.toISOString().slice(0, 19)
+}
+
 async function load() {
   error.value = ''
   busy.value = true
@@ -66,6 +73,7 @@ async function load() {
     busy.value = false
   }
 }
+
 function confirmIssue() {
   inputError.value = ''
   const reader = readerOptions.value.find(item => item.id === readerId.value)
@@ -74,9 +82,12 @@ function confirmIssue() {
     inputError.value = 'Выберите активного читателя и доступный экземпляр.'
     return
   }
-  const explicitTime = issueTime.value ? new Date(issueTime.value + 'Z') : null
+
+  // datetime-local хранит местное время. Date разбирает его в локальной зоне,
+  // а toISOString() переводит полученный момент в UTC для API.
+  const explicitTime = issueTime.value ? new Date(issueTime.value) : null
   if (explicitTime && (Number.isNaN(explicitTime.valueOf()) || explicitTime > new Date())) {
-    inputError.value = 'Укажите дату и время выдачи в UTC, без будущих значений.'
+    inputError.value = 'Укажите дату и время не позже текущего момента.'
     return
   }
   const body = { reader: reader.id, book_copy: copy.id }
@@ -90,9 +101,11 @@ function confirmIssue() {
     type: 'issue',
   }
 }
+
 function openLoan(loan) {
   dialog.value = { type: 'details', loan }
 }
+
 function closeLoan(loan, action) {
   const lost = action === 'lost'
   dialog.value = {
@@ -103,6 +116,7 @@ function closeLoan(loan, action) {
     type: action,
   }
 }
+
 async function saved(record) {
   notice.value = props.issue ? 'Выдача оформлена: ' + dateTime(record?.issued_at) + ' (UTC).' : 'Выдача обновлена.'
   if (props.issue) {
@@ -111,6 +125,7 @@ async function saved(record) {
   }
   await load()
 }
+
 onMounted(load)
 </script>
 
@@ -137,11 +152,11 @@ onMounted(load)
           <option value="">Выберите экземпляр</option>
           <option v-for="copy in availableCopies" :key="copy.id" :value="copy.id">{{ copy.inventory_number }} · {{ copy.hall_name }}</option>
         </select></label>
-        <label class="field">Дата и время (UTC)<input v-model="issueTime" type="datetime-local" step="1" :max="new Date().toISOString().slice(0, 19)"></label>
+        <label class="field">Дата и время (местное)<input v-model="issueTime" type="datetime-local" step="1" :max="localDateTimeValue()"></label>
       </fieldset>
-      <p class="mt-3">Пустое поле оставляет текущее время сервера.</p>
-      <p v-if="!busy && !availableBooks.length" class="mt-4">Доступных экземпляров пока нет.</p>
-      <p v-if="!busy && !readerOptions.length" class="mt-4">Активных читателей пока нет.</p>
+      <p class="mt-3">Время вводится по часовому поясу компьютера и отправляется серверу в UTC. Пустое поле оставляет текущее время сервера.</p>
+      <v-alert v-if="!busy && !availableBooks.length" type="info" variant="tonal" class="mt-4">Доступных экземпляров пока нет.</v-alert>
+      <v-alert v-if="!busy && !readerOptions.length" type="info" variant="tonal" class="mt-4">Активных читателей пока нет.</v-alert>
       <v-btn type="submit" class="mt-4" color="primary" :disabled="busy || !readerId || !copyId">Продолжить</v-btn>
     </form>
   </v-card>
