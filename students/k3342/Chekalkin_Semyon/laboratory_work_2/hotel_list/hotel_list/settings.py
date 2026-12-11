@@ -138,12 +138,11 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 
-# Своя модель пользователя (hotels.User на основе AbstractUser).
-# Должна быть задана ДО первой миграции.
+# Своя модель пользователя (hotels.User на основе AbstractUser)
 AUTH_USER_MODEL = 'hotels.User'
 
 
-# Email
+
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
@@ -158,5 +157,5 @@ LOGIN_URL = 'hotels:login'                 # куда отправлять го�
 LOGIN_REDIRECT_URL = 'hotels:hotel_list'   # куда попасть после входа
 LOGOUT_REDIRECT_URL = 'hotels:home'        # куда попасть после выхода
 
-# Сообщения: уровень ERROR выводим классом Bootstrap alert-danger
+# Сообщения: уровень ERROR выводится классом Bootstrap alert-danger
 MESSAGE_TAGS = {messages.ERROR: 'danger'}

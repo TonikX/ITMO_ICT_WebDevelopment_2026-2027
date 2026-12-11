@@ -237,7 +237,7 @@ class StaffRequiredMixin(UserPassesTestMixin):
 
 def redirect_back(request, fallback):
     """Вернуться на страницу, с которой пришёл запрос (поле next из формы),
-    чтобы сохранились фильтры. Чужие адреса (другой сайт) не принимаем."""
+    чтобы сохранились фильтры. Чужие адреса (другой сайт) не принимается."""
     next_url = request.POST.get('next', '')
     if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
         return redirect(next_url)
@@ -375,7 +375,7 @@ class GuestListView(LoginRequiredMixin, StaffRequiredMixin, ListView):
         context['period_start'], context['period_end'] = self.get_period()
         context['hotels'] = Hotel.objects.all()          # для выпадающего фильтра
         context['selected_hotel'] = self.get_selected_hotel()
-        # С пагинацией object_list в шаблоне — только текущая страница,
+        # С пагинацией object_list в шаблоне - только текущая страница,
         # поэтому считаем по ВСЕМУ запросу self.object_list.
         # Число разных гостей (один человек мог жить несколько раз):
         # SELECT COUNT(DISTINCT user_id) ...; order_by() убирает сортировку,
@@ -394,7 +394,7 @@ class ReviewCreateView(LoginRequiredMixin, CreateView):
     template_name = 'hotels/review_form.html'
 
     def dispatch(self, request, *args, **kwargs):
-        # Наш dispatch выполняется РАНЬШЕ проверки LoginRequiredMixin,
+        # dispatch выполняется РАНЬШЕ проверки LoginRequiredMixin,
         # поэтому гостя сначала отправляем на вход (иначе он получил бы 404).
         if not request.user.is_authenticated:
             return self.handle_no_permission()

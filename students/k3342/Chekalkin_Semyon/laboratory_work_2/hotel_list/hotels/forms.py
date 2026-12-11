@@ -6,7 +6,7 @@ from .models import Amenity, Reservation, Review, User
 
 
 class BootstrapFormMixin:
-    """Добавляет полям формы CSS-классы Bootstrap:
+    """Добавление полям формы CSS-классы Bootstrap:
     выпадающим спискам 'form-select', остальным 'form-control'."""
 
     def __init__(self, *args, **kwargs):
