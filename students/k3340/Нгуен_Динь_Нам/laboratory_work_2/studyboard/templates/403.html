@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Доступ запрещён{% endblock title %}
+
+{% block content %}
+<section class="panel">
+    <h1>Доступ запрещён</h1>
+    <p class="muted">Эта страница доступна только преподавателю.</p>
+    <a class="button" href="{% url 'assignment_list' %}">
+        Вернуться к заданиям
+    </a>
+</section>
+{% endblock content %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Список автомобилей</title>
+    </head>
+    <body>
+        <h1>Список автомобилей</h1>
+
+        <p>
+            <a href="{% url 'car_create' %}">Добавить автомобиль</a>
+            |
+            <a href="{% url 'owner_list' %}">Список владельцев</a>
+        </p>      
+
+        {% for car in cars %}
+            <h2>{{ car.brand }} {{ car.model }}</h2>
+
+            <p><strong>ID:</strong> {{ car.id }}</p>
+            <p><strong>Госномер:</strong> {{ car.license_plate }}</p>
+            <p><strong>Цвет:</strong> {{ car.color|default:"Не указан" }}</p>
+
+            <p>
+                <a href="{% url 'car_detail' car.pk %}">Подробнее</a>
+                |
+                <a href="{% url 'car_update' car.pk %}">Редактировать</a>
+                |
+                <a href="{% url 'car_delete' car.pk %}">Удалить</a>
+            </p>
+
+            <hr>
+        {% empty %}
+            <p>Автомобили пока не добавлены.</p>
+        {% endfor %}
+    </body>
+</html>
