@@ -1,0 +1,95 @@
+{% extends 'racing/base.html' %}
+
+{% block title %}Мои регистрации{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Мои регистрации</h1>
+
+{% if registrations %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover table-striped table-bordered align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Гонка</th>
+                        <th>Дата</th>
+                        <th>Место проведения</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for registration in registrations %}
+                    <tr>
+                        <td>
+                            <strong>{{ registration.race.name }}</strong>
+                        </td>
+
+                        <td>
+                            {{ registration.race.date.strftime('%d.%m.%Y') }}
+                        </td>
+
+                        <td>
+                            {{ registration.race.location }}
+                        </td>
+
+                        <td>
+                            {% if registration.race.date < today %}
+                                <span class="badge bg-secondary">Гонка завершена</span>
+                            {% elif registration.race.date == today %}
+                                <span class="badge bg-warning text-dark">Проводится сегодня</span>
+                            {% else %}
+                                <span class="badge bg-success">Вы зарегистрированы</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+
+                                <a href="{{ url('race_detail', race_id=registration.race.id) }}"
+                                   class="btn btn-info btn-sm">
+                                    Результаты
+                                </a>
+
+                                {% if registration.race.date >= today %}
+
+                                    <a href="{{ url('edit_registration', registration_id=registration.id) }}"
+                                       class="btn btn-warning btn-sm">
+                                        Изменить
+                                    </a>
+
+                                    <a href="{{ url('delete_registration', registration_id=registration.id) }}"
+                                       class="btn btn-danger btn-sm">
+                                        Отменить
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+    Вы пока не зарегистрированы ни на одну гонку.
+    <a href="{{ url('race_list') }}">Посмотреть доступные гонки</a>.
+</div>
+
+{% endif %}
+
+{% endblock %}

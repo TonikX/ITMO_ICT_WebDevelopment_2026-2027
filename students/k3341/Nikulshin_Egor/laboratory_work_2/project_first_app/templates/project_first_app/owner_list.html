@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список владельцев</title>
+</head>
+<body>
+    <h1>Список автовладельцев</h1>
+
+    {% if owners %}
+        <ul>
+            {% for owner in owners %}
+                <li>
+                    <a href="{% url 'owner_detail' owner.id_owner %}">
+                        {{ owner.user.last_name }} {{ owner.user.first_name }}
+                    </a>
+                    — паспорт: {{ owner.user.passport_number }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Владельцы пока не добавлены.</p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'owner_create' %}">Добавить владельца</a>
+    </p>
+
+    <a href="/">На главную</a>
+</body>
+</html>

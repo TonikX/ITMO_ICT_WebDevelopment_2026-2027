@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация об автомобиле</title>
+</head>
+<body>
+    <h1>{{ car.make }} {{ car.model }}</h1>
+
+    <p><strong>Государственный номер:</strong> {{ car.plate }}</p>
+    <p><strong>Марка:</strong> {{ car.make }}</p>
+    <p><strong>Модель:</strong> {{ car.model }}</p>
+    <p><strong>Цвет:</strong> {{ car.color|default:"Не указан" }}</p>
+
+    <a href="{% url 'car_update' car.pk %}">Редактировать автомобиль</a>
+    <br>
+    <a href="{% url 'car_list' %}">Назад к списку автомобилей</a>
+</body>
+</html>

@@ -1,0 +1,43 @@
+
+{% extends 'racing/base.html' %}
+
+{% block title %}Профиль гонщика{% endblock %}
+
+{% block content %}
+
+<h1>Профиль гонщика</h1>
+
+<div class="card">
+    <div class="card-body">
+
+        <h5 class="card-title">{{ driver.full_name }}</h5>
+
+        <p>
+            <strong>Команда:</strong>
+            {{ driver.team or 'Не указана' }}
+        </p>
+
+        <p>
+            <strong>Автомобиль:</strong>
+            {{ driver.car_description }}
+        </p>
+
+        <p>
+            <strong>Описание:</strong>
+            {{ driver.description or 'Не указано' }}
+        </p>
+
+        <a href="{{ url('edit_driver') }}"
+           class="btn btn-primary">
+            Редактировать профиль
+        </a>
+
+        <a href="{{ url('race_list') }}"
+           class="btn btn-secondary">
+            К списку гонок
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

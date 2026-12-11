@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация об автовладельце</title>
+</head>
+<body>
+    <h1>Информация об автовладельце</h1>
+
+    <h2>{{ owner.user.last_name }} {{ owner.user.first_name }}</h2>
+
+    <p>
+        <strong>Логин:</strong> {{ owner.user.username }}
+    </p>
+
+    <p>
+        <strong>Электронная почта:</strong> {{ owner.user.email }}
+    </p>
+
+    <p>
+        <strong>Номер паспорта:</strong> {{ owner.user.passport_number }}
+    </p>
+
+    <p>
+        <strong>Домашний адрес:</strong> {{ owner.user.home_address }}
+    </p>
+
+    <p>
+        <strong>Национальность:</strong> {{ owner.user.nationality }}
+    </p>
+
+    <h3>Автомобили</h3>
+
+    {% if ownerships %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Марка</th>
+                <th>Модель</th>
+                <th>Номер</th>
+                <th>Цвет</th>
+                <th>Начало владения</th>
+                <th>Окончание владения</th>
+            </tr>
+
+            {% for ownership in ownerships %}
+                <tr>
+                    <td>{{ ownership.car.make }}</td>
+                    <td>{{ ownership.car.model }}</td>
+                    <td>{{ ownership.car.plate }}</td>
+                    <td>{{ ownership.car.color|default:"Не указан" }}</td>
+                    <td>{{ ownership.date_start|date:"d.m.Y" }}</td>
+                    <td>{{ ownership.date_end|date:"d.m.Y"|default:"По настоящее время" }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>У владельца пока нет автомобилей.</p>
+    {% endif %}
+
+    <h3>Водительские удостоверения</h3>
+
+    {% with licenses=owner.licenses.all %}
+        {% if licenses %}
+            <ul>
+                {% for license in licenses %}
+                    <li>
+                        Номер: {{ license.license_number }},
+                        категория: {{ license.license_type }},
+                        дата выдачи: {{ license.issue_date|date:"d.m.Y" }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Водительские удостоверения отсутствуют.</p>
+        {% endif %}
+    {% endwith %}
+
+    <p><a href="{% url 'owner_list' %}">Назад к списку владельцев</a></p>
+</body>
+</html>

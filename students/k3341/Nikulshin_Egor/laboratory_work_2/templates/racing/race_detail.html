@@ -1,0 +1,239 @@
+{% extends 'racing/base.html' %}
+
+{% block title %}
+    {{ race.name }}
+{% endblock %}
+
+{% block content %}
+
+<!-- Информация о гонке -->
+<div class="mb-4">
+    <a href="{{ url('race_list') }}" class="btn btn-outline-secondary btn-sm mb-3">
+        ← К списку гонок
+    </a>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h1 class="card-title mb-3">{{ race.name }}</h1>
+                {% if user.is_authenticated and user.is_staff %}
+                    <a href="{{ url('manage_race', race_id=race.id) }}"
+                    class="btn btn-warning mb-3">
+                        Управление гонкой
+                    </a>
+                {% endif %}
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <strong>Дата проведения:</strong>
+                    {{ race.date.strftime('%d.%m.%Y') }}
+                </div>
+
+                <div class="col-md-6 mb-2">
+                    <strong>Место проведения:</strong>
+                    {{ race.location }}
+                </div>
+            </div>
+
+            {% if race.description %}
+                <hr>
+                <p class="mb-0">{{ race.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Результаты гонки -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h4 mb-3">Результаты гонки</h2>
+
+        {% if is_finished %}
+
+            {% if heats %}
+                {% for heat in heats %}
+                    <div class="mb-4">
+                        <h3 class="h5 mb-3">
+                            Заезд №{{ heat.number }}
+
+                            {% if heat.start_time %}
+                                <small class="text-muted">
+                                    — {{ heat.start_time.strftime('%H:%M') }}
+                                </small>
+                            {% endif %}
+                        </h3>
+
+                        {% if heat.description %}
+                            <p class="text-muted">{{ heat.description }}</p>
+                        {% endif %}
+
+                        {% if heat.results.all() %}
+                            <div class="table-responsive">
+                                <table class="table table-hover table-striped table-bordered align-middle">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Место</th>
+                                            <th>Участник</th>
+                                            <th>Команда</th>
+                                            <th>Автомобиль</th>
+                                            <th>Описание участника</th>
+                                            <th>Опыт (лет)</th>
+                                            <th>Класс</th>
+                                            <th>Время круга</th>
+                                            <th>Дополнительная информация</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {% for result in heat.results.all()|sort(attribute='place') %}
+                                            <tr>
+                                                <td>
+                                                    {% if result.place %}
+                                                        <strong>{{ result.place }}</strong>
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </td>
+
+                                                <td>
+                                                    {{ result.registration.driver.full_name }}
+                                                </td>
+
+                                                <td>
+                                                    {% if result.registration.driver.team %}
+                                                        {{ result.registration.driver.team.name }}
+                                                    {% else %}
+                                                        Не указана
+                                                    {% endif %}
+                                                </td>
+
+                                                <td>
+                                                    {{ result.registration.driver.car_description }}
+                                                </td>
+                                                <td>
+                                                    {% if result.registration.driver.description %}
+                                                        {{ result.registration.driver.description }}
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </td>
+
+                                                <td>
+                                                    {{ result.registration.driver.experience }}
+                                                </td>
+
+                                                <td>
+                                                    {{ result.registration.driver.driver_class }}
+                                                </td>
+
+                                                <td>
+                                                    {% if result.lap_time %}
+                                                        {{ '%02d:%02d.%03d'|format(
+                                                            result.lap_time.seconds // 60,
+                                                            result.lap_time.seconds % 60,
+                                                            result.lap_time.microseconds // 1000
+                                                        ) }}
+                                                    {% else %}
+                                                        Не указано
+                                                    {% endif %}
+                                                </td>
+
+                                                <td>
+                                                    {% if result.result_description %}
+                                                        {{ result.result_description }}
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info">
+                                Результаты этого заезда пока не опубликованы.
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {% if not loop.last %}
+                        <hr class="my-4">
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-info mb-0">
+                    Гонка завершена, но заезды пока не добавлены.
+                </div>
+            {% endif %}
+
+        {% else %}
+            <div class="alert alert-warning mb-0">
+                Результаты будут доступны после завершения гонки.
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Комментарии -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h4 mb-3">Комментарии и отзывы</h2>
+
+        {% for comment in comments %}
+            <div class="border rounded p-3 mb-3">
+                <div class="d-flex justify-content-between flex-wrap mb-2">
+                    <strong>{{ comment.author.username }}</strong>
+
+                    <small class="text-muted">
+                        {{ comment.created_at.strftime('%d.%m.%Y %H:%M') }}
+                    </small>
+                </div>
+
+                <p class="mb-2">{{ comment.text }}</p>
+
+                <div class="d-flex flex-wrap gap-3 text-muted small">
+                    <span>
+                        Тип: {{ comment.get_comment_type_display() }}
+                    </span>
+
+                    {% if comment.rating %}
+                        <span>
+                            Оценка гонки: {{ comment.rating }}/10
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <p class="text-muted mb-0">Пока комментариев нет.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Добавление комментария -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h4 mb-3">Добавить комментарий</h2>
+
+        {% if user.is_authenticated %}
+            <form method="post">
+                <input
+                    type="hidden"
+                    name="csrfmiddlewaretoken"
+                    value="{{ csrf_token }}"
+                >
+
+                {{ form.as_p() }}
+
+                <button type="submit" class="btn btn-primary">
+                    Отправить комментарий
+                </button>
+            </form>
+        {% else %}
+            <p class="mb-0">
+                Чтобы оставить комментарий,
+                <a href="{{ url('login') }}">войдите в аккаунт</a>.
+            </p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
