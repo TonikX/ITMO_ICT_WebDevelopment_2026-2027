@@ -77,7 +77,10 @@ def register(request):
 
 @login_required
 def grades_table(request):
-    students = User.objects.filter(is_staff=False).order_by('username')
+    # Сдачи учитываются и у пользователей с доступом к админке.
+    students = User.objects.filter(
+        Q(is_staff=False) | Q(submissions__isnull=False)
+    ).distinct().order_by('username')
     assignments = Assignment.objects.order_by('-date_issued')
     # строка таблицы — студент, столбец — задание. None означает, что оценки пока нет.
     matrix = {}
