@@ -1,0 +1,9 @@
+site_name: "ЛР1 — Работа с сокетами"
+site_description: "Отчет по лабораторной работе №1 по веб-программированию"
+site_author: "Дидык Глеб Олегович"
+theme:
+  name: material
+  language: ru
+nav:
+  - Главная: index.md
+  - "ЛР1 — Работа с сокетами": lr1/report.md
