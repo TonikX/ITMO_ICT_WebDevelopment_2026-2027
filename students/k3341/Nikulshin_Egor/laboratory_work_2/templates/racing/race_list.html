@@ -1,0 +1,169 @@
+{% extends 'racing/base.html' %}
+
+{% block title %}Список гонок{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Гоночный чемпионат</h1>
+
+<h2 class="mb-3">Список гонок</h2>
+
+<!-- Поиск и фильтрация -->
+<form method="GET" action="{{ url('race_list') }}" class="card card-body mb-4">
+
+    <div class="row g-3">
+
+        <div class="col-md-5">
+            <label for="search" class="form-label">Поиск гонки</label>
+            <input
+                type="text"
+                id="search"
+                name="q"
+                class="form-control"
+                placeholder="Название или место проведения"
+                value="{{ search_query }}"
+            >
+        </div>
+
+        <div class="col-md-4">
+            <label for="date" class="form-label">Дата проведения</label>
+            <input
+                type="date"
+                id="date"
+                name="date"
+                class="form-control"
+                value="{{ selected_date }}"
+            >
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primary">
+                Найти
+            </button>
+
+            <a href="{{ url('race_list') }}" class="btn btn-secondary">
+                Сбросить
+            </a>
+        </div>
+
+    </div>
+
+</form>
+
+{% if races %}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Название гонки</th>
+                <th>Дата</th>
+                <th>Место проведения</th>
+                <th>Подробнее</th>
+                <th>Запись</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for race in races %}
+            <tr>
+                <td>{{ race.name }}</td>
+                <td>{{ race.date.strftime('%d.%m.%Y') }}</td>
+                <td>{{ race.location }}</td>
+
+                <td>
+                    <a href="{{ url('race_detail', race_id=race.id) }}"
+                       class="btn btn-info btn-sm">
+                        Подробнее
+                    </a>
+                </td>
+
+                <td>
+                    {% if race.date < today %}
+
+                        <span class="badge bg-secondary">
+                            Завершена
+                        </span>
+
+                    {% elif user.is_authenticated %}
+
+                        {% if has_driver %}
+
+                            {% if race.id in registered_race_ids %}
+                                <span class="badge bg-success">
+                                    Вы записаны
+                                </span>
+                            {% else %}
+                                <a href="{{ url('register_for_race', race_id=race.id) }}"
+                                   class="btn btn-primary btn-sm">
+                                    Записаться
+                                </a>
+                            {% endif %}
+
+                        {% else %}
+                            <a href="{{ url('create_driver') }}"
+                               class="btn btn-warning btn-sm">
+                                Создать профиль
+                            </a>
+                        {% endif %}
+
+                    {% else %}
+                        <a href="{{ url('login') }}"
+                           class="btn btn-primary btn-sm">
+                            Войти для записи
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+<!-- Пагинация -->
+<nav aria-label="Навигация по страницам">
+    <ul class="pagination justify-content-center">
+
+        {% if page_obj.has_previous() %}
+        <li class="page-item">
+            <a class="page-link"
+               href="?page={{ page_obj.previous_page_number() }}{% if query_string %}&{{ query_string }}{% endif %}">
+                Назад
+            </a>
+        </li>
+        {% endif %}
+
+        {% for page_number in page_obj.paginator.page_range %}
+        <li class="page-item {% if page_number == page_obj.number %}active{% endif %}">
+            <a class="page-link"
+               href="?page={{ page_number }}{% if query_string %}&{{ query_string }}{% endif %}">
+                {{ page_number }}
+            </a>
+        </li>
+        {% endfor %}
+
+        {% if page_obj.has_next() %}
+        <li class="page-item">
+            <a class="page-link"
+               href="?page={{ page_obj.next_page_number() }}{% if query_string %}&{{ query_string }}{% endif %}">
+                Далее
+            </a>
+        </li>
+        {% endif %}
+
+    </ul>
+</nav>
+
+<p class="text-muted text-center">
+    Всего гонок: {{ page_obj.paginator.count }}
+</p>
+
+{% else %}
+
+<p>Гонки по заданным параметрам не найдены.</p>
+
+{% endif %}
+
+{% endblock %}

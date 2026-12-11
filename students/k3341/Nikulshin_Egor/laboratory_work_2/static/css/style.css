@@ -1,0 +1,169 @@
+body {
+    min-height: 100vh;
+    background-color: #f5f6fa;
+    color: #212529;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    min-height: 80vh;
+    padding-bottom: 40px;
+}
+
+/* Заголовки */
+h1 {
+    margin-bottom: 24px;
+    font-weight: 700;
+    color: #212529;
+}
+
+h2, h3 {
+    font-weight: 600;
+    color: #343a40;
+}
+
+/* Навигация */
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.navbar .nav-link {
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff;
+}
+
+.navbar form {
+    margin: 0;
+}
+
+.navbar .btn-link {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    padding: 8px;
+    margin: 0;
+}
+
+.navbar .btn-link:hover {
+    color: #ffffff;
+}
+
+/* Карточки */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* Таблицы Bootstrap */
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+}
+
+.table thead th {
+    white-space: nowrap;
+}
+
+/* Обычные таблицы без Bootstrap */
+table:not(.table) {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 15px;
+}
+
+table:not(.table) th,
+table:not(.table) td {
+    border: 1px solid #dee2e6;
+    padding: 12px;
+    text-align: left;
+}
+
+table:not(.table) th {
+    background-color: #212529;
+    color: white;
+}
+
+/* Формы */
+form p {
+    margin-bottom: 16px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+form input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Кнопки */
+.btn {
+    margin-top: 4px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Ошибки форм */
+.errorlist {
+    color: #dc3545;
+    padding-left: 20px;
+}
+
+/* Ссылки */
+a {
+    transition: color 0.2s ease;
+}
+
+/* Адаптация для небольших экранов */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+}

@@ -166,7 +166,13 @@ venv.bak/
 
 # mkdocs documentation
 /site
-
+.venv/
+venv/
+__pycache__/
+*.pyc
+site/
+.idea/
+.vscode/
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -216,3 +222,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Laboratory work 2
+students/k3341/Nikulshin_Egor/laboratory_work_2/racing_db_backup.dump
+students/k3341/Nikulshin_Egor/laboratory_work_2/_template_backup/
+# Environment variables
+.env
+.env.*
+!.env.example
