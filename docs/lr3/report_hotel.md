@@ -1278,7 +1278,6 @@ DELETE /api/floors/1/
 и сообщение о наличии связанных записей.
 
 ![Проверка защиты связанных объектов от удаления](img/hotel/image-18.png)
-![alt text](image-1.png)
 
 Последующий GET-запрос подтвердил, что этаж
 и связанные с ним номера остались в базе данных.
@@ -1752,7 +1751,7 @@ overlapping = CleaningSchedule.objects.filter(
 а его последующее изменение, приводящее к конфликту,
 отклоняется сервером.
 
-![Проверка графика при обновлении](img/hotel/image-47.png)!
+![Проверка графика при обновлении](img/hotel/image-48.png)!
 
 #### 7.7.3. Увольнение сотрудника
 
@@ -1982,38 +1981,38 @@ Content-Type: application/json
 Для каждой модели реализованы стандартные операции
 создания, получения, обновления и удаления объектов.
 
-| Ресурс | URL списка | URL объекта |
-|--------|------------|-------------|
-| Типы номеров | `/api/room-types/` | `/api/room-types/{id}/` |
-| Этажи | `/api/floors/` | `/api/floors/{id}/` |
-| Номера | `/api/rooms/` | `/api/rooms/{id}/` |
-| Клиенты | `/api/clients/` | `/api/clients/{id}/` |
-| Проживания | `/api/stays/` | `/api/stays/{id}/` |
-| Сотрудники | `/api/employees/` | `/api/employees/{id}/` |
+| Ресурс         | URL списка                 | URL объекта                     |
+| -------------- | -------------------------- | ------------------------------- |
+| Типы номеров   | `/api/room-types/`         | `/api/room-types/{id}/`         |
+| Этажи          | `/api/floors/`             | `/api/floors/{id}/`             |
+| Номера         | `/api/rooms/`              | `/api/rooms/{id}/`              |
+| Клиенты        | `/api/clients/`            | `/api/clients/{id}/`            |
+| Проживания     | `/api/stays/`              | `/api/stays/{id}/`              |
+| Сотрудники     | `/api/employees/`          | `/api/employees/{id}/`          |
 | Графики уборки | `/api/cleaning-schedules/` | `/api/cleaning-schedules/{id}/` |
 
 Для перечисленных ресурсов доступны следующие методы:
 
-| Метод | URL | Назначение | Успешный ответ |
-|-------|-----|------------|----------------|
-| GET | URL списка | Получение списка объектов | 200 OK |
-| POST | URL списка | Создание объекта | 201 Created |
-| GET | URL объекта | Получение объекта по ID | 200 OK |
-| PUT | URL объекта | Полное обновление | 200 OK |
-| PATCH | URL объекта | Частичное обновление | 200 OK |
-| DELETE | URL объекта | Удаление объекта | 204 No Content |
+| Метод  | URL         | Назначение                | Успешный ответ |
+| ------ | ----------- | ------------------------- | -------------- |
+| GET    | URL списка  | Получение списка объектов | 200 OK         |
+| POST   | URL списка  | Создание объекта          | 201 Created    |
+| GET    | URL объекта | Получение объекта по ID   | 200 OK         |
+| PUT    | URL объекта | Полное обновление         | 200 OK         |
+| PATCH  | URL объекта | Частичное обновление      | 200 OK         |
+| DELETE | URL объекта | Удаление объекта          | 204 No Content |
 
 #### Поля запросов
 
-| Ресурс | Поля для создания и обновления |
-|--------|-------------------------------|
-| RoomType | `name`, `capacity`, `price_per_day` |
-| Floor | `number` |
-| Room | `number`, `floor`, `room_type`, `phone` |
-| Client | `passport_number`, `last_name`, `first_name`, `patronymic`, `city` |
-| Stay | `client`, `room`, `check_in`, `check_out` |
-| Employee | `last_name`, `first_name`, `patronymic`, `hire_date`, `dismissal_date` |
-| CleaningSchedule | `employee`, `floor`, `weekday`, `valid_from`, `valid_to` |
+| Ресурс           | Поля для создания и обновления                                         |
+| ---------------- | ---------------------------------------------------------------------- |
+| RoomType         | `name`, `capacity`, `price_per_day`                                    |
+| Floor            | `number`                                                               |
+| Room             | `number`, `floor`, `room_type`, `phone`                                |
+| Client           | `passport_number`, `last_name`, `first_name`, `patronymic`, `city`     |
+| Stay             | `client`, `room`, `check_in`, `check_out`                              |
+| Employee         | `last_name`, `first_name`, `patronymic`, `hire_date`, `dismissal_date` |
+| CleaningSchedule | `employee`, `floor`, `weekday`, `valid_from`, `valid_to`               |
 
 Связанные объекты при создании и обновлении передаются
 в виде идентификаторов.
@@ -2029,39 +2028,39 @@ Content-Type: application/json
 
 #### Вложенная сериализация
 
-| Метод | URL | Ответ |
-|-------|-----|-------|
-| GET | `/api/floors/{id}/` | Информация об этаже и список связанных номеров |
-| GET | `/api/clients/{id}/` | Информация о клиенте и список номеров, в которых он проживал |
+| Метод | URL                  | Ответ                                                        |
+| ----- | -------------------- | ------------------------------------------------------------ |
+| GET   | `/api/floors/{id}/`  | Информация об этаже и список связанных номеров               |
+| GET   | `/api/clients/{id}/` | Информация о клиенте и список номеров, в которых он проживал |
 
 ### 9.2. Бизнес-запросы
 
 Все бизнес-запросы выполняются методом `GET`.
 Параметры передаются в строке запроса.
 
-| Endpoint | Параметры | Результат |
-|----------|-----------|-----------|
-| `/api/reports/room-clients/` | `room`, `date_from`, `date_to` | Клиенты заданного номера и их количество |
-| `/api/reports/clients-by-city/` | `city` | Клиенты из указанного города и их количество |
-| `/api/reports/cleaners/` | `client_id`, `weekday`, `date_from`, `date_to` | Сотрудники, ответственные за уборку номера |
-| `/api/reports/free-rooms/` | `date` | Количество и список свободных номеров |
-| `/api/reports/same-period-clients/` | `client_id`, `date_from`, `date_to` | Клиенты с пересекающимися периодами проживания |
-| `/api/reports/quarterly/` | `year`, `quarter`, `as_of` | Статистика по номерам, этажам и доходам |
+| Endpoint                            | Параметры                                      | Результат                                      |
+| ----------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `/api/reports/room-clients/`        | `room`, `date_from`, `date_to`                 | Клиенты заданного номера и их количество       |
+| `/api/reports/clients-by-city/`     | `city`                                         | Клиенты из указанного города и их количество   |
+| `/api/reports/cleaners/`            | `client_id`, `weekday`, `date_from`, `date_to` | Сотрудники, ответственные за уборку номера     |
+| `/api/reports/free-rooms/`          | `date`                                         | Количество и список свободных номеров          |
+| `/api/reports/same-period-clients/` | `client_id`, `date_from`, `date_to`            | Клиенты с пересекающимися периодами проживания |
+| `/api/reports/quarterly/`           | `year`, `quarter`, `as_of`                     | Статистика по номерам, этажам и доходам        |
 
 #### Описание параметров
 
-| Параметр | Тип | Назначение |
-|----------|-----|------------|
-| `room` | string | Номер комнаты |
-| `client_id` | integer | Идентификатор клиента |
-| `city` | string | Город проживания клиента |
-| `date_from` | date | Начало периода |
-| `date_to` | date | Окончание периода |
-| `date` | date | Дата проверки занятости номеров |
-| `weekday` | integer | День недели от 1 до 7 |
-| `year` | integer | Год отчёта, от 1 до 9998 |
-| `quarter` | integer | Номер квартала от 1 до 4 |
-| `as_of` | date | Дата формирования отчёта, не включаемая в расчёт суток занятости |
+| Параметр    | Тип     | Назначение                                                       |
+| ----------- | ------- | ---------------------------------------------------------------- |
+| `room`      | string  | Номер комнаты                                                    |
+| `client_id` | integer | Идентификатор клиента                                            |
+| `city`      | string  | Город проживания клиента                                         |
+| `date_from` | date    | Начало периода                                                   |
+| `date_to`   | date    | Окончание периода                                                |
+| `date`      | date    | Дата проверки занятости номеров                                  |
+| `weekday`   | integer | День недели от 1 до 7                                            |
+| `year`      | integer | Год отчёта, от 1 до 9998                                         |
+| `quarter`   | integer | Номер квартала от 1 до 4                                         |
+| `as_of`     | date    | Дата формирования отчёта, не включаемая в расчёт суток занятости |
 
 Даты передаются в формате `YYYY-MM-DD`.
 
@@ -2074,14 +2073,14 @@ Content-Type: application/json
 
 #### Структура ответов
 
-| Запрос | Основные поля ответа |
-|--------|----------------------|
-| Room Clients Report | `room`, `date_from`, `date_to`, `count`, `clients` |
-| City Clients Report | `city`, `count`, `clients` |
-| Cleaners Report | `client`, `weekday`, `date_from`, `date_to`, `count`, `employees`, `assignments` |
-| Free Rooms Report | `date`, `total_rooms`, `occupied_count`, `free_count`, `free_rooms` |
-| Same Period Clients Report | `client`, `date_from`, `date_to`, `count`, `clients` |
-| Quarterly Report | `year`, `quarter`, `date_from`, `date_to`, `as_of`, `calculation_end_exclusive`, `rooms`, `floors`, `total_rooms`, `total_income` |
+| Запрос                     | Основные поля ответа                                                                                                              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Room Clients Report        | `room`, `date_from`, `date_to`, `count`, `clients`                                                                                |
+| City Clients Report        | `city`, `count`, `clients`                                                                                                        |
+| Cleaners Report            | `client`, `weekday`, `date_from`, `date_to`, `count`, `employees`, `assignments`                                                  |
+| Free Rooms Report          | `date`, `total_rooms`, `occupied_count`, `free_count`, `free_rooms`                                                               |
+| Same Period Clients Report | `client`, `date_from`, `date_to`, `count`, `clients`                                                                              |
+| Quarterly Report           | `year`, `quarter`, `date_from`, `date_to`, `as_of`, `calculation_end_exclusive`, `rooms`, `floors`, `total_rooms`, `total_income` |
 
 При успешном выполнении бизнес-запроса сервер
 возвращает статус `200 OK`.
@@ -2091,14 +2090,14 @@ Content-Type: application/json
 
 ### 9.3. Операции администратора
 
-| Операция | Метод | Endpoint | Передаваемые данные |
-|----------|-------|----------|---------------------|
-| Приём сотрудника | POST | `/api/employees/` | ФИО, дата приёма |
-| Увольнение сотрудника | PATCH | `/api/employees/{id}/` | `dismissal_date` |
-| Создание графика уборки | POST | `/api/cleaning-schedules/` | Сотрудник, этаж, день недели, период |
-| Изменение графика | PATCH | `/api/cleaning-schedules/{id}/` | Изменяемые поля графика |
-| Заселение клиента | POST | `/api/stays/` | `client`, `room`, `check_in`, `check_out` |
-| Выселение клиента | PATCH | `/api/stays/{id}/` | `check_out` |
+| Операция                | Метод | Endpoint                        | Передаваемые данные                       |
+| ----------------------- | ----- | ------------------------------- | ----------------------------------------- |
+| Приём сотрудника        | POST  | `/api/employees/`               | ФИО, дата приёма                          |
+| Увольнение сотрудника   | PATCH | `/api/employees/{id}/`          | `dismissal_date`                          |
+| Создание графика уборки | POST  | `/api/cleaning-schedules/`      | Сотрудник, этаж, день недели, период      |
+| Изменение графика       | PATCH | `/api/cleaning-schedules/{id}/` | Изменяемые поля графика                   |
+| Заселение клиента       | POST  | `/api/stays/`                   | `client`, `room`, `check_in`, `check_out` |
+| Выселение клиента       | PATCH | `/api/stays/{id}/`              | `check_out`                               |
 
 При увольнении сотрудника предварительно завершается
 действие соответствующих графиков уборки.
@@ -2108,37 +2107,35 @@ Content-Type: application/json
 Для работы с учётными записями используются
 эндпоинты Djoser.
 
-| Метод | Endpoint | Параметры | Успешный ответ |
-|-------|----------|-----------|----------------|
-| POST | `/auth/users/` | `username`, `email`, `password` | 201 Created — данные пользователя |
-| POST | `/auth/token/login/` | `username`, `password` | 200 OK — `auth_token` |
-| GET | `/auth/users/me/` | Токен в заголовке | 200 OK — данные текущего пользователя |
-| POST | `/auth/token/logout/` | Токен в заголовке | 204 No Content |
+| Метод | Endpoint              | Параметры                       | Успешный ответ                        |
+| ----- | --------------------- | ------------------------------- | ------------------------------------- |
+| POST  | `/auth/users/`        | `username`, `email`, `password` | 201 Created — данные пользователя     |
+| POST  | `/auth/token/login/`  | `username`, `password`          | 200 OK — `auth_token`                 |
+| GET   | `/auth/users/me/`     | Токен в заголовке               | 200 OK — данные текущего пользователя |
+| POST  | `/auth/token/logout/` | Токен в заголовке               | 204 No Content                        |
 
 Примеры регистрации, авторизации и использования
 токена представлены в разделе 8.
 
 ### 9.5. Коды ответов сервера
 
-| HTTP-код | Описание |
-|----------|----------|
-| 200 OK | Запрос успешно выполнен |
-| 201 Created | Объект успешно создан |
-| 204 No Content | Объект удалён или выполнен выход из системы |
-| 400 Bad Request | Некорректные данные или нарушение бизнес-ограничений |
-| 401 Unauthorized | Отсутствует действительный токен или другая аутентификация |
-| 403 Forbidden | Доступ запрещён, например при нарушении проверки CSRF |
-| 404 Not Found | Запрашиваемый объект не найден |
-| 405 Method Not Allowed | HTTP-метод не поддерживается |
-| 409 Conflict | Удаление объекта невозможно из-за связанных записей |
+| HTTP-код               | Описание                                                   |
+| ---------------------- | ---------------------------------------------------------- |
+| 200 OK                 | Запрос успешно выполнен                                    |
+| 201 Created            | Объект успешно создан                                      |
+| 204 No Content         | Объект удалён или выполнен выход из системы                |
+| 400 Bad Request        | Некорректные данные или нарушение бизнес-ограничений       |
+| 401 Unauthorized       | Отсутствует действительный токен или другая аутентификация |
+| 403 Forbidden          | Доступ запрещён, например при нарушении проверки CSRF      |
+| 404 Not Found          | Запрашиваемый объект не найден                             |
+| 405 Method Not Allowed | HTTP-метод не поддерживается                               |
+| 409 Conflict           | Удаление объекта невозможно из-за связанных записей        |
 
 Пример ответа при нарушении вместимости номера:
 
 ```json
 {
-    "room": [
-        "Превышена допустимая вместимость номера."
-    ]
+  "room": ["Превышена допустимая вместимость номера."]
 }
 ```
 
@@ -2146,9 +2143,7 @@ Content-Type: application/json
 
 ```json
 {
-    "floor": [
-        "Сотрудник уже назначен на другой этаж в этот день."
-    ]
+  "floor": ["Сотрудник уже назначен на другой этаж в этот день."]
 }
 ```
 
@@ -2156,7 +2151,7 @@ Content-Type: application/json
 
 ```json
 {
-    "detail": "Удаление невозможно: объект связан с другими записями."
+  "detail": "Удаление невозможно: объект связан с другими записями."
 }
 ```
 
