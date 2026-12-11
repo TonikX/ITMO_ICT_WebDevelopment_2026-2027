@@ -1,0 +1,52 @@
+site_name: ЛР 3 — API аэропорта
+site_description: Справочник эндпоинтов и исходного кода лабораторной работы
+strict: true
+watch:
+  - airport
+  - airport_project
+
+theme:
+  name: material
+  language: ru
+  features:
+    - content.code.copy
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+
+plugins:
+  - search:
+      lang: [ru, en]
+
+markdown_extensions:
+  - attr_list
+  - tables
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path:
+        - !relative $config_dir
+      check_paths: true
+
+nav:
+  - Обзор: index.md
+  - Запуск: setup.md
+  - API:
+      - Общие правила: api/index.md
+      - Компании и флот: api/fleet.md
+      - Маршруты и рейсы: api/flights.md
+      - Персонал и экипажи: api/staff.md
+      - Продажи и услуги: api/sales.md
+      - Операции с билетами: api/booking.md
+      - Аналитика и отчёты: api/analytics.md
+      - Аутентификация: api/auth.md
+  - Исходный код:
+      - Карта проекта: source/index.md
+      - Модели: source/models.md
+      - Маршруты: source/routing.md
+      - Сериализация: source/serializers.md
+      - Операции записи: source/views.md
+      - Аналитика: source/analytics.md
+      - OpenAPI и учебные данные: source/demo.md
