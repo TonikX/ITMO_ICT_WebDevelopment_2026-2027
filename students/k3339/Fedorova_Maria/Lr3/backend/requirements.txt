@@ -3,3 +3,4 @@ djangorestframework==3.18.1
 django-cors-headers==4.9.0
 djoser==2.3.5
 psycopg2-binary==2.9.13
+drf-spectacular==0.30.0
