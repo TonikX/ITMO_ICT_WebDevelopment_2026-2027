@@ -9,6 +9,7 @@ class Subject(models.Model):
         return self.name
 
 class Assignment(models.Model):
+    # У предмета может быть несколько заданий, доступных через subject.assignments.
     subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='assignments')
     title = models.CharField(max_length=255)
     description = models.TextField()
@@ -24,6 +25,7 @@ class Assignment(models.Model):
         return f"{self.subject} — {self.title}"
 
     def due_date(self):
+        # Дедлайн вычисляется из даты выдачи и длительности задания.
         from datetime import timedelta
         return self.date_issued + timedelta(days=self.period_days)
 
@@ -37,6 +39,7 @@ class Submission(models.Model):
     feedback = models.TextField(blank=True)
 
     class Meta:
+        # База разрешает только одну сдачу на пару «задание — студент».
         unique_together = ('assignment', 'student')
         ordering = ['-submitted_at']
 

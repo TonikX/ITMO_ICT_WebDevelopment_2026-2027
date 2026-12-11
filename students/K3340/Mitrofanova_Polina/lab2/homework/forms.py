@@ -6,6 +6,7 @@ from django.contrib.auth.forms import UserCreationForm
 class SubmissionForm(forms.ModelForm):
     class Meta:
         model = Submission
+        # Студент редактирует только текст, а пользователя и задание определяет сервер.
         fields = ['text']
 
 class RegisterForm(UserCreationForm):

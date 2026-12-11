@@ -18,6 +18,7 @@
       <tr>
         <td>{{ student.get_full_name|default:student.username }}</td>
         {% for a in assignments %}
+          {# Первый get_item выбирает строку студента, второй — оценку за задание. #}
           {% with grade=matrix|get_item:student.pk|get_item:a.pk %}
             <td>
               {% if grade %}

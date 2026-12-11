@@ -15,8 +15,10 @@ def index(request):
 
 def assignment_list(request):
     q = request.GET.get('q', '').strip()
+    # загружаем предмет и преподавателя вместе с заданием, чтобы шаблон не запрашивал их отдельно.
     assignments = Assignment.objects.select_related('subject', 'teacher').all()
     if q:
+        # q с оператором | означает, что достаточно совпадения хотя бы в одном поле.
         assignments = assignments.filter(
             Q(title__icontains=q) |
             Q(description__icontains=q) |
@@ -24,6 +26,7 @@ def assignment_list(request):
             Q(teacher__username__icontains=q)
         )
 
+    # делим результаты поиска на страницы по шесть заданий.
     paginator = Paginator(assignments, 6)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
@@ -34,6 +37,7 @@ def assignment_detail(request, pk):
     assignment = get_object_or_404(Assignment, pk=pk)
     user_submission = None
     if request.user.is_authenticated:
+        # в карточке показываем только сдачу текущего пользователя.
         try:
             user_submission = Submission.objects.get(assignment=assignment, student=request.user)
         except Submission.DoesNotExist:
@@ -43,7 +47,7 @@ def assignment_detail(request, pk):
 @login_required
 def submit_assignment(request, pk):
     assignment = get_object_or_404(Assignment, pk=pk)
-    # проверка: если уже сдал, редирект на страницу задания
+    # повторная отправка обновляет ту же запись. При первом открытии формы создаётся пустая сдача.
     submission, created = Submission.objects.get_or_create(assignment=assignment, student=request.user, defaults={'text': ''})
     if request.method == 'POST':
         form = SubmissionForm(request.POST, instance=submission)
@@ -52,6 +56,7 @@ def submit_assignment(request, pk):
             form.instance.assignment = assignment
             form.save()
             messages.success(request, 'Ваш ответ сохранён и передан на проверку.')
+            # после POST браузер открывает карточку отдельным GET-запросом.
             return redirect('homework:assignment_detail', pk=assignment.pk)
     else:
         form = SubmissionForm(instance=submission)
@@ -62,6 +67,7 @@ def register(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
+            # после регистрации сразу открываем сессию пользователя.
             login(request, user)
             return redirect("homework:home")
     else:
@@ -73,6 +79,7 @@ def register(request):
 def grades_table(request):
     students = User.objects.filter(is_staff=False).order_by('username')
     assignments = Assignment.objects.order_by('-date_issued')
+    # строка таблицы — студент, столбец — задание. None означает, что оценки пока нет.
     matrix = {}
     for student in students:
         row = {}

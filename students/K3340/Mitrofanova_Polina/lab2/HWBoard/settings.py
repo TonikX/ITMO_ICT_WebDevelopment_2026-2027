@@ -56,7 +56,7 @@ DATABASES = {
         'USER': 'hwboard_user',
         'PASSWORD': 'q',
         'HOST': 'localhost',
-        'PORT': '5432',
+        'PORT': os.getenv('HWBOARD_DB_PORT', '5432'),
     }
 }
 
