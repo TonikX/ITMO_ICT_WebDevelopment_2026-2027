@@ -1,0 +1,86 @@
+
+1. Созданные владельцы
+{'id': 1, 'first_name': 'Олег', 'last_name': 'Иванов', 'birth_date': datetime.date(1980, 5, 15)}
+{'id': 2, 'first_name': 'Анна', 'last_name': 'Петрова', 'birth_date': datetime.date(1981, 5, 15)}
+{'id': 3, 'first_name': 'Иван', 'last_name': 'Сидоров', 'birth_date': datetime.date(1982, 5, 15)}
+{'id': 4, 'first_name': 'Мария', 'last_name': 'Орлова', 'birth_date': datetime.date(1983, 5, 15)}
+{'id': 5, 'first_name': 'Павел', 'last_name': 'Соколов', 'birth_date': datetime.date(1984, 5, 15)}
+{'id': 6, 'first_name': 'Елена', 'last_name': 'Волкова', 'birth_date': datetime.date(1985, 5, 15)}
+{'id': 7, 'first_name': 'Дмитрий', 'last_name': 'Смирнов', 'birth_date': datetime.date(1986, 5, 15)}
+
+Созданные автомобили
+{'id': 1, 'brand': 'Toyota', 'model': 'Camry', 'color': 'красный', 'plate_number': 'А101АА78'}
+{'id': 2, 'brand': 'Toyota', 'model': 'Corolla', 'color': 'белый', 'plate_number': 'А102АА78'}
+{'id': 3, 'brand': 'Lada', 'model': 'Vesta', 'color': 'красный', 'plate_number': 'А103АА78'}
+{'id': 4, 'brand': 'Kia', 'model': 'Rio', 'color': 'синий', 'plate_number': 'А104АА78'}
+{'id': 5, 'brand': 'Skoda', 'model': 'Octavia', 'color': 'чёрный', 'plate_number': 'А105АА78'}
+{'id': 6, 'brand': 'Renault', 'model': 'Logan', 'color': 'серый', 'plate_number': 'А106АА78'}
+
+Удостоверения
+{'id': 1, 'owner_id': 1, 'number': '7800000000', 'issued_at': datetime.date(2005, 6, 1), 'category': 'B'}
+{'id': 2, 'owner_id': 2, 'number': '7800000001', 'issued_at': datetime.date(2006, 6, 1), 'category': 'B'}
+{'id': 3, 'owner_id': 3, 'number': '7800000002', 'issued_at': datetime.date(2007, 6, 1), 'category': 'B'}
+{'id': 4, 'owner_id': 4, 'number': '7800000003', 'issued_at': datetime.date(2008, 6, 1), 'category': 'B'}
+{'id': 5, 'owner_id': 5, 'number': '7800000004', 'issued_at': datetime.date(2009, 6, 1), 'category': 'B'}
+{'id': 6, 'owner_id': 6, 'number': '7800000005', 'issued_at': datetime.date(2010, 6, 1), 'category': 'B'}
+{'id': 7, 'owner_id': 7, 'number': '7800000006', 'issued_at': datetime.date(2011, 6, 1), 'category': 'B'}
+
+Записи владения
+{'id': 1, 'owner_id': 1, 'car_id': 1, 'start_date': datetime.date(2010, 7, 1), 'end_date': None}
+{'id': 2, 'owner_id': 2, 'car_id': 2, 'start_date': datetime.date(2011, 7, 1), 'end_date': None}
+{'id': 3, 'owner_id': 2, 'car_id': 3, 'start_date': datetime.date(2011, 7, 1), 'end_date': None}
+{'id': 4, 'owner_id': 3, 'car_id': 3, 'start_date': datetime.date(2012, 7, 1), 'end_date': None}
+{'id': 5, 'owner_id': 3, 'car_id': 4, 'start_date': datetime.date(2012, 7, 1), 'end_date': None}
+{'id': 6, 'owner_id': 3, 'car_id': 5, 'start_date': datetime.date(2012, 7, 1), 'end_date': None}
+{'id': 7, 'owner_id': 4, 'car_id': 4, 'start_date': datetime.date(2013, 7, 1), 'end_date': None}
+{'id': 8, 'owner_id': 5, 'car_id': 5, 'start_date': datetime.date(2014, 7, 1), 'end_date': None}
+{'id': 9, 'owner_id': 5, 'car_id': 6, 'start_date': datetime.date(2014, 7, 1), 'end_date': None}
+{'id': 10, 'owner_id': 6, 'car_id': 6, 'start_date': datetime.date(2015, 7, 1), 'end_date': None}
+{'id': 11, 'owner_id': 6, 'car_id': 1, 'start_date': datetime.date(2015, 7, 1), 'end_date': None}
+{'id': 12, 'owner_id': 6, 'car_id': 2, 'start_date': datetime.date(2015, 7, 1), 'end_date': None}
+{'id': 13, 'owner_id': 7, 'car_id': 1, 'start_date': datetime.date(2016, 7, 1), 'end_date': None}
+
+2.1. Машины Toyota
+{'id': 1, 'brand': 'Toyota', 'model': 'Camry', 'color': 'красный', 'plate_number': 'А101АА78'}
+{'id': 2, 'brand': 'Toyota', 'model': 'Corolla', 'color': 'белый', 'plate_number': 'А102АА78'}
+
+2.2. Водители по имени Олег
+{'id': 1, 'first_name': 'Олег', 'last_name': 'Иванов', 'birth_date': datetime.date(1980, 5, 15)}
+2.3. Удостоверение владельца 1: 7800000000, Иванов Олег
+
+2.4. Владельцы красных машин
+{'id': 1, 'first_name': 'Олег', 'last_name': 'Иванов', 'birth_date': datetime.date(1980, 5, 15)}
+{'id': 2, 'first_name': 'Анна', 'last_name': 'Петрова', 'birth_date': datetime.date(1981, 5, 15)}
+{'id': 3, 'first_name': 'Иван', 'last_name': 'Сидоров', 'birth_date': datetime.date(1982, 5, 15)}
+{'id': 6, 'first_name': 'Елена', 'last_name': 'Волкова', 'birth_date': datetime.date(1985, 5, 15)}
+{'id': 7, 'first_name': 'Дмитрий', 'last_name': 'Смирнов', 'birth_date': datetime.date(1986, 5, 15)}
+
+2.5. Владение началось в 2010 году
+{'id': 1, 'first_name': 'Олег', 'last_name': 'Иванов', 'birth_date': datetime.date(1980, 5, 15)}
+3.1. Самое старое удостоверение: {'issued_at__min': datetime.date(2005, 6, 1)}
+3.2. Последняя дата начала владения Camry: {'start_date__max': datetime.date(2016, 7, 1)}
+
+3.3. Число машин у каждого водителя
+{'id': 1, 'first_name': 'Олег', 'last_name': 'Иванов', 'cars_count': 1}
+{'id': 2, 'first_name': 'Анна', 'last_name': 'Петрова', 'cars_count': 2}
+{'id': 3, 'first_name': 'Иван', 'last_name': 'Сидоров', 'cars_count': 3}
+{'id': 4, 'first_name': 'Мария', 'last_name': 'Орлова', 'cars_count': 1}
+{'id': 5, 'first_name': 'Павел', 'last_name': 'Соколов', 'cars_count': 2}
+{'id': 6, 'first_name': 'Елена', 'last_name': 'Волкова', 'cars_count': 3}
+{'id': 7, 'first_name': 'Дмитрий', 'last_name': 'Смирнов', 'cars_count': 1}
+
+3.4. Число машин каждой марки
+{'brand': 'Kia', 'cars_count': 1}
+{'brand': 'Lada', 'cars_count': 1}
+{'brand': 'Renault', 'cars_count': 1}
+{'brand': 'Skoda', 'cars_count': 1}
+{'brand': 'Toyota', 'cars_count': 2}
+
+3.5. Владельцы по дате выдачи удостоверения
+{'id': 1, 'first_name': 'Олег', 'last_name': 'Иванов', 'license__issued_at': datetime.date(2005, 6, 1)}
+{'id': 2, 'first_name': 'Анна', 'last_name': 'Петрова', 'license__issued_at': datetime.date(2006, 6, 1)}
+{'id': 3, 'first_name': 'Иван', 'last_name': 'Сидоров', 'license__issued_at': datetime.date(2007, 6, 1)}
+{'id': 4, 'first_name': 'Мария', 'last_name': 'Орлова', 'license__issued_at': datetime.date(2008, 6, 1)}
+{'id': 5, 'first_name': 'Павел', 'last_name': 'Соколов', 'license__issued_at': datetime.date(2009, 6, 1)}
+{'id': 6, 'first_name': 'Елена', 'last_name': 'Волкова', 'license__issued_at': datetime.date(2010, 6, 1)}
+{'id': 7, 'first_name': 'Дмитрий', 'last_name': 'Смирнов', 'license__issued_at': datetime.date(2011, 6, 1)}
