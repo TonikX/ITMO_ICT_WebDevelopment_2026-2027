@@ -149,6 +149,8 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/
@@ -218,3 +220,11 @@ __marimo__/
 .streamlit/secrets.toml
 
 .history
+
+# Local macOS metadata and API testing tools
+.DS_Store
+postman/
+newman/
+*.postman_collection.json
+*.postman_environment.json
+*.postman_globals.json
