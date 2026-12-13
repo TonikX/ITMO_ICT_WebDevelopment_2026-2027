@@ -1,19 +1,76 @@
 # Лабораторная работа 2. Вариант 1: Список отелей
 
-Django + PostgreSQL + шаблонизатор Jinja2 + Bootstrap.
+Django-сайт для бронирования номеров в отелях.
+Стек: Django, PostgreSQL, шаблонизатор Jinja2, Bootstrap 5.
+
+Подробный отчёт с описанием кода и скриншотами: [report.md](../Readme.md).
+
+## Возможности
+
+- регистрация, вход и выход пользователей;
+- список отелей и номеров: поиск, фильтры, пагинация;
+- бронирование номеров, редактирование и удаление своих бронирований;
+- отзывы к номерам (период проживания, текст, рейтинг 1–10);
+- заселение и выселение гостей в Django-admin (действия «Заселить» / «Выселить»);
+- таблица постояльцев за последний месяц;
+- разграничение прав: страницы и пункты меню для сотрудников (`is_staff`).
 
 ## Запуск
 
-1. Установить PostgreSQL и создать базу: `createdb hotels_db`
-2. Создать `.env` по образцу `.env.example` (имя пользователя, порт PostgreSQL)
-3. Окружение и зависимости:
+1. Установить PostgreSQL и создать базу данных:
+
+   ```bash
+   brew install postgresql@16
+   brew services start postgresql@16
+   createdb hotels_db
+   ```
+
+   Если порт 5432 уже занят другим сервером, указать другой порт в
+   `postgresql.conf` (например, `port = 5433`) и создавать базу командой
+   `createdb -p 5433 hotels_db`.
+
+2. Создать файл `.env` по образцу `.env.example` (имя пользователя PostgreSQL
+   и порт):
+
+   ```
+   DB_NAME=hotels_db
+   DB_USER=mac
+   DB_PASSWORD=
+   DB_HOST=localhost
+   DB_PORT=5433
+   ```
+
+3. Создать виртуальное окружение и установить зависимости:
+
+   ```bash
    python3 -m venv venv
    source venv/bin/activate
    pip install -r requirements.txt
-4. Миграции и демо-данные:
+   ```
+
+4. Применить миграции и заполнить базу демонстрационными данными:
+
+   ```bash
    python manage.py migrate
    python manage.py seed_demo
-5. Запуск: `python manage.py runserver` → http://127.0.0.1:8000/
-6. Тесты: `python manage.py test`
+   ```
 
-Демо-учётные записи: admin / admin12345 (персонал), ivan, anna, maria, john / guest12345.
+5. Запустить сервер: `python manage.py runserver`
+   и открыть http://127.0.0.1:8000/
+
+6. Запустить тесты: `python manage.py test`
+
+## Учётные записи для проверки
+
+| Логин | Пароль | Роль |
+|---|---|---|
+| `admin` | `admin12345` | сотрудник (админ-панель `/admin/`) |
+| `ivan`, `anna`, `maria`, `john` | `guest12345` | обычные пользователи |
+
+## Структура
+
+```
+hotel_project/
+├── hotel_site/    # настройки, urls, окружение Jinja2
+└── hotels/        # модели, админка, формы, представления, шаблоны, тесты
+```
