@@ -1,0 +1,35 @@
+{% macro pagination(page_obj, request) %}
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav>
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous() %}
+        <li class="page-item"><a class="page-link" href="?{{ querystring(request, page=page_obj.previous_page_number()) }}">«</a></li>
+      {% endif %}
+      {% for p in page_obj.paginator.page_range %}
+        <li class="page-item {{ 'active' if p == page_obj.number else '' }}">
+          <a class="page-link" href="?{{ querystring(request, page=p) }}">{{ p }}</a>
+        </li>
+      {% endfor %}
+      {% if page_obj.has_next() %}
+        <li class="page-item"><a class="page-link" href="?{{ querystring(request, page=page_obj.next_page_number()) }}">»</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+{% endmacro %}
+
+{% macro form_fields(form) %}
+  {% for e in form.non_field_errors() %}
+    <div class="alert alert-danger">{{ e }}</div>
+  {% endfor %}
+  {% for field in form %}
+    <div class="mb-3">
+      {{ field.label_tag() }}
+      {{ field.as_widget(attrs={'class': 'form-control'}) }}
+      {% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
+      {% for e in field.errors %}
+        <div class="text-danger small">{{ e }}</div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endmacro %}

@@ -1,0 +1,30 @@
+{% extends 'hotels/base.html' %}
+{% block title %}{{ hotel.name }}{% endblock %}
+{% block content %}
+<a href="{{ url('hotel_list') }}">← К списку отелей</a>
+<h1 class="h3 mt-2">{{ hotel.name }}</h1>
+<p class="text-muted">{{ hotel.city }}, {{ hotel.address }}</p>
+<p>{{ hotel.description }}</p>
+<p class="small">Владелец: {{ hotel.owner.full_name }}, {{ hotel.owner.phone }}</p>
+
+<h2 class="h5 mt-4">Номера</h2>
+<table class="table table-striped bg-white">
+  <thead>
+    <tr><th>№</th><th>Тип</th><th>Вместимость</th><th>Цена за ночь</th><th>Удобства</th><th>Рейтинг</th></tr>
+  </thead>
+  <tbody>
+  {% for room in rooms %}
+    <tr>
+      <td><a href="{{ url('room_detail', args=[room.pk]) }}">{{ room.number }}</a></td>
+      <td>{{ room.room_type.name }}</td>
+      <td>{{ room.capacity }}</td>
+      <td>{{ room.price|money }}</td>
+      <td>{% for a in room.amenities.all() %}{{ a.name }}{{ ', ' if not loop.last else '' }}{% endfor %}</td>
+      <td>{{ ('%.1f'|format(room.avg_rating)) if room.avg_rating else '—' }} ({{ room.reviews_count }})</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">Номеров нет</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

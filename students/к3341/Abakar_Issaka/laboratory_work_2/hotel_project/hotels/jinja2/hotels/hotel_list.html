@@ -1,0 +1,47 @@
+{% extends 'hotels/base.html' %}
+{% from 'hotels/_macros.html' import pagination %}
+{% block title %}Список отелей{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Список отелей</h1>
+
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-5">
+    <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Поиск по названию, адресу, описанию">
+  </div>
+  <div class="col-md-4">
+    <select name="city" class="form-select">
+      <option value="">Все города</option>
+      {% for c in cities %}
+        <option value="{{ c }}" {{ 'selected' if c == city else '' }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3 d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Найти</button>
+    <a href="{{ url('hotel_list') }}" class="btn btn-outline-secondary">Сбросить</a>
+  </div>
+</form>
+
+<div class="row g-3">
+  {% for h in page_obj %}
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="h5"><a href="{{ url('hotel_detail', args=[h.pk]) }}">{{ h.name }}</a></h2>
+          <p class="text-muted mb-1">{{ h.city }}, {{ h.address }}</p>
+          <p>{{ h.description }}</p>
+          <p class="mb-0 small">
+            Номеров: <b>{{ h.rooms_count }}</b> ·
+            от <b>{{ h.min_price|money }}</b> ·
+            Рейтинг: <b>{{ ('%.1f'|format(h.avg_rating)) if h.avg_rating else 'нет оценок' }}</b>
+          </p>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <p>Ничего не найдено.</p>
+  {% endfor %}
+</div>
+
+<div class="mt-4">{{ pagination(page_obj, request) }}</div>
+{% endblock %}

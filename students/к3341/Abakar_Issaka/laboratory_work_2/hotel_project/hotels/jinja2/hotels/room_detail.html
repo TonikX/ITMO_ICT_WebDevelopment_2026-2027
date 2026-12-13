@@ -1,0 +1,67 @@
+{% extends 'hotels/base.html' %}
+{% from 'hotels/_macros.html' import pagination, form_fields %}
+{% block title %}Номер {{ room.number }}{% endblock %}
+{% block content %}
+<a href="{{ url('hotel_detail', args=[room.hotel.pk]) }}">← {{ room.hotel.name }}</a>
+<h1 class="h3 mt-2">{{ room.hotel.name }}, номер {{ room.number }}</h1>
+<p class="text-muted">{{ room.room_type.name }} · до {{ room.capacity }} гост. · {{ room.price|money }} за ночь</p>
+<p>{{ room.description }}</p>
+<p class="small">Удобства:
+  {% for a in room.amenities.all() %}{{ a.name }}{{ ', ' if not loop.last else '' }}{% endfor %}
+</p>
+<p>Средний рейтинг: <b>{{ ('%.1f'|format(stats.avg)) if stats.avg else 'нет оценок' }}</b> ({{ stats.n }} отз.)</p>
+
+<div class="row g-4 mt-1">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Забронировать</h2>
+        {% if user.is_authenticated %}
+          <form method="post">
+            {{ csrf_input }}
+            <input type="hidden" name="action" value="reserve">
+            {{ form_fields(res_form) }}
+            <button type="submit" class="btn btn-primary">Забронировать</button>
+          </form>
+        {% else %}
+          <p>Чтобы забронировать номер, <a href="{{ url('login') }}?next={{ request.path }}">войдите</a> или
+             <a href="{{ url('register') }}">зарегистрируйтесь</a>.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <h2 class="h5">Отзывы</h2>
+    {% for r in page_obj %}
+      <div class="card mb-2">
+        <div class="card-body py-2">
+          <b>{{ r.author.get_full_name() or r.author.username }}</b>
+          <span class="badge text-bg-primary">{{ r.rating }}/10</span>
+          <div class="small text-muted">Проживал: {{ r.stay_from|dfmt }} — {{ r.stay_to|dfmt }}</div>
+          <div>{{ r.text }}</div>
+        </div>
+      </div>
+    {% else %}
+      <p class="text-muted">Отзывов пока нет.</p>
+    {% endfor %}
+    {{ pagination(page_obj, request) }}
+
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <h3 class="h6">Оставить отзыв</h3>
+        {% if user.is_authenticated %}
+          <form method="post">
+            {{ csrf_input }}
+            <input type="hidden" name="action" value="review">
+            {{ form_fields(review_form) }}
+            <button type="submit" class="btn btn-success">Отправить отзыв</button>
+          </form>
+        {% else %}
+          <p>Войдите, чтобы оставить отзыв.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'hotels/base.html' %}
+{% from 'hotels/_macros.html' import pagination %}
+{% block title %}Постояльцы за последний месяц{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Постояльцы отелей за последний месяц</h1>
+<p class="text-muted">С {{ month_ago|dfmt }} по сегодняшний день</p>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <select name="hotel" class="form-select">
+      <option value="">Все отели</option>
+      {% for h in hotels %}
+        <option value="{{ h.pk }}" {{ 'selected' if request.GET.get('hotel') == h.pk|string else '' }}>{{ h.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <input type="text" name="q" value="{{ request.GET.get('q', '') }}" class="form-control" placeholder="Поиск по имени гостя">
+  </div>
+  <div class="col-md-4 d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Найти</button>
+    <a href="{{ url('guests_table') }}" class="btn btn-outline-secondary">Сбросить</a>
+  </div>
+</form>
+
+<table class="table table-striped bg-white">
+  <thead>
+    <tr>
+      <th>Гость</th><th>Отель</th><th>Номер</th><th>Заселён</th><th>Выселен</th>
+      {% if user.is_staff %}<th>Админка</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in page_obj %}
+    <tr>
+      <td>{{ r.user.get_full_name() or r.user.username }}</td>
+      <td>{{ r.room.hotel.name }}</td>
+      <td>№{{ r.room.number }}</td>
+      <td>{{ r.checked_in_at|dtfmt }}</td>
+      <td>{% if r.checked_out_at %}{{ r.checked_out_at|dtfmt }}{% else %}<span class="badge text-bg-success">проживает</span>{% endif %}</td>
+      {% if user.is_staff %}
+        <td><a href="{{ url('admin:hotels_reservation_change', args=[r.pk]) }}">Открыть</a></td>
+      {% endif %}
+    </tr>
+  {% else %}
+    <tr><td colspan="6">За последний месяц постояльцев нет.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ pagination(page_obj, request) }}
+{% endblock %}
