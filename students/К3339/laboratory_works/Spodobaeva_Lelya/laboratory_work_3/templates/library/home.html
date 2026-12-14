@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Библиотека</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17283b;
+      --muted: #4a5e72;
+      --blue: #175c96;
+      --line: #d7e1eb;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #f2f6fa; }
+    main { max-width: 70rem; margin: auto; padding: 2rem 1.25rem 3rem; }
+    header { margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; }
+    h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+    p { margin: .5rem 0 0; }
+    header p, .note { color: var(--muted); }
+    .note { font-size: .9rem; }
+    .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    section { min-width: 0; background: white; border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; }
+    .links { list-style: none; padding: 0; margin: 0; }
+    .links li + li { border-top: 1px solid #e8eef4; }
+    .links a { display: inline-block; padding: .38rem 0; }
+    a { color: var(--blue); text-underline-offset: .16em; }
+    a:hover { color: #093e6a; }
+    form { margin-top: 1rem; }
+    .fields { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; }
+    .field { flex: 1 1 8rem; min-width: 0; }
+    .field.wide { flex-basis: 100%; }
+    label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: .2rem; }
+    input, select, button { font: inherit; border-radius: .38rem; min-height: 2.55rem; }
+    input, select { width: 100%; min-width: 0; border: 1px solid #aebfce; color: var(--ink); background: #fff; padding: .3rem .55rem; }
+    button { border: 1px solid var(--blue); color: #fff; background: var(--blue); padding: .35rem .8rem; cursor: pointer; }
+    button:hover { background: #124974; }
+    :focus-visible { outline: 3px solid #347ba9; outline-offset: 3px; }
+    .errorlist { color: #9c2525; margin: .3rem 0 .65rem; padding-left: 1.25rem; font-size: .9rem; }
+    @media (max-width: 42rem) {
+      main { padding: 1.5rem 1rem; }
+      .sections { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Библиотека</h1>
+    <p>Лабораторная работа №3 · навигация по API для защиты</p>
+  </header>
+
+  <div class="sections">
+    <section>
+      <h2>Основные ресурсы</h2>
+      <ul class="links">
+        <li><a href="{% url 'author-list' %}">Авторы</a></li>
+        <li><a href="{% url 'book-list' %}">Книги</a></li>
+        <li><a href="{% url 'bookcopy-list' %}">Экземпляры книг</a></li>
+        <li><a href="{% url 'reader-list' %}">Читатели</a></li>
+        <li><a href="{% url 'readingroom-list' %}">Читальные залы</a></li>
+        <li><a href="{% url 'loan-list' %}">Выдача и история возвратов</a></li>
+        <li><a href="{% url 'reader-exclude-expired' %}">Исключить читателей с просроченной регистрацией (POST)</a></li>
+      </ul>
+      <form method="get" action="{% url 'demo-home' %}">
+        <div class="fields">
+          <div class="field wide">
+            {{ resources.resource.label_tag }}
+            {{ resources.resource }}
+            {{ resources.resource.errors }}
+          </div>
+          <div class="field">
+            {{ resources.object_id.label_tag }}
+            {{ resources.object_id }}
+          </div>
+          <button type="submit">Открыть в DRF</button>
+        </div>
+        {{ resources.object_id.errors }}
+      </form>
+      <p class="note">ID возьмите из списка. Операции с пометкой POST выполняются в форме DRF.</p>
+    </section>
+
+    <section>
+      <h2>Аналитические запросы</h2>
+      <form method="get" action="{% url 'demo-home' %}">
+        <div class="fields">
+          <div class="field">
+            {{ reader_books.reader_id.label_tag }}
+            {{ reader_books.reader_id }}
+          </div>
+          <button type="submit">Показать книги читателя</button>
+        </div>
+        {{ reader_books.reader_id.errors }}
+      </form>
+      <ul class="links">
+        <li><a href="{% url 'overdue-loans' %}">Кто держит книги больше месяца?</a></li>
+        <li><a href="{% url 'rare-books' %}">У кого книги, которых в фонде не больше двух экземпляров?</a></li>
+        <li><a href="{% url 'readers-under-20' %}">Сколько зарегистрированных читателей младше 20 лет?</a></li>
+        <li><a href="{% url 'education' %}">Доли читателей по уровню образования и учёной степени</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Ежемесячный отчёт</h2>
+      <form action="{% url 'monthly-report' %}" method="get">
+        <div class="fields">
+          <div class="field">
+            <label for="report-month">Месяц</label>
+            <select id="report-month" name="month" required>
+              {% for number, name in months %}
+              <option value="{{ number }}"{% if number == report_month %} selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="report-year">Год</label>
+            <input id="report-year" name="year" type="number" min="1" max="9998" value="{{ report_year }}" required>
+          </div>
+          <button type="submit">Открыть отчёт</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Авторизация</h2>
+      <ul class="links">
+        <li><a href="{% url 'rest_framework:login' %}?next={% url 'demo-home' %}">Войти в браузере как сотрудник</a></li>
+        <li><a href="{% url 'user-list' %}">Регистрация аккаунта (POST)</a></li>
+        <li><a href="{% url 'login' %}">Получить токен (POST)</a></li>
+        <li><a href="{% url 'user-me' %}">Текущий пользователь</a></li>
+        <li><a href="{% url 'logout' %}">Отозвать токен (POST)</a></li>
+      </ul>
+      <p class="note">Для работы с данными в браузере войдите как сотрудник. Для отзыва токена передайте его в заголовке Authorization.</p>
+    </section>
+
+    <section>
+      <h2>Панель администратора</h2>
+      <a href="{% url 'admin:index' %}">Открыть Django Admin</a>
+    </section>
+
+    <section>
+      <h2>Документация</h2>
+      <ul class="links">
+        <li><a href="/api/">Обзор ресурсов DRF</a></li>
+        <li><a href="http://127.0.0.1:8004/ITMO_ICT_WebDevelopment_2026-2027/lr3/report/">Отчёт MkDocs со схемой и примерами API</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>
