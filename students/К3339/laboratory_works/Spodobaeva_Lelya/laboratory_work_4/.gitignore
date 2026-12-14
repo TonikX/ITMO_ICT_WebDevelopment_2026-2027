@@ -1,0 +1,29 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.venv/
+__pycache__/
+.DS_Store
+
+# Database files and dumps
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.sql
+*.sql.gz
+*.dump
+*.dump.gz
+*.pgdump
+*.pgdump.gz
+*.pgsql
+*.pgsql.gz
+*.backup
+
+# Temporary files
+*.tmp
+*.temp
+*.swp

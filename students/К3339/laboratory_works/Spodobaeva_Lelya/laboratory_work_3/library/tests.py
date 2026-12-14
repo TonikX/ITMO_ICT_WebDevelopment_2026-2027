@@ -75,7 +75,18 @@ class LibraryTests(APITestCase):
         self.assertEqual([item["count"] for item in result.data["copies_by_room"]], [1, 0])
         updated = self.client.patch(f"{path}{book.pk}/", {"book_code": "REF-2"})
         self.assertEqual(updated.data["book_code"], "REF-2")
-        self.assertEqual(self.client.delete(f"{path}{book.pk}/").status_code, 405)
+        self.assertEqual(self.client.delete(f"{path}{book.pk}/").status_code, 409)
+        self.assertTrue(book.copies.exists())
+
+    def test_book_delete_requires_staff_and_preserves_authors(self):
+        path = f"/api/books/{self.book.pk}/"
+        user = get_user_model().objects.create_user(username="regular_reader")
+        self.client.force_authenticate(user)
+        self.assertEqual(self.client.delete(path).status_code, 403)
+        self.client.force_authenticate(self.staff)
+        self.assertEqual(self.client.delete(path).status_code, 204)
+        self.assertEqual(self.client.get(path).status_code, 404)
+        self.assertTrue(Author.objects.filter(pk=self.author.pk).exists())
 
     def test_reader_room_nested_and_reader_update(self):
         payload = reader_fields(1) | {"room": self.room.pk}
@@ -294,6 +305,73 @@ class AuthenticationTests(APITestCase):
         token = self.client.post("/auth/token/login/", {"username": staff.username, "password": password}).data["auth_token"]
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {token}")
         self.assertEqual(self.client.get("/api/books/").status_code, 200)
+
+
+    def test_djoser_updates_profile_and_credentials(self):
+        password = token_urlsafe(27)
+        new_password = token_urlsafe(27)
+        credentials = {"username": "demo-profile", "password": password}
+        registration = self.client.post("/auth/users/", credentials | {"email": "old@example.test"})
+        self.assertEqual(registration.status_code, 201)
+        login = self.client.post("/auth/token/login/", credentials)
+        self.assertEqual(login.status_code, 200)
+        token = login.data["auth_token"]
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token}")
+
+        profile = self.client.patch("/auth/users/me/", {"email": "new@example.test"})
+        self.assertEqual(profile.status_code, 200)
+        self.assertEqual(profile.data["email"], "new@example.test")
+        profile = self.client.get("/auth/users/me/")
+        self.assertEqual(profile.status_code, 200)
+        self.assertEqual(profile.data["email"], "new@example.test")
+        self.assertEqual(self.client.get("/api/books/").status_code, 403)
+
+        change_username = {"new_username": "demo-renamed", "current_password": password}
+        change_password = {"new_password": new_password, "current_password": password}
+        for path, data in (
+            ("/auth/users/set_username/", change_username),
+            ("/auth/users/set_password/", change_password),
+        ):
+            wrong = data | {"current_password": token_urlsafe(27)}
+            self.assertEqual(self.client.post(path, wrong).status_code, 400)
+            self.assertEqual(self.client.post(path, data).status_code, 204)
+
+        self.assertEqual(self.client.get("/auth/users/me/").data["username"], "demo-renamed")
+        self.assertEqual(self.client.post("/auth/token/logout/").status_code, 204)
+        self.assertEqual(self.client.get("/auth/users/me/").status_code, 401)
+
+        self.client.credentials()
+        self.assertEqual(self.client.post("/auth/token/login/", credentials).status_code, 400)
+        self.assertEqual(self.client.post("/auth/token/login/", credentials | {
+            "username": "demo-renamed",
+        }).status_code, 400)
+        self.assertEqual(self.client.post("/auth/token/login/", {
+            "username": "demo-renamed", "password": new_password,
+        }).status_code, 200)
+
+    def test_vue_cors_preflight_does_not_grant_api_access(self):
+        for origin in ("http://127.0.0.1:5173", "http://localhost:5173"):
+            preflight = self.client.options(
+                "/auth/users/me/", HTTP_ORIGIN=origin, HTTP_ACCESS_CONTROL_REQUEST_METHOD="PATCH",
+                HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization,content-type",
+            )
+            self.assertEqual(preflight.status_code, 200)
+            self.assertEqual(preflight["Access-Control-Allow-Origin"], origin)
+            self.assertIn("PATCH", preflight["Access-Control-Allow-Methods"])
+            self.assertIn("authorization", preflight["Access-Control-Allow-Headers"])
+            self.assertNotIn("Access-Control-Allow-Credentials", preflight)
+
+            response = self.client.get("/api/books/", HTTP_ORIGIN=origin)
+            self.assertEqual(response.status_code, 401)
+            self.assertEqual(response["Access-Control-Allow-Origin"], origin)
+
+        blocked = self.client.options(
+            "/api/books/", HTTP_ORIGIN="https://untrusted.example",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="GET",
+        )
+        self.assertNotIn("Access-Control-Allow-Origin", blocked)
+        admin = self.client.get("/admin/login/", HTTP_ORIGIN="http://localhost:5173")
+        self.assertNotIn("Access-Control-Allow-Origin", admin)
 
 
 class SeedTests(APITestCase):
