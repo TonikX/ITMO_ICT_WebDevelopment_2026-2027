@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Анна", "race": "s", "level": 12 },
+  { "id": 2, "name": "Иван", "race": "d", "level": 5 },
+  { "id": 3, "name": "Ольга", "race": "t", "level": 20 }
+]
