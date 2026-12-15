@@ -40,6 +40,9 @@ jobs:
           mkdocs build --strict \
             --config-file students/K3339/laboratory_works/Soliev_Ilhom/laboratory_work_3/mkdocs.yml \
             --site-dir "$RUNNER_TEMP/pages/lab3"
+          mkdocs build --strict \
+            --config-file students/K3339/laboratory_works/Soliev_Ilhom/laboratory_work_4/mkdocs.yml \
+            --site-dir "$RUNNER_TEMP/pages/lab4"
       - name: Add reports index
         run: |
           cat > "$RUNNER_TEMP/pages/index.html" <<'EOF'
@@ -56,6 +59,7 @@ jobs:
               <li><a href="./lab1/">Лабораторная 1 — Сокеты</a></li>
               <li><a href="./lab2/">Лабораторная 2 — Сайт туристической фирмы</a></li>
               <li><a href="./lab3/">Лабораторная 3 — REST API птицефабрики</a></li>
+              <li><a href="./lab4/">Лабораторная 4 — Клиент птицефабрики на Vue.js</a></li>
             </ul>
           </body>
           </html>

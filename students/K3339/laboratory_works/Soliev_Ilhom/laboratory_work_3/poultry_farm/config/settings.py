@@ -23,12 +23,14 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "djoser",
+    "corsheaders",
     "farm.apps.FarmConfig",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -87,11 +89,23 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 50,
 }
 
+# CORS для Vue-клиента ЛР4. Разрешены только перечисленные адреса;
+# CORS_ALLOW_ALL_ORIGINS не включаем. Клиент передаёт токен в заголовке
+# Authorization, поэтому cookie (CORS_ALLOW_CREDENTIALS) не нужны.
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        "DJANGO_CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+
 DJOSER = {
     "LOGIN_FIELD": "username",
     "SERIALIZERS": {
         "user": "farm.serializers.UserSerializer",
-        "current_user": "farm.serializers.UserSerializer",
+        "current_user": "farm.serializers.CurrentUserSerializer",
         "user_create": "farm.serializers.UserCreateSerializer",
     },
 }

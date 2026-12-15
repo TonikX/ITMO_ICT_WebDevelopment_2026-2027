@@ -41,6 +41,15 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
+class CurrentUserSerializer(serializers.ModelSerializer):
+    """GET/PATCH /auth/users/me/: пользователь может изменить только свой email."""
+
+    class Meta:
+        model = FarmUser
+        fields = ("id", "username", "email", "role", "created_at")
+        read_only_fields = ("id", "username", "role", "created_at")
+
+
 class UserCreateSerializer(DjoserUserCreateSerializer):
     """Public self-registration always creates a worker account."""
 

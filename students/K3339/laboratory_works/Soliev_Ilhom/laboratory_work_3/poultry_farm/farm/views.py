@@ -59,6 +59,31 @@ class ReadWriteViewSet(viewsets.ModelViewSet):
     permission_classes = (IsAuthenticated,)
 
 
+def _query_id(request, name):
+    """Возвращает целый ID из параметра запроса или None; нечисловое значение даёт 400."""
+    value = request.query_params.get(name)
+    if value in (None, ""):
+        return None
+    try:
+        parsed = int(value)
+    except (TypeError, ValueError) as exc:
+        raise ValidationError({name: "Ожидается целый ID."}) from exc
+    if parsed < 1:
+        raise ValidationError({name: "Ожидается положительный ID."})
+    return parsed
+
+
+class ChickenFilterMixin:
+    """Фильтр ?chicken=<id> для истории одной курицы (вес, яйца, клетки)."""
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        chicken_id = _query_id(self.request, "chicken")
+        if chicken_id is not None:
+            queryset = queryset.filter(chicken_id=chicken_id)
+        return queryset
+
+
 class WorkshopViewSet(ReadWriteViewSet):
     queryset = Workshop.objects.prefetch_related("cages__workshop").all()
     serializer_class = WorkshopSerializer
@@ -128,7 +153,7 @@ class ChickenViewSet(ReadWriteViewSet):
             Q(valid_to__isnull=True) | Q(valid_to__gte=today)
         ).select_related("cage__workshop")
         weights = ChickenWeightRecord.objects.filter(measured_at__lte=today).order_by("-measured_at")
-        return (
+        queryset = (
             Chicken.objects.select_related("breed")
             .prefetch_related(
                 Prefetch("cage_assignments", queryset=assignments, to_attr="current_cage_assignments"),
@@ -136,6 +161,27 @@ class ChickenViewSet(ReadWriteViewSet):
             )
             .all()
         )
+        # Фильтры списка для клиента ЛР4: ?breed=, ?status=active|removed, ?workshop=, ?cage=
+        breed_id = _query_id(self.request, "breed")
+        if breed_id is not None:
+            queryset = queryset.filter(breed_id=breed_id)
+        status_value = self.request.query_params.get("status")
+        if status_value == "active":
+            queryset = queryset.filter(Q(removed_at__isnull=True) | Q(removed_at__gt=today))
+        elif status_value == "removed":
+            queryset = queryset.filter(removed_at__lte=today)
+        elif status_value not in (None, ""):
+            raise ValidationError({"status": "Допустимые значения: active, removed."})
+        current = Q(cage_assignments__valid_from__lte=today) & (
+            Q(cage_assignments__valid_to__isnull=True) | Q(cage_assignments__valid_to__gte=today)
+        )
+        workshop_id = _query_id(self.request, "workshop")
+        if workshop_id is not None:
+            queryset = queryset.filter(current, cage_assignments__cage__workshop_id=workshop_id).distinct()
+        cage_id = _query_id(self.request, "cage")
+        if cage_id is not None:
+            queryset = queryset.filter(current, cage_assignments__cage_id=cage_id).distinct()
+        return queryset
 
     def get_serializer_class(self):
         if self.action in ("create", "update", "partial_update"):
@@ -177,12 +223,12 @@ class ChickenRemovalSerializer(serializers.Serializer):
     removal_reason = serializers.ChoiceField(choices=ChickenRemovalReason.choices)
 
 
-class ChickenWeightRecordViewSet(ReadWriteViewSet):
+class ChickenWeightRecordViewSet(ChickenFilterMixin, ReadWriteViewSet):
     queryset = ChickenWeightRecord.objects.select_related("chicken").all()
     serializer_class = ChickenWeightRecordSerializer
 
 
-class ChickenCageAssignmentViewSet(ReadWriteViewSet):
+class ChickenCageAssignmentViewSet(ChickenFilterMixin, ReadWriteViewSet):
     queryset = ChickenCageAssignment.objects.select_related("chicken", "cage__workshop").all()
     serializer_class = ChickenCageAssignmentSerializer
 
@@ -290,7 +336,7 @@ class EmployeeCageAssignmentViewSet(ReadWriteViewSet):
         instance.delete()
 
 
-class EggProductionRecordViewSet(ReadWriteViewSet):
+class EggProductionRecordViewSet(ChickenFilterMixin, ReadWriteViewSet):
     queryset = EggProductionRecord.objects.select_related("chicken__breed").all()
     serializer_class = EggProductionRecordSerializer
 

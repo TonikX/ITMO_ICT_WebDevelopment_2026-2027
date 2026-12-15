@@ -37,17 +37,17 @@
     },
     {
       "key": "month",
-      "value": "2026-01",
+      "value": "2026-10",
       "type": "string"
     },
     {
       "key": "date_from",
-      "value": "2026-01-01",
+      "value": "2026-10-01",
       "type": "string"
     },
     {
       "key": "date_to",
-      "value": "2026-01-31",
+      "value": "2026-10-31",
       "type": "string"
     },
     {
