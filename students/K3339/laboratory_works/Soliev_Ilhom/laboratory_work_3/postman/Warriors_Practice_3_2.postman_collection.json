@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "Практика 3.2 — API воинов (DRF)",
+    "description": "Коллекция для демонстрации практической работы 3.2: вложенные профессии и умения, получение воина по ID, создание, PUT-обновление и удаление.\n\nПеред запуском в каталоге practice_3_2 выполните:\n  python manage.py migrate\n  python manage.py seed_demo_data\n  python manage.py runserver\n\nЗапросы 1–3 заполняют переменные ID. Запускайте запросы сверху вниз. Запрос создания сохраняет ID нового Postman Demo Warrior; последующие GET/PUT/DELETE работают только с ним. Исходные демоданные не удаляются.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "profession_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "skill_powered_armor_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "skill_genius_intellect_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sample_warrior_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "demo_warrior_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Корень API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/",
+        "description": "Показывает ссылки на основные ресурсы API.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Список профессий",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/professions/",
+        "description": "Возвращает профессии. Сохраняет ID профессии Avenger для последующих POST и PUT.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });",
+              "const rows = pm.response.json();",
+              "const avenger = rows.find((row) => row.title === \"Avenger\");",
+              "if (avenger) pm.collectionVariables.set(\"profession_id\", String(avenger.id));",
+              "pm.test(\"Профессия Avenger найдена\", function () { pm.expect(avenger).to.exist; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Список умений",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/skills/",
+        "description": "Возвращает умения. Сохраняет ID Powered Armor и Genius Intellect для примера связей many-to-many.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });",
+              "const rows = pm.response.json();",
+              "const armor = rows.find((row) => row.title === \"Powered Armor\");",
+              "const genius = rows.find((row) => row.title === \"Genius Intellect\");",
+              "if (armor) pm.collectionVariables.set(\"skill_powered_armor_id\", String(armor.id));",
+              "if (genius) pm.collectionVariables.set(\"skill_genius_intellect_id\", String(genius.id));",
+              "pm.test(\"Демо-умения найдены\", function () { pm.expect(armor).to.exist; pm.expect(genius).to.exist; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Воины с вложенными профессиями",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/warriors/",
+        "description": "Демонстрирует список воинов с вложенным объектом profession. Сохраняет ID Tony Stark для запроса одного исходного воина.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });",
+              "const rows = pm.response.json();",
+              "const tony = rows.find((row) => row.name === \"Tony Stark\");",
+              "if (tony) pm.collectionVariables.set(\"sample_warrior_id\", String(tony.id));",
+              "pm.test(\"В ответе есть Tony Stark с профессией\", function () { pm.expect(tony).to.exist; pm.expect(tony.profession).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Воины с умениями",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/warriors/with-skills/",
+        "description": "Демонстрирует список воинов, вложенные умения и уровень владения каждым умением.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Tony Stark по ID: профессия и умения",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/warriors/{{sample_warrior_id}}/",
+        "description": "Получает одного воина по ID. Переменная sample_warrior_id автоматически заполняется запросом «3. Воины с вложенными профессиями».",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });",
+              "const warrior = pm.response.json();",
+              "pm.test(\"Есть вложенная профессия и массив умений\", function () { pm.expect(warrior.profession).to.be.an(\"object\"); pm.expect(warrior.skills).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Создать Postman Demo Warrior",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/warriors/",
+        "description": "Создаёт отдельную запись для безопасной демонстрации GET, PUT и DELETE. После успешного запроса сохраняет ID в demo_warrior_id.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Demo Warrior\",\n  \"race\": \"h\",\n  \"level\": 50,\n  \"profession\": \"{{profession_id}}\",\n  \"skills\": [\n    {\n      \"skill\": \"{{skill_powered_armor_id}}\",\n      \"level\": 70\n    },\n    {\n      \"skill\": \"{{skill_genius_intellect_id}}\",\n      \"level\": 80\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 201 Created\", function () { pm.response.to.have.status(201); });",
+              "const warrior = pm.response.json();",
+              "if (warrior.id) pm.collectionVariables.set(\"demo_warrior_id\", String(warrior.id));",
+              "pm.test(\"ID нового воина сохранён\", function () { pm.expect(warrior.id).to.exist; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Получить созданного воина по ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/warriors/{{demo_warrior_id}}/",
+        "description": "Показывает ответ одного воина с вложенной профессией и умениями.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });",
+              "const warrior = pm.response.json();",
+              "pm.test(\"Вложенные связи присутствуют\", function () { pm.expect(warrior.profession).to.be.an(\"object\"); pm.expect(warrior.skills).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Изменить созданного воина (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/warriors/{{demo_warrior_id}}/",
+        "description": "Полностью обновляет запись по ID, включая связанные умения и уровни владения.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Demo Warrior Updated\",\n  \"race\": \"m\",\n  \"level\": 65,\n  \"profession\": \"{{profession_id}}\",\n  \"skills\": [\n    {\n      \"skill\": \"{{skill_powered_armor_id}}\",\n      \"level\": 88\n    },\n    {\n      \"skill\": \"{{skill_genius_intellect_id}}\",\n      \"level\": 95\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Проверить результат PUT",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/warriors/{{demo_warrior_id}}/",
+        "description": "Повторно получает запись, чтобы показать изменённые поля и уровни умений.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 200\", function () { pm.response.to.have.status(200); });",
+              "const warrior = pm.response.json();",
+              "pm.test(\"Изменения сохранены\", function () { pm.expect(warrior.name).to.eql(\"Postman Demo Warrior Updated\"); pm.expect(warrior.level).to.eql(65); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Удалить созданного воина",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/warriors/{{demo_warrior_id}}/",
+        "description": "Удаляет только Postman Demo Warrior, созданного запросом 6. Исходные демоданные остаются нетронутыми.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ответ 204 No Content\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

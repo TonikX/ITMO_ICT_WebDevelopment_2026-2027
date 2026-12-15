@@ -1,0 +1,9 @@
+.page-title {
+  font-weight: 500;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
