@@ -5,6 +5,7 @@ from rest_framework.test import APITestCase
 
 from .models import (
     Bus,
+    BusLineStatus,
     BusType,
     Driver,
     DriverClass,
@@ -558,6 +559,74 @@ class WorkScheduleViewsTestCase(APITestCase):
             reverse('bus:schedule-list'),
             {'work_date': 'not-a-date'},
         )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+
+class BusLineStatusViewsTestCase(APITestCase):
+    def setUp(self):
+        user = User.objects.create_user(username='line-status-user', password='test')
+        self.client.force_authenticate(user=user)
+
+        bus_type = BusType.objects.create(type_name='Городской', capacity=50)
+        self.bus = Bus.objects.create(
+            registration_number='А123ВС 77',
+            bus_type=bus_type,
+        )
+        self.route = Route.objects.create(
+            route_number='25',
+            start_point='Площадь',
+            end_point='Вокзал',
+            movement_start='06:00',
+            movement_end='23:00',
+            interval_minutes=15,
+            duration_minutes=35,
+        )
+
+    def test_status_list_create_update_and_filter(self):
+        create_response = self.client.post(
+            reverse('bus:line-status-list'),
+            {
+                'bus': self.bus.id,
+                'route': self.route.id,
+                'service_date': '2026-12-16',
+                'status': 'not_departed',
+                'reason': 'technical_failure',
+                'description': 'Неисправность двигателя',
+            },
+            format='json',
+        )
+        self.assertEqual(create_response.status_code, status.HTTP_201_CREATED)
+        status_id = create_response.data['id']
+
+        update_response = self.client.patch(
+            reverse('bus:line-status-detail', kwargs={'id': status_id}),
+            {
+                'status': 'departed',
+                'reason': '',
+                'actual_departure': '06:15',
+            },
+            format='json',
+        )
+        self.assertEqual(update_response.status_code, status.HTTP_200_OK)
+
+        list_response = self.client.get(
+            reverse('bus:line-status-list'),
+            {
+                'service_date': '2026-12-16',
+                'status': 'departed',
+                'bus': self.bus.id,
+                'route': self.route.id,
+            },
+        )
+        self.assertEqual(list_response.status_code, status.HTTP_200_OK)
+        self.assertEqual([item['id'] for item in list_response.data], [status_id])
+
+    def test_status_list_rejects_invalid_date(self):
+        response = self.client.get(
+            reverse('bus:line-status-list'),
+            {'service_date': 'not-a-date'},
+        )
+
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
 

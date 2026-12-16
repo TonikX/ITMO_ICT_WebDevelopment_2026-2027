@@ -5,7 +5,16 @@ from django import forms
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
-from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate, WorkSchedule
+from .models import (
+    Bus,
+    BusLineStatus,
+    BusType,
+    Driver,
+    DriverClass,
+    Route,
+    SalaryRate,
+    WorkSchedule,
+)
 from .serializers import *
 from .filters import QueryParamsFilterBackend
 
@@ -252,6 +261,37 @@ class WorkScheduleAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
 class WorkScheduleByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = WorkSchedule.objects.all()
     serializer_class = WorkScheduleSerializer
+    lookup_field = 'id'
+
+
+class BusLineStatusAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
+    queryset = BusLineStatus.objects.select_related('bus', 'route')
+    serializer_class = BusLineStatusSerializer
+    search_fields = (
+        'bus__registration_number',
+        'route__route_number',
+        'description',
+    )
+    query_filter_fields = {
+        'service_date': ('service_date', forms.DateField()),
+        'date_from': ('service_date__gte', forms.DateField()),
+        'date_to': ('service_date__lte', forms.DateField()),
+        'status': (
+            'status',
+            forms.ChoiceField(choices=BusLineStatus._meta.get_field('status').choices),
+        ),
+        'reason': (
+            'reason',
+            forms.ChoiceField(choices=BusLineStatus._meta.get_field('reason').choices),
+        ),
+        'bus': ('bus_id', forms.IntegerField(min_value=1)),
+        'route': ('route_id', forms.IntegerField(min_value=1)),
+    }
+
+
+class BusLineStatusByIdAPIView(generics.RetrieveUpdateAPIView):
+    queryset = BusLineStatus.objects.select_related('bus', 'route')
+    serializer_class = BusLineStatusSerializer
     lookup_field = 'id'
 
 

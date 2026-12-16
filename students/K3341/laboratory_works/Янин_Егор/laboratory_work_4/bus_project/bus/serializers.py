@@ -45,6 +45,12 @@ class AllBusSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
+class BusLineStatusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = BusLineStatus
+        fields = '__all__'
+
+
 class ReportBusSerializer(serializers.ModelSerializer):
     bus_type = BusTypeSerializer(read_only=True)
 
