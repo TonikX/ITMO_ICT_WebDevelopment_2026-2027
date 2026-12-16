@@ -1,7 +1,11 @@
 <template>
-    <div class="auth-view">
+  <v-main>
+    <v-container class="py-8">
+      <div class="auth-view">
         <LoginForm @login-success="handleLoginSuccess" />
-    </div>
+      </div>
+    </v-container>
+  </v-main>
 </template>
 
 <script>
@@ -12,7 +16,7 @@ export default {
   components: { LoginForm },
   methods: {
     handleLoginSuccess() {
-      this.$router.replace({ name: 'DriverManagment' })
+      this.$router.replace({ name: 'Home' })
     },
   },
 }
