@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppShell from '@/components/AppShell.vue'
 import DriverManagment from '@/views/DriverManagment.vue'
+import DriverDetails from '@/views/DriverDetails.vue'
 import HomeView from '@/views/HomeView.vue'
 import AuthView from '@/views/AuthView.vue'
 import SectionPlaceholder from '@/views/SectionPlaceholder.vue'
@@ -22,6 +23,12 @@ const router = createRouter({
           path: 'management/drivers',
           name: 'DriverManagment',
           component: DriverManagment,
+        },
+        {
+          path: 'management/drivers/:id',
+          name: 'DriverDetails',
+          component: DriverDetails,
+          props: true,
         },
         {
           path: 'management/buses',
