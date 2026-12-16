@@ -9,4 +9,8 @@ const app = createApp(App)
 app.use(createPinia())
 app.use(router)
 
+window.addEventListener('auth:expired', () => {
+  router.replace({ name: 'AuthView' })
+})
+
 app.mount('#app')
