@@ -1,0 +1,141 @@
+Project school {
+  database_type: 'PostgreSQL'
+}
+
+// При реализации проверяются пересечения четвертей и совпадение учебного года класса и четверти.
+// Оценка связывает зачисление и назначение для одного класса и одной четверти.
+// Новый урок требует назначенного учителя. actual_teacher_id задаёт учителя
+// на замену. При NULL используется teacher_id из teaching_assignment.
+// Класс, кабинет и фактический учитель не могут участвовать в нескольких
+// занятиях на одном уроке в один день недели в пределах четверти.
+
+Table classroom {
+  id int [pk, increment]
+  number varchar(16) [not null, unique]
+  kind varchar(7) [not null, note: 'basic - для базовых дисциплин, profile - для профильных']
+
+  checks {
+    `kind IN ('basic', 'profile')` [name: 'classroom_kind_valid']
+  }
+}
+
+Table teacher {
+  id int [pk, increment]
+  last_name varchar(100) [not null]
+  first_name varchar(100) [not null]
+  patronymic varchar(100) [null]
+  qualification varchar(100) [null, note: 'Например, первая или высшая квалификационная категория']
+  role varchar(100) [null, note: 'Должность в школе: учитель, завуч, директор и т. д.']
+  assigned_classroom_id int [null]
+}
+
+Table subject {
+  id int [pk, increment]
+  name varchar(120) [not null, unique]
+}
+
+Table school_class {
+  id int [pk, increment]
+  label varchar(8) [not null, note: 'Например, 7А']
+  academic_year int [not null, note: 'Год начала учебного года']
+  class_teacher_id int [null]
+
+  indexes {
+    (academic_year, label) [unique, name: 'school_class_year_label_unique']
+  }
+}
+
+Table quarter {
+  id int [pk, increment]
+  academic_year int [not null, note: 'Год начала учебного года']
+  number int [not null]
+  starts_on date [not null]
+  ends_on date [not null]
+
+  indexes {
+    (academic_year, number) [unique, name: 'quarter_year_number_unique']
+  }
+
+  checks {
+    `number BETWEEN 1 AND 4` [name: 'quarter_number_valid']
+    `starts_on <= ends_on` [name: 'quarter_dates_ordered']
+  }
+}
+
+Table student {
+  id int [pk, increment]
+  last_name varchar(100) [not null]
+  first_name varchar(100) [not null]
+  sex char(1) [not null, note: 'm - мальчик, f - девочка']
+
+  checks {
+    `sex IN ('m', 'f')` [name: 'student_sex_valid']
+  }
+}
+
+Table teaching_assignment {
+  id int [pk, increment]
+  school_class_id int [not null]
+  subject_id int [not null]
+  quarter_id int [not null]
+  teacher_id int [null, note: 'Закреплённый за предметом класса учитель']
+
+  indexes {
+    (school_class_id, subject_id, quarter_id) [unique, name: 'assignment_class_subject_quarter_unique']
+  }
+}
+
+Table enrollment {
+  id int [pk, increment]
+  student_id int [not null]
+  school_class_id int [not null]
+  quarter_id int [not null]
+
+  indexes {
+    (student_id, quarter_id) [unique, name: 'enrollment_student_quarter_unique']
+  }
+}
+
+Table lesson {
+  id int [pk, increment]
+  teaching_assignment_id int [not null]
+  classroom_id int [not null, note: 'Кабинет проведения урока']
+  actual_teacher_id int [null, note: 'Фактический учитель при замене. Если NULL, используется teaching_assignment.teacher_id']
+  weekday int [not null, note: '1 - понедельник, 7 - воскресенье']
+  lesson_number int [not null]
+
+  checks {
+    `weekday BETWEEN 1 AND 7` [name: 'lesson_weekday_valid']
+    `lesson_number >= 1` [name: 'lesson_number_valid']
+  }
+}
+
+Table quarter_grade {
+  id int [pk, increment]
+  enrollment_id int [not null]
+  teaching_assignment_id int [not null]
+  value int [not null]
+
+  indexes {
+    (enrollment_id, teaching_assignment_id) [unique, name: 'grade_enrollment_assignment_unique']
+  }
+
+  checks {
+    `value BETWEEN 2 AND 5` [name: 'grade_value_valid']
+  }
+}
+
+Ref: teacher.assigned_classroom_id > classroom.id
+Ref: school_class.class_teacher_id > teacher.id [delete: set null]
+Ref: teaching_assignment.school_class_id > school_class.id
+Ref: teaching_assignment.subject_id > subject.id
+Ref: teaching_assignment.quarter_id > quarter.id
+Ref: teaching_assignment.teacher_id > teacher.id [delete: set null]
+Ref: enrollment.student_id > student.id [delete: cascade]
+Ref: enrollment.school_class_id > school_class.id
+Ref: enrollment.quarter_id > quarter.id
+Ref: lesson.teaching_assignment_id > teaching_assignment.id
+Ref: lesson.classroom_id > classroom.id
+Ref: lesson.actual_teacher_id > teacher.id [delete: set null]
+Ref: quarter_grade.enrollment_id > enrollment.id [delete: cascade]
+Ref: quarter_grade.teaching_assignment_id > teaching_assignment.id

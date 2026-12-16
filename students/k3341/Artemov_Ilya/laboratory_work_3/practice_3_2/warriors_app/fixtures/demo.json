@@ -1,0 +1,14 @@
+[
+  {"model": "warriors_app.profession", "pk": 1, "fields": {"title": "Программист", "description": "Разрабатывает приложения"}},
+  {"model": "warriors_app.profession", "pk": 2, "fields": {"title": "Тестировщик", "description": "Проверяет работу приложений"}},
+  {"model": "warriors_app.skill", "pk": 1, "fields": {"title": "Python"}},
+  {"model": "warriors_app.skill", "pk": 2, "fields": {"title": "SQL"}},
+  {"model": "warriors_app.skill", "pk": 3, "fields": {"title": "Тестирование API"}},
+  {"model": "warriors_app.warrior", "pk": 1, "fields": {"race": "d", "name": "Алексей Орлов", "level": 32, "profession": 1}},
+  {"model": "warriors_app.warrior", "pk": 2, "fields": {"race": "s", "name": "Анна Волкова", "level": 12, "profession": null}},
+  {"model": "warriors_app.warrior", "pk": 3, "fields": {"race": "t", "name": "Дарья Белова", "level": 55, "profession": 2}},
+  {"model": "warriors_app.skillofwarrior", "pk": 1, "fields": {"warrior": 1, "skill": 1, "level": 30}},
+  {"model": "warriors_app.skillofwarrior", "pk": 2, "fields": {"warrior": 1, "skill": 2, "level": 20}},
+  {"model": "warriors_app.skillofwarrior", "pk": 3, "fields": {"warrior": 3, "skill": 2, "level": 40}},
+  {"model": "warriors_app.skillofwarrior", "pk": 4, "fields": {"warrior": 3, "skill": 3, "level": 50}}
+]

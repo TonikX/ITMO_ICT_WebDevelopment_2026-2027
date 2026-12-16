@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" fill="none" stroke="#225344" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="window">
+      <path fill="#fbf8eb" d="M0 0h19v33H0z"/>
+      <path d="M0 10h19M9 10v23M-2 34h23"/>
+    </g>
+    <g id="wing">
+      <path fill="#efe9d4" d="M0 0h124v120H0z"/>
+      <path fill="#668575" d="M-5 0 8-20h116V0z"/>
+      <path d="M0 6h124M0 57h124M0 112h124"/>
+      <use href="#window" x="16" y="13"/><use href="#window" x="52" y="13"/><use href="#window" x="88" y="13"/>
+      <use href="#window" x="16" y="69"/><use href="#window" x="52" y="69"/><use href="#window" x="88" y="69"/>
+    </g>
+    <g id="tree">
+      <path fill="#aec3a0" d="M0 0C-42 6-37-35-25-47c-6-21 7-48 21-45 21-5 32 29 26 45C42-19 27 3 0 0Z"/>
+      <path d="M0 30v-94m0 43-16-18M0-33l14-17"/>
+    </g>
+  </defs>
+  <circle cx="337" cy="82" r="44" fill="#edb45a" stroke="none"/>
+  <path d="M69 94h86m-61-8q6-15 17-11c1-22 35-22 36 2q17-4 21 9h-41M389 100h47m-38 7h17M201 44q7-4 13 3 4-9 13-9m-45 23q6-3 10 2 3-6 10-7"/>
+  <use href="#wing" x="67" y="143"/><use href="#wing" transform="translate(433 143) scale(-1 1)"/>
+  <path fill="#fff9e8" d="M188 263V122l62-41 62 41v141z"/>
+  <path fill="#668575" d="m177 122 73-49 73 49-6 6-67-44-67 44z"/>
+  <path d="M188 135h124M188 141h124"/>
+  <circle cx="250" cy="114" r="14" fill="#fff9e8"/><path d="M250 104v10l7 4"/>
+  <use href="#window" x="204" y="153"/><use href="#window" x="241" y="153"/><use href="#window" x="278" y="153"/>
+  <path fill="#c57448" d="M225 208h50v50h-50z"/>
+  <path d="M250 208v50m-6-21v6m12-6v6M215 207h70l-6-8h-58zM211 259h78v5h-78zM206 264h88v5h-88z"/>
+  <use href="#tree" transform="translate(69 239) scale(1.13)"/><use href="#tree" transform="translate(422 232) scale(1.3)"/>
+  <use href="#tree" transform="translate(458 248) scale(.8)"/>
+  <path d="M19 273h172m111 0h181M97 281h52m214 3h47m-195-14-31 31m101-31 32 31m-105-16h38m-7 11h29"/>
+</svg>
