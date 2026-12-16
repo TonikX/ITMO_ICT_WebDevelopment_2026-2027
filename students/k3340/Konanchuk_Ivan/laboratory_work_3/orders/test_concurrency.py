@@ -10,7 +10,7 @@ from django.test import TransactionTestCase
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from .models import Material, PartModel, Printer, PrintOrder
+from .models import Material, PartModel, Printer, PrintJob, PrintOrder
 from .permissions import OPERATORS_GROUP_NAME
 
 
@@ -26,20 +26,21 @@ class ConcurrentOrderTests(TransactionTestCase):
         )
         self.order = PrintOrder.objects.create(client=self.first)
         self.item = self.order.items.create(part_model=self.part_model, material=self.material, quantity=2)
-        printer = Printer.objects.create(name="MK4", width_mm=250, depth_mm=210, height_mm=220, max_speed_mm_s=200)
-        self.job = dict(item_id=self.item.id, printer_id=printer.id, printed_qty=1, printed_at=timezone.now().isoformat())
+        self.printer = Printer.objects.create(name="MK4", width_mm=250, depth_mm=210, height_mm=220, max_speed_mm_s=200)
+        self.second_printer = Printer.objects.create(name="P1S", width_mm=256, depth_mm=256, height_mm=256, max_speed_mm_s=500)
+        self.job = dict(item_id=self.item.id, printer_id=self.printer.id, planned_qty=1, estimated_duration_min=120)
 
     def race(self, *requests):
         barrier = Barrier(len(requests), timeout=10)
 
         def send(request):
-            user, action, data = request
+            user, path, data = request
             connections.close_all()
             try:
                 client = APIClient()
                 client.force_authenticate(user)
                 barrier.wait()
-                return client.post(f"/api/orders/{self.order.pk}/{action}/", data, format="json").status_code
+                return client.post(path, data, format="json").status_code
             finally:
                 connections.close_all()
 
@@ -52,26 +53,53 @@ class ConcurrentOrderTests(TransactionTestCase):
         self.order.save(update_fields=["operator", "status"])
 
     def test_two_operators_take_one_order(self):
-        codes = self.race((self.first, "take", {}), (self.second, "take", {}))
+        url = f"/api/orders/{self.order.pk}/take/"
+        codes = self.race((self.first, url, {}), (self.second, url, {}))
         self.assertCountEqual(codes, [200, 409])
         self.order.refresh_from_db()
         self.assertEqual(self.order.operator_id, (self.first, self.second)[codes.index(200)].id)
         self.assertEqual(self.order.status, "in_progress")
 
-    def test_two_jobs_for_last_copy(self):
+    def test_two_operators_start_on_same_printer(self):
         self.activate()
-        self.item.jobs.create(printer_id=self.job["printer_id"], printed_at=timezone.now(), printed_qty=1)
-        request = (self.first, "jobs", self.job)
-        self.assertCountEqual(self.race(request, request), [201, 409])
-        self.assertEqual(self.item.jobs.aggregate(total=Sum("printed_qty"))["total"], self.item.quantity)
+        second_order = PrintOrder.objects.create(client=self.second, operator=self.second, status="in_progress")
+        second_item = second_order.items.create(part_model=self.part_model, material=self.material, quantity=2)
+        codes = self.race(
+            (self.first, f"/api/orders/{self.order.pk}/jobs/", self.job),
+            (self.second, f"/api/orders/{second_order.pk}/jobs/", {
+                "item_id": second_item.id, "printer_id": self.printer.id, "planned_qty": 1, "estimated_duration_min": 60,
+            }),
+        )
+        self.assertCountEqual(codes, [201, 409])
+        self.assertEqual(PrintJob.objects.filter(printer=self.printer, status=PrintJob.Status.PRINTING).count(), 1)
+
+    def test_two_printers_cannot_exceed_item_quantity(self):
+        self.activate()
+        now = timezone.now()
+        self.item.jobs.create(
+            printer=self.printer, status=PrintJob.Status.COMPLETED,
+            planned_qty=1, estimated_duration_min=60, started_at=now, finished_at=now, printed_qty=1,
+        )
+        url = f"/api/orders/{self.order.pk}/jobs/"
+        codes = self.race(
+            (self.first, url, self.job),
+            (self.first, url, {**self.job, "printer_id": self.second_printer.id}),
+        )
+        self.assertCountEqual(codes, [201, 409])
+        self.assertEqual(
+            self.item.jobs.filter(status=PrintJob.Status.PRINTING).aggregate(total=Sum("planned_qty"))["total"], 1,
+        )
 
     def test_job_and_completion_of_incomplete_order(self):
         self.activate()
-        self.assertEqual(self.race((self.first, "jobs", self.job), (self.first, "complete", {})), [201, 409])
+        codes = self.race(
+            (self.first, f"/api/orders/{self.order.pk}/jobs/", self.job),
+            (self.first, f"/api/orders/{self.order.pk}/complete/", {}),
+        )
+        self.assertEqual(codes, [201, 409])
         self.order.refresh_from_db()
         self.assertEqual(self.order.status, "in_progress")
         self.assertIsNone(self.order.completed_at)
-        self.assertEqual(self.item.jobs.aggregate(total=Sum("printed_qty"))["total"], 1)
 
     def test_concurrent_part_model_delete_and_order_create(self):
         unused_model = PartModel.objects.create(

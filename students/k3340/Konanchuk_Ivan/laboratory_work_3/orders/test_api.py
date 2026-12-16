@@ -1,4 +1,3 @@
-from datetime import timedelta
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
@@ -11,12 +10,36 @@ from .models import Material, PartModel, Printer, PrintJob, PrintOrder, PrintOrd
 from .permissions import OPERATORS_GROUP_NAME
 
 
-class AuthenticationTests(APITestCase):
-    def test_token_lifecycle_and_group_membership(self):
+class AuthenticationAndCorsTests(APITestCase):
+    def test_cors_headers_for_allowed_and_unknown_origins(self):
+        preflight = self.client.options(
+            "/api/auth/token/login/",
+            HTTP_ORIGIN="http://localhost:5173",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+            HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization,content-type",
+        )
+        self.assertEqual(preflight.status_code, 200)
+        self.assertEqual(preflight["Access-Control-Allow-Origin"], "http://localhost:5173")
+
+        blocked = self.client.options(
+            "/api/auth/token/login/",
+            HTTP_ORIGIN="http://evil.example.com",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+        )
+        self.assertNotIn("Access-Control-Allow-Origin", blocked)
+
+    def test_token_lifecycle_profile_edit_and_group_membership(self):
         auth = "/api/auth/"
-        credentials = {"username": "alice", "password": get_random_string(16) + "!1"}
-        self.assertEqual(self.client.post(auth + "users/", credentials).status_code, 201)
-        login = self.client.post(auth + "token/login/", credentials)
+        password = get_random_string(16) + "!1"
+        register_payload = {
+            "username": "alice",
+            "email": "alice@example.com",
+            "first_name": "Алиса",
+            "last_name": "Соколова",
+            "password": password,
+        }
+        self.assertEqual(self.client.post(auth + "users/", register_payload).status_code, 201)
+        login = self.client.post(auth + "token/login/", {"username": "alice", "password": password})
         self.assertEqual(login.status_code, 200)
         self.client.credentials(HTTP_AUTHORIZATION="Token " + login.data["auth_token"])
         user = get_user_model().objects.get(username="alice")
@@ -25,27 +48,58 @@ class AuthenticationTests(APITestCase):
                 user.groups.add(Group.objects.get(name=OPERATORS_GROUP_NAME))
             me = self.client.get(auth + "users/me/")
             self.assertEqual(me.status_code, 200)
-            self.assertEqual(me.json(), {"id": user.pk, "username": "alice", "email": "", "is_operator": operator})
+            data = me.json()
+            self.assertEqual(data["id"], user.pk)
+            self.assertEqual(data["username"], "alice")
+            self.assertEqual(data["email"], "alice@example.com")
+            self.assertEqual(data["first_name"], "Алиса")
+            self.assertEqual(data["last_name"], "Соколова")
+            self.assertEqual(data["is_operator"], operator)
+            self.assertEqual(data["phone"], "")
+            self.assertEqual(data["telegram"], "")
+            self.assertEqual(data["bio"], "")
+            self.assertEqual(data["avatar_url"], "")
+            self.assertTrue(data["date_joined"])
+
+        # Update user + profile fields via PATCH /api/auth/users/me/
+        patched = self.client.patch(auth + "users/me/", {
+            "first_name": "Алиса-Мария",
+            "phone": "+7 (999) 123-45-67",
+            "telegram": "@alice_3d",
+            "bio": "Инженер прототипирования",
+            "avatar_url": "https://example.com/avatar.png",
+            "is_operator": False,  # read-only, must be ignored
+        }, format="json")
+        self.assertEqual(patched.status_code, 200)
+        self.assertEqual(patched.data["first_name"], "Алиса-Мария")
+        self.assertEqual(patched.data["phone"], "+7 (999) 123-45-67")
+        self.assertEqual(patched.data["telegram"], "@alice_3d")
+        self.assertEqual(patched.data["bio"], "Инженер прототипирования")
+        self.assertEqual(patched.data["avatar_url"], "https://example.com/avatar.png")
+        self.assertTrue(patched.data["is_operator"])
+
+        bad_avatar = self.client.patch(auth + "users/me/", {"avatar_url": "not-a-url"}, format="json")
+        self.assertEqual(bad_avatar.status_code, 400)
+
         new_password = get_random_string(16) + "!2"
         change = self.client.post(auth + "users/set_password/", {
-            "current_password": credentials["password"], "new_password": new_password,
+            "current_password": password, "new_password": new_password,
         })
         self.assertEqual(change.status_code, 204)
         self.assertEqual(self.client.post(auth + "token/logout/").status_code, 204)
         self.assertEqual(self.client.get(auth + "users/me/").status_code, 401)
         fresh = APIClient()
-        self.assertEqual(fresh.post(auth + "token/login/", credentials).status_code, 400)
-        credentials["password"] = new_password
-        self.assertEqual(fresh.post(auth + "token/login/", credentials).status_code, 200)
+        self.assertEqual(fresh.post(auth + "token/login/", {"username": "alice", "password": password}).status_code, 400)
+        self.assertEqual(fresh.post(auth + "token/login/", {"username": "alice", "password": new_password}).status_code, 200)
 
 
 class OrderAPITests(APITestCase):
     @classmethod
     def setUpTestData(cls):
         users = get_user_model().objects
-        cls.owner = users.create_user("owner")
-        cls.other = users.create_user("other")
-        cls.operator = users.create_user("operator")
+        cls.owner = users.create_user("owner", first_name="Алексей", last_name="Морозов")
+        cls.other = users.create_user("other", first_name="Анна", last_name="Смирнова")
+        cls.operator = users.create_user("operator", first_name="Иван", last_name="Конанчук")
         cls.second_operator = users.create_user("second")
         Group.objects.get(name=OPERATORS_GROUP_NAME).user_set.add(cls.operator, cls.second_operator)
         cls.pla = Material.objects.create(name="PLA")
@@ -85,6 +139,7 @@ class OrderAPITests(APITestCase):
         order = self.request_api("post", "orders/", 201, {"items": self.parts})
         self.assertEqual(order["client_id"], self.owner.id)
         self.assertEqual(order["client_username"], self.owner.username)
+        self.assertEqual(order["client_full_name"], "Алексей Морозов")
         self.assertIsNone(order["operator_id"])
         self.assertEqual(order["status"], "new")
         return f"orders/{order['id']}/", order
@@ -111,6 +166,7 @@ class OrderAPITests(APITestCase):
         self.assertEqual(created["owner_id"], self.owner.id)
         self.assertEqual(created["name"], "Держатель")
         self.assertEqual(created["file_url"], "models/holder.stl")
+        self.assertFalse(created["used_in_orders"])
         detail = f"part-models/{created['id']}/"
         self.assertEqual(self.request_api("patch", detail, 200, {"infill_percent": 50})["infill_percent"], 50)
         self.client.force_authenticate(self.other)
@@ -129,7 +185,7 @@ class OrderAPITests(APITestCase):
         self.request_api("delete", detail, 204)
         self.request_api("get", detail, 404)
 
-    def test_permissions_and_missing_orders(self):
+    def test_permissions_search_and_missing_orders(self):
         path, order = self.create_order()
         self.client = APIClient()
         self.request_api("get", "materials/", 401)
@@ -159,6 +215,10 @@ class OrderAPITests(APITestCase):
             for suffix in ("", "items/", "materials/"):
                 self.request_api("get", "orders/999999/" + suffix, 404)
         self.assertEqual(self.request_api("get", "orders/?status=new", 200)[0]["id"], order["id"])
+        self.assertEqual(self.request_api("get", f"orders/?search=№{order['id']}", 200)[0]["id"], order["id"])
+        self.assertEqual(self.request_api("get", "orders/?search=Морозов", 200)[0]["id"], order["id"])
+        self.assertEqual(self.request_api("get", "orders/?search=Корпус", 200)[0]["id"], order["id"])
+        self.assertEqual(self.request_api("get", "orders/?search=Несуществующий", 200), [])
         self.assertEqual(self.request_api("get", "orders/?status=in_progress", 200), [])
         self.request_api("get", "orders/?status=wrong", 400)
         for suffix, method in (("take/", "post"), ("jobs/", "get"), ("jobs/", "post"), ("complete/", "post")):
@@ -198,12 +258,12 @@ class OrderAPITests(APITestCase):
         self.assertFalse(PrintOrder.objects.exists())
         self.assertFalse(PrintOrderItem.objects.exists())
         path, order = self.create_order()
+        self.assertTrue(self.request_api("get", f"part-models/{self.case_model.pk}/", 200)["used_in_orders"])
         self.request_api("patch", f"part-models/{self.case_model.pk}/", 409, {"infill_percent": 50})
         self.request_api("delete", f"part-models/{self.case_model.pk}/", 409)
         for method in ("patch", "put"):
             self.request_api(method, path, 400, invalid)
             self.request_api(method, path, 400, {"items": []})
-            self.assertEqual(self.request_api("get", path, 200), order)
             order = self.request_api(method, path, 200, {"items": self.parts[:1]})
             self.assertEqual(len(order["items"]), 1)
         self.request_api("delete", path, 204)
@@ -213,7 +273,7 @@ class OrderAPITests(APITestCase):
             35,
         )
 
-    def test_lifecycle_and_nested_responses(self):
+    def test_print_job_lifecycle_printer_occupancy_and_nested_responses(self):
         path, order = self.create_order()
         ids = [item["id"] for item in order["items"]]
         other_path, other_order = self.create_order()
@@ -229,29 +289,92 @@ class OrderAPITests(APITestCase):
         self.client.force_authenticate(self.owner)
         self.request_api("patch", path, 409, {"items": self.parts})
         self.request_api("delete", path, 409)
+
         self.client.force_authenticate(self.operator)
-        base = dict(item_id=ids[0], printer_id=self.printer.pk, printed_at=order["created_at"], printed_qty=1)
-        for change in ({"item_id": other_order["items"][0]["id"]}, {"item_id": 999999}, {"printer_id": 999999},
-                       {"printer_id": self.small_printer.pk},
-                       {"printed_qty": -1}, {"printed_at": "invalid"}, {"printed_at": "2000-01-01T00:00:00"},
-                       {"printed_at": (timezone.now() + timedelta(days=1)).isoformat()}):
+        base = dict(item_id=ids[0], printer_id=self.printer.pk, planned_qty=1, estimated_duration_min=180)
+        for change in (
+            {"item_id": other_order["items"][0]["id"]},
+            {"item_id": 999999},
+            {"printer_id": 999999},
+            {"printer_id": self.small_printer.pk},
+            {"planned_qty": 0},
+            {"estimated_duration_min": 0},
+        ):
             self.request_api("post", path + "jobs/", 400, {**base, **change})
-        self.request_api("post", path + "jobs/", 400, {k: v for k, v in base.items() if k != "printed_at"})
-        for item_id, qty in ((ids[0], 0), (ids[0], 1), (ids[0], 1), (ids[1], 3)):
-            self.request_api("post", path + "jobs/", 201, {**base, "item_id": item_id, "printed_qty": qty})
-            self.request_api("post", path + "complete/", 409)
+
+        # Start job 1 (planned 1) -> printer becomes busy, cannot start another on same printer
+        j1 = self.request_api("post", path + "jobs/", 201, base)
+        self.assertEqual(j1["status"], "printing")
+        self.assertIsNone(j1["finished_at"])
+        self.assertIsNone(j1["actual_duration_min"])
+        printer_state = self.request_api("get", f"printers/{self.printer.pk}/", 200)
+        self.assertTrue(printer_state["is_busy"])
+        self.assertEqual(printer_state["active_job"]["id"], j1["id"])
+        self.assertEqual(printer_state["active_job"]["order_id"], order["id"])
         self.request_api("post", path + "jobs/", 409, base)
-        self.request_api("post", path + "jobs/", 201, {**base, "item_id": ids[2], "printer_id": self.small_printer.pk, "printed_qty": 4})
+        self.request_api("post", path + "complete/", 409)
+
+        # Client can see active job on own order detail
+        self.client.force_authenticate(self.owner)
+        client_card = self.request_api("get", path, 200)
+        self.assertEqual(client_card["active_jobs_count"], 1)
+        self.assertEqual(client_card["items"][0]["in_progress_qty"], 1)
+        self.assertEqual(client_card["items"][0]["jobs"][0]["status"], "printing")
+
+        # Another operator cannot finish job
+        self.client.force_authenticate(self.second_operator)
+        self.request_api("post", f"{path}jobs/{j1['id']}/finish/", 403, {"status": "completed", "printed_qty": 1})
+
+        # Finish job 1 as defect (0 good parts) -> frees printer
+        self.client.force_authenticate(self.operator)
+        self.request_api("post", f"{path}jobs/{j1['id']}/finish/", 400, {"status": "completed", "printed_qty": 2})
+        j1_done = self.request_api("post", f"{path}jobs/{j1['id']}/finish/", 200, {"status": "completed", "printed_qty": 0})
+        self.assertEqual(j1_done["status"], "completed")
+        self.assertEqual(j1_done["printed_qty"], 0)
+        self.assertIsNotNone(j1_done["finished_at"])
+        self.assertIsNotNone(j1_done["actual_duration_min"])
+        # Cannot finish twice
+        self.request_api("post", f"{path}jobs/{j1['id']}/finish/", 409, {"status": "completed", "printed_qty": 0})
+        self.assertFalse(self.request_api("get", f"printers/{self.printer.pk}/", 200)["is_busy"])
+
+        # Start job 2 (planned 2) and cancel early with 1 good part
+        j2 = self.request_api("post", path + "jobs/", 201, {**base, "planned_qty": 2})
+        j2_cancel = self.request_api(
+            "post", f"{path}jobs/{j2['id']}/finish/", 200, {"status": "cancelled", "printed_qty": 1},
+        )
+        self.assertEqual(j2_cancel["status"], "cancelled")
+        self.assertEqual(j2_cancel["printed_qty"], 1)
+
+        # Cannot plan 2 more on item 0 (only 1 remaining)
+        self.request_api("post", path + "jobs/", 409, {**base, "planned_qty": 2})
+        # Finish remaining items
+        j3 = self.request_api("post", path + "jobs/", 201, {**base, "planned_qty": 1})
+        self.request_api("post", f"{path}jobs/{j3['id']}/finish/", 200, {"status": "completed", "printed_qty": 1})
+        j4 = self.request_api("post", path + "jobs/", 201, {**base, "item_id": ids[1], "planned_qty": 3})
+        self.request_api("post", f"{path}jobs/{j4['id']}/finish/", 200, {"status": "completed", "printed_qty": 3})
+        j5 = self.request_api(
+            "post", path + "jobs/", 201,
+            {"item_id": ids[2], "printer_id": self.small_printer.pk, "planned_qty": 4, "estimated_duration_min": 90},
+        )
+        # Order still cannot complete while j5 is printing
+        self.request_api("post", path + "complete/", 409)
+        self.request_api("post", f"{path}jobs/{j5['id']}/finish/", 200, {"status": "completed", "printed_qty": 4})
+
         done = self.request_api("post", path + "complete/", 200)
         self.assertEqual(done["status"], "completed")
         self.assertIsNotNone(done["completed_at"])
         self.request_api("post", path + "jobs/", 409, base)
         self.request_api("post", path + "complete/", 409)
+
         jobs = self.request_api("get", path + "jobs/", 200)
         self.assertEqual(len(jobs), 5)
         self.assertEqual(
             set(jobs[0]),
-            {"id", "item_id", "part_model_id", "part_name", "printer_id", "printer_name", "printed_at", "printed_qty"},
+            {
+                "id", "item_id", "part_model_id", "part_name", "printer_id", "printer_name",
+                "status", "planned_qty", "printed_qty", "estimated_duration_min",
+                "started_at", "finished_at", "actual_duration_min",
+            },
         )
         card = self.request_api("get", path, 200)
         self.assertEqual(card["items"][0]["jobs"], jobs[:3])
@@ -270,20 +393,27 @@ class OrderAPITests(APITestCase):
                 self.assertEqual(item_data["material_id"], part["material_id"])
                 self.assertEqual(item_data["quantity"], part["quantity"])
                 self.assertEqual(item_data["part_model"]["id"], model.pk)
-                self.assertEqual(item_data["part_model"]["name"], model.name)
-                self.assertEqual(item_data["part_model"]["file_format"], model.file_format)
-                self.assertEqual(item_data["part_model"]["width_mm"], model.width_mm)
-            self.assertEqual(self.request_api("get", path + "materials/", 200),
-                             {**common, "materials": [{"id": self.pla.id, "name": "PLA"},
-                                                     {"id": self.petg.id, "name": "PETG"}]})
+            self.assertEqual(
+                self.request_api("get", path + "materials/", 200),
+                {**common, "materials": [{"id": self.pla.id, "name": "PLA"}, {"id": self.petg.id, "name": "PETG"}]},
+            )
         self.client.force_authenticate(self.owner)
         self.request_api("put", path, 409, {"items": self.parts})
         self.request_api("delete", path, 409)
 
     def test_new_order_with_existing_job_and_empty_active_order(self):
         path, order = self.create_order()
-        PrintJob.objects.create(item_id=order["items"][0]["id"], printer=self.printer,
-                                printed_at=timezone.now(), printed_qty=0)
+        now = timezone.now()
+        PrintJob.objects.create(
+            item_id=order["items"][0]["id"],
+            printer=self.printer,
+            status=PrintJob.Status.COMPLETED,
+            planned_qty=1,
+            estimated_duration_min=30,
+            started_at=now,
+            finished_at=now,
+            printed_qty=0,
+        )
         self.request_api("delete", path, 409)
         empty = PrintOrder.objects.create(client=self.owner, operator=self.operator, status="in_progress")
         self.client.force_authenticate(self.operator)

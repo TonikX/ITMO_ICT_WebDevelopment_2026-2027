@@ -6,7 +6,7 @@ from django.contrib.auth.models import Group
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
-from .models import Material, PartModel, Printer, PrintOrder
+from .models import Material, PartModel, Printer, PrintJob, PrintOrder
 from .permissions import OPERATORS_GROUP_NAME
 
 
@@ -36,7 +36,15 @@ class ReportTests(APITestCase):
                                           created_at=created, completed_at=completed)
         for name, material, quantity in parts:
             item = order.items.create(part_model=self.make_model(name), material=material, quantity=quantity)
-            item.jobs.create(printer=self.printer, printed_at=completed, printed_qty=quantity)
+            item.jobs.create(
+                printer=self.printer,
+                status=PrintJob.Status.COMPLETED,
+                planned_qty=quantity,
+                estimated_duration_min=60,
+                started_at=created,
+                finished_at=completed,
+                printed_qty=quantity,
+            )
 
     def check_reports(self, start, end, statuses, counts, quantities, completed_count, hours):
         bounds = {"start": start, "end": end}
@@ -70,7 +78,15 @@ class ReportTests(APITestCase):
         active = PrintOrder.objects.create(client=self.operator, operator=self.operator, status="in_progress",
                                            created_at=self.start)
         item = active.items.create(part_model=self.make_model("В"), material=self.pla, quantity=2)
-        item.jobs.create(printer=self.printer, printed_at=self.start, printed_qty=1)
+        item.jobs.create(
+            printer=self.printer,
+            status=PrintJob.Status.COMPLETED,
+            planned_qty=1,
+            estimated_duration_min=60,
+            started_at=self.start,
+            finished_at=self.start,
+            printed_qty=1,
+        )
         self.check_reports("2026-11-01T00:00:00", "2026-12-01T00:00:00+03:00",
                            [0, 1, 1], [1, 1, 0], [5, 0, 0], 1, 6)
 

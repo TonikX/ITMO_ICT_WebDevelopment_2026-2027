@@ -7,6 +7,23 @@ from django.db.models import F, Q
 from django.utils import timezone
 
 
+class UserProfile(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile", verbose_name="Пользователь",
+    )
+    phone = models.CharField("Телефон", max_length=32, blank=True, default="")
+    telegram = models.CharField("Telegram", max_length=64, blank=True, default="")
+    bio = models.TextField("О себе", max_length=500, blank=True, default="")
+    avatar_url = models.URLField("Ссылка на аватар", max_length=300, blank=True, default="")
+
+    class Meta:
+        verbose_name = "Профиль пользователя"
+        verbose_name_plural = "Профили пользователей"
+
+    def __str__(self):
+        return f"Профиль {self.user.username}"
+
+
 class Material(models.Model):
     name = models.CharField("Название", max_length=80, unique=True)
 
@@ -159,19 +176,46 @@ class PrintOrderItem(models.Model):
 
 
 class PrintJob(models.Model):
+    class Status(models.TextChoices):
+        PRINTING = "printing", "Печатается"
+        COMPLETED = "completed", "Завершён"
+        CANCELLED = "cancelled", "Отменён"
+
     item = models.ForeignKey(
         PrintOrderItem, on_delete=models.PROTECT, related_name="jobs", verbose_name="Позиция заказа",
     )
     printer = models.ForeignKey(Printer, on_delete=models.PROTECT, related_name="jobs", verbose_name="Принтер")
-    printed_at = models.DateTimeField("Время окончания печати")
-    printed_qty = models.IntegerField("Число годных экземпляров", validators=[MinValueValidator(0)])
+    status = models.CharField("Статус", max_length=16, choices=Status.choices, default=Status.PRINTING)
+    planned_qty = models.IntegerField("План, шт.", validators=[MinValueValidator(1)])
+    estimated_duration_min = models.IntegerField("Оценка времени, мин", validators=[MinValueValidator(1)])
+    started_at = models.DateTimeField("Время начала", default=timezone.now)
+    finished_at = models.DateTimeField("Время окончания", null=True, blank=True)
+    printed_qty = models.IntegerField("Число годных экземпляров", default=0, validators=[MinValueValidator(0)])
 
     class Meta:
         verbose_name = "Запуск печати"
         verbose_name_plural = "Запуски печати"
-        ordering = ["printed_at", "id"]
+        ordering = ["started_at", "id"]
         constraints = [
+            models.CheckConstraint(condition=Q(planned_qty__gt=0), name="job_planned_qty_positive"),
+            models.CheckConstraint(condition=Q(estimated_duration_min__gt=0), name="job_estimated_duration_positive"),
             models.CheckConstraint(condition=Q(printed_qty__gte=0), name="job_printed_qty_nonnegative"),
+            models.CheckConstraint(
+                condition=(
+                    Q(status="printing", finished_at__isnull=True, printed_qty=0)
+                    | Q(
+                        status__in=["completed", "cancelled"],
+                        finished_at__isnull=False,
+                        finished_at__gte=F("started_at"),
+                    )
+                ),
+                name="job_status_state_valid",
+            ),
+            models.UniqueConstraint(
+                fields=["printer"],
+                condition=Q(status="printing"),
+                name="unique_active_print_job_per_printer",
+            ),
         ]
 
     def __str__(self):

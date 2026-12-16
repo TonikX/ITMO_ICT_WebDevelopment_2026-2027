@@ -9,7 +9,7 @@ from django.db.models.deletion import ProtectedError
 from django.test import TestCase
 from django.utils import timezone
 
-from .models import Material, PartModel, Printer, PrintJob, PrintOrder, PrintOrderItem
+from .models import Material, PartModel, Printer, PrintJob, PrintOrder, PrintOrderItem, UserProfile
 
 
 class PostgreSQLSchemaTests(TestCase):
@@ -20,7 +20,7 @@ class PostgreSQLSchemaTests(TestCase):
                        numeric_precision, numeric_scale
                 FROM information_schema.columns
                 WHERE table_schema = current_schema()
-                  AND (table_name IN ('orders_material', 'orders_partmodel', 'orders_printer',
+                  AND (table_name IN ('orders_userprofile', 'orders_material', 'orders_partmodel', 'orders_printer',
                                       'orders_printorder', 'orders_printorderitem', 'orders_printjob')
                        OR (table_name = 'auth_user' AND column_name IN ('id', 'username')))
                 ORDER BY table_name, ordinal_position
@@ -37,6 +37,10 @@ class PostgreSQLSchemaTests(TestCase):
 
         self.assertEqual(columns, {
             "auth_user": {"id": "int4", "username": "varchar(150)"},
+            "orders_userprofile": {
+                "id": "int8", "user_id": "int4", "phone": "varchar(32)",
+                "telegram": "varchar(64)", "bio": "text", "avatar_url": "varchar(300)",
+            },
             "orders_material": {"id": "int8", "name": "varchar(80)"},
             "orders_partmodel": {
                 "id": "int8", "owner_id": "int4", "name": "varchar(150)",
@@ -58,7 +62,9 @@ class PostgreSQLSchemaTests(TestCase):
             },
             "orders_printjob": {
                 "id": "int8", "item_id": "int8", "printer_id": "int8",
-                "printed_at": "timestamptz", "printed_qty": "int4",
+                "status": "varchar(16)", "planned_qty": "int4",
+                "estimated_duration_min": "int4", "started_at": "timestamptz",
+                "finished_at": "timestamptz", "printed_qty": "int4",
             },
         })
 
@@ -99,8 +105,17 @@ class OrderModelTests(TestCase):
         cls.order = PrintOrder.objects.create(client=cls.customer)
         cls.item = cls.order.items.create(part_model=cls.part_model, material=cls.material, quantity=1)
 
-    def create_job(self, quantity):
-        return self.item.jobs.create(printer=self.printer, printed_at=timezone.now(), printed_qty=quantity)
+    def create_job(self, quantity, status=PrintJob.Status.COMPLETED):
+        now = timezone.now()
+        return self.item.jobs.create(
+            printer=self.printer,
+            status=status,
+            planned_qty=max(quantity, 1),
+            estimated_duration_min=120,
+            started_at=now - timedelta(hours=1),
+            finished_at=None if status == PrintJob.Status.PRINTING else now,
+            printed_qty=0 if status == PrintJob.Status.PRINTING else quantity,
+        )
 
     def assert_update_rejected(self, instance, **fields):
         with self.assertRaises(IntegrityError), transaction.atomic():
@@ -120,6 +135,12 @@ class OrderModelTests(TestCase):
         self.assertEqual(self.part_model.order_items.get(), self.item)
         self.assertEqual(self.printer.jobs.get(), job)
         self.assertEqual(job.item, self.item)
+
+    def test_user_profile_one_to_one(self):
+        profile = UserProfile.objects.create(user=self.customer, phone="+79990001122", telegram="@client")
+        self.assertEqual(self.customer.profile, profile)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            UserProfile.objects.create(user=self.customer, phone="duplicate")
 
     def test_same_material_and_same_model_in_two_items(self):
         second = self.order.items.create(part_model=self.second_model, material=self.material, quantity=2)
@@ -178,11 +199,31 @@ class OrderModelTests(TestCase):
             with self.subTest(value=value):
                 self.assert_update_rejected(self.item, quantity=value)
 
-    def test_printed_quantity(self):
-        job = self.create_job(0)
-        job.refresh_from_db()
-        self.assertEqual(job.printed_qty, 0)
-        self.assert_update_rejected(job, printed_qty=-1)
+    def test_print_job_lifecycle_constraints_and_partial_unique_printer(self):
+        active = self.create_job(1, status=PrintJob.Status.PRINTING)
+        self.assertIsNone(active.finished_at)
+        self.assertEqual(active.printed_qty, 0)
+        # Only one active printing job per printer at DB level.
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            self.create_job(1, status=PrintJob.Status.PRINTING)
+        # Invalid printing state: non-zero printed_qty or non-null finished_at.
+        self.assert_update_rejected(active, printed_qty=1)
+        self.assert_update_rejected(active, finished_at=timezone.now())
+        self.assert_update_rejected(active, planned_qty=0)
+        self.assert_update_rejected(active, estimated_duration_min=0)
+        # Invalid finished state: finished_at < started_at or finished_at NULL.
+        self.assert_update_rejected(active, status=PrintJob.Status.COMPLETED, finished_at=None)
+        self.assert_update_rejected(
+            active, status=PrintJob.Status.COMPLETED, finished_at=active.started_at - timedelta(seconds=1),
+        )
+        # Cancelled with partial printed_qty is valid and frees the printer for a new printing job.
+        now = timezone.now()
+        PrintJob.objects.filter(pk=active.pk).update(
+            status=PrintJob.Status.CANCELLED, finished_at=now, printed_qty=1,
+        )
+        self.assert_update_rejected(active, printed_qty=-1)
+        second_active = self.create_job(1, status=PrintJob.Status.PRINTING)
+        self.assertEqual(second_active.status, PrintJob.Status.PRINTING)
 
     def test_order_state_combinations(self):
         created = self.order.created_at
