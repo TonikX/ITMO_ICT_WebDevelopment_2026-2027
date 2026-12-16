@@ -1,23 +1,47 @@
 from django.shortcuts import render
 from django.db import transaction
 from django.db.models import Count, Prefetch, Q
+from django import forms
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
 from .models import Bus, BusType, Driver, DriverClass, Route, SalaryRate, WorkSchedule
 from .serializers import *
+from .filters import QueryParamsFilterBackend
 
 DRIVER_ROUTES_PREFETCH = Prefetch('routes', queryset=Route.objects.order_by('id').distinct())
 
 
-class BusAPIView(generics.ListCreateAPIView):
+class QueryFilteredListMixin:
+    filter_backends = [QueryParamsFilterBackend]
+    search_field = forms.CharField(max_length=100, strip=True)
+
+
+class BusAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
     queryset = Bus.objects.filter(is_active=True)
     serializer_class = BusSerializer
+    search_fields = ('registration_number', 'bus_type__type_name')
+    query_filter_fields = {
+        'bus_type': ('bus_type_id', forms.IntegerField(min_value=1)),
+        'registration_number': (
+            'registration_number__icontains',
+            forms.CharField(max_length=20, strip=True),
+        ),
+    }
 
 
-class AllBusAPIView(generics.ListAPIView):
+class AllBusAPIView(QueryFilteredListMixin, generics.ListAPIView):
     queryset = Bus.objects.all()
     serializer_class = AllBusSerializer
+    search_fields = ('registration_number', 'bus_type__type_name')
+    query_filter_fields = {
+        'bus_type': ('bus_type_id', forms.IntegerField(min_value=1)),
+        'registration_number': (
+            'registration_number__icontains',
+            forms.CharField(max_length=20, strip=True),
+        ),
+        'is_active': ('is_active', forms.BooleanField(required=False)),
+    }
 
 
 class BusByIdAPIView(generics.RetrieveUpdateAPIView):
@@ -38,9 +62,14 @@ class BusDeleteAPIView(generics.DestroyAPIView):
         return Response(status=204)
 
 
-class BusTypeAPIView(generics.ListCreateAPIView):
+class BusTypeAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
     queryset = BusType.objects.all()
     serializer_class = BusTypeSerializer
+    search_fields = ('type_name',)
+    query_filter_fields = {
+        'capacity_min': ('capacity__gte', forms.IntegerField(min_value=0)),
+        'capacity_max': ('capacity__lte', forms.IntegerField(min_value=0)),
+    }
 
 
 class BusTypeByIdAPIView(generics.UpdateAPIView):
@@ -49,14 +78,49 @@ class BusTypeByIdAPIView(generics.UpdateAPIView):
     lookup_field = 'id'
 
 
-class RouteAPIView(generics.ListCreateAPIView):
+class RouteAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
     queryset = Route.objects.filter(is_active=True)
     serializer_class = RouteSerializer
+    search_fields = ('route_number', 'start_point', 'end_point')
+    query_filter_fields = {
+        'route_number': (
+            'route_number__icontains',
+            forms.CharField(max_length=20, strip=True),
+        ),
+        'start_point': (
+            'start_point__icontains',
+            forms.CharField(max_length=255, strip=True),
+        ),
+        'end_point': (
+            'end_point__icontains',
+            forms.CharField(max_length=255, strip=True),
+        ),
+        'movement_start_after': ('movement_start__gte', forms.TimeField()),
+        'movement_end_before': ('movement_end__lte', forms.TimeField()),
+    }
 
 
-class AllRouteAPIView(generics.ListAPIView):
+class AllRouteAPIView(QueryFilteredListMixin, generics.ListAPIView):
     queryset = Route.objects.all()
     serializer_class = AllRouteSerializer
+    search_fields = ('route_number', 'start_point', 'end_point')
+    query_filter_fields = {
+        'route_number': (
+            'route_number__icontains',
+            forms.CharField(max_length=20, strip=True),
+        ),
+        'start_point': (
+            'start_point__icontains',
+            forms.CharField(max_length=255, strip=True),
+        ),
+        'end_point': (
+            'end_point__icontains',
+            forms.CharField(max_length=255, strip=True),
+        ),
+        'movement_start_after': ('movement_start__gte', forms.TimeField()),
+        'movement_end_before': ('movement_end__lte', forms.TimeField()),
+        'is_active': ('is_active', forms.BooleanField(required=False)),
+    }
 
 
 class RouteByIdAPIView(generics.RetrieveUpdateAPIView):
@@ -78,16 +142,29 @@ class RouteDeleteAPIView(generics.DestroyAPIView):
         return Response(status=204)
 
 
-class DriverAPIView(generics.ListCreateAPIView):
+class DriverAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
     queryset = Driver.objects.filter(is_active=True).prefetch_related(
         DRIVER_ROUTES_PREFETCH
     )
     serializer_class = DriverSerializer
+    search_fields = ('name', 'surname', 'patronymic', 'phone', 'user__username')
+    query_filter_fields = {
+        'driver_class': ('driver_class_id', forms.IntegerField(min_value=1)),
+        'route': ('routes__id', forms.IntegerField(min_value=1)),
+    }
+    filter_results_distinct = True
 
 
-class AllDriverAPIView(generics.ListAPIView):
+class AllDriverAPIView(QueryFilteredListMixin, generics.ListAPIView):
     queryset = Driver.objects.all().prefetch_related(DRIVER_ROUTES_PREFETCH)
     serializer_class = AllDriverSerializer
+    search_fields = ('name', 'surname', 'patronymic', 'phone', 'user__username')
+    query_filter_fields = {
+        'driver_class': ('driver_class_id', forms.IntegerField(min_value=1)),
+        'route': ('routes__id', forms.IntegerField(min_value=1)),
+        'is_active': ('is_active', forms.BooleanField(required=False)),
+    }
+    filter_results_distinct = True
 
 
 class DriverByIdAPIView(generics.RetrieveUpdateAPIView):
@@ -110,14 +187,35 @@ class DriverDeleteAPIView(generics.DestroyAPIView):
         return Response(status=204)
 
 
-class DriverClassAPIView(generics.ListCreateAPIView):
+class DriverClassAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
     queryset = DriverClass.objects.all()
     serializer_class = DriverClassSerializer
+    search_fields = ('name',)
 
 
-class SalaryRateAPIView(generics.ListCreateAPIView):
+class SalaryRateAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
     queryset = SalaryRate.objects.all()
     serializer_class = SalaryRateSerializer
+    search_fields = ('driver_class__name',)
+    query_filter_fields = {
+        'driver_class': ('driver_class_id', forms.IntegerField(min_value=1)),
+        'experience_from_min': (
+            'experience_from__gte',
+            forms.IntegerField(min_value=0),
+        ),
+        'experience_to_max': (
+            'experience_to__lte',
+            forms.IntegerField(min_value=0),
+        ),
+        'salary_min': (
+            'salary_amount__gte',
+            forms.DecimalField(max_digits=10, decimal_places=2, min_value=0),
+        ),
+        'salary_max': (
+            'salary_amount__lte',
+            forms.DecimalField(max_digits=10, decimal_places=2, min_value=0),
+        ),
+    }
 
 
 class SalaryRateByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
@@ -126,9 +224,25 @@ class SalaryRateByIdAPIView(generics.RetrieveUpdateDestroyAPIView):
     lookup_field = 'id'
 
 
-class WorkScheduleAPIView(generics.ListCreateAPIView):
+class WorkScheduleAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
     queryset = WorkSchedule.objects.all()
     serializer_class = WorkScheduleSerializer
+    search_fields = (
+        'driver__name',
+        'driver__surname',
+        'route__route_number',
+        'bus__registration_number',
+    )
+    query_filter_fields = {
+        'work_date': ('work_date', forms.DateField()),
+        'date_from': ('work_date__gte', forms.DateField()),
+        'date_to': ('work_date__lte', forms.DateField()),
+        'driver': ('driver_id', forms.IntegerField(min_value=1)),
+        'bus': ('bus_id', forms.IntegerField(min_value=1)),
+        'route': ('route_id', forms.IntegerField(min_value=1)),
+        'shift_start_after': ('shift_start__gte', forms.TimeField()),
+        'shift_end_before': ('shift_end__lte', forms.TimeField()),
+    }
 
     @transaction.atomic
     def post(self, request, *args, **kwargs):
@@ -173,9 +287,14 @@ class RouteDriversReportAPIView(APIView):
         return Response(RouteDriversReportSerializer(report).data)
 
 
-class RouteMovementReportAPIView(generics.ListAPIView):
+class RouteMovementReportAPIView(QueryFilteredListMixin, generics.ListAPIView):
     queryset = Route.objects.filter(is_active=True).order_by('route_number')
     serializer_class = RouteMovementReportSerializer
+    search_fields = ('route_number',)
+    query_filter_fields = {
+        'movement_start_after': ('movement_start__gte', forms.TimeField()),
+        'movement_end_before': ('movement_end__lte', forms.TimeField()),
+    }
 
 
 class DriversByClassReportAPIView(APIView):
@@ -187,7 +306,7 @@ class DriversByClassReportAPIView(APIView):
         return Response(DriversByClassReportSerializer(report, many=True).data)
 
 
-class FleetByBusTypeReportAPIView(generics.ListAPIView):
+class FleetByBusTypeReportAPIView(QueryFilteredListMixin, generics.ListAPIView):
     active_schedules = WorkSchedule.objects.filter(
         route__is_active=True,
         driver__is_active=True,
@@ -226,6 +345,11 @@ class FleetByBusTypeReportAPIView(generics.ListAPIView):
         )
     )
     serializer_class = FleetBusTypeReportSerializer
+    search_fields = ('type_name',)
+    query_filter_fields = {
+        'capacity_min': ('capacity__gte', forms.IntegerField(min_value=0)),
+        'capacity_max': ('capacity__lte', forms.IntegerField(min_value=0)),
+    }
 
     def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())

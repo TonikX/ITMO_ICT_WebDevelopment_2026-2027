@@ -86,6 +86,33 @@ class BusViewsTestCase(APITestCase):
         self.active_bus.refresh_from_db()
         self.assertFalse(self.active_bus.is_active)
 
+    def test_bus_list_filters_and_rejects_invalid_filter_values(self):
+        response = self.client.get(
+            reverse('bus:bus-list'),
+            {'bus_type': self.bus_type.id, 'search': 'А123'},
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        self.assertEqual(
+            [bus['id'] for bus in response.data],
+            [self.active_bus.id],
+        )
+
+        response = self.client.get(
+            reverse('bus:bus-list-all'),
+            {'is_active': 'false'},
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        self.assertEqual(
+            [bus['id'] for bus in response.data],
+            [self.inactive_bus.id],
+        )
+
+        response = self.client.get(
+            reverse('bus:bus-list'),
+            {'bus_type': 'not-an-id'},
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
 
 class BusTypeViewsTestCase(APITestCase):
     def setUp(self):
@@ -111,6 +138,15 @@ class BusTypeViewsTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.bus_type.refresh_from_db()
         self.assertEqual(self.bus_type.capacity, 55)
+
+    def test_bus_type_list_filters_by_search_and_capacity(self):
+        response = self.client.get(
+            reverse('bus:bus-type-list'),
+            {'search': 'Средний', 'capacity_max': 55},
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual([item['id'] for item in response.data], [self.bus_type.id])
 
 
 class RouteViewsTestCase(APITestCase):
@@ -163,6 +199,18 @@ class RouteViewsTestCase(APITestCase):
         response = self.client.get(reverse('bus:route-list-all'))
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.data), 2)
+
+    def test_route_list_filters_by_text_and_movement_time(self):
+        response = self.client.get(
+            reverse('bus:route-list'),
+            {'start_point': 'Площадь', 'movement_start_after': '06:00'},
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            [route['id'] for route in response.data],
+            [self.active_route.id],
+        )
 
     def test_route_detail_updates_active_route(self):
         url = reverse('bus:route-detail', kwargs={'id': self.active_route.id})
@@ -272,6 +320,18 @@ class DriverViewsTestCase(APITestCase):
         self.active_driver.refresh_from_db()
         self.assertFalse(self.active_driver.is_active)
 
+    def test_driver_list_filters_by_class_and_search(self):
+        response = self.client.get(
+            reverse('bus:driver-list'),
+            {'driver_class': self.driver_class.id, 'search': 'Иван'},
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            [driver['id'] for driver in response.data],
+            [self.active_driver.id],
+        )
+
 
 class DriverClassAndSalaryViewsTestCase(APITestCase):
     def setUp(self):
@@ -289,6 +349,15 @@ class DriverClassAndSalaryViewsTestCase(APITestCase):
             format='json',
         )
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+    def test_driver_class_list_supports_search(self):
+        response = self.client.get(
+            reverse('bus:driver-class-list'),
+            {'search': 'II'},
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual([item['id'] for item in response.data], [self.driver_class.id])
 
     def test_salary_rate_crud_and_range_validation(self):
         list_url = reverse('bus:salary-rate-list')
@@ -320,6 +389,26 @@ class DriverClassAndSalaryViewsTestCase(APITestCase):
         response = self.client.delete(detail_url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertFalse(SalaryRate.objects.filter(id=rate_id).exists())
+
+    def test_salary_rate_list_filters_by_class_experience_and_salary(self):
+        rate = SalaryRate.objects.create(
+            driver_class=self.driver_class,
+            experience_from=1,
+            experience_to=5,
+            salary_amount='50000.00',
+        )
+
+        response = self.client.get(
+            reverse('bus:salary-rate-list'),
+            {
+                'driver_class': self.driver_class.id,
+                'experience_from_min': 1,
+                'salary_min': '45000.00',
+            },
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual([item['id'] for item in response.data], [rate.id])
 
 
 class WorkScheduleViewsTestCase(APITestCase):
@@ -447,6 +536,29 @@ class WorkScheduleViewsTestCase(APITestCase):
         )
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn('shift_end', response.data)
+
+    def test_schedule_list_filters_by_date_and_rejects_invalid_date(self):
+        schedule = WorkSchedule.objects.create(
+            driver=self.driver,
+            route=self.route,
+            bus=self.bus,
+            work_date='2026-12-16',
+            shift_start='08:00',
+            shift_end='12:00',
+        )
+
+        response = self.client.get(
+            reverse('bus:schedule-list'),
+            {'work_date': '2026-12-16', 'route': self.route.id},
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual([item['id'] for item in response.data], [schedule.id])
+
+        response = self.client.get(
+            reverse('bus:schedule-list'),
+            {'work_date': 'not-a-date'},
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
 
 class RouteDriversReportViewsTestCase(APITestCase):
@@ -643,6 +755,18 @@ class RouteMovementReportViewsTestCase(APITestCase):
             ],
         )
 
+    def test_report_filters_routes_by_movement_start(self):
+        response = self.client.get(
+            reverse('bus:route-movement-report'),
+            {'movement_start_after': '06:00'},
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            [route['id'] for route in response.data],
+            [self.first_route.id],
+        )
+
 
 class DriversByClassReportViewsTestCase(APITestCase):
     def setUp(self):
@@ -758,7 +882,10 @@ class FleetByBusTypeReportViewsTestCase(APITestCase):
         )
 
     def test_report_groups_route_with_bus_and_driver(self):
-        response = self.client.get(reverse('bus:buses-by-type-report'))
+        response = self.client.get(
+            reverse('bus:buses-by-type-report'),
+            {'search': 'Городской', 'capacity_min': 40},
+        )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.data), 1)
