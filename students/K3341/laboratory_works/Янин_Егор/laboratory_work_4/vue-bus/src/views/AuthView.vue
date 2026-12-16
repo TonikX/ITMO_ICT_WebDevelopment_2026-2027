@@ -1,6 +1,5 @@
 <template>
     <div class="auth-view">
-        <h1>Вход в систему</h1>
         <LoginForm @login-success="handleLoginSuccess" />
     </div>
 </template>
@@ -12,8 +11,8 @@ export default {
   name: 'AuthView',
   components: { LoginForm },
   methods: {
-    handleLoginSuccess(user) {
-      console.log('Пользователь успешно вошел в систему:', user)
+    handleLoginSuccess() {
+      this.$router.replace({ name: 'DriverManagment' })
     },
   },
 }

@@ -8,7 +8,8 @@ const router = createRouter({
     {
       path: '/management/drivers',
       name: 'DriverManagment',
-      component: DriverManagment
+      component: DriverManagment,
+      meta: { requiresAuth: true },
     },
     {
       path: '/auth',
@@ -16,6 +17,18 @@ const router = createRouter({
       component: AuthView
     }
   ],
+})
+
+router.beforeEach((to) => {
+  const isAuthenticated = Boolean(localStorage.getItem('access'))
+
+  if (to.meta.requiresAuth && !isAuthenticated) {
+    return { name: 'AuthView' }
+  }
+
+  if (to.name === 'AuthView' && isAuthenticated) {
+    return { name: 'DriverManagment' }
+  }
 })
 
 export default router
