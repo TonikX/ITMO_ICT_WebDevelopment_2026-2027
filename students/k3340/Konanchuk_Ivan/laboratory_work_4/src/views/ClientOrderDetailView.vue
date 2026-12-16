@@ -100,19 +100,28 @@ async function confirmDelete() {
   }
 }
 
+function onVisibilityChange() {
+  if (!document.hidden && order.value && order.value.status !== "completed") {
+    nowMs.value = Date.now();
+    loadOrder(true);
+  }
+}
+
 onMounted(() => {
   loadOrder(false);
+  document.addEventListener("visibilitychange", onVisibilityChange);
   tickTimer = setInterval(() => {
     nowMs.value = Date.now();
   }, 5000);
   pollTimer = setInterval(() => {
-    if (!document.hidden && order.value?.status === "in_progress") {
+    if (!document.hidden && order.value && order.value.status !== "completed") {
       loadOrder(true);
     }
   }, 15000);
 });
 
 onBeforeUnmount(() => {
+  document.removeEventListener("visibilitychange", onVisibilityChange);
   clearInterval(tickTimer);
   clearInterval(pollTimer);
 });

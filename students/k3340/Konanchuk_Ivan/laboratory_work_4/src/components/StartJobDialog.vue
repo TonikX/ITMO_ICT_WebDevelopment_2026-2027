@@ -89,7 +89,7 @@ function estimatePrintMinutes(partModel, printer, qty) {
   if (!partModel || !printer) return 120;
   const volumeCm3 = (partModel.width_mm * partModel.depth_mm * partModel.height_mm) / 1000;
   const layer = Math.max(0.05, Number(partModel.layer_height_mm) || 0.2);
-  const infillFactor = 0.25 + (Number(partModel.infill_percent) || 20) / 100;
+  const infillFactor = 0.25 + Number(partModel.infill_percent ?? 20) / 100;
   const speedFactor = 200 / Math.max(50, Number(printer.max_speed_mm_s) || 200);
   const perPartMin = (volumeCm3 * infillFactor * (0.2 / layer) * speedFactor) / 1.4;
   return Math.max(15, Math.round((perPartMin * Math.max(1, qty || 1)) / 5) * 5);

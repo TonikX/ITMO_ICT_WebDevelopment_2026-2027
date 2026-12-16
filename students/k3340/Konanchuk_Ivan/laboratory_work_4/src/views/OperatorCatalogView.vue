@@ -60,6 +60,7 @@ const finishOrderId = ref(null);
 const finishJob = ref(null);
 
 let tickTimer = null;
+let pollTimer = null;
 
 const busyCount = computed(() => printers.value.filter((p) => p.is_busy).length);
 
@@ -234,15 +235,28 @@ async function onJobFinished({ message }) {
   await loadCatalog(true);
 }
 
+function onVisibilityChange() {
+  if (!document.hidden) {
+    nowMs.value = Date.now();
+    loadCatalog(true);
+  }
+}
+
 onMounted(() => {
   loadCatalog(false);
+  document.addEventListener("visibilitychange", onVisibilityChange);
   tickTimer = setInterval(() => {
     nowMs.value = Date.now();
   }, 5000);
+  pollTimer = setInterval(() => {
+    if (!document.hidden) loadCatalog(true);
+  }, 14000);
 });
 
 onBeforeUnmount(() => {
+  document.removeEventListener("visibilitychange", onVisibilityChange);
   clearInterval(tickTimer);
+  clearInterval(pollTimer);
 });
 </script>
 
