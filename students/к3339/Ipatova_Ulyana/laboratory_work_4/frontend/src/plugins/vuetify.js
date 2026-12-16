@@ -1,0 +1,105 @@
+import 'vuetify/styles'
+import { createVuetify } from 'vuetify'
+import {
+  VAlert,
+  VApp,
+  VAppBar,
+  VAppBarTitle,
+  VBtn,
+  VCard,
+  VCardActions,
+  VCardText,
+  VCardTitle,
+  VChip,
+  VDataTable,
+  VDialog,
+  VForm,
+  VList,
+  VListGroup,
+  VListItem,
+  VMain,
+  VMenu,
+  VNavigationDrawer,
+  VProgressLinear,
+  VSelect,
+  VSnackbar,
+  VTextField,
+} from 'vuetify/components'
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
+import { ru } from 'vuetify/locale'
+
+const busParkTheme = {
+  dark: false,
+  colors: {
+    primary: '#C2410C',
+    secondary: '#F97316',
+    highlight: '#FFEDD5',
+    background: '#FFF7ED',
+    surface: '#FFFFFF',
+    'on-primary': '#FFFFFF',
+    'on-surface': '#431407',
+    'on-background': '#431407',
+    muted: '#78716C',
+    outline: '#E7E5E4',
+    success: '#15803D',
+    'on-success': '#FFFFFF',
+    error: '#DC2626',
+    'on-error': '#FFFFFF',
+  },
+  variables: {
+    'border-color': '#E7E5E4',
+    'border-opacity': 1,
+  },
+}
+
+export default createVuetify({
+  components: {
+    VAlert,
+    VApp,
+    VAppBar,
+    VAppBarTitle,
+    VBtn,
+    VCard,
+    VCardActions,
+    VCardText,
+    VCardTitle,
+    VChip,
+    VDataTable,
+    VDialog,
+    VForm,
+    VList,
+    VListGroup,
+    VListItem,
+    VMain,
+    VMenu,
+    VNavigationDrawer,
+    VProgressLinear,
+    VSelect,
+    VSnackbar,
+    VTextField,
+  },
+  icons: {
+    defaultSet: 'mdi',
+    aliases,
+    sets: { mdi },
+  },
+  locale: {
+    locale: 'ru',
+    messages: { ru },
+  },
+  display: {
+    mobileBreakpoint: 'md',
+  },
+  defaults: {
+    VBtn: { rounded: 'lg', variant: 'flat', ripple: false },
+    VCard: { rounded: 'lg', variant: 'flat', border: true },
+    VSnackbar: { elevation: 0 },
+    VTextField: { variant: 'outlined' },
+    VSelect: { variant: 'outlined' },
+    VAutocomplete: { variant: 'outlined' },
+  },
+  theme: {
+    defaultTheme: 'busPark',
+    themes: { busPark: busParkTheme },
+  },
+})
