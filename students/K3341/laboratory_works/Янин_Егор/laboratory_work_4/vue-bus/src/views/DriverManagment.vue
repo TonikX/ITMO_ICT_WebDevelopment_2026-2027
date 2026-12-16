@@ -2,14 +2,19 @@
   <div>
     <h2>Управление водителями</h2>
     <button type="button" @click="logout">Выйти</button>
+    <DriverList :drivers="drivers" />
   </div>
 </template>
 
 <script>
+import { defineAsyncComponent } from 'vue';
 import api from "@/api";
 
 export default {
   name: 'DriverManagement',
+  components: {
+    DriverList: defineAsyncComponent(() => import('@/components/DriverList.vue'))
+  },
   data() {
     return { drivers: [] };
   },
