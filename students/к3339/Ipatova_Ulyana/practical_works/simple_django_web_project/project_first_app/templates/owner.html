@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Владелец автомобиля</title>
+</head>
+<body>
+    <h1>Владелец автомобиля</h1>
+    <p>Идентификатор: {{ owner.id }}</p>
+    <p>Логин: {{ owner.user.username }}</p>
+    <p>Фамилия: {{ owner.user.last_name }}</p>
+    <p>Имя: {{ owner.user.first_name }}</p>
+    <p>Дата рождения:
+        {% if owner.birth_date %}
+            {{ owner.birth_date|date:"d.m.Y" }}
+        {% else %}
+            Не указана
+        {% endif %}
+    </p>
+    {% if can_view_private %}
+        <p>Номер паспорта: {{ owner.passport_number|default:"Не указано" }}</p>
+        <p>Домашний адрес: {{ owner.address|default:"Не указано" }}</p>
+        <p>Национальность: {{ owner.nationality|default:"Не указано" }}</p>
+    {% endif %}
+    <p>
+        <a href="{% url 'owner_list' %}">Вернуться к списку владельцев</a>
+    </p>
+</body>
+</html>

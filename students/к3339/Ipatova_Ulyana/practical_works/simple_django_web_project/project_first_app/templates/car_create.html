@@ -1,0 +1,19 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление автомобиля</title>
+</head>
+<body>
+    <h1>Добавление автомобиля</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% language "ru" %}
+            {{ form.as_p }}
+        {% endlanguage %}
+        <button type="submit">Добавить автомобиль</button>
+    </form>
+    <p><a href="{% url 'car_list' %}">Вернуться к списку автомобилей</a></p>
+</body>
+</html>
