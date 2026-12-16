@@ -1,0 +1,122 @@
+[
+  {
+    "model": "flights.flight",
+    "pk": 1,
+    "fields": {
+      "number": "SU 112",
+      "airline": "Аэрофлот",
+      "origin": "Москва",
+      "destination": "Санкт-Петербург",
+      "kind": "departure",
+      "gate": "A4",
+      "capacity": 12,
+      "departure": "2026-12-15T08:15:00+03:00",
+      "arrival": "2026-12-15T10:10:00+03:00"
+    }
+  },
+  {
+    "model": "flights.flight",
+    "pk": 2,
+    "fields": {
+      "number": "S7 204",
+      "airline": "S7 Airlines",
+      "origin": "Новосибирск",
+      "destination": "Москва",
+      "kind": "arrival",
+      "gate": "B3",
+      "capacity": 12,
+      "departure": "2026-12-15T09:15:00+03:00",
+      "arrival": "2026-12-15T11:10:00+03:00"
+    }
+  },
+  {
+    "model": "flights.flight",
+    "pk": 3,
+    "fields": {
+      "number": "DP 415",
+      "airline": "Победа",
+      "origin": "Москва",
+      "destination": "Казань",
+      "kind": "departure",
+      "gate": "B7",
+      "capacity": 12,
+      "departure": "2026-12-15T10:15:00+03:00",
+      "arrival": "2026-12-15T12:10:00+03:00"
+    }
+  },
+  {
+    "model": "flights.flight",
+    "pk": 4,
+    "fields": {
+      "number": "U6 322",
+      "airline": "Уральские авиалинии",
+      "origin": "Екатеринбург",
+      "destination": "Москва",
+      "kind": "arrival",
+      "gate": "A2",
+      "capacity": 12,
+      "departure": "2026-12-15T11:15:00+03:00",
+      "arrival": "2026-12-15T13:10:00+03:00"
+    }
+  },
+  {
+    "model": "flights.flight",
+    "pk": 5,
+    "fields": {
+      "number": "FV 601",
+      "airline": "Россия",
+      "origin": "Москва",
+      "destination": "Сочи",
+      "kind": "departure",
+      "gate": "C1",
+      "capacity": 12,
+      "departure": "2026-12-15T12:15:00+03:00",
+      "arrival": "2026-12-15T14:10:00+03:00"
+    }
+  },
+  {
+    "model": "flights.flight",
+    "pk": 6,
+    "fields": {
+      "number": "UT 284",
+      "airline": "ЮТэйр",
+      "origin": "Тюмень",
+      "destination": "Москва",
+      "kind": "arrival",
+      "gate": "C5",
+      "capacity": 12,
+      "departure": "2026-12-15T13:15:00+03:00",
+      "arrival": "2026-12-15T15:10:00+03:00"
+    }
+  },
+  {
+    "model": "flights.flight",
+    "pk": 7,
+    "fields": {
+      "number": "SU 142",
+      "airline": "Аэрофлот",
+      "origin": "Москва",
+      "destination": "Калининград",
+      "kind": "departure",
+      "gate": "A8",
+      "capacity": 6,
+      "departure": "2026-12-15T14:15:00+03:00",
+      "arrival": "2026-12-15T16:10:00+03:00"
+    }
+  },
+  {
+    "model": "flights.flight",
+    "pk": 8,
+    "fields": {
+      "number": "S7 786",
+      "airline": "S7 Airlines",
+      "origin": "Иркутск",
+      "destination": "Москва",
+      "kind": "arrival",
+      "gate": "B6",
+      "capacity": 12,
+      "departure": "2026-12-15T15:15:00+03:00",
+      "arrival": "2026-12-15T17:10:00+03:00"
+    }
+  }
+]

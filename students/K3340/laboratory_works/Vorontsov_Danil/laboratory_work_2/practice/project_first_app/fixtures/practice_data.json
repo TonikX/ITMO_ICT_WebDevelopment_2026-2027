@@ -1,0 +1,222 @@
+[
+  {
+    "model": "project_first_app.carowner",
+    "pk": 1,
+    "fields": {
+      "username": "alex",
+      "first_name": "Алексей",
+      "last_name": "Иванов",
+      "birth_date": "1988-03-19",
+      "passport_number": "0000 000001",
+      "address": "Учебный адрес 1",
+      "nationality": "Россия",
+      "password": "!"
+    }
+  },
+  {
+    "model": "project_first_app.carowner",
+    "pk": 2,
+    "fields": {
+      "username": "maria",
+      "first_name": "Мария",
+      "last_name": "Смирнова",
+      "birth_date": "1992-06-07",
+      "passport_number": "0000 000002",
+      "address": "Учебный адрес 2",
+      "nationality": "Россия",
+      "password": "!"
+    }
+  },
+  {
+    "model": "project_first_app.carowner",
+    "pk": 3,
+    "fields": {
+      "username": "ivan",
+      "first_name": "Иван",
+      "last_name": "Орлов",
+      "birth_date": "1990-04-04",
+      "passport_number": "0000 000003",
+      "address": "Учебный адрес 3",
+      "nationality": "Россия",
+      "password": "!"
+    }
+  },
+  {
+    "model": "project_first_app.carowner",
+    "pk": 4,
+    "fields": {
+      "username": "elena",
+      "first_name": "Елена",
+      "last_name": "Волкова",
+      "birth_date": "1995-09-12",
+      "passport_number": "0000 000004",
+      "address": "Учебный адрес 4",
+      "nationality": "Россия",
+      "password": "!"
+    }
+  },
+  {
+    "model": "project_first_app.carowner",
+    "pk": 5,
+    "fields": {
+      "username": "pavel",
+      "first_name": "Павел",
+      "last_name": "Кузнецов",
+      "birth_date": "1989-12-01",
+      "passport_number": "0000 000005",
+      "address": "Учебный адрес 5",
+      "nationality": "Россия",
+      "password": "!"
+    }
+  },
+  {
+    "model": "project_first_app.car",
+    "pk": 1,
+    "fields": {
+      "plate": "А101АА",
+      "brand": "Lada",
+      "model": "Vesta",
+      "color": "белый"
+    }
+  },
+  {
+    "model": "project_first_app.car",
+    "pk": 2,
+    "fields": {
+      "plate": "А102АА",
+      "brand": "Kia",
+      "model": "Rio",
+      "color": "синий"
+    }
+  },
+  {
+    "model": "project_first_app.car",
+    "pk": 3,
+    "fields": {
+      "plate": "А103АА",
+      "brand": "Skoda",
+      "model": "Rapid",
+      "color": "серый"
+    }
+  },
+  {
+    "model": "project_first_app.car",
+    "pk": 4,
+    "fields": {
+      "plate": "А104АА",
+      "brand": "Renault",
+      "model": "Logan",
+      "color": "чёрный"
+    }
+  },
+  {
+    "model": "project_first_app.car",
+    "pk": 5,
+    "fields": {
+      "plate": "А105АА",
+      "brand": "Hyundai",
+      "model": "Solaris",
+      "color": "белый"
+    }
+  },
+  {
+    "model": "project_first_app.car",
+    "pk": 6,
+    "fields": {
+      "plate": "А106АА",
+      "brand": "Toyota",
+      "model": "Camry",
+      "color": "серебристый"
+    }
+  },
+  {
+    "model": "project_first_app.car",
+    "pk": 7,
+    "fields": {
+      "plate": "А107АА",
+      "brand": "Lada",
+      "model": "Granta",
+      "color": "синий"
+    }
+  },
+  {
+    "model": "project_first_app.ownership",
+    "pk": 1,
+    "fields": {
+      "owner": 1,
+      "car": 1,
+      "start_date": "2025-01-01",
+      "end_date": "2025-01-20"
+    }
+  },
+  {
+    "model": "project_first_app.ownership",
+    "pk": 2,
+    "fields": {
+      "owner": 1,
+      "car": 2,
+      "start_date": "2025-02-01",
+      "end_date": "2025-02-20"
+    }
+  },
+  {
+    "model": "project_first_app.ownership",
+    "pk": 3,
+    "fields": {
+      "owner": 1,
+      "car": 3,
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-20"
+    }
+  },
+  {
+    "model": "project_first_app.ownership",
+    "pk": 4,
+    "fields": {
+      "owner": 2,
+      "car": 2,
+      "start_date": "2025-04-01",
+      "end_date": "2025-04-20"
+    }
+  },
+  {
+    "model": "project_first_app.ownership",
+    "pk": 5,
+    "fields": {
+      "owner": 2,
+      "car": 3,
+      "start_date": "2025-05-01",
+      "end_date": "2025-05-20"
+    }
+  },
+  {
+    "model": "project_first_app.ownership",
+    "pk": 6,
+    "fields": {
+      "owner": 2,
+      "car": 4,
+      "start_date": "2025-06-01",
+      "end_date": "2025-06-20"
+    }
+  },
+  {
+    "model": "project_first_app.driverlicense",
+    "pk": 1,
+    "fields": {
+      "owner": 1,
+      "number": "0000000001",
+      "category": "B",
+      "issue_date": "2020-06-01"
+    }
+  },
+  {
+    "model": "project_first_app.driverlicense",
+    "pk": 2,
+    "fields": {
+      "owner": 2,
+      "number": "0000000002",
+      "category": "B",
+      "issue_date": "2020-06-02"
+    }
+  }
+]

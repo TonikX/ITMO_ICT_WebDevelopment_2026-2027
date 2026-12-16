@@ -1,0 +1,10 @@
+{% extends "practice/base.html" %}
+{% block content %}
+  <h1>Удалить автомобиль</h1>
+  <p>{{ object }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Удалить</button>
+    <a href="{% url 'car_detail' object.pk %}">Отмена</a>
+  </form>
+{% endblock %}

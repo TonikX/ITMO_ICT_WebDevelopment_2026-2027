@@ -1,0 +1,66 @@
+{% extends "base.jinja" %}
+{% block title %}Рейс {{ flight.number }} · Табло рейсов{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url('flight_list') }}">Все рейсы</a>
+  <h1>{{ flight.number }} · {{ flight.origin }} — {{ flight.destination }}</h1>
+  <p class="muted">{{ flight.airline }} · {{ flight.get_kind_display() }}</p>
+
+  <dl class="facts">
+    <div><dt>Вылет</dt><dd>{{ flight.departure|local_time }}</dd></div>
+    <div><dt>Прилёт</dt><dd>{{ flight.arrival|local_time }}</dd></div>
+    <div><dt>Гейт</dt><dd>{{ flight.gate }}</dd></div>
+    <div><dt>Свободно мест</dt><dd>{{ free_seats }} из {{ flight.capacity }}</dd></div>
+  </dl>
+  <div class="actions">
+    {% if own_booking %}
+      <span>Ваше место № {{ own_booking.seat }}</span>
+      <a href="{{ url('booking_edit', args=[own_booking.pk]) }}">Изменить</a>
+      <a href="{{ url('booking_delete', args=[own_booking.pk]) }}">Отменить</a>
+    {% elif free_seats %}
+      <a class="button" href="{{ url('book', args=[flight.pk]) }}">Забронировать место</a>
+    {% endif %}
+    {% if request.user.is_staff %}
+      <a href="{{ url('admin:flights_booking_add') }}?flight={{ flight.pk }}">Добавить пассажира в админке</a>
+    {% endif %}
+  </div>
+
+  <section>
+    <h2>Пассажиры рейса</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Место</th><th>Пассажир</th><th>Статус</th>{% if request.user.is_staff %}<th>Номер билета</th><th>Действие</th>{% endif %}</tr></thead>
+        <tbody>
+          {% for booking in passengers %}
+            <tr>
+              <td>{{ booking.seat }}</td>
+              <td>{{ booking.passenger.username }}</td>
+              <td>{{ 'Зарегистрирован' if booking.ticket_number else 'Забронировано' }}</td>
+              {% if request.user.is_staff %}
+                <td>{{ booking.ticket_number or '—' }}</td>
+                <td><a href="{{ url('issue_ticket', args=[booking.pk]) }}">{{ 'Изменить билет' if booking.ticket_number else 'Оформить билет' }}</a></td>
+              {% endif %}
+            </tr>
+          {% else %}
+            <tr><td colspan="{{ 5 if request.user.is_staff else 3 }}">Пассажиров пока нет.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Отзывы</h2>
+      <a href="{{ url('add_review', args=[flight.pk]) }}">Оставить отзыв</a>
+    </div>
+    {% for review in reviews %}
+      <article class="review">
+        <strong>{{ review.author.username }} · {{ review.rating }}/10</strong>
+        <small>Дата рейса {{ review.flight_date.strftime('%d.%m.%Y') }}</small>
+        <p>{{ review.text }}</p>
+      </article>
+    {% else %}
+      <p class="muted">Отзывов пока нет.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

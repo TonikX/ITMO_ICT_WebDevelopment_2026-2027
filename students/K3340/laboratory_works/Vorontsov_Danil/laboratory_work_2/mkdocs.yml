@@ -1,0 +1,7 @@
+site_name: ЛР2. Табло авиаперелётов
+docs_dir: report
+theme:
+  name: mkdocs
+  locale: ru
+nav:
+  - Отчёт: index.md
