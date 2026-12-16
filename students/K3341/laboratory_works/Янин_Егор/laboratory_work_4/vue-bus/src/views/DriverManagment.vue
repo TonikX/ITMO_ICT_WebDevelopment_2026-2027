@@ -7,6 +7,7 @@
 
 <script>
 import DriverList from '@/components/DriverList.vue';
+import api from "@/api";
 import axios from 'axios';
 
 export default {
@@ -18,7 +19,7 @@ export default {
   methods: {
     async fetchDrivers() {
       try {
-        const response = await axios.get('http://localhost:8000/api/drivers/');
+        const response = await api.get('/api/drivers/');
         this.drivers = response.data;
       } catch (error) {
         console.error('Ошибка при получении списка водителей:', error);
