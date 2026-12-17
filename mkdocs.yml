@@ -22,8 +22,3 @@ nav:
   - Главная: index.md
   - ЛР2:
       - Отчёт: lr2/index.md
-      - Модель данных: lr2/models.md
-      - Интерфейсы: lr2/interfaces.md
-      - Практики 2.1–2.3: lr2/practices.md
-      - Проверка требований: lr2/requirements.md
-      - Запуск и проверка: lr2/setup.md

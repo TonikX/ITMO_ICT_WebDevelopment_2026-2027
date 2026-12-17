@@ -3,11 +3,6 @@ site_description: 'Андреевский Иван, К3339, поток 1.3'
 site_author: 'Андреевский Иван'
 nav:
   - Отчёт: index.md
-  - Модель данных: models.md
-  - Интерфейсы: interfaces.md
-  - Практики 2.1–2.3: practices.md
-  - Проверка требований: requirements.md
-  - Запуск и проверка: setup.md
 theme:
   name: null
   custom_dir: report_theme

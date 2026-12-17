@@ -7,13 +7,6 @@
   <link rel="stylesheet" href="{{ 'stylesheets/report.css' | url }}">
 </head>
 <body>
-  <header class="header"><div class="header-inner"><a href="{{ nav.homepage.url | url }}">{{ config.site_name }}</a></div></header>
-  <div class="layout">
-    <nav class="navigation" aria-label="Разделы отчёта">
-      <p class="navigation-title">Лабораторная работа №2</p>
-      {% for item in nav %}<a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
-    </nav>
-    <main>{% if page %}{{ page.content }}{% endif %}</main>
-  </div>
+  <main>{% if page %}{{ page.content }}{% endif %}</main>
 </body>
 </html>
