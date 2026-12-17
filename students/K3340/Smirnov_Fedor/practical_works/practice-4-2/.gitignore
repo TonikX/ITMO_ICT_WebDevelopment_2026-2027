@@ -1,0 +1,5 @@
+backend/.venv/
+backend/upstream/
+backend/practice.sqlite3*
+vue-project/node_modules/
+vue-project/dist/

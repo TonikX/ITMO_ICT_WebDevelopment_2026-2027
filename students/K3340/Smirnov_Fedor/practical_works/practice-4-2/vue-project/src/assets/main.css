@@ -1,0 +1,6 @@
+.app { padding: 1rem; }
+form, .warrior { margin-top: 1rem; }
+label { display: block; margin: .5rem 0; }
+input, select, button { appearance: auto; border: 1px solid #888; padding: .3rem .5rem; }
+button { background: #eee; }
+[role="alert"] { color: #a00; }
