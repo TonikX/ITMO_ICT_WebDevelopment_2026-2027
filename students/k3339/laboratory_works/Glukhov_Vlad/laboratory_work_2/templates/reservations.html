@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Мои бронирования{% endblock %}
+{% block body %}
+<h1>Мои бронирования</h1>
+<div class="cards">
+{% for booking in bookings %}
+<article><div class="room-type">{{ booking.get_status_display() }}</div><h2>{{ booking.room }}</h2><p>{{ booking.start }} – {{ booking.end }}</p>
+{% if booking.status == status.BOOKED %}
+  <a href="{{ url('edit', kwargs={'pk': booking.pk}) }}">Изменить</a> · <a href="{{ url('cancel', kwargs={'pk': booking.pk}) }}">Отменить</a>
+{% elif booking.status == status.CHECKED_OUT and not booking.review %}
+  <a href="{{ url('review', kwargs={'pk': booking.pk}) }}">Оставить отзыв</a>
+{% endif %}
+</article>
+{% else %}<p>У вас пока нет бронирований. <a href="{{ url('rooms') }}">Открыть каталог</a></p>{% endfor %}
+</div>
+{% endblock %}

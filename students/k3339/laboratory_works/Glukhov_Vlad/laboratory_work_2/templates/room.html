@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ room.hotel.name }} · № {{ room.number }}{% endblock %}
+{% block body %}
+<section class="intro"><p>{{ room.get_kind_display() }} · № {{ room.number }}</p><h1>{{ room.hotel.name }}</h1><p>{{ room.hotel.address }}</p></section>
+<article><p>{{ room.hotel.description }}</p><dl><dt>Владелец</dt><dd>{{ room.hotel.owner }}</dd><dt>Вместимость</dt><dd>{{ room.capacity }}</dd><dt>Удобства</dt><dd>{{ room.amenities }}</dd><dt>За ночь</dt><dd>{{ room.price }} ₽</dd></dl>
+<a class="button" href="{{ url('reserve', kwargs={'room_id': room.pk}) }}">Забронировать</a></article>
+<h2>Отзывы о номере</h2>
+{% for review in reviews %}<article><strong>{{ review.rating }}/10 · {{ review.reservation.guest.get_full_name() or review.reservation.guest.username }}</strong>
+<p>{{ review.reservation.start }} – {{ review.reservation.end }}</p><p>{{ review.text }}</p></article>
+{% else %}<p>Отзывов пока нет.</p>{% endfor %}
+{% endblock %}

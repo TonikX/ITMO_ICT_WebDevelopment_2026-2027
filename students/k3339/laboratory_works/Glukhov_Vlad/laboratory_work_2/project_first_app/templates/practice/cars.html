@@ -1,0 +1,4 @@
+{% extends 'practice/base.html' %}
+{% block body %}<h1>Автомобили</h1><a href="{% url 'practice-car-create' %}">Добавить автомобиль</a><ul>
+{% for car in object_list %}<li><a href="{% url 'practice-car' car.pk %}">{{ car }}</a></li>{% empty %}<li>Нет данных</li>{% endfor %}
+</ul>{% endblock %}

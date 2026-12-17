@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Отмена бронирования{% endblock %}
+{% block body %}
+<h1>Отменить бронирование?</h1><p>{{ reservation.room }} · {{ reservation.start }} – {{ reservation.end }}</p>
+<form method="post">{{ csrf_input }}<button>Отменить бронь</button> <a href="{{ url('reservations') }}">Вернуться</a></form>
+{% endblock %}

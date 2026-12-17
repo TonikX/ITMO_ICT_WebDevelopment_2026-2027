@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.DS_Store
+site/
+grades.json
+grades.tmp
+*.sqlite3
+.env

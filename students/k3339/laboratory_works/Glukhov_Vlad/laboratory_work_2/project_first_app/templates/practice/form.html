@@ -1,0 +1,3 @@
+{% extends 'practice/base.html' %}
+{% block body %}<h1>{{ title|default:'Автомобиль' }}</h1>
+<form class="panel fields" method="post">{% csrf_token %}{{ form.as_p }}<button>Сохранить</button></form>{% endblock %}

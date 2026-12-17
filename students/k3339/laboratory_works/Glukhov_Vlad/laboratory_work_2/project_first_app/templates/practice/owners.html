@@ -1,0 +1,8 @@
+{% extends 'practice/base.html' %}
+{% block body %}<h1>Владельцы</h1>
+<p><a href="{% url 'practice-owner-create' %}">Добавить владельца</a> · <a href="{% url 'practice-user-create' %}">Создать аккаунт</a></p>
+<div class="cards">{% for owner in owners %}<article><h2><a href="{% url 'practice-owner' owner.pk %}">{{ owner }}</a></h2>
+<p>Дата рождения: {{ owner.birth_date }}</p>
+{% if owner.account %}<p>{{ owner.account.username }} · {{ owner.account.passport_number }} · {{ owner.account.home_address }} · {{ owner.account.nationality }}</p>{% endif %}
+<ul>{% for car in owner.cars.all %}<li><a href="{% url 'practice-car' car.pk %}">{{ car }}</a></li>{% empty %}<li>Автомобили не добавлены</li>{% endfor %}</ul>
+</article>{% empty %}<p>Нет данных</p>{% endfor %}</div>{% endblock %}
