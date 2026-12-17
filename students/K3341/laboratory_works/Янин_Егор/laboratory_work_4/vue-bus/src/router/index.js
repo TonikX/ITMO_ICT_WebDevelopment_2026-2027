@@ -4,6 +4,8 @@ import DriverManagment from '@/views/DriverManagment.vue'
 import DriverDetails from '@/views/DriverDetails.vue'
 import BusManagment from '@/views/BusManagment.vue'
 import BusDetails from '@/views/BusDetails.vue'
+import RouteManagement from '@/views/RouteManagement.vue'
+import RouteDetails from '@/views/RouteDetails.vue'
 import HomeView from '@/views/HomeView.vue'
 import AuthView from '@/views/AuthView.vue'
 import SectionPlaceholder from '@/views/SectionPlaceholder.vue'
@@ -46,11 +48,13 @@ const router = createRouter({
         {
           path: 'management/routes',
           name: 'Routes',
-          component: SectionPlaceholder,
-          props: {
-            title: 'Маршруты',
-            description: 'Раздел управления маршрутами пока не реализован.',
-          },
+          component: RouteManagement,
+        },
+        {
+          path: 'management/routes/:id',
+          name: 'RouteDetails',
+          component: RouteDetails,
+          props: true,
         },
         {
           path: 'management/schedules',
