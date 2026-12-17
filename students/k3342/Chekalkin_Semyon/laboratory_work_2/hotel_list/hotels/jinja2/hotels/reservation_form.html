@@ -1,0 +1,45 @@
+{% extends "hotels/base.html" %}
+{% from "hotels/_form_fields.html" import render_fields %}
+
+{# Один шаблон для создания и изменения брони:
+   в CreateView object пустой (None), в UpdateView это бронь #}
+{% block title %}{% if object %}Изменение брони{% else %}Бронирование{% endif %}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-8 col-lg-6 mx-auto">
+            <h1 class="h3 mb-3">{% if object %}Изменение брони{% else %}Бронирование{% endif %}</h1>
+
+            {# Справка о выбранном типе номера #}
+            <div class="card mb-4 bg-body-tertiary border-0">
+                <div class="card-body">
+                    <h2 class="h5 mb-1">{{ room_type.hotel.name }}: {{ room_type.name }}</h2>
+                    <p class="text-muted mb-2">{{ room_type.hotel.address }}</p>
+                    <span class="badge text-bg-primary me-2">{{ "%.0f"|format(room_type.price) }} ₽ / ночь</span>
+                    <span class="badge text-bg-secondary">до {{ room_type.capacity }} чел.</span>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form method="post">
+                        {{ csrf_input }}
+                        {{ render_fields(form) }}
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                {% if object %}Сохранить{% else %}Забронировать{% endif %}
+                            </button>
+                            {% if object %}
+                                <a href="{{ url('hotels:my_reservations') }}" class="btn btn-outline-secondary">Назад</a>
+                            {% else %}
+                                <a href="{{ url('hotels:hotel_detail', args=[room_type.hotel.pk]) }}"
+                                   class="btn btn-outline-secondary">Назад к отелю</a>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

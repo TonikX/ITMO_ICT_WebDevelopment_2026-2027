@@ -1,0 +1,39 @@
+{#
+  Карточка отеля — используется в списке отелей и на главной.
+      {% from "hotels/_hotel_card.html" import hotel_card %}
+      {{ hotel_card(hotel, request) }}
+  request передаём явно: импортированный макрос не видит переменные шаблона.
+  hotel.min_price и hotel.avg_rating (если есть) посчитаны в запросе через annotate().
+#}
+{% macro hotel_card(hotel, request) %}
+    <div class="card h-100 card-hover">
+        {# Обложка-градиент: у каждого отеля свой оттенок (hue 0..359) #}
+        <div class="hotel-cover" style="--hue: {{ (hotel.pk * 47) % 360 }}">
+            <i class="bi bi-building"></i>
+        </div>
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+                <h5 class="card-title mb-1">{{ hotel.name }}</h5>
+                {% if hotel.min_price %}
+                    <span class="badge text-bg-primary text-nowrap">от {{ "%.0f"|format(hotel.min_price) }} ₽</span>
+                {% endif %}
+            </div>
+            <p class="small text-muted mb-2"><i class="bi bi-geo-alt me-1"></i>{{ hotel.address }}</p>
+            {% if hotel.avg_rating %}
+                <p class="small mb-2"><i class="bi bi-star-fill text-warning me-1"></i>{{ "%.1f"|format(hotel.avg_rating) }} / 10</p>
+            {% endif %}
+            <p class="card-text small">{{ hotel.description|truncate(110) }}</p>
+        </div>
+        <div class="card-footer bg-transparent border-0 pb-3 d-flex gap-2">
+            <a href="{{ url('hotels:hotel_detail', args=[hotel.pk]) }}" class="btn btn-primary btn-sm">
+                Подробнее <i class="bi bi-arrow-right"></i>
+            </a>
+            {% if request.user.is_staff %}
+                {# имя маршрута админки: admin:<приложение>_<модель>_change #}
+                <a href="{{ url('admin:hotels_hotel_change', args=[hotel.pk]) }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-pencil"></i> Изменить
+                </a>
+            {% endif %}
+        </div>
+    </div>
+{% endmacro %}

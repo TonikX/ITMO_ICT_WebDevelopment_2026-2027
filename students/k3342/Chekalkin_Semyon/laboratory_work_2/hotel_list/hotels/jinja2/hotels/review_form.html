@@ -1,0 +1,40 @@
+{% extends "hotels/base.html" %}
+{% from "hotels/_form_fields.html" import render_fields %}
+
+{% block title %}Отзыв{% endblock %}
+
+{% block content %}
+    {% set rt = reservation.room.room_type %}
+    <div class="row">
+        <div class="col-md-8 col-lg-6 mx-auto">
+            <h1 class="h3 mb-3">Отзыв о проживании</h1>
+
+            {# Справка о проживании: всё это берётся из брони и в отзыве не вводится #}
+            <div class="card mb-4 bg-body-tertiary border-0">
+                <div class="card-body">
+                    <h2 class="h5 mb-1">{{ rt.hotel.name }}: {{ rt.name }}</h2>
+                    <p class="mb-1">Номер №{{ reservation.room.room_number }}</p>
+                    <p class="text-muted mb-0">
+                        {{ reservation.check_in_date.strftime('%d.%m.%Y') }} –
+                        {{ reservation.check_out_date.strftime('%d.%m.%Y') }}
+                        ({{ reservation.nights }} ноч.)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form method="post">
+                        {{ csrf_input }}
+                        {{ render_fields(form) }}
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                            <a href="{{ url('hotels:my_reservations') }}" class="btn btn-outline-secondary">Назад</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

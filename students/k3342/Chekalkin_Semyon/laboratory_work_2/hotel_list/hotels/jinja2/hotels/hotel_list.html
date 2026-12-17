@@ -1,0 +1,86 @@
+{% extends "hotels/base.html" %}
+{% from "hotels/_pagination.html" import render_pagination %}
+{% from "hotels/_hotel_card.html" import hotel_card %}
+
+{% block title %}Список отелей{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 mb-0"><i class="bi bi-buildings me-2 text-primary"></i>Отели</h1>
+        {# Только администратор: добавить отель (форма в админке) #}
+        {% if request.user.is_staff %}
+            <a href="{{ url('admin:hotels_hotel_add') }}" class="btn btn-outline-dark">
+                <i class="bi bi-plus-lg me-1"></i>Добавить отель
+            </a>
+        {% endif %}
+    </div>
+
+    {# Поиск и фильтры. method="get": параметры попадают в адрес (?q=...&guests=2),
+       поэтому результат можно обновить, сохранить в закладки, а пагинация их не теряет. #}
+    {% set f = filter_form %}
+    <form method="get" class="card card-body bg-body-tertiary border-0 mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-12 col-lg-4">
+                <label class="form-label small mb-1" for="{{ f.q.id_for_label }}">{{ f.q.label }}</label>
+                {{ f.q }}
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+                <label class="form-label small mb-1" for="{{ f.max_price.id_for_label }}">{{ f.max_price.label }}</label>
+                {{ f.max_price }}
+            </div>
+            <div class="col-6 col-md-3 col-lg-1">
+                <label class="form-label small mb-1" for="{{ f.guests.id_for_label }}">{{ f.guests.label }}</label>
+                {{ f.guests }}
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+                <label class="form-label small mb-1" for="{{ f.amenity.id_for_label }}">{{ f.amenity.label }}</label>
+                {{ f.amenity }}
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+                <label class="form-label small mb-1" for="{{ f.sort.id_for_label }}">{{ f.sort.label }}</label>
+                {{ f.sort }}
+            </div>
+            <div class="col-12 col-lg-1 d-grid">
+                <button type="submit" class="btn btn-primary">Найти</button>
+            </div>
+        </div>
+
+        {# Ошибки в параметрах (например, гостей 99): поле просто не применяется #}
+        {% for field in f %}
+            {% for error in field.errors %}
+                <div class="text-danger small mt-2">{{ field.label }}: {{ error }}</div>
+            {% endfor %}
+        {% endfor %}
+    </form>
+
+    {# Сколько найдено + сброс фильтров #}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-muted">Найдено отелей: <strong>{{ paginator.count }}</strong></span>
+        {% if is_filtered %}
+            <a href="{{ url('hotels:hotel_list') }}" class="btn btn-sm btn-link">Сбросить фильтры</a>
+        {% endif %}
+    </div>
+
+    {# Сетка: на телефоне 1 карточка в ряд, на широком экране 3 #}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for hotel in object_list %}
+            {# Карточка — общий макрос из _hotel_card.html (тот же, что на главной) #}
+            <div class="col">{{ hotel_card(hotel, request) }}</div>
+        {% else %}
+            {# else внутри for: срабатывает, если список пустой (аналог {% empty %}) #}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    {% if is_filtered %}
+                        По вашему запросу ничего не найдено.
+                        <a href="{{ url('hotels:hotel_list') }}" class="alert-link">Сбросить фильтры</a>
+                    {% else %}
+                        Отелей пока нет.
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {# Пагинация: ссылки на страницы сохраняют текущие фильтры #}
+    {{ render_pagination(page_obj, request) }}
+{% endblock %}
