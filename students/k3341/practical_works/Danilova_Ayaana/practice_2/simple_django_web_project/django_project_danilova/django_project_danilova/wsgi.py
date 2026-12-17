@@ -1,4 +1,4 @@
-"""
+св"""
 WSGI config for django_project_danilova project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.

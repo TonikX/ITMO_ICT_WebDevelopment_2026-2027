@@ -21,10 +21,10 @@ class Car(models.Model):
 
 
 class DriverLicense(models.Model):
-    driver = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    driver = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="licenses")
     number = models.CharField(max_length=10)
     type = models.CharField(max_length=10)
-    received_at = models.DateField(null=False)
+    received_at = models.DateField(null=False, auto_now_add=True)
 
 
 class DriverCar(models.Model):
