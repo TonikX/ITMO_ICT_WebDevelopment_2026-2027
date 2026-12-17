@@ -1,0 +1,53 @@
+{% extends "hotel/base.html" %}
+{% block title %}Заселение{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Заселение</h1>
+<section class="card card-body">
+<h2 class="h5">Новое заселение</h2>
+<form id="create-form" class="row g-3">{% csrf_token %}
+<div class="col-md-6">
+<label class="form-label" for="room">Номер</label>
+<select class="form-select" id="room" name="room" required>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="guests-toggle">Гости</label>
+<div class="guest-picker" id="guest-picker">
+<button class="form-select text-start" type="button" id="guests-toggle" aria-expanded="false" aria-controls="guests-panel" disabled>Выберите гостей</button>
+<div class="guest-picker-panel" id="guests-panel" hidden>
+<label class="visually-hidden" for="guests-search">Поиск гостей по ФИО</label>
+<input class="form-control mb-2" type="search" id="guests-search" placeholder="Поиск по ФИО" autocomplete="off">
+<div class="guest-picker-options" id="guests-options" role="group" aria-label="Гости"></div>
+<p class="text-secondary small mb-0" id="guests-empty" role="status" hidden>Гости не найдены.</p>
+</div>
+<select id="guests" name="guests" multiple hidden></select>
+</div>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="check_in">Дата заселения</label>
+<input class="form-control" type="date" id="check_in" name="check_in" required>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="planned_check_out">Планируемая дата выезда</label>
+<input class="form-control" type="date" id="planned_check_out" name="planned_check_out" required>
+</div>
+<div class="col-12">
+
+<button type="submit" class="btn btn-primary" disabled>Заселить</button>
+</div>
+</form>
+</section>
+{% endblock %}
+{% block scripts %}<script>
+async function loadOptions() {
+    const [rooms, guests] = await Promise.all([
+        api("{% url 'hotel_app:room-list' %}"), api("{% url 'hotel_app:guest-list' %}")
+    ]);
+    fillSelect('room', rooms, room => room.number);
+    fillGuestPicker(guests);
+    document.querySelector('#create-form button[type=submit]').disabled = !rooms.length || !guests.length;
+    if (!rooms.length || !guests.length) showMessage('Сначала добавьте хотя бы один номер и одного гостя.');
+}
+bindForm("{% url 'hotel_app:check-in' %}", 'Заселение выполнено.');
+loadOptions().catch(error => showMessage(error.message));
+</script>{% endblock %}
