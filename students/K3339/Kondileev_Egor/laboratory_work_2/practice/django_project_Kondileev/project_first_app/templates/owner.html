@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Информация об автовладельце</title>
+</head>
+
+<body>
+
+    <h1>Информация об автовладельце</h1>
+
+    <h2>Личные данные</h2>
+
+    <p><strong>ID:</strong> {{ owner.id }}</p>
+
+    <p><strong>Логин:</strong> {{ owner.username }}</p>
+
+    <p><strong>Фамилия:</strong> {{ owner.surname }}</p>
+
+    <p><strong>Имя:</strong> {{ owner.name }}</p>
+
+    <p><strong>Email:</strong> {{ owner.email }}</p>
+
+    <h2>Дополнительная информация</h2>
+
+    <p>
+        <strong>Номер паспорта:</strong>
+        {{ owner.passport_number }}
+    </p>
+
+    <p>
+        <strong>Домашний адрес:</strong>
+        {{ owner.home_address }}
+    </p>
+
+    <p>
+        <strong>Национальность:</strong>
+        {{ owner.nationality }}
+    </p>
+
+    <h2>Автомобили</h2>
+
+    {% for ownership in owner.ownerships.all %}
+
+        {% if ownership.car %}
+
+            <p>
+                <strong>Марка:</strong>
+                {{ ownership.car.brand }}
+            </p>
+
+            <p>
+                <strong>Модель:</strong>
+                {{ ownership.car.model }}
+            </p>
+
+            <p>
+                <strong>Госномер:</strong>
+                {{ ownership.car.registration_number }}
+            </p>
+
+            <p>
+                <strong>Цвет:</strong>
+                {{ ownership.car.color }}
+            </p>
+
+            <hr>
+
+        {% endif %}
+
+    {% empty %}
+
+        <p>У владельца пока нет автомобилей.</p>
+
+    {% endfor %}
+
+    <h2>Водительские удостоверения</h2>
+
+    {% for license in owner.driving_licenses.all %}
+
+        <p>
+            <strong>Номер:</strong>
+            {{ license.license_number }}
+        </p>
+
+        <p>
+            <strong>Категория:</strong>
+            {{ license.license_type }}
+        </p>
+
+        <p>
+            <strong>Дата выдачи:</strong>
+            {{ license.issue_date }}
+        </p>
+
+        <hr>
+
+    {% empty %}
+
+        <p>Водительские удостоверения не найдены.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'owner_list' %}">
+        Вернуться к списку
+    </a>
+
+</body>
+</html>

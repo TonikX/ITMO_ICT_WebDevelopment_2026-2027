@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Номера отелей</h1>
+    <p>Отелей: {{ hotel_count }}. Найдено номеров: {{ page.paginator.count }}.</p>
+
+    <h2>Поиск и фильтры</h2>
+
+    <form method="get" class="filter-form">
+        <div class="form-grid">
+            {% include '_fields.html' %}
+        </div>
+
+        <div class="actions">
+            <button type="submit">Найти</button>
+            <a href="{{ url('rooms') }}">Сбросить</a>
+        </div>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Отель</th>
+                    <th>Адрес</th>
+                    <th>Номер</th>
+                    <th>Тип</th>
+                    <th>Цена за ночь</th>
+                    <th>Вместимость</th>
+                    <th>Удобства</th>
+                    <th>Рейтинг</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in page %}
+                    <tr>
+                        <td>{{ room.hotel.name }}</td>
+                        <td>{{ room.hotel.address }}</td>
+                        <td>{{ room.number }}</td>
+                        <td>{{ room.get_room_type_display() }}</td>
+                        <td>{{ room.price }} ₽</td>
+                        <td>{{ room.capacity }}</td>
+                        <td>
+                            {% for amenity in room.amenities.all() %}
+                                {{ amenity.name }}{% if not loop.last %}, {% endif %}
+                            {% else %}
+                                —
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% if room.avg_rating %}
+                                {{ '%.1f'|format(room.avg_rating) }} / 10
+                            {% else %}
+                                Нет отзывов
+                            {% endif %}
+                        </td>
+                        <td><a href="{{ url('room_detail', args=[room.pk]) }}">Подробнее</a></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="9">Номера не найдены.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include '_pagination.html' %}
+{% endblock %}

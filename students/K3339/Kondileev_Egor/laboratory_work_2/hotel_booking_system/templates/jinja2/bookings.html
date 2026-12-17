@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Мои бронирования</h1>
+
+    {% include '_booking_filter.html' %}
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Отель / номер</th>
+                    <th>Период</th>
+                    <th>Гостей</th>
+                    <th>Сумма</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in page %}
+                    <tr>
+                        <td><a href="{{ url('room_detail', args=[b.room_id]) }}">{{ b.room }}</a></td>
+                        <td>{{ b.arrival.strftime('%d.%m.%Y') }} — {{ b.departure.strftime('%d.%m.%Y') }}</td>
+                        <td>{{ b.guests }}</td>
+                        <td>{{ b.total }} ₽</td>
+                        <td>{{ b.get_status_display() }}</td>
+                        <td>
+                            <div class="actions">
+                                {% if b.editable %}
+                                    <a href="{{ url('edit_booking', args=[b.room_id, b.pk]) }}">Изменить</a>
+
+                                    <form
+                                        class="inline"
+                                        method="post"
+                                        action="{{ url('cancel', args=[b.pk]) }}"
+                                        onsubmit="return confirm('Удалить бронирование?')"
+                                    >
+                                        {{ csrf_input }}
+                                        <button type="submit">Удалить</button>
+                                    </form>
+                                {% elif b.status == 'out' and not b.review %}
+                                    <a href="{{ url('review', args=[b.pk]) }}">Отзыв</a>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">Бронирований не найдено.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include '_pagination.html' %}
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <p><a href="{{ url('rooms') }}">Назад к списку номеров</a></p>
+
+    <h1>{{ room.hotel.name }} — номер {{ room.number }}</h1>
+
+    <dl class="room-info">
+        <dt>Тип номера</dt>
+        <dd>{{ room.get_room_type_display() }}</dd>
+        <dt>Цена за ночь</dt>
+        <dd>{{ room.price }} ₽</dd>
+        <dt>Вместимость</dt>
+        <dd>{{ room.capacity }}</dd>
+        <dt>Удобства</dt>
+        <dd>
+            {% for amenity in room.amenities.all() %}
+                {{ amenity.name }}{% if not loop.last %}, {% endif %}
+            {% else %}
+                Не указаны
+            {% endfor %}
+        </dd>
+        <dt>Адрес отеля</dt>
+        <dd>{{ room.hotel.address }}</dd>
+        <dt>Владелец</dt>
+        <dd>{{ room.hotel.owner.get_full_name() or room.hotel.owner.username }}</dd>
+        <dt>Рейтинг</dt>
+        <dd>{{ '%.1f'|format(avg) if avg else 'Нет отзывов' }}{% if avg %} / 10{% endif %}</dd>
+    </dl>
+
+    <h2>Описание номера</h2>
+    <p>{{ room.description }}</p>
+
+    <h2>Об отеле</h2>
+    <p>{{ room.hotel.description }}</p>
+
+    <div class="actions">
+        {% if room.active %}
+            <a class="button" href="{{ url('book', args=[room.pk]) }}">Забронировать</a>
+        {% else %}
+            <span>Номер недоступен для бронирования.</span>
+        {% endif %}
+
+        {% if request.user.is_staff %}
+            <a href="{{ url('edit_room', args=[room.pk]) }}">Редактировать номер</a>
+        {% endif %}
+    </div>
+
+    <h2>Отзывы ({{ page.paginator.count }})</h2>
+
+    <form class="filter-form" method="get">
+        <div class="form-grid">
+            <div class="field">
+                <label for="review-q">Поиск по отзывам</label>
+                <input id="review-q" name="q" value="{{ review_q }}">
+            </div>
+
+            <div class="field">
+                <label for="rating">Оценка</label>
+                <select id="rating" name="rating">
+                    <option value="">Все оценки</option>
+                    {% for n in ratings %}
+                        <option value="{{ n }}" {% if rating == n|string %}selected{% endif %}>{{ n }}/10</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <button type="submit">Найти</button>
+    </form>
+
+    {% for b in eligible %}
+        <p><a href="{{ url('review', args=[b.pk]) }}">Оставить отзыв о проживании № {{ b.pk }}</a></p>
+    {% endfor %}
+
+    {% for r in page %}
+        <article class="review">
+            <p><strong>{{ r.author.get_full_name() or r.author.username }}</strong> — {{ r.rating }}/10</p>
+            <small>Проживание: {{ r.arrival.strftime('%d.%m.%Y') }} — {{ r.departure.strftime('%d.%m.%Y') }}</small>
+            <p class="review-text">{{ r.text }}</p>
+        </article>
+    {% else %}
+        <p>Отзывы не найдены.</p>
+    {% endfor %}
+
+    {% include '_pagination.html' %}
+{% endblock %}

@@ -1,0 +1,12 @@
+site_name: Веб-программирование — Кондилеев Егор Юрьевич
+site_author: Кондилеев Егор Юрьевич
+site_url: !ENV [MKDOCS_SITE_URL, 'http://localhost:8001/']
+theme:
+  name: material
+  language: ru
+nav:
+  - Лабораторная работа № 2: index.markdown
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true

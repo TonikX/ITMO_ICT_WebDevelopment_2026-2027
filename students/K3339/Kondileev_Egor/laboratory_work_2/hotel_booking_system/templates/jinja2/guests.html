@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Постояльцы за последний месяц</h1>
+    <p>Период: {{ start.strftime('%d.%m.%Y') }} — {{ end.strftime('%d.%m.%Y') }}. Только фактические проживания.</p>
+
+    <form class="filter-form" method="get">
+        <div class="form-grid">
+            <div class="field">
+                <label for="q">Поиск гостя или номера</label>
+                <input id="q" name="q" value="{{ q }}">
+            </div>
+
+            <div class="field">
+                <label for="hotel">Отель</label>
+                <select name="hotel" id="hotel">
+                    <option value="">Все отели</option>
+                    {% for h in hotels %}
+                        <option value="{{ h.pk }}" {% if hotel == h.pk|string %}selected{% endif %}>{{ h.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <button type="submit">Найти</button>
+    </form>
+
+    <h2>Журнал проживания</h2>
+    <p>Записей: {{ page.paginator.count }}</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Гость</th>
+                    <th>Отель / номер</th>
+                    <th>Гостей</th>
+                    <th>Факт. заезд</th>
+                    <th>Факт. выезд</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in page %}
+                    <tr>
+                        <td>{{ b.user.get_full_name() or b.user.username }}<br><small>{{ b.user.username }}</small></td>
+                        <td>{{ b.room }}</td>
+                        <td>{{ b.guests }}</td>
+                        <td>{{ b.checked_in|local_dt }}</td>
+                        <td>{{ b.checked_out|local_dt if b.checked_out else 'Еще проживает' }}</td>
+                        <td>{{ b.get_status_display() }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">За указанный период записей нет.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include '_pagination.html' %}
+{% endblock %}

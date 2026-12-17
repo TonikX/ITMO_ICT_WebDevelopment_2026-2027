@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Список автовладельцев</title>
+</head>
+
+<body>
+
+    <h1>Список автовладельцев</h1>
+
+    <a href="{% url 'owner_create' %}">
+        Добавить нового автовладельца
+    </a>
+
+    <hr>
+
+    {% for owner in owners %}
+
+        <h2>{{ owner.surname }} {{ owner.name }}</h2>
+
+        <p><strong>ID:</strong> {{ owner.id }}</p>
+
+        <p><strong>Логин:</strong> {{ owner.username }}</p>
+
+        <p><strong>Email:</strong> {{ owner.email }}</p>
+
+        <p>
+            <strong>Номер паспорта:</strong>
+            {{ owner.passport_number }}
+        </p>
+
+        <p>
+            <strong>Домашний адрес:</strong>
+            {{ owner.home_address }}
+        </p>
+
+        <p>
+            <strong>Национальность:</strong>
+            {{ owner.nationality }}
+        </p>
+
+        <a href="{% url 'owner_detail' owner.id %}">
+            Подробнее
+        </a>
+
+        <hr>
+
+    {% empty %}
+
+        <p>Автовладельцы пока не добавлены.</p>
+
+    {% endfor %}
+
+</body>
+</html>

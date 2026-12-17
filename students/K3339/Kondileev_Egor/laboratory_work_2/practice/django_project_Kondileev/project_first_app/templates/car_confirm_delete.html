@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление автомобиля</title>
+</head>
+<body>
+
+    <h1>Удаление автомобиля</h1>
+
+    <p>
+        Вы действительно хотите удалить автомобиль:
+    </p>
+
+    <h2>
+        {{ object.brand }} {{ object.model }}
+    </h2>
+
+    <p>
+        Государственный номер:
+        {{ object.registration_number }}
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <button type="submit">
+            Да, удалить
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'car_list' %}">
+        Отмена
+    </a>
+
+</body>
+</html>

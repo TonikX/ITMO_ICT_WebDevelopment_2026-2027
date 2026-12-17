@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Управление заселением</h1>
+
+    <div class="actions">
+        <a href="{{ url('guests') }}">Постояльцы за месяц</a>
+        <a href="{{ url('manage_rooms') }}">Управление номерами</a>
+        <a href="{{ url('admin:index') }}">Django-admin</a>
+    </div>
+
+    <p>Забронировано: {{ reserved }}. Заселено: {{ occupied }}. Выселено: {{ completed }}.</p>
+
+    {% include '_booking_filter.html' %}
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Гость</th>
+                    <th>Номер</th>
+                    <th>Даты</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in page %}
+                    <tr>
+                        <td>{{ b.user.get_full_name() or b.user.username }}<br><small>{{ b.user.username }}</small></td>
+                        <td>{{ b.room }}</td>
+                        <td>{{ b.arrival.strftime('%d.%m.%Y') }} — {{ b.departure.strftime('%d.%m.%Y') }}</td>
+                        <td>{{ b.get_status_display() }}</td>
+                        <td>
+                            {% if b.status in ['reserved', 'in'] %}
+                                <form
+                                    method="post"
+                                    action="{{ url('change_status', args=[b.pk, 'in' if b.status == 'reserved' else 'out']) }}"
+                                >
+                                    {{ csrf_input }}
+                                    <button type="submit">{{ 'Заселить' if b.status == 'reserved' else 'Выселить' }}</button>
+                                </form>
+                            {% else %}
+                                Завершено
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">Нет записей.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include '_pagination.html' %}
+{% endblock %}

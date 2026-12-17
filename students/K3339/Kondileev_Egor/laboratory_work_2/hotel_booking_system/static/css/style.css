@@ -1,0 +1,238 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #222;
+    font: 16px/1.5 Arial, sans-serif;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 22px;
+}
+
+.site-header {
+    background: #f3f4f6;
+    border-bottom: 1px solid #ccc;
+}
+
+.site-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222;
+    text-decoration: none;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+h1 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 24px 0 12px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+a {
+    color: #1457a0;
+}
+
+form {
+    margin: 0;
+}
+
+.inline {
+    display: inline;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-form {
+    margin-bottom: 22px;
+    padding: 14px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px 16px;
+}
+
+.edit-form {
+    max-width: 560px;
+}
+
+.field {
+    margin-bottom: 12px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+.field input:not([type="checkbox"]):not([type="radio"]),
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #aaa;
+}
+
+.field select[multiple] {
+    min-height: 120px;
+}
+
+.field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.field small {
+    display: block;
+    margin-top: 4px;
+}
+
+button,
+.button {
+    display: inline-block;
+    border: 1px solid #174b81;
+    padding: 6px 12px;
+    background: #215e9e;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background: #174b81;
+}
+
+:focus-visible {
+    outline: 2px solid #1457a0;
+    outline-offset: 2px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th,
+td {
+    padding: 9px;
+    border: 1px solid #ccc;
+    vertical-align: top;
+    text-align: left;
+}
+
+th {
+    background: #f0f0f0;
+}
+
+small {
+    color: #555;
+}
+
+.message {
+    padding: 10px;
+    border: 1px solid #8da78f;
+    background: #eef5ee;
+}
+
+.error,
+.message.error {
+    color: #a12020;
+}
+
+.message.error {
+    background: #fff0f0;
+    border-color: #bf7777;
+}
+
+.room-info {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 6px 15px;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin: 0;
+}
+
+.review {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.review-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.pagination .current {
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 12px;
+    }
+
+    .room-info {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .room-info dd {
+        margin-bottom: 10px;
+    }
+}
