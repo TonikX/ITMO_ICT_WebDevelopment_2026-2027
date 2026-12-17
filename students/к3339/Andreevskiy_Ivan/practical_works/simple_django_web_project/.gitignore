@@ -1,0 +1,7 @@
+/.venv/
+/.env
+*.sqlite3*
+/demo_credentials.txt
+__pycache__/
+*.pyc
+.DS_Store

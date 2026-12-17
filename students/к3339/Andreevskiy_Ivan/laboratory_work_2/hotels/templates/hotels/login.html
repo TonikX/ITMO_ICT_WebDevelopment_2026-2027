@@ -1,0 +1,24 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Вход в аккаунт</h2>
+
+    <form method="post">
+        {{ csrf_input }}
+
+        {{ form.as_p() }}
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <p>
+        Нет аккаунта?
+        <a href="{{ url('register') }}">Зарегистрироваться</a>
+    </p>
+</div>
+
+{% endblock %}

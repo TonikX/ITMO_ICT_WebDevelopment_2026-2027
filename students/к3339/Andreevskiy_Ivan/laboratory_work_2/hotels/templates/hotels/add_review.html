@@ -1,0 +1,26 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Оставить отзыв{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Оставить отзыв</h2>
+
+    <h3>{{ room.hotel.name }}</h3>
+    <p>Номер: {{ room.room_type }}</p>
+
+    <form method="post">
+        {{ csrf_input }}
+
+        {{ form.as_p() }}
+
+        <button type="submit">Опубликовать отзыв</button>
+    </form>
+
+    <p>
+        <a href="{{ url('hotel_list') }}">Вернуться к отелям</a>
+    </p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,1 @@
+{% extends 'project_first_app/base.html' %}{% block content %}<div class="card"><h2>Удалить {{ object }}?</h2><p>История владения этим автомобилем также будет удалена.</p><form method="post">{% csrf_token %}<button type="submit">Удалить</button> <a href="{% url 'car_detail' object.pk %}">Отмена</a></form></div>{% endblock %}

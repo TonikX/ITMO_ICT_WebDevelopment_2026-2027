@@ -1,0 +1,6 @@
+{% extends 'hotels/base.html' %}
+{% block title %}Заселение и выселение{% endblock %}
+{% block content %}<h2>Заселение и выселение</h2><p>Действия также доступны в Django Admin. Для изменения требуется разрешение на изменение бронирований.</p>
+{% for booking in bookings %}<div class="card"><h3>{{ booking.user.username }} — {{ booking.room }}</h3><p>Бронь: {{ booking.check_in|date }} — {{ booking.check_out|date }}. {{ booking.get_status_display() }}</p>
+{% if can_manage and booking.status != 'checked_out' %}<form method="post" action="{{ url('change_stay', booking.pk) }}">{{ csrf_input }}<input type="hidden" name="action" value="{{ 'check_in' if booking.status == 'reserved' else 'check_out' }}"><button>{{ 'Заселить' if booking.status == 'reserved' else 'Выселить' }}</button></form>{% endif %}</div>{% else %}<p>Бронирований нет.</p>{% endfor %}
+{% if page_obj.has_previous() %}<a href="?page={{ page_obj.previous_page_number() }}">Назад</a>{% endif %} Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }} {% if page_obj.has_next() %}<a href="?page={{ page_obj.next_page_number() }}">Далее</a>{% endif %}{% endblock %}

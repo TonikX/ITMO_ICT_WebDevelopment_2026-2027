@@ -1,0 +1,7 @@
+{% extends 'hotels/base.html' %}
+{% block title %}Отмена бронирования{% endblock %}
+{% block content %}<div class="card"><h2>Отменить бронирование?</h2>
+<p>{{ booking.room.hotel.name }} — {{ booking.room.room_type }}</p>
+<p>{{ booking.check_in }} — {{ booking.check_out }}</p>
+<form method="post">{{ csrf_input }}<button class="danger" type="submit">Отменить бронирование</button>
+<a href="{{ url('my_bookings') }}">Вернуться к бронированиям</a></form></div>{% endblock %}

@@ -1,0 +1,2 @@
+{% extends 'project_first_app/base.html' %}{% block content %}<h2>Владельцы автомобилей</h2>
+{% for owner in owners %}<div class="card"><h3>{{ owner }}</h3><p>Имя пользователя: {{ owner.username }}</p>{% if user.is_staff %}<p>Дата рождения: {{ owner.birth_date|default:'—' }}</p><p>Паспорт: {{ owner.passport_number }}</p><p>Адрес: {{ owner.home_address }}</p><p>Национальность: {{ owner.nationality }}</p><a href="{% url 'owner_detail' owner.pk %}">Карточка владельца</a>{% endif %}</div>{% empty %}<p>Владельцев пока нет.</p>{% endfor %}{% endblock %}
