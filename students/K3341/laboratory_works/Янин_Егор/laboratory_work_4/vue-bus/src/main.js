@@ -36,6 +36,9 @@ import {
   VTabs,
   VTab,
   VTable,
+  VRadio,
+  VRadioGroup,
+  VSnackbar,
 } from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 
@@ -72,6 +75,9 @@ const vuetify = createVuetify({
     VTabs,
     VTab,
     VTable,
+    VRadio,
+    VRadioGroup,
+    VSnackbar,
   },
   directives,
 })

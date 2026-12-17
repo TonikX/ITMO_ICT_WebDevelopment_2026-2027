@@ -9,7 +9,7 @@ import RouteDetails from '@/views/RouteDetails.vue'
 import ReportsView from '@/views/ReportsView.vue'
 import HomeView from '@/views/HomeView.vue'
 import AuthView from '@/views/AuthView.vue'
-import SectionPlaceholder from '@/views/SectionPlaceholder.vue'
+import DeparturesView from '@/views/DeparturesView.vue'
 import ProfileView from '@/views/ProfileView.vue'
 import Schedules from '@/views/Schedules.vue'
 
@@ -63,6 +63,11 @@ const router = createRouter({
           path: 'management/schedules',
           name: 'Schedules',
           component: Schedules,
+        },
+        {
+          path: 'management/departures',
+          name: 'Departures',
+          component: DeparturesView,
         },
         {
           path: 'reports',
