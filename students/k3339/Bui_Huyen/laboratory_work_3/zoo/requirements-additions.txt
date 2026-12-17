@@ -1,0 +1,3 @@
+# Add these packages to the existing Lab 3 requirements.txt
+django-cors-headers
+python-dotenv
