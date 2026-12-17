@@ -1,0 +1,10 @@
+site_name: 'Лабораторная работа № 3 — Сафонова Арина, K3341'
+use_directory_urls: false
+theme:
+  name: mkdocs
+  locale: ru
+  highlightjs: false
+nav:
+  - Распределение газет: index.md
+  - Практики 3.1–3.2: practice3.md
+plugins: []
