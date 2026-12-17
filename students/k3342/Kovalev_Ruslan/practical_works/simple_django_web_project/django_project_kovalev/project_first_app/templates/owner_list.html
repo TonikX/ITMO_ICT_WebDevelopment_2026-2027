@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список пользователей</title>
+</head>
+<body>
+    <h1>Пользователи (владельцы автомобилей)</h1>
+    <p><a href="{% url 'owner_create' %}">Создать пользователя</a></p>
+    <ul>
+        {% for owner in owners %}
+            <li>
+                <a href="{% url 'owner_detail' owner.id %}">{{ owner.username }} ({{ owner.last_name }} {{ owner.first_name }})</a>
+                — Паспорт: {{ owner.passport_number }} | Адрес: {{ owner.home_address }} | Национальность: {{ owner.nationality }}
+            </li>
+        {% empty %}
+            <li>Пользователей пока нет.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

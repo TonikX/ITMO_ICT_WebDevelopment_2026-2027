@@ -1,0 +1,135 @@
+{% extends 'conferences/base.html' %}
+
+{% block title %}Таблица участников по конференциям{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Участники по конференциям</h1>
+
+<form method="get" class="card card-body mb-4 shadow-sm">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Поиск (автор, тема доклада)</label>
+            <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Поиск...">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Конференция</label>
+            <select name="conference" class="form-select">
+                <option value="">Все конференции</option>
+                {% for conf in conferences %}
+                    <option value="{{ conf.id }}" {% if selected_conference == conf.id|stringformat:"s" %}selected{% endif %}>
+                        {{ conf.title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Результат выступления</label>
+            <select name="status" class="form-select">
+                <option value="">Все статусы</option>
+                {% for key, label in status_choices %}
+                    <option value="{{ key }}" {% if selected_status == key %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">Фильтр</button>
+            <a href="{% url 'participants_table' %}" class="btn btn-outline-secondary">Сброс</a>
+        </div>
+    </div>
+</form>
+
+<div class="table-responsive card shadow-sm">
+    <table class="table table-striped align-middle mb-0">
+        <thead class="table-dark">
+            <tr>
+                <th>Конференция</th>
+                <th>Участник</th>
+                <th>Тема доклада</th>
+                <th>Результат выступления</th>
+                {% if user.is_staff or user.is_superuser %}
+                    <th>Управление (админ)</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in page_obj %}
+                <tr>
+                    <td>
+                        <a href="{% url 'conference_detail' reg.conference.pk %}">{{ reg.conference.title }}</a>
+                    </td>
+                    <td>
+                        {{ reg.author.get_full_name|default:reg.author.username }}
+                        <div class="small text-muted">{{ reg.author.username }}</div>
+                    </td>
+                    <td>{{ reg.talk_title }}</td>
+                    <td>
+                        {% if reg.publication_status == 'recommended' %}
+                            <span class="badge bg-success">{{ reg.get_publication_status_display }}</span>
+                        {% elif reg.publication_status == 'not_recommended' %}
+                            <span class="badge bg-danger">{{ reg.get_publication_status_display }}</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ reg.get_publication_status_display }}</span>
+                        {% endif %}
+                    </td>
+                    {% if user.is_staff or user.is_superuser %}
+                        <td>
+                            <form method="post" action="{% url 'registration_set_status' reg.pk %}" class="d-flex gap-2 align-items-center">
+                                {% csrf_token %}
+                                <select name="publication_status" class="form-select form-select-sm">
+                                    {% for key, label in status_choices %}
+                                        <option value="{{ key }}" {% if reg.publication_status == key %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-warning">Ок</button>
+                                <a href="{% url 'registration_delete' reg.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                            </form>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="{% if user.is_staff or user.is_superuser %}5{% else %}4{% endif %}" class="text-center text-muted py-4">
+                        Участники не найдены.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query }}&conference={{ selected_conference }}&status={{ selected_status }}">Назад</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">Назад</span></li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}&q={{ query }}&conference={{ selected_conference }}&status={{ selected_status }}">{{ num }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query }}&conference={{ selected_conference }}&status={{ selected_status }}">Вперёд</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">Вперёд</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
