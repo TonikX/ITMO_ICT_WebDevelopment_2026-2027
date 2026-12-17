@@ -1,0 +1,23 @@
+{% extends 'conferences/base.html' %}
+
+{% block title %}Удаление конференции{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="mb-3">Удаление конференции</h2>
+                <p>Вы действительно хотите удалить конференцию <strong>«{{ conference.title }}»</strong>? Все связанные регистрации и отзывы также будут удалены.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Да, удалить</button>
+                        <a href="{% url 'conference_detail' conference.pk %}" class="btn btn-outline-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

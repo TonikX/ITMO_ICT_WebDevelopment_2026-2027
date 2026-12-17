@@ -1,0 +1,56 @@
+{% extends 'conferences/base.html' %}
+
+{% block title %}Мои регистрации{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Мои регистрации на конференции</h1>
+
+{% if registrations %}
+    <div class="table-responsive card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Конференция</th>
+                    <th>Период</th>
+                    <th>Тема доклада</th>
+                    <th>Результат</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reg in registrations %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'conference_detail' reg.conference.pk %}">{{ reg.conference.title }}</a>
+                        </td>
+                        <td>{{ reg.conference.start_date|date:"d.m.Y" }} — {{ reg.conference.end_date|date:"d.m.Y" }}</td>
+                        <td>
+                            <strong>{{ reg.talk_title }}</strong>
+                            <div class="small text-muted">{{ reg.abstract|truncatewords:15 }}</div>
+                        </td>
+                        <td>
+                            {% if reg.publication_status == 'recommended' %}
+                                <span class="badge bg-success">{{ reg.get_publication_status_display }}</span>
+                            {% elif reg.publication_status == 'not_recommended' %}
+                                <span class="badge bg-danger">{{ reg.get_publication_status_display }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ reg.get_publication_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'registration_update' reg.pk %}" class="btn btn-outline-primary btn-sm">Редактировать</a>
+                                <a href="{% url 'registration_delete' reg.pk %}" class="btn btn-outline-danger btn-sm">Удалить</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        У вас пока нет регистраций. Перейдите в <a href="{% url 'conference_list' %}">список конференций</a>, чтобы подать доклад.
+    </div>
+{% endif %}
+{% endblock %}

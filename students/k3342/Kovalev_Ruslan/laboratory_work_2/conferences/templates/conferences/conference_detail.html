@@ -1,0 +1,144 @@
+{% extends 'conferences/base.html' %}
+
+{% block title %}{{ conference.title }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+            <div>
+                <h1 class="mb-2">{{ conference.title }}</h1>
+                {% for topic in conference.topics.all %}
+                    <span class="badge bg-secondary">{{ topic.name }}</span>
+                {% endfor %}
+            </div>
+            <div class="d-flex gap-2">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'registration_create' conference.pk %}" class="btn btn-success">Зарегистрироваться с докладом</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary">Войдите, чтобы подать доклад</a>
+                {% endif %}
+                {% if user.is_staff or user.is_superuser %}
+                    <a href="{% url 'conference_update' conference.pk %}" class="btn btn-warning">Редактировать</a>
+                    <a href="{% url 'conference_delete' conference.pk %}" class="btn btn-danger">Удалить</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <p><strong>Период проведения:</strong> {{ conference.start_date|date:"d.m.Y" }} — {{ conference.end_date|date:"d.m.Y" }}</p>
+        <p><strong>Место проведения:</strong> {{ conference.location }}</p>
+        <hr>
+        <h5>Описание конференции</h5>
+        <p>{{ conference.description }}</p>
+        <h5>Описание места проведения</h5>
+        <p>{{ conference.location_description }}</p>
+        <h5>Условия участия</h5>
+        <p>{{ conference.participation_terms }}</p>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h3 class="mb-3">Зарегистрированные авторы ({{ registrations.count }})</h3>
+        {% if registrations %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Автор</th>
+                            <th>Тема доклада</th>
+                            <th>Результат</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in registrations %}
+                            <tr>
+                                <td>{{ reg.author.get_full_name|default:reg.author.username }} ({{ reg.author.username }})</td>
+                                <td>{{ reg.talk_title }}</td>
+                                <td>
+                                    {% if reg.publication_status == 'recommended' %}
+                                        <span class="badge bg-success">{{ reg.get_publication_status_display }}</span>
+                                    {% elif reg.publication_status == 'not_recommended' %}
+                                        <span class="badge bg-danger">{{ reg.get_publication_status_display }}</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ reg.get_publication_status_display }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted mb-0">Пока нет зарегистрированных участников.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3 class="mb-3">Отзывы о конференции ({{ reviews.count }})</h3>
+
+        {% if user.is_authenticated %}
+            <form method="post" class="mb-4 p-3 bg-light rounded border">
+                {% csrf_token %}
+                <h5 class="mb-3">Оставить отзыв</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label" for="{{ review_form.conference_start_date.id_for_label }}">{{ review_form.conference_start_date.label }}</label>
+                        {{ review_form.conference_start_date }}
+                        {% for error in review_form.conference_start_date.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="{{ review_form.conference_end_date.id_for_label }}">{{ review_form.conference_end_date.label }}</label>
+                        {{ review_form.conference_end_date }}
+                        {% for error in review_form.conference_end_date.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="{{ review_form.rating.id_for_label }}">{{ review_form.rating.label }}</label>
+                        {{ review_form.rating }}
+                        {% for error in review_form.rating.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="{{ review_form.text.id_for_label }}">{{ review_form.text.label }}</label>
+                        {{ review_form.text }}
+                        {% for error in review_form.text.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Отправить отзыв</button>
+            </form>
+        {% else %}
+            <div class="alert alert-secondary">
+                Чтобы оставить отзыв, <a href="{% url 'login' %}">войдите</a> или <a href="{% url 'register' %}">зарегистрируйтесь</a>.
+            </div>
+        {% endif %}
+
+        {% for review in reviews %}
+            <div class="border rounded p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>{{ review.author.get_full_name|default:review.author.username }}</strong>
+                        <span class="text-muted small">({{ review.author.username }})</span>
+                    </div>
+                    <span class="badge bg-primary">Рейтинг: {{ review.rating }}/10</span>
+                </div>
+                <p class="text-muted small mb-2">
+                    Даты конференции: {{ review.conference_start_date|date:"d.m.Y" }} — {{ review.conference_end_date|date:"d.m.Y" }}
+                    | Добавлено: {{ review.created_at|date:"d.m.Y H:i" }}
+                </p>
+                <p class="mb-0">{{ review.text }}</p>
+            </div>
+        {% empty %}
+            <p class="text-muted mb-0">Отзывов пока нет.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

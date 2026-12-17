@@ -1,0 +1,21 @@
+site_name: Веб-программирование. Ковалев Руслан. K3342
+
+theme:
+  name: material
+  language: ru
+
+nav:
+  - Главная: index.md
+  - ЛР1:
+      - Титульный лист: lr1/index.md
+      - Практика 1 (UDP): lr1/practice_1.md
+      - Практика 2 (TCP Вычисления): lr1/practice_2.md
+      - Практика 3 (HTTP Страница): lr1/practice_3.md
+      - Практика 4 (TCP Чат): lr1/practice_4.md
+      - Практика 5 (Web Сервер): lr1/practice_5.md
+  - ЛР2:
+      - Титульный лист: lr2/index.md
+      - Практика 2.1 (Основы Django): lr2/practice_2_1.md
+      - Практика 2.2 (Представления и формы): lr2/practice_2_2.md
+      - Практика 2.3 (Расширение пользователя): lr2/practice_2_3.md
+      - ЛР2 Вариант 5 (Конференции): lr2/lab_2.md
