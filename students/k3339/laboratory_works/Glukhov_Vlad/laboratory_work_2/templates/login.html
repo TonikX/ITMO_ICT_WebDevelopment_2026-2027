@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block body %}
+<h1>Вход</h1>
+<form class="panel fields" method="post">
+  {{ csrf_input }}{{ form.as_p() }}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <button>Войти</button>
+</form>
+{% endblock %}
