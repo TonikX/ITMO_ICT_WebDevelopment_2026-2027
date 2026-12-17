@@ -1,0 +1,5 @@
+Django==3.2.25
+djangorestframework==3.14.0
+djoser==2.1.0
+psycopg2-binary==2.9.10
+mkdocs==1.6.1
