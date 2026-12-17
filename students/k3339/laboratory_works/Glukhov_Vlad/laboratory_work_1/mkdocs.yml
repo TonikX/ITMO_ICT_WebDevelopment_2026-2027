@@ -1,0 +1,10 @@
+site_name: Веб-программирование ИТМО
+theme:
+  name: material
+  language: ru
+markdown_extensions:
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.snippets:
+      check_paths: true
+  - pymdownx.superfences
