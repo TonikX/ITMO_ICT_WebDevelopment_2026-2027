@@ -1,0 +1,36 @@
+:root {
+    --ink: #182e37;
+    --muted: #596e78;
+    --line: #dce5e7;
+    --paper: #f5f8f8;
+    --accent: #08786e;
+    --deep: #075e57;
+    --tint: #e6f4f1;
+    --type: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    --width: 1160px;
+}
+body {font: 15px/1.5 var(--type); color:var(--ink); background:var(--paper)}
+.v-header {background:white; border-bottom:1px solid var(--line)}
+.v-bar, .v-links, .v-account, .v-brand {display:flex; align-items:center}
+.v-bar {width:min(calc(100% - 48px), var(--width)); margin:auto; min-height:72px; gap:40px}
+.v-header .v-brand, .v-header .v-brand:visited {font:700 21px var(--type); letter-spacing:-.7px; color:var(--ink); gap:9px; text-decoration:none}
+.v-brand:before {content:""; width:31px; height:31px; background:url(compass.svg) center/contain no-repeat}
+.v-links {gap:4px}
+.v-account {margin-left:auto; gap:8px}
+.v-account form {margin:0}
+.v-header .v-link, .v-header .v-link:visited {
+    font:500 14px/20px var(--type); color:var(--muted); text-decoration:none;
+    padding:9px 13px; border:0; border-radius:8px; background:transparent; white-space:nowrap; cursor:pointer;
+}
+.v-header .v-link:hover, .v-header .v-link[aria-current] {background:var(--tint); color:var(--deep)}
+.v-header .v-link.strong {background:var(--accent); color:white}
+.v-header .v-link.strong:hover {background:var(--deep)}
+.v-header .profile {max-width:160px; overflow:hidden; text-overflow:ellipsis}
+@media(max-width:940px){
+    .v-bar {flex-wrap:wrap; gap:8px; padding:12px 0; width:calc(100% - 32px); min-height:0}
+    .v-links {order:3; width:100%; overflow:auto}
+    .v-header .v-link {padding:8px; font-size:13px}
+    .v-header .v-brand {font-size:18px; gap:6px}
+    .v-account {gap:2px}
+    .v-header .profile {max-width:100px}
+}

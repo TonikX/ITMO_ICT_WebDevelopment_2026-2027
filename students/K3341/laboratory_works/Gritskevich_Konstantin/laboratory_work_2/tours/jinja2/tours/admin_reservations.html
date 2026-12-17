@@ -1,0 +1,15 @@
+{% extends 'tours/base.html' %}
+{% from 'tours/bookings.html' import booking_table with context %}
+{% block title %}Заявки · VoyageElite{% endblock %}
+{% block content %}
+<div class="heading">
+    <h1>Заявки клиентов</h1>
+    <a class="btn btn-outline-secondary" href="/admin/tours/reservation/">Открыть в Django-admin</a>
+</div>
+<nav class="filters" aria-label="Статус заявки">
+    {% for code, label in [('', 'Все'), ('PENDING','Ожидают'), ('CONFIRMED','Подтверждены'), ('CANCELLED','Отменены')] %}
+    <a href="{{ url('tours:admin_reservations') }}{% if code %}?status={{ code }}{% endif %}" {% if current_status == code %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+</nav>
+{{ booking_table(reservations, manage=true) }}
+{% endblock %}

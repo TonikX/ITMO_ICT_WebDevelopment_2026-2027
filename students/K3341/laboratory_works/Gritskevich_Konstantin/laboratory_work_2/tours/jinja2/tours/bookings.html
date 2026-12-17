@@ -1,0 +1,52 @@
+{% macro booking_table(rows, manage=false, sales=false) %}
+<div class="panel">
+<table class="records">
+    <thead><tr>
+        <th>Заявка</th>
+        {% if manage %}<th>Клиент</th>{% endif %}
+        <th>Тур</th><th class="num">Мест</th><th class="num">Сумма</th>
+        {% if not sales %}<th>Статус</th><th class="num">Действия</th>{% endif %}
+    </tr></thead>
+    <tbody>
+    {% for res in rows %}
+    <tr>
+        <td data-label="Заявка">№ {{ res.id }}<small>{{ res.created_at|date("d.m.Y") }}</small></td>
+        {% if manage %}
+        <td data-label="Клиент">{{ res.user.username }}<small class="phone">{{ res.customer_phone }}</small>
+            {% if res.notes %}<details><summary>Пожелания</summary>{{ res.notes }}</details>{% endif %}
+        </td>
+        {% endif %}
+        <td data-label="Тур" class="trip">
+            <a href="{{ url('tours:tour_detail', res.tour.pk) }}">{{ res.tour.title }}</a>
+            <small>{{ res.tour.country }} · {{ res.tour.period }}</small>
+            {% if sales %}<small>{{ res.tour.agency }}</small>{% endif %}
+        </td>
+        <td data-label="Мест" class="num">{{ res.seats }}</td>
+        <td data-label="Сумма" class="num">{{ res.total_price|money }} ₽</td>
+        {% if not sales %}
+        <td data-label="Статус"><span class="state {{ res.status }}">{{ {'PENDING':'Ожидает','CONFIRMED':'Подтверждена','CANCELLED':'Отменена'}[res.status] }}</span></td>
+        <td class="actions"><div>
+            {% if manage %}
+                {% for code, endpoint, label in [('CONFIRMED','admin_approve_reservation','Подтвердить'),('CANCELLED','admin_reject_reservation','Отклонить')] %}
+                {% if res.status != code %}
+                <form action="{{ url('tours:' + endpoint, res.pk) }}" method="post">
+                    {{ csrf_input }}
+                    <input type="hidden" name="status" value="{{ current_status }}">
+                    <button class="btn btn-sm {{ 'btn-primary' if code == 'CONFIRMED' else 'btn-outline-danger' }}">{{ label }}</button>
+                </form>
+                {% endif %}
+                {% endfor %}
+            {% else %}
+                {% if res.status != 'CANCELLED' %}<a class="btn btn-sm btn-outline-secondary" href="{{ url('tours:update_reservation', res.pk) }}">Изменить</a>{% endif %}
+                <a class="btn btn-sm btn-outline-danger" href="{{ url('tours:delete_reservation', res.pk) }}">Удалить</a>
+            {% endif %}
+        </div></td>
+        {% endif %}
+    </tr>
+    {% else %}
+    <tr><td class="empty" colspan="{{ 4 if sales else 7 if manage else 6 }}">Заявок пока нет</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endmacro %}

@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+<div class="admin-groups">
+{% for app in app_list %}
+    <section>
+        <h2>{{ app.name }}</h2>
+        {% for model in app.models %}
+        <div class="admin-entry">
+            {% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}{{ model.name }}{% endif %}
+            {% if model.add_url %}<a class="add-item" href="{{ model.add_url }}">Добавить</a>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+{% empty %}<p>Нет доступных разделов.</p>{% endfor %}
+</div>
+{% if user.has_usable_password %}<p><a href="{% url 'admin:password_change' %}">Изменить пароль</a></p>{% endif %}
+{% endblock %}

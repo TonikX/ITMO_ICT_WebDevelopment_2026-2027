@@ -1,0 +1,72 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}{{ title }} - VoyageElite{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4 p-md-5 bg-white">
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <h3 class="fw-bold mb-0">{{ title }}</h3>
+
+            </div>
+
+            <form method="post">
+                {{ csrf_input }}
+                {% if form.errors %}<div class="alert alert-danger" role="alert">{{ form.errors }}</div>{% endif %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" for="id_title">Название тура</label>
+                        {{ form.title }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" for="id_agency">Турагентство</label>
+                        {{ form.agency }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" for="id_country">Страна</label>
+                        {{ form.country }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" for="id_city">Город или регион</label>
+                        {{ form.city }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" for="id_start_date">Дата начала</label>
+                        {{ form.start_date }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" for="id_end_date">Дата окончания</label>
+                        {{ form.end_date }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" for="id_price">Стоимость (руб.)</label>
+                        {{ form.price }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" for="id_capacity">Вместимость группы (чел.)</label>
+                        {{ form.capacity }}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold" for="id_payment_terms">Условия оплаты</label>
+                        {{ form.payment_terms }}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold" for="id_image_url">Ссылка на обложку</label>
+                        {{ form.image_url }}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold" for="id_description">Полное описание тура</label>
+                        {{ form.description }}
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary px-4">Сохранить тур</button>
+                    <a href="{{ url('tours:tour_list') }}" class="btn btn-outline-secondary px-4">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

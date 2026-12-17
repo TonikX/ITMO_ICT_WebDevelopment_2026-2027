@@ -1,0 +1,93 @@
+:root {
+    color-scheme:light;
+    --primary:var(--accent); --secondary:var(--deep);
+    --body-bg:var(--paper); --body-fg:var(--ink); --body-quiet-color:var(--muted);
+    --link-fg:var(--accent); --link-hover-color:var(--deep); --link-selected-fg:var(--deep);
+    --hairline-color:var(--line); --border-color:var(--line);
+    --darkened-bg:#eff5f5; --selected-bg:var(--tint); --selected-row:#eaf7f3;
+    --button-bg:var(--accent); --button-hover-bg:var(--deep);
+    --default-button-bg:var(--accent); --default-button-hover-bg:var(--deep);
+    --object-tools-bg:var(--accent); --object-tools-hover-bg:var(--deep);
+    --error-fg:#af2f37; --message-success-bg:var(--tint); --message-warning-bg:#fff4d8; --message-error-bg:#ffe8eb;
+}
+#header, #branding {padding:0; margin:0; width:100%; display:block; background:white; color:var(--ink)}
+#header .v-brand {color:var(--ink)}
+#header .v-link {color:var(--muted)}
+#header .v-link[aria-current], #header .v-link:hover {color:var(--deep)}
+#container {min-width:0}
+#container .main .content {max-width:100%; min-width:0}
+#content, div.breadcrumbs {box-sizing:border-box; width:min(calc(100% - 48px), var(--width)); margin-inline:auto; padding:32px 0}
+div.breadcrumbs {padding:18px 0 0; background:transparent; color:var(--muted); font-size:13px}
+div.breadcrumbs a, div.breadcrumbs a:hover {color:var(--accent)}
+#content>h1 {color:var(--ink); font:650 30px/1.25 var(--type); letter-spacing:-.7px; margin:0 0 24px}
+#content>h2 {font:500 16px var(--type); color:var(--muted)}
+.admin-groups {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:24px; align-items:start; margin-bottom:24px}
+.admin-groups section, .module, #changelist-filter, .submit-row, #toolbar {
+    background:white; border:1px solid var(--line); border-radius:12px; box-sizing:border-box;
+}
+.admin-groups h2 {font:600 18px var(--type); padding:22px; margin:0}
+.admin-entry {border-top:1px solid var(--line); padding:14px 22px; display:flex; align-items:center; justify-content:space-between}
+.admin-entry a {font-weight:500; color:var(--ink)}
+.admin-entry a:hover {color:var(--accent)}
+.admin-entry .add-item {color:var(--deep); background:var(--tint); padding:6px 12px; font-size:13px; border-radius:7px}
+#changelist.module {background:transparent; border:none}
+#changelist #toolbar, #changelist .actions, #changelist .paginator {background:white; padding:14px; margin:0; border:0}
+#changelist .changelist-form-container {border:1px solid var(--line); border-radius:12px; background:white; overflow:hidden}
+#changelist-filter {overflow:hidden; align-self:flex-start; padding-bottom:12px}
+#changelist-filter h2,.module h2,.module caption {background:white; color:var(--ink); border-bottom:1px solid var(--line); font:600 16px var(--type); text-transform:none; letter-spacing:0; padding:16px; border-radius:12px 12px 0 0}
+#changelist-filter h3 {font-size:14px; color:var(--ink); font-weight:600}
+#changelist-filter li {font-size:13px}
+#changelist-filter li.selected {border-color:var(--accent)}
+#result_list :is(td,th) {font:14px/1.45 var(--type); padding:14px 10px; vertical-align:middle; background:white}
+#result_list thead th {background:#f2f6f6; padding:6px 4px; font-size:13px; text-transform:none; letter-spacing:0}
+#result_list .field-title,#result_list .field-trip {white-space:normal; min-width:160px}
+#result_list :is(.field-price,.field-total_price,.field-seats,.field-capacity) {text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+#result_list tr.selected :is(th,td) {background:var(--tint)}
+#content :is(input,textarea,select,.button,.deletelink), #changelist .actions .button {font:14px var(--type); border-radius:7px; box-sizing:border-box}
+#content :is(input[type=text],input[type=url],input[type=number],input[type=password],input[type=email],select,textarea) {background:white; border:1px solid #cedbdd; padding:8px; max-width:100%; height:auto}
+#content .form-row {padding:16px 20px}
+#content .form-row label {font:500 14px/1.45 var(--type); color:var(--ink)}
+#content .object-tools a {border-radius:8px; font:500 14px/20px var(--type); letter-spacing:0; text-transform:none; padding:9px 14px; background-image:none}
+.object-tools {margin-top:-62px}
+.submit-row {padding:16px}
+#content .submit-row :is(input,a) {height:auto; padding:11px 15px}
+body.login #container {border-radius:12px; overflow:hidden; background:white}
+body.login #content {width:100%; padding:24px}
+@media(max-width:1024px){
+    #content, div.breadcrumbs {width:calc(100% - 32px)}
+    #content>h1 {font-size:24px}
+    #content .object-tools {margin:0 0 16px; float:none; padding:0}
+    #content .object-tools li {margin:0 8px 0 0; height:auto}
+    #content #changelist-filter {width:100%; margin:0 0 16px; flex-basis:auto}
+    #changelist {flex-direction:column-reverse}
+    #changelist .changelist-form-container {width:100%}
+    #changelist-filter ul {display:flex; gap:10px; flex-wrap:wrap}
+}
+#header #branding .v-brand {color:var(--ink)}
+#header #branding .v-link {color:var(--muted)}
+#header #branding .v-link:is([aria-current],:hover) {color:var(--deep)}
+#content #toolbar input[type=submit], #content #changelist .actions button {padding:8px 14px; background:white; color:var(--ink); border:1px solid var(--line); border-radius:7px; height:auto; box-shadow:none}
+#content #toolbar #searchbar {height:35px; padding:6px 10px; border-radius:7px; background:white}
+#content #changelist .actions {display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:0}
+#content #changelist .actions label {display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+#content #changelist .actions select {margin:0; max-width:100%; width:240px}
+#content .form-row :is(.vTextField,.vURLField,.vLargeTextField,textarea) {width:min(640px, 100%)}
+#content .form-row .vLargeTextField {height:130px}
+#result_list .field-amount {text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+#result_list :is(.column-amount,.column-places) .text a, #result_list .field-places {text-align:right}
+#content .form-row .related-widget-wrapper {max-width:100%}
+@media(min-width:1025px){
+    #content .form-row .related-widget-wrapper {max-width:calc(100% - 190px)}
+    #content .form-row .related-widget-wrapper select {max-width:calc(100% - 90px)}
+    #content>h2 {max-width:75%}
+}
+#content .form-row .related-widget-wrapper:has(> select:not([multiple])) {
+    display:flex; align-items:center; width:640px; gap:8px;
+}
+#content .form-row .related-widget-wrapper select:not([multiple]) {
+    flex:1; min-width:0; max-width:100%; width:0; margin:0;
+}
+#content .form-row .related-widget-wrapper a {flex-shrink:0; margin:0}
+@media(max-width:1024px) {
+    #content .form-row .related-widget-wrapper:has(> select:not([multiple])) {width:100%; min-width:0; box-sizing:border-box}
+}

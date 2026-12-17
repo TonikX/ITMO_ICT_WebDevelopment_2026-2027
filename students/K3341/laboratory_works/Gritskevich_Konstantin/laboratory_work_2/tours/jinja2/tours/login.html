@@ -1,0 +1,71 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}Вход в систему - VoyageElite{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center g-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card p-4 p-md-5 bg-white">
+            <h3 class="fw-bold mb-2">Вход</h3>
+            <p class="text-muted mb-4 small">Введите логин и пароль.</p>
+
+            <form method="post" id="login-form">
+                {{ csrf_input }}
+                {% if form.errors %}<div class="alert alert-danger" role="alert">{{ form.errors }}</div>{% endif %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold small">Имя пользователя (логин)</label>
+                    <input type="text" name="username" class="form-control" autocomplete="username" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold small">Пароль</label>
+                    <input type="password" autocomplete="current-password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">Войти</button>
+            </form>
+
+            <div class="text-center text-muted small border-top pt-3">
+                Еще нет учетной записи? <a href="{{ url('tours:register') }}" class="fw-semibold">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+    {% if show_demo %}
+    <aside class="col-md-6 col-lg-5 col-xl-4">
+        <div class="card p-4 bg-white">
+            <h4 class="fw-bold mb-2">Демоаккаунты</h4>
+            <p class="text-muted small mb-3">Выберите аккаунт, чтобы заполнить форму входа.</p>
+            <div class="d-grid gap-2">
+                {% for role, username, password in [
+                    ('Администратор', 'admin', 'admin123'),
+                    ('Клиент', 'ivan_petrov', 'ivan123'),
+                    ('Клиент', 'elena_smirnova', 'elena123')
+                ] %}
+                <button type="button" class="btn btn-outline-primary rounded-3 text-start px-3 py-2"
+                        data-login="{{ username }}" data-password="{{ password }}">
+                    <span class="d-flex justify-content-between align-items-center fw-semibold mb-1">
+                        {{ role }} <i class="bi bi-box-arrow-in-left" aria-hidden="true"></i>
+                    </span>
+                    <span class="d-flex justify-content-between small">Логин <span class="font-monospace">{{ username }}</span></span>
+                    <span class="d-flex justify-content-between small">Пароль <span class="font-monospace">{{ password }}</span></span>
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+    </aside>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% if show_demo %}
+<script>
+    const loginForm = document.getElementById('login-form');
+    document.querySelectorAll('[data-login]').forEach(button => {
+        button.addEventListener('click', () => {
+            loginForm.elements.username.value = button.dataset.login;
+            loginForm.elements.password.value = button.dataset.password;
+            loginForm.querySelector('button[type="submit"]').focus();
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

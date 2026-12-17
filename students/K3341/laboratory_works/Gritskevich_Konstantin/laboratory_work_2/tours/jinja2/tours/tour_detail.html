@@ -1,0 +1,165 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}{{ tour.title }} - VoyageElite{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Левая колонка: описание тура и отзывы -->
+    <div class="col-lg-8">
+        <div class="card overflow-hidden mb-4 bg-white">
+            <img src="{{ tour.image_url }}" alt="{{ tour.title }}" class="w-100" style="max-height: 420px; object-fit: cover;">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="badge badge-country px-3 py-2"><i class="bi bi-geo-alt-fill me-1"></i> {{ tour.country }}, {{ tour.city }}</span>
+                    <span class="badge bg-light text-dark px-3 py-2 border"><i class="bi bi-building me-1"></i> {{ tour.agency }}</span>
+                    <span class="badge bg-light text-dark px-3 py-2 border"><i class="bi bi-calendar-event me-1"></i> {{ tour.start_date|date("d E Y") }} - {{ tour.end_date|date("d E Y") }} ({{ tour.duration_days }} дн.)</span>
+                </div>
+
+                <h2 class="fw-bold mb-3">{{ tour.title }}</h2>
+                <div class="description">{{ tour.description }}</div>
+
+                <div class="card bg-light border-0 rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold mb-2"><i class="bi bi-credit-card-2-front text-primary me-2"></i> Условия оплаты и бронирования</h5>
+                    <p class="mb-0 text-muted">{{ tour.payment_terms }}</p>
+                </div>
+
+                {% if user.is_staff or user.is_superuser %}
+                    <div class="d-flex gap-2 border-top pt-3">
+                        <a href="{{ url('tours:tour_update', tour.pk) }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil me-1"></i> Редактировать тур</a>
+                        <a href="{{ url('tours:tour_delete', tour.pk) }}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash me-1"></i> Удалить тур</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Секция отзывов -->
+        <div class="card p-4 p-md-5 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1">Отзывы туристов</h4>
+                    <span class="text-muted small">Всего отзывов: {{ reviews.count() }} • Средняя оценка: {{ tour.average_rating|default("-", true) }} из 10</span>
+                </div>
+            </div>
+
+            <!-- Список отзывов -->
+            <div class="vstack gap-3 mb-5">
+                {% for review in reviews %}
+                    <div class="card bg-light border-0 rounded-3 p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-person-circle fs-4 text-primary"></i>
+                                <div>
+                                    <strong class="d-block">{{ review.author.username }}</strong>
+                                    <small class="text-muted">Даты поездки: {{ review.travel_period }}</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-warning text-dark px-3 py-2 fw-bold">
+                                ★ {{ review.rating }} / 10
+                            </span>
+                        </div>
+                        <p class="mb-1 text-secondary">{{ review.text }}</p>
+                        <small class="text-muted text-end d-block">{{ review.created_at|date("d.m.Y H:i") }}</small>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="bi bi-chat-heart fs-2 d-block mb-2"></i>
+                        <p class="mb-0">Пока никто не оставил отзыв. Будьте первым!</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Форма добавления отзыва -->
+            <div class="border-top pt-4">
+                <h5 class="fw-bold mb-3">Оставить свой отзыв</h5>
+                {% if user.is_authenticated %}
+                    <form action="{{ url('tours:add_review', tour.pk) }}" method="post">
+                        {{ csrf_input }}
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-8">
+                                <label class="form-label fw-semibold">Даты тура</label>
+                                <div>{{ tour.period }}</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Оценка тура (1-10)</label>
+                                {{ review_form.rating }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Текст отзыва</label>
+                                {{ review_form.text }}
+                            {% if review_form.errors %}<div class="text-danger">{{ review_form.errors }}</div>{% endif %}
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4">Опубликовать отзыв</button>
+                    </form>
+                {% else %}
+                    <div class="alert alert-light border rounded-3 text-center">
+                        Для написания отзыва, пожалуйста, <a href="{{ url('tours:login') }}?next={{ request.path }}" class="fw-semibold">войдите</a> или <a href="{{ url('tours:register') }}" class="fw-semibold">зарегистрируйтесь</a>.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая колонка: карточка резервирования -->
+    <div class="col-lg-4">
+        <div class="card p-4 sticky-top bg-white" style="top: 90px;">
+            <div class="mb-4">
+                <small class="text-muted d-block">Стоимость за человека</small>
+                <div class="d-flex align-items-baseline gap-2">
+                    <span class="fs-2 fw-bold text-primary">{{ tour.price|money }} ₽</span>
+                    <span class="text-muted">/ тур</span>
+                </div>
+            </div>
+
+            <ul class="list-unstyled vstack gap-2 text-muted mb-4 small">
+                <li><i class="bi bi-people me-2 text-primary"></i> Доступно мест: <strong>{{ tour.available_seats }} из {{ tour.capacity }}</strong></li>
+                <li><i class="bi bi-calendar-check me-2 text-primary"></i> Длительность: <strong>{{ tour.duration_days }} дней</strong></li>
+            </ul>
+
+            {% if user.is_authenticated %}
+                {% if user_reservation %}
+                    <div class="alert alert-info rounded-3 mb-3">
+                        <div class="fw-bold mb-1"><i class="bi bi-info-circle me-1"></i> Ваша заявка на этот тур</div>
+                        <small class="d-block mb-2">Статус: <strong>{{ user_reservation.get_status_display() }}</strong> ({{ user_reservation.seats }} мест на сумму {{ user_reservation.total_price|money }} ₽)</small>
+                        <a href="{{ url('tours:user_dashboard') }}" class="btn btn-sm btn-outline-primary w-100">Перейти в Мои бронирования</a>
+                    </div>
+                {% elif tour.has_started %}
+                    <p>Прием заявок завершен.</p>
+                {% elif tour.available_seats > 0 %}
+                    <h5 class="fw-bold mb-3">Забронировать тур</h5>
+                    <form action="{{ url('tours:create_reservation', tour.pk) }}" method="post">
+                        {{ csrf_input }}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Количество человек</label>
+                            {{ reservation_form.seats }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Контактный телефон</label>
+                            {{ reservation_form.customer_phone }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Пожелания к туру</label>
+                            {{ reservation_form.notes }}
+                            {% if reservation_form.errors %}<div class="text-danger">{{ reservation_form.errors }}</div>{% endif %}
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                            Отправить заявку
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="alert alert-danger rounded-3 mb-0 text-center">
+                        <i class="bi bi-exclamation-triangle-fill d-block fs-3 mb-2"></i>
+                        Все места на этот тур раскуплены!
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="text-center py-3">
+                    <p class="text-muted small mb-3">Чтобы забронировать тур, авторизуйтесь в системе</p>
+                    <a href="{{ url('tours:login') }}?next={{ request.path }}" class="btn btn-primary w-100 mb-2">Войти в аккаунт</a>
+                    <a href="{{ url('tours:register') }}" class="btn btn-outline-secondary w-100">Регистрация</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

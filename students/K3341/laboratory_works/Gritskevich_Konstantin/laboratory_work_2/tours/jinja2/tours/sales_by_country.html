@@ -1,0 +1,21 @@
+{% extends 'tours/base.html' %}
+{% from 'tours/bookings.html' import booking_table with context %}
+{% block title %}Продажи по странам · VoyageElite{% endblock %}
+{% block content %}
+<div class="heading"><h1>Продажи по странам</h1><span>Только подтвержденные заявки</span></div>
+<div class="panel">
+    <table class="summary-table">
+        <thead><tr><th>Страна</th><th>Заявки</th><th>Туристы</th><th>Выручка</th></tr></thead>
+        <tbody>
+        {% for item in country_stats %}
+        <tr><td>{{ item.tour__country }}</td><td>{{ item.total_orders }}</td><td>{{ item.total_tourists }}</td><td>{{ item.total_revenue|money }} ₽</td></tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">Нет подтвержденных продаж</td></tr>
+        {% endfor %}
+        </tbody>
+        <tfoot><tr><th>Итого</th><th>{{ total_summary.all_orders or 0 }}</th><th>{{ total_summary.all_tourists or 0 }}</th><th>{{ (total_summary.all_revenue or 0)|money }} ₽</th></tr></tfoot>
+    </table>
+</div>
+<h2 class="section-title">Проданные туры</h2>
+{{ booking_table(sold_reservations, sales=true) }}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}Регистрация - VoyageElite{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 p-md-5 bg-white">
+            <h3 class="fw-bold mb-2">Регистрация туриста</h3>
+            <p class="text-muted mb-4 small">Создайте аккаунт для бронирования путешествий и отслеживания статуса поездок</p>
+
+            <form method="post">
+                {{ csrf_input }}
+                {% if form.errors %}<div class="alert alert-danger" role="alert">{{ form.errors }}</div>{% endif %}
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Имя</label>
+                        {{ form.first_name }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Фамилия</label>
+                        {{ form.last_name }}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small">Логин (username)</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small">Email</label>
+                        {{ form.email }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Пароль</label>
+                        {{ form.password }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Подтверждение</label>
+                        {{ form.password_confirm }}
+                    </div>
+                </div>
+
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">Зарегистрироваться</button>
+            </form>
+
+            <div class="text-center text-muted small border-top pt-3">
+                Уже зарегистрированы? <a href="{{ url('tours:login') }}" class="fw-semibold">Войти</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} · VoyageElite{% endblock %}
+{% block responsive %}
+{{ block.super }}
+<link rel="icon" href="{% static 'voyage/compass.svg' %}">
+<link rel="stylesheet" href="{% static 'voyage/shared.css' %}">
+<link rel="stylesheet" href="{% static 'voyage/admin.css' %}">
+{% endblock %}
+{% block branding %}
+<div class="v-header">
+    <div class="v-bar">
+        <a class="v-brand" href="/">VoyageElite</a>
+        {% if user.is_staff %}
+        <nav class="v-links" aria-label="Разделы сайта">
+            <a class="v-link" href="/">Туры</a>
+            <a class="v-link" href="{% url 'tours:admin_reservations' %}">Заявки</a>
+            <a class="v-link" href="{% url 'tours:sales_by_country' %}">Продажи</a>
+            <a class="v-link" href="{% url 'admin:index' %}" aria-current="page">Управление</a>
+        </nav>
+        <div class="v-account">
+            <a class="v-link profile" href="{% url 'tours:user_dashboard' %}">{{ user.username }}</a>
+            <form method="post" action="{% url 'tours:logout' %}">{% csrf_token %}<button class="v-link">Выйти</button></form>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+{% block usertools %}{% endblock %}

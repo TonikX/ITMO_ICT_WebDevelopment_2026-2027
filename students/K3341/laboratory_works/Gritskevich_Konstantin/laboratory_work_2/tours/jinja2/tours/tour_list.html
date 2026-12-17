@@ -1,0 +1,119 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}Каталог туров - VoyageElite{% endblock %}
+
+{% block content %}
+<div class="heading">
+    <h1>Каталог туров <span>({{ tours.paginator.count }})</span></h1>
+    {% if staff %}<a href="{{ url('tours:tour_create') }}" class="btn btn-primary">Добавить тур</a>{% endif %}
+</div>
+
+<!-- Фильтры и поиск -->
+<div class="card p-3 mb-4 bg-white">
+    <form method="get" class="row g-2 align-items-center">
+        <div class="col-md-4">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Тур, город или агентство">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <select name="country" class="form-select">
+                <option value="">Все страны</option>
+                {% for c in countries %}
+                    <option value="{{ c }}" {% if c == current_country %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="sort" class="form-select">
+                <option value="start_date" {% if sort == 'start_date' %}selected{% endif %}>По дате заезда</option>
+                <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Сначала дешевле</option>
+                <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Сначала дороже</option>
+                <option value="title" {% if sort == 'title' %}selected{% endif %}>По названию</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">Найти</button>
+            {% if query or current_country or sort != 'start_date' %}
+                <a href="{{ url('tours:tour_list') }}" class="btn btn-outline-secondary" title="Сбросить"><i class="bi bi-x"></i></a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<!-- Сетка туров -->
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for tour in tours %}
+        <div class="col">
+            <div class="tour-card h-100 d-flex flex-column">
+                <div class="position-relative">
+                    <img src="{{ tour.image_url }}" alt="{{ tour.title }}" class="tour-img">
+                    <span class="badge badge-country position-absolute top-0 start-0 m-3 px-3 py-2">
+                        <i class="bi bi-geo-alt-fill me-1"></i> {{ tour.country }}
+                    </span>
+                    <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-3 px-3 py-2">
+                        {{ tour.duration_days }} дн.
+                    </span>
+                </div>
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <small class="text-muted"><i class="bi bi-building me-1"></i> {{ tour.agency }}</small>
+                        <span class="text-muted small">
+                            <i class="bi bi-star-fill"></i> {{ tour.average_rating|default("-", true) }} ({{ tour.reviews.count() }})
+                        </span>
+                    </div>
+                    <h5 class="card-title fw-bold text-dark mb-2">{{ tour.title }}</h5>
+                    <p class="small text-muted mb-2">{{ tour.period }}{% if tour.has_started %} · Прием заявок закрыт{% endif %}</p>
+                    <p class="card-text text-muted small flex-grow-1">{{ tour.description|truncatewords(20) }}</p>
+
+                    <div class="border-top pt-3 mt-2">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <small class="text-muted d-block">Стоимость</small>
+                                <span class="fs-5 fw-bold text-primary">{{ tour.price|money }} ₽</span>
+                            </div>
+                            <div class="text-end">
+                                <small class="text-muted d-block">Свободно мест</small>
+                                <span class="badge {% if tour.available_seats > 5 %}bg-success-subtle text-success{% elif tour.available_seats > 0 %}bg-warning-subtle text-warning{% else %}bg-danger-subtle text-danger{% endif %}">
+                                    {{ tour.available_seats }} из {{ tour.capacity }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <a href="{{ url('tours:tour_detail', tour.pk) }}" class="btn btn-outline-primary w-100">
+                                Подробнее
+                            </a>
+                            {% if user.is_staff or user.is_superuser %}
+                                <a href="{{ url('tours:tour_update', tour.pk) }}" class="btn btn-light text-secondary" title="Редактировать">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-12 py-5 text-center">
+            <i class="bi bi-search text-muted fs-1 mb-3 d-block"></i>
+            <h4>Туры не найдены</h4>
+            <p class="text-muted">Попробуйте изменить параметры поиска или фильтрации</p>
+            <a href="{{ url('tours:tour_list') }}" class="btn btn-primary px-4">Сбросить фильтры</a>
+        </div>
+    {% endfor %}
+</div>
+{% if tours.has_other_pages() %}
+<nav aria-label="Страницы каталога" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% for number in tours.paginator.page_range %}
+        <li class="page-item {{ 'active' if number == tours.number else '' }}">
+            <a class="page-link" href="?{{ filters }}&amp;page={{ number }}"
+               {% if number == tours.number %}aria-current="page"{% endif %}>{{ number }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

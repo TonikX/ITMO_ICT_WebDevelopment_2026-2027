@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}VoyageElite{% endblock %}</title>
+    <link rel="icon" href="/static/voyage/compass.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/static/voyage/shared.css">
+    <link rel="stylesheet" href="/static/voyage/site.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+{% set staff = user.is_staff or user.is_superuser %}
+<header class="v-header">
+    <div class="v-bar">
+        <a class="v-brand" href="/">VoyageElite</a>
+        <nav class="v-links" aria-label="Разделы сайта">
+            <a class="v-link" href="/" {% if request.path == '/' or '/tour/' in request.path %}aria-current="page"{% endif %}>Туры</a>
+            {% if staff %}
+            <a class="v-link" href="{{ url('tours:admin_reservations') }}" {% if request.path == '/staff/reservations/' %}aria-current="page"{% endif %}>Заявки</a>
+            <a class="v-link" href="{{ url('tours:sales_by_country') }}" {% if request.path == '/sales-by-country/' %}aria-current="page"{% endif %}>Продажи</a>
+            <a class="v-link" href="/admin/">Управление</a>
+            {% elif user.is_authenticated %}
+            <a class="v-link" href="/dashboard/" {% if request.path == '/dashboard/' %}aria-current="page"{% endif %}>Мои бронирования</a>
+            {% endif %}
+        </nav>
+        <div class="v-account">
+            {% if user.is_authenticated %}
+            <a class="v-link profile" href="/dashboard/" title="Личный кабинет">{{ user.username }}</a>
+            <form method="post" action="{{ url('tours:logout') }}">{{ csrf_input }}<button class="v-link">Выйти</button></form>
+            {% else %}
+            <a class="v-link" href="/login/">Войти</a>
+            <a class="v-link strong" href="/register/">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+<main class="workspace">
+    {% for message in messages %}
+        <div class="alert alert-{{ 'danger' if message.tags == 'error' else message.tags or 'info' }}" role="alert">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="workspace">VoyageElite &nbsp; · &nbsp; ИТМО &nbsp; · &nbsp; ЛР 2 &nbsp; · &nbsp; Константин Грицкевич, K3341</footer>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

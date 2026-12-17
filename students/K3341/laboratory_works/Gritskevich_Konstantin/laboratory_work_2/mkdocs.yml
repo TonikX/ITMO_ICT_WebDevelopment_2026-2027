@@ -1,0 +1,9 @@
+site_name: VoyageElite - ЛР2
+site_author: Константин Грицкевич, K3341
+theme:
+  name: material
+  language: ru
+markdown_extensions:
+  - tables
+nav:
+  - Отчет по лабораторной работе 2: index.md

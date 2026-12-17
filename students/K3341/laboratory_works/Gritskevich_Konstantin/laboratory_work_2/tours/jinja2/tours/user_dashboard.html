@@ -1,0 +1,7 @@
+{% extends 'tours/base.html' %}
+{% from 'tours/bookings.html' import booking_table with context %}
+{% block title %}Мои бронирования · VoyageElite{% endblock %}
+{% block content %}
+<div class="heading"><h1>Мои бронирования</h1><span>Подтверждено на <strong>{{ total_spent|money }} ₽</strong></span></div>
+{{ booking_table(reservations) }}
+{% endblock %}

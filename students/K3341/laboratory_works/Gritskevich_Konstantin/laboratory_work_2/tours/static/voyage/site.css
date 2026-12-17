@@ -1,0 +1,79 @@
+:root {
+    --bs-primary-rgb: 8,120,110;
+    --bs-link-color:var(--accent);
+    --bs-link-hover-color:var(--deep);
+    --bs-body-color:var(--ink);
+    --bs-border-color:var(--line);
+    --bs-secondary-color:var(--muted);
+}
+body {display:flex; min-height:100vh; flex-direction:column}
+.workspace {width:min(calc(100% - 48px), var(--width)); margin-inline:auto}
+main.workspace {padding:40px 0 56px}
+footer.workspace {margin-top:auto; padding:20px 0; border-top:1px solid var(--line); font-size:13px; color:var(--muted)}
+.heading {display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:24px}
+.heading span {font-size:14px; color:var(--muted)}
+h1, h2, h3 {font-size:clamp(24px, 3vw, 30px); letter-spacing:-.7px; font-weight:650; margin:0}
+.section-title {font-size:21px; margin:32px 0 16px}
+h4,h5 {font-size:18px; letter-spacing:-.25px}
+.panel, .card, .tour-card {background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.panel {overflow-x:auto}
+.btn {font-size:14px; font-weight:500; padding:9px 16px; border-radius:8px; white-space:nowrap}
+.btn-sm {font-size:13px; padding:7px 10px}
+.btn-primary, .pagination .active .page-link {background:var(--accent); border-color:var(--accent); color:white}
+.btn-primary:hover, .btn-primary:active {background:var(--deep)!important; border-color:var(--deep)!important}
+.btn-outline-secondary, .btn-outline-primary {background:white; border-color:#cddadd; color:var(--ink)}
+.btn-outline-secondary:hover, .btn-outline-primary:hover {background:var(--tint); color:var(--deep); border-color:var(--accent)}
+.btn-outline-danger {color:#a63636; border-color:#e9d8d8}
+.btn-outline-danger:hover {color:#8f2929; background:#fff3f3; border-color:#d19a9a}
+.form-control,.form-select {border-radius:8px; border-color:#d1dcdf; min-height:41px; font-size:14px}
+.form-control:focus,.form-select:focus {border-color:var(--accent); box-shadow:0 0 0 3px var(--tint)}
+.form-label {font-size:14px; margin-bottom:6px}
+.tour-img {width:100%; height:205px; object-fit:cover}
+.badge-country {color:var(--ink); background:#fff}
+.page-link {color:var(--accent)}
+.filters {display:flex; gap:22px; margin-bottom:18px; overflow:auto; border-bottom:1px solid var(--line)}
+.filters a {padding:8px 0 12px; font-size:14px; text-decoration:none; color:var(--muted); border-bottom:2px solid transparent}
+.filters a[aria-current],.filters a:hover {color:var(--accent); border-color:var(--accent)}
+.panel table {width:100%; font-size:14px; font-variant-numeric:tabular-nums}
+.panel :is(td,th) {padding:16px; vertical-align:middle}
+.panel tr+tr, .panel tbody, .panel tfoot {border-top:1px solid var(--line)}
+.panel thead th {font-size:13px; color:var(--muted); font-weight:500; background:#fbfcfc; padding-block:12px}
+.panel tfoot {background:var(--tint); color:var(--deep)}
+.summary-table :is(td,th):not(:first-child), .num {text-align:right; white-space:nowrap}
+.records td {overflow-wrap:anywhere}
+.records td:first-child {white-space:nowrap}
+.records small {display:block; color:var(--muted); margin-top:3px; font-size:13px}
+.records .trip {width:32%}
+.trip a {text-decoration:none; color:var(--ink); font-weight:600}
+.trip a:hover, summary {color:var(--accent)}
+summary {font-size:13px; margin-top:4px}
+.actions>div {display:flex; gap:6px; justify-content:flex-end}
+.state {white-space:nowrap; font-size:13px}
+.state:before {content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:7px; background:#97a6aa}
+.CONFIRMED:before {background:var(--accent)}
+.PENDING:before {background:#d7951e}
+.empty {text-align:center; color:var(--muted)}
+@media(max-width:1090px){
+    .records, .records tbody, .records tr {display:block}
+    .records thead {display:none}
+    .records tr {padding:14px 18px}
+    .records td {display:block; text-align:right; padding:5px 0; width:100%!important}
+    .records td[data-label] {display:grid; grid-template-columns:74px 1fr; gap:0 8px}
+    .records td[data-label]:before {content:attr(data-label); color:var(--muted); text-align:left}
+    .records td>* {grid-column:2}
+    .records td.actions {margin-top:8px}
+}
+@media(max-width:680px){
+    .workspace {width:calc(100% - 32px)}
+    main.workspace {padding-top:24px}
+    .filters {gap:14px}
+    .filters a {font-size:13px}
+    .summary-table :is(td,th), .summary-table thead th {padding:12px 6px; font-size:12px}
+    .btn {padding-inline:10px!important}
+}
+.records .phone {white-space:nowrap}
+.description {white-space:pre-line; line-height:1.75; color:var(--muted); font-size:16px; margin-bottom:24px}
+@media(min-width:1091px) {
+    .records .trip {width:29%}
+    .records :is(td,th) {padding-inline:13px}
+}
