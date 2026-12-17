@@ -70,10 +70,10 @@ export default {
     },
     methods: {
         busTypeName(busType) {
-            const selectedType = this.busTypes.find(
-                (item) => String(item.id) === String(id)
-            );
-            return selectedType ? selectedType.name : id;
+            if (!busType) return '';
+            const typeId = typeof busType === 'object' ? busType.id : busType;
+            const type = this.busTypes.find((t) => String(t.id) === String(typeId));
+            return type ? type.name : '';
         }
     }
 }
