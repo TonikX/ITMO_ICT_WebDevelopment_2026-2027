@@ -1,0 +1,26 @@
+=== GET /api/warriors/ (плоский список: profession и skill отдаются id) ===
+[{"id":1,"race":"t","name":"Николай Леонтьев","level":20,"profession":3,"skill":[1]},{"id":2,"race":"d","name":"Дмитрий Мартынов","level":66,"profession":1,"skill":[1,2,4]},{"id":3,"race":"s","name":"Никита Михайловский","level":15,"profession":2,"skill":[3,5]},{"id":4,"race":"s","name":"Эдвард Овупокс","level":3,"profession":2,"skill":[]}]
+
+=== GET /api/warriors/professions/ (воины + вложенные профессии + get_race_display) ===
+[{"id":1,"name":"Николай Леонтьев","race":"teamlead","level":20,"profession":{"id":3,"title":"Тимлид","description":"Руководит командой разработки"}},{"id":2,"name":"Дмитрий Мартынов","race":"developer","level":66,"profession":{"id":1,"title":"Backend-разработчик","description":"Пишет серверную логику и API"}},{"id":3,"name":"Никита Михайловский","race":"student","level":15,"profession":{"id":2,"title":"Frontend-разработчик","description":"Делает пользовательский интерфейс"}},{"id":4,"name":"Эдвард Овупокс","race":"student","level":3,"profession":{"id":2,"title":"Frontend-разработчик","description":"Делает пользовательский интерфейс"}}]
+
+=== GET /api/warriors/skills/ (воины + вложенные умения с уровнями, m2m через SkillOfWarrior) ===
+[{"id":1,"name":"Николай Леонтьев","race":"teamlead","level":20,"skills":[{"skill":{"id":1,"title":"Python"},"level":40}]},{"id":2,"name":"Дмитрий Мартынов","race":"developer","level":66,"skills":[{"skill":{"id":1,"title":"Python"},"level":95},{"skill":{"id":2,"title":"Django"},"level":80},{"skill":{"id":4,"title":"REST API"},"level":75}]},{"id":3,"name":"Никита Михайловский","race":"student","level":15,"skills":[{"skill":{"id":3,"title":"JavaScript"},"level":55},{"skill":{"id":5,"title":"React"},"level":48}]},{"id":4,"name":"Эдвард Овупокс","race":"student","level":3,"skills":[]}]
+
+=== GET /api/skills/ (список умений, APIView + обёртка {"Skills": ...}) ===
+{"Skills":[{"id":1,"title":"Python"},{"id":2,"title":"Django"},{"id":3,"title":"JavaScript"},{"id":4,"title":"REST API"},{"id":5,"title":"React"},{"id":6,"title":"Docker"}]}
+
+=== POST /api/skills/ (создание умения низкоуровневым сериализатором) ===
+{"Success":"Умение «Docker» создано."}
+
+=== GET /api/warrior/2/full/ (вся информация о воине: профессия + умения) ===
+{"id":2,"name":"Дмитрий Мартынов","race":"developer","level":66,"profession":{"id":1,"title":"Backend-разработчик","description":"Пишет серверную логику и API"},"skills":[{"skill":{"id":1,"title":"Python"},"level":95},{"skill":{"id":2,"title":"Django"},"level":80},{"skill":{"id":4,"title":"REST API"},"level":75}]}
+
+=== PATCH /api/warrior/4/update/ (частичное редактирование) ===
+{"id":4,"race":"s","name":"Эдвард Овупокс","level":3,"profession":2,"skill":[]}
+
+=== POST /api/warriors/create/ ===
+{"id":6,"race":"s","name":"Temporary warrior","level":1,"profession":null,"skill":[]}
+
+=== DELETE /api/warrior/5/delete/ -> HTTP 204 ===
+=== GET /api/warrior/5/full/ после удаления -> HTTP 404 ===
