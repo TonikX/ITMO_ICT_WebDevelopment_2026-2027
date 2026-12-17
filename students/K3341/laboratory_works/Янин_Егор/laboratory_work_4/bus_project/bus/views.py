@@ -81,7 +81,7 @@ class BusTypeAPIView(QueryFilteredListMixin, generics.ListCreateAPIView):
     }
 
 
-class BusTypeByIdAPIView(generics.UpdateAPIView):
+class BusTypeByIdAPIView(generics.RetrieveUpdateAPIView):
     queryset = BusType.objects.all()
     serializer_class = BusTypeSerializer
     lookup_field = 'id'
