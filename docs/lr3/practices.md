@@ -19,7 +19,7 @@ python manage.py practice3_queries
 о владении. Повторный запуск не создаёт копии. Затем выводит все запросы задания:
 машины Toyota, водителя по имени, удостоверение по id владельца, владельцев
 красных машин, владение с 2011 года, самое старое удостоверение, последнюю дату
-владения, число машин по владельцам и маркам, сортировку по выдаче удостоверения.
+владения Corolla, число машин по владельцам и маркам, сортировку по выдаче удостоверения.
 Используются `filter()`, проход по обратной связи `ownerships__`, `distinct()`,
 `aggregate(Min/Max)` и `annotate(Count)`.
 
@@ -45,5 +45,5 @@ python manage.py practice3_queries
 встроенную форму `WarriorSkill`.
 
 Проверка на PostgreSQL: `python manage.py test -v 2` — 7 тестов, все прошли.
-`python manage.py check` — без замечаний; `makemigrations --check --dry-run` —
+`python manage.py check` — без замечаний. `makemigrations --check --dry-run` —
 изменений нет.

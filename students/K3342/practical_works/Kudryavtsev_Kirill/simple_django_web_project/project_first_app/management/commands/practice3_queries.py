@@ -67,14 +67,16 @@ class Command(BaseCommand):
         ))
 
         oldest = DriverLicense.objects.filter(owner__in=demo_owners).aggregate(date=Min('issue_date'))['date']
-        latest = Ownership.objects.filter(car__in=demo_cars).aggregate(date=Max('end_date'))['date']
+        latest = Ownership.objects.filter(
+            car__in=demo_cars, car__model='Corolla'
+        ).aggregate(date=Max('end_date'))['date']
         self.stdout.write(f'Самое старое удостоверение: {oldest}')
-        self.stdout.write(f'Последняя дата владения: {latest}')
+        self.stdout.write(f'Последняя дата владения Corolla: {latest}')
         self.stdout.write('Количество автомобилей по владельцам:')
         for row in demo_owners.annotate(total=Count('cars', distinct=True)).values('username', 'total').order_by('username'):
             self.stdout.write(f"  {row['username']}: {row['total']}")
         self.stdout.write('Количество автомобилей по маркам:')
-        for row in demo_cars.values('brand').annotate(total=Count('id')).order_by('brand'):
+        for row in demo_cars.order_by('brand').values('brand').annotate(total=Count('id')):
             self.stdout.write(f"  {row['brand']}: {row['total']}")
         self.stdout.write('Владельцы по дате выдачи удостоверения: ' + ', '.join(
             demo_owners.order_by('licenses__issue_date', 'pk').distinct().values_list('username', flat=True)
