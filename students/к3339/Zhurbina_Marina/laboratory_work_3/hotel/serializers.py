@@ -129,5 +129,6 @@ class EmployeeDetailSerializer(serializers.ModelSerializer):
         model = Employee
         fields = [
             "id", "last_name", "first_name", "middle_name",
+            "hire_date", "fire_date",
             "cleaning_schedule", "cleaning_logs",
         ]

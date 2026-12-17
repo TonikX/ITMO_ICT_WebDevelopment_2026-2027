@@ -85,6 +85,12 @@ class Employee(models.Model):
     middle_name = models.CharField(
         max_length=64, null=True, blank=True, verbose_name="Отчество"
     )
+    hire_date = models.DateField(
+        null=True, blank=True, verbose_name="Дата приёма на работу"
+    )
+    fire_date = models.DateField(
+        null=True, blank=True, verbose_name="Дата увольнения"
+    )
 
     def __str__(self):
         return f"{self.last_name} {self.first_name}"
