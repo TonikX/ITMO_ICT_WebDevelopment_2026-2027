@@ -1,0 +1,17 @@
+{% extends 'hotels/base.html' %}
+{% from 'hotels/_macros.html' import form_fields %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <h1 class="h3 mb-3">Вход</h1>
+    <form method="post">
+      {{ csrf_input }}
+      <input type="hidden" name="next" value="{{ request.GET.get('next', '') }}">
+      {{ form_fields(form) }}
+      <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+    <p class="mt-3">Нет аккаунта? <a href="{{ url('register') }}">Зарегистрироваться</a></p>
+  </div>
+</div>
+{% endblock %}

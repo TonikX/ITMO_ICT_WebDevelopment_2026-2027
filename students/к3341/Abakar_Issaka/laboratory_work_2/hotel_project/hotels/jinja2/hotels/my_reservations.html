@@ -1,0 +1,49 @@
+{% extends 'hotels/base.html' %}
+{% from 'hotels/_macros.html' import pagination %}
+{% block title %}Мои бронирования{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Мои бронирования</h1>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <select name="status" class="form-select">
+      <option value="">Все статусы</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {{ 'selected' if value == status else '' }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4 d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Фильтр</button>
+    <a href="{{ url('my_reservations') }}" class="btn btn-outline-secondary">Сбросить</a>
+  </div>
+</form>
+
+<table class="table table-striped bg-white align-middle">
+  <thead>
+    <tr><th>Отель</th><th>Номер</th><th>Заезд</th><th>Выезд</th><th>Гостей</th><th>Статус</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for r in page_obj %}
+    {% set cls = {'booked': 'primary', 'checked_in': 'success', 'checked_out': 'secondary'}[r.status] %}
+    <tr>
+      <td>{{ r.room.hotel.name }}</td>
+      <td><a href="{{ url('room_detail', args=[r.room.pk]) }}">№{{ r.room.number }}</a></td>
+      <td>{{ r.check_in|dfmt }}</td>
+      <td>{{ r.check_out|dfmt }}</td>
+      <td>{{ r.guests }}</td>
+      <td><span class="badge text-bg-{{ cls }}">{{ r.get_status_display() }}</span></td>
+      <td class="text-end">
+        {% if r.status == 'booked' %}
+          <a href="{{ url('reservation_edit', args=[r.pk]) }}" class="btn btn-sm btn-outline-primary">Изменить</a>
+          <a href="{{ url('reservation_delete', args=[r.pk]) }}" class="btn btn-sm btn-outline-danger">Удалить</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">Бронирований нет.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ pagination(page_obj, request) }}
+{% endblock %}

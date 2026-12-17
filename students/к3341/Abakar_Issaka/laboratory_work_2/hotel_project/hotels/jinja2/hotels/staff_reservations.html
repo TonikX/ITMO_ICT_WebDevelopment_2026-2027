@@ -1,0 +1,55 @@
+{% extends 'hotels/base.html' %}
+{% from 'hotels/_macros.html' import pagination %}
+{% block title %}Все бронирования{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Все бронирования <span class="badge text-bg-warning">для сотрудников</span></h1>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-3">
+    <select name="hotel" class="form-select">
+      <option value="">Все отели</option>
+      {% for h in hotels %}
+        <option value="{{ h.pk }}" {{ 'selected' if request.GET.get('hotel') == h.pk|string else '' }}>{{ h.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select name="status" class="form-select">
+      <option value="">Все статусы</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {{ 'selected' if request.GET.get('status') == value else '' }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="q" value="{{ request.GET.get('q', '') }}" class="form-control" placeholder="Гость">
+  </div>
+  <div class="col-md-3 d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Найти</button>
+    <a href="{{ url('staff_reservations') }}" class="btn btn-outline-secondary">Сбросить</a>
+  </div>
+</form>
+
+<table class="table table-striped bg-white align-middle">
+  <thead>
+    <tr><th>Гость</th><th>Отель</th><th>Номер</th><th>Заезд</th><th>Выезд</th><th>Статус</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for r in page_obj %}
+    {% set cls = {'booked': 'primary', 'checked_in': 'success', 'checked_out': 'secondary'}[r.status] %}
+    <tr>
+      <td>{{ r.user.get_full_name() or r.user.username }}</td>
+      <td>{{ r.room.hotel.name }}</td>
+      <td>№{{ r.room.number }}</td>
+      <td>{{ r.check_in|dfmt }}</td>
+      <td>{{ r.check_out|dfmt }}</td>
+      <td><span class="badge text-bg-{{ cls }}">{{ r.get_status_display() }}</span></td>
+      <td><a href="{{ url('admin:hotels_reservation_change', args=[r.pk]) }}">В админке</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">Ничего не найдено.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ pagination(page_obj, request) }}
+{% endblock %}

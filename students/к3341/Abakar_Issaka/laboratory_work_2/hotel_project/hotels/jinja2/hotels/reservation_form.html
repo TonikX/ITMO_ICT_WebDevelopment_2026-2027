@@ -1,0 +1,17 @@
+{% extends 'hotels/base.html' %}
+{% from 'hotels/_macros.html' import form_fields %}
+{% block title %}Изменить бронирование{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <h1 class="h4 mb-1">Изменить бронирование</h1>
+    <p class="text-muted">{{ reservation.room.hotel.name }}, номер {{ reservation.room.number }}</p>
+    <form method="post">
+      {{ csrf_input }}
+      {{ form_fields(form) }}
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+      <a href="{{ url('my_reservations') }}" class="btn btn-outline-secondary">Отмена</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

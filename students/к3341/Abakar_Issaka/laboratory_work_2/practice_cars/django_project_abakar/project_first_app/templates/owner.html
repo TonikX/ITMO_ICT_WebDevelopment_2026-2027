@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Владелец</title></head>
+<body>
+  <h1>{{ owner }}</h1>
+  <p>Логин: {{ owner.username }}</p>
+  <p>Дата рождения: {{ owner.birth_date }}</p>
+  <p>Номер паспорта: {{ owner.passport_number }}</p>
+  <p>Адрес: {{ owner.home_address }}</p>
+  <p>Национальность: {{ owner.nationality }}</p>
+  <a href="{% url 'owner_list' %}">К списку владельцев</a>
+</body>
+</html>
