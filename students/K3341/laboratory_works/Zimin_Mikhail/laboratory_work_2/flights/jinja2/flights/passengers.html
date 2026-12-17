@@ -1,0 +1,26 @@
+{% extends "flights/base.html" %}
+{% block title %}Пассажиры · Рейс {{ flight.number }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url('flight_detail', args=[flight.id]) }}">← К карточке рейса</a>
+<header class="page-heading">
+    <h1>Пассажиры рейса {{ flight.number }}</h1>
+    <p>{{ flight.origin }} → {{ flight.destination }}</p>
+</header>
+<div class="panel table-wrap">
+    <table aria-label="Все пассажиры рейса">
+        <thead><tr><th>Место</th><th>Пассажир</th><th>Номер билета</th><th>Регистрация</th></tr></thead>
+        <tbody>
+        {% for entry in entries %}
+            <tr>
+                <td>{{ entry.seat }}</td>
+                <td>{{ entry.passenger.get_full_name() or entry.passenger.username }}</td>
+                <td>{{ entry.ticket_number or "—" }}</td>
+                <td>{{ "Зарегистрирован" if entry.checked_in else "Ожидает регистрации" }}</td>
+            </tr>
+        {% else %}
+            <tr><td class="empty" colspan="4">Броней на этот рейс пока нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "flights/base.html" %}
+{% block title %}Удаление брони · Табло рейсов{% endblock %}
+{% block content %}
+<section class="panel section narrow">
+    <h1>Удалить бронь?</h1>
+    <p>Рейс {{ reservation.flight.number }} · место {{ reservation.seat }}</p>
+    <form class="actions" method="post">
+        {{ csrf_input }}
+        <button class="button danger">Удалить бронь</button>
+        <a class="secondary" href="{{ url('my_reservations') }}">Отмена</a>
+    </form>
+</section>
+{% endblock %}

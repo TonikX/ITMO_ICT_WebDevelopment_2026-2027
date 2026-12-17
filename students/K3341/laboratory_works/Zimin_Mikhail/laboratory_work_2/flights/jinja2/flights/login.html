@@ -1,0 +1,14 @@
+{% extends "flights/base.html" %}
+{% block title %}Вход · Табло рейсов{% endblock %}
+{% block content %}
+<section class="panel section narrow">
+    <h1>Вход</h1>
+    <form class="fields" method="post">
+        {{ csrf_input }}
+        {{ form.as_p() }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="button">Войти</button>
+    </form>
+    <a class="back" href="{{ url('signup') }}">Создать учётную запись</a>
+</section>
+{% endblock %}

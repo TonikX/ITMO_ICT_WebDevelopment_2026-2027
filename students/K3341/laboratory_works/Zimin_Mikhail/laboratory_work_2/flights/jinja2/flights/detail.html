@@ -1,0 +1,49 @@
+{% extends "flights/base.html" %}
+{% block title %}Рейс {{ flight.number }} · Табло рейсов{% endblock %}
+{% block content %}
+<a class="back" href="{{ url('flight_list') }}">← К табло</a>
+<header class="page-heading">
+    <span class="tag {{ flight.direction }}">{{ flight.get_direction_display() }}</span>
+    <h1>Рейс {{ flight.number }}</h1>
+    <p>{{ flight.airline }}</p>
+</header>
+<section class="panel section route">
+    <div><small>Вылет</small><h2>{{ flight.origin }}</h2><p>{{ (flight.departure_at|localtime).strftime('%d.%m.%Y, %H:%M') }}</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div><small>Прилёт</small><h2>{{ flight.destination }}</h2><p>{{ (flight.arrival_at|localtime).strftime('%d.%m.%Y, %H:%M') }}</p></div>
+    <div><small>Выход</small><h2>{{ flight.gate }}</h2><p>Свободно мест: {{ available_count }}</p></div>
+</section>
+<div class="actions flight-actions">
+    {% if reservation %}
+        <a class="button" href="{{ url('reservation_edit', args=[reservation.id]) }}">Моё место {{ reservation.seat }} · изменить</a>
+    {% elif request.user.is_authenticated and available_count > 0 %}
+        <a class="button" href="{{ url('reserve', args=[flight.id]) }}">Забронировать место</a>
+    {% elif not request.user.is_authenticated and available_count > 0 %}
+        <a class="button" href="{{ url('login') }}?next={{ request.path }}">Войти для бронирования</a>
+    {% endif %}
+    {% if request.user.is_staff %}
+        <a class="secondary" href="{{ url('passengers', args=[flight.id]) }}">Пассажиры рейса</a>
+    {% endif %}
+</div>
+<section class="panel section">
+    <h2>Отзывы</h2>
+    {% for review in reviews %}
+        <article class="review">
+            <strong>{{ review.author.get_full_name() or review.author.username }}</strong>
+            <span class="tag">{{ review.rating }}/10</span>
+            <small>Дата рейса {{ review.flight_date.strftime('%d.%m.%Y') }}</small>
+            <p>{{ review.text }}</p>
+        </article>
+    {% else %}
+        <p class="muted">Отзывов пока нет.</p>
+    {% endfor %}
+    {% if request.user.is_authenticated %}
+        <form class="fields review-form" method="post" action="{{ url('review_create', args=[flight.id]) }}">
+            <h3>Оставить отзыв</h3>
+            {{ csrf_input }}
+            {{ review_form.as_p() }}
+            <button class="button">Отправить отзыв</button>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}

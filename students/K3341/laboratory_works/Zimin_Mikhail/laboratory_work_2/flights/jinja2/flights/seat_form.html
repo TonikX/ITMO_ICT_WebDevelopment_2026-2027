@@ -1,0 +1,18 @@
+{% extends "flights/base.html" %}
+{% block title %}Бронь · Рейс {{ flight.number }}{% endblock %}
+{% block content %}
+<section class="panel section narrow">
+    <h1>{{ "Изменить место" if reservation else "Забронировать место" }}</h1>
+    <p>{{ flight.number }} · {{ flight.origin }} → {{ flight.destination }}</p>
+    {% if has_seats %}
+        <form class="fields" method="post">
+            {{ csrf_input }}
+            {{ form.as_p() }}
+            <button class="button">{{ "Сохранить" if reservation else "Забронировать" }}</button>
+        </form>
+    {% else %}
+        <p>Свободных мест больше нет.</p>
+    {% endif %}
+    <a class="back" href="{{ url('flight_detail', args=[flight.id]) }}">К карточке рейса</a>
+</section>
+{% endblock %}

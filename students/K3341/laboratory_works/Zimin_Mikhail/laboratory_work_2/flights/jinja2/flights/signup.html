@@ -1,0 +1,12 @@
+{% extends "flights/base.html" %}
+{% block title %}Регистрация · Табло рейсов{% endblock %}
+{% block content %}
+<section class="panel section narrow">
+    <h1>Регистрация</h1>
+    <form class="fields" method="post">
+        {{ csrf_input }}
+        {{ form.as_p() }}
+        <button class="button">Создать учётную запись</button>
+    </form>
+</section>
+{% endblock %}
