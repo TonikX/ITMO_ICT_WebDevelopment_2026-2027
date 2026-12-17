@@ -27,3 +27,8 @@ nav:
       - API. Авторизация и CRUD: lr3/api.md
       - Запросы и отчёт: lr3/analytics.md
       - Выводы: lr3/conclusion.md
+  - ЛР4:
+      - Обзор: lr4/report.md
+      - Практики 4.2–4.3: lr4/praktiki.md
+      - Интерфейсы и эндпоинты: lr4/interfaces.md
+      - Выводы: lr4/conclusion.md
