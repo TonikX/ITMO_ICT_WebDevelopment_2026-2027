@@ -1,0 +1,14 @@
+.venv/
+venv/
+.local/
+.idea/
+.vscode/
+node_modules/
+dist/
+site/
+wheels/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env*
+*.log
