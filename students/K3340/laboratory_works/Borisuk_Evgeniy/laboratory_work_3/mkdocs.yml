@@ -1,0 +1,8 @@
+site_name: ЛР3 — бильярдный клуб
+theme:
+  name: mkdocs
+nav:
+  - Обзор: index.md
+  - Модель базы данных: models.md
+  - Установка: setup.md
+  - REST API: api.md
