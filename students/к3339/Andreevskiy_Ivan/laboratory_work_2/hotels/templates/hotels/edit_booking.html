@@ -1,0 +1,26 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Изменение бронирования{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Изменение бронирования</h2>
+
+    <h3>{{ booking.room.hotel.name }}</h3>
+    <p>Номер: {{ booking.room.room_type }}</p>
+
+    <form method="post">
+        {{ csrf_input }}
+
+        {{ form.as_p() }}
+
+        <button type="submit">Сохранить изменения</button>
+    </form>
+
+    <p>
+        <a href="{{ url('my_bookings') }}">Назад к бронированиям</a>
+    </p>
+</div>
+
+{% endblock %}

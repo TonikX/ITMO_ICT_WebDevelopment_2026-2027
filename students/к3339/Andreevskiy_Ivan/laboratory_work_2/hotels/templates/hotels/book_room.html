@@ -1,0 +1,29 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Бронирование номера{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Бронирование номера</h2>
+
+    <h3>{{ room.hotel.name }}</h3>
+    <p><strong>Тип номера:</strong> {{ room.room_type }}</p>
+    <p><strong>Цена:</strong> {{ room.price }} руб. за ночь</p>
+    <p><strong>Вместимость:</strong> {{ room.capacity }} чел.</p>
+    <p><strong>Удобства:</strong> {{ room.amenities }}</p>
+
+    <form method="post">
+        {{ csrf_input }}
+
+        {{ form.as_p() }}
+
+        <button type="submit">Забронировать</button>
+    </form>
+
+    <p>
+        <a href="{{ url('hotel_list') }}">Вернуться к отелям</a>
+    </p>
+</div>
+
+{% endblock %}

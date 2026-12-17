@@ -1,0 +1,9 @@
+/.venv/
+/.env
+/.local/
+/db.sqlite3
+/site/
+/dist/
+**/__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page and page.title %}{{ page.title }} — {% endif %}{{ config.site_name }}</title>
+  <link rel="stylesheet" href="{{ 'stylesheets/report.css' | url }}">
+</head>
+<body>
+  <header class="header"><div class="header-inner"><a href="{{ nav.homepage.url | url }}">{{ config.site_name }}</a></div></header>
+  <div class="layout">
+    <nav class="navigation" aria-label="Разделы отчёта">
+      <p class="navigation-title">Лабораторная работа №2</p>
+      {% for item in nav %}<a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+    </nav>
+    <main>{% if page %}{{ page.content }}{% endif %}</main>
+  </div>
+</body>
+</html>

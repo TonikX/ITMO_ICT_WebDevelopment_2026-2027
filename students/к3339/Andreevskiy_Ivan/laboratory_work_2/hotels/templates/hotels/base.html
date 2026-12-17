@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Бронирование отелей{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #333;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 18px 30px;
+        }
+
+        header h1 {
+            margin: 0 0 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 16px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        input, textarea, select {
+            padding: 9px;
+            margin: 6px 0 14px;
+            max-width: 100%;
+        }
+
+        button, .button {
+            background: #2980b9;
+            color: white;
+            border: 0;
+            padding: 9px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .danger {
+            background: #c0392b;
+        }
+
+        .message {
+            background: #eaf2f8;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+        .filters { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+        .filters label { display:flex; flex-direction:column; gap:6px; }
+        .filters input { width:180px; box-sizing:border-box; }
+        .filters input[type="search"] { width:260px; }
+        @media(max-width:480px) { header { padding:18px; } header h1 { font-size:24px; } .filters label,.filters input,.filters input[type="search"] { width:100%; } .card { padding:16px; } }
+        table { width:100%; border-collapse:collapse; }
+        th, td { padding:10px; text-align:left; border-bottom:1px solid #ddd; }
+        .table-wrap { overflow-x:auto; }
+        .table-wrap table { table-layout:fixed; font-size:14px; }
+        .table-wrap th, .table-wrap td { overflow-wrap:anywhere; }
+        .errorlist { color:#b02020; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>Система бронирования отелей</h1>
+
+    <nav>
+        <a href="{{ url('hotel_list') }}">Главная</a>
+
+        {% if user.is_authenticated %}
+            <a href="{{ url('my_bookings') }}">Мои бронирования</a>
+
+            {% if user.is_staff %}
+                <a href="{{ url('guest_report') }}">Отчёт гостей</a>
+                <a href="{{ url('staff_bookings') }}">Заселение и выселение</a>
+                <a href="/admin/">Администрирование</a>
+            {% endif %}
+
+            <form method="post" action="{{ url('logout') }}" style="display:inline">{{ csrf_input }}<button type="submit">Выйти</button></form>
+        {% else %}
+            <a href="{{ url('login') }}">Войти</a>
+            <a href="{{ url('register') }}">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    Система бронирования отелей
+</footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+site_name: Веб-программирование. Андреевский Иван. К3339
+
+theme:
+  name: material
+  language: ru
+  features:
+    - content.code.copy
+    - navigation.sections
+    - toc.integrate
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+nav:
+  - Главная: index.md
+  - ЛР2:
+      - Отчёт: lr2/index.md
+      - Модель данных: lr2/models.md
+      - Интерфейсы: lr2/interfaces.md
+      - Практики 2.1–2.3: lr2/practices.md
+      - Проверка требований: lr2/requirements.md
+      - Запуск и проверка: lr2/setup.md

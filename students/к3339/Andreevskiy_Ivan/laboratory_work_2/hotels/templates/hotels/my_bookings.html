@@ -1,0 +1,39 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Мои бронирования{% endblock %}
+
+{% block content %}
+
+<h2>Мои бронирования</h2>
+
+{% for booking in bookings %}
+    <div class="card">
+        <h3>{{ booking.room.hotel.name }}</h3>
+
+        <p><strong>Номер:</strong> {{ booking.room.room_type }}</p>
+        <p><strong>Цена за ночь:</strong> {{ booking.room.price }} руб.</p>
+        <p><strong>Дата заезда:</strong> {{ booking.check_in }}</p>
+        <p><strong>Дата выезда:</strong> {{ booking.check_out }}</p>
+
+        <p><strong>Статус:</strong> {{ booking.get_status_display() }}</p>
+        {% if booking.status == "reserved" %}
+        <a class="button"
+           href="{{ url('edit_booking', booking.id) }}">
+            Изменить даты
+        </a>
+
+        <form method="post"
+              action="{{ url('cancel_booking', booking.id) }}"
+              style="display: inline;">
+            {{ csrf_input }}
+            <button class="danger" type="submit">
+                Отменить бронирование
+            </button>
+        </form>
+        {% else %}<p>Проживание учтено сотрудником; изменение и отмена недоступны.</p>{% endif %}
+    </div>
+{% else %}
+    <p>У вас пока нет бронирований.</p>
+{% endfor %}
+
+{% endblock %}

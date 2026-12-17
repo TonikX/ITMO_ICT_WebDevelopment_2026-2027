@@ -1,0 +1,94 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Отели{% endblock %}
+
+{% block content %}
+
+<h2>Доступные отели</h2>
+
+<form method="get" class="filters">
+    <label>Название или адрес<input type="search" name="search" placeholder="Поиск отелей" value="{{ search }}"></label>
+    <label>Вместимость от<input type="number" name="capacity" min="1" value="{{ capacity }}"></label>
+    <label>Цена до, руб.<input type="number" name="max_price" min="0" step="0.01" value="{{ max_price }}"></label>
+    <button type="submit">Найти</button>
+    <a href="{{ url('hotel_list') }}">Сбросить</a>
+</form>
+
+{% for hotel in hotels %}
+    <div class="card">
+        <h2>{{ hotel.name }}</h2>
+
+        <p><strong>Владелец:</strong> {{ hotel.owner }}</p>
+        <p><strong>Адрес:</strong> {{ hotel.address }}</p>
+        <p>{{ hotel.description }}</p>
+
+        <h3>Номера</h3>
+
+        {% for room in hotel.rooms.all() %}
+            <div class="card">
+                <h4>{{ room.room_type }}</h4>
+
+                <p>Цена: {{ room.price }} руб. за ночь</p>
+                <p>Вместимость: {{ room.capacity }} чел.</p>
+                <p>Удобства: {{ room.amenities }}</p>
+
+                {% if user.is_authenticated %}
+                    <a class="button"
+                       href="{{ url('book_room', room.id) }}">
+                        Забронировать
+                    </a>
+
+                    <a class="button"
+                       href="{{ url('add_review', room.id) }}">
+                        Оставить отзыв
+                    </a>
+                {% else %}
+                    <p>
+                        <a href="{{ url('login') }}">Войдите</a>,
+                        чтобы забронировать номер или оставить отзыв.
+                    </p>
+                {% endif %}
+
+                <h4>Отзывы</h4>
+
+                {% for review in room.reviews.all() %}
+                    <p>
+                        <strong>{{ review.user.username }}</strong>
+                        — {{ review.rating }}/10
+                    </p>
+                    <p>{{ review.comment }}</p>
+                    <p>
+                        Проживание: {{ review.stay_start }}
+                        — {{ review.stay_end }}
+                    </p>
+                {% else %}
+                    <p>Отзывов пока нет.</p>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>В этом отеле пока нет номеров.</p>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Отели не найдены.</p>
+{% endfor %}
+
+<div>
+    {% if hotels.has_previous() %}
+        <a class="button"
+           href="?{{ filter_query }}&page={{ hotels.previous_page_number() }}">
+            Назад
+        </a>
+    {% endif %}
+
+    <span>Страница {{ hotels.number }} из {{ hotels.paginator.num_pages }}</span>
+
+    {% if hotels.has_next() %}
+        <a class="button"
+           href="?{{ filter_query }}&page={{ hotels.next_page_number() }}">
+            Далее
+        </a>
+    {% endif %}
+</div>
+
+{% endblock %}
