@@ -61,7 +61,7 @@ class RoomTypeWithRoomsSerializer(serializers.ModelSerializer):
 class ClientSerializer(serializers.ModelSerializer):
     class Meta:
         model = Client
-        fields = ["id", "passport_number", "last_name", "first_name", "patronymic", "city"]
+        fields = ["id", "passport_number", "last_name", "first_name", "patronymic", "residence"]
 
 
 class StayNestedSerializer(serializers.ModelSerializer):
@@ -69,7 +69,7 @@ class StayNestedSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Stay
-        fields = ["id", "room", "check_in_date", "check_out_date", "price_per_day"]
+        fields = ["id", "room", "check_in_date", "check_out_date", "price_per_day", "arrival_city"]
 
 
 # Вложенный сериализатор M2M (клиент -> история проживаний и номера)
@@ -84,7 +84,7 @@ class ClientWithStaysSerializer(serializers.ModelSerializer):
             "last_name",
             "first_name",
             "patronymic",
-            "city",
+            "residence",
             "stays",
         ]
 
@@ -109,6 +109,7 @@ class StaySerializer(serializers.ModelSerializer):
             "check_in_date",
             "check_out_date",
             "price_per_day",
+            "arrival_city",
         ]
 
     def validate(self, attrs):

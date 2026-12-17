@@ -53,7 +53,7 @@
 
 ### 3.1. Модель базы данных (PostgreSQL)
 
-![Схема базы данных гостиницы](DB_lab3_admin.png)
+![Схема базы данных гостиницы](DB_lab3_admin_v2.png)
 
 Схема базы данных нормализована до 3НФ и включает 7 предметных таблиц и стандартную таблицу `auth_user` для учётных записей администраторов (Djoser).
 
@@ -62,8 +62,8 @@
 | `room_type` (`RoomType`) | Справочник типов номеров | `id`, `name` (unique), `capacity` (1–3), `price_per_day` |
 | `floor` (`Floor`) | Этажи гостиницы | `id`, `number` (unique) |
 | `room` (`Room`) | Номерной фонд | `id`, `room_number` (unique), `phone` (unique), `floor` (FK), `room_type` (FK) |
-| `client` (`Client`) | Проживающие клиенты | `id`, `passport_number` (unique), ФИО, `city`; M2M `rooms` через `Stay` |
-| `stay` (`Stay`) | История заселений и проживаний | `id`, `client` (FK), `room` (FK), `check_in_date`, `check_out_date`, `price_per_day` |
+| `client` (`Client`) | Проживающие клиенты | `id`, `passport_number` (unique), ФИО, `residence`; M2M `rooms` через `Stay` |
+| `stay` (`Stay`) | История заселений и проживаний | `id`, `client` (FK), `room` (FK), `arrival_city`, `check_in_date`, `check_out_date`, `price_per_day` |
 | `staff` (`Staff`) | Служащие гостиницы | `id`, ФИО, `hire_date`, `dismissal_date`, `is_active`; M2M `floors` через `CleaningSchedule` |
 | `cleaning_schedule` (`CleaningSchedule`) | График уборки по дням недели | `id`, `staff` (FK), `floor` (FK), `day_of_week` (1–7) |
 | `auth_user` (`User`) | Администраторы системы | Стандартная модель Django для регистрации и токен-авторизации |
@@ -187,7 +187,7 @@ class StaffWithScheduleSerializer(serializers.ModelSerializer):
 | 2 | `GET` | `/api/analytics/clients-by-city/?city=Москва` | Количество и список клиентов из заданного города |
 | 3 | `GET` | `/api/analytics/client-cleaner/?client_id=4&day_of_week=1` | Служащий, убирающий номер указанного клиента в заданный день недели |
 | 4 | `GET` | `/api/analytics/free-rooms/` | Количество и список свободных номеров в гостинице |
-| 5 | `GET` | `/api/analytics/same-period-clients/?client_id=1&start_date=2026-10-01&end_date=2026-10-31` | Клиенты (с указанием города), проживавшие в те же дни, что и заданный клиент |
+| 5 | `GET` | `/api/analytics/same-period-clients/?client_id=1&start_date=2026-10-01&end_date=2026-10-31` | Клиенты (с указанием места жительства), проживавшие в те же дни, что и заданный клиент |
 | 6 | `GET` | `/api/analytics/quarterly-report/?quarter=4` (опц. `&year=2026`) | Квартальный отчёт: число клиентов и доход по каждому номеру, количество номеров на этаже, суммарный доход гостиницы |
 
 ---

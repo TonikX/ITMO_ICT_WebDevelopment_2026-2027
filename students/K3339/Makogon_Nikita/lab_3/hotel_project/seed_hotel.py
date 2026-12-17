@@ -28,20 +28,20 @@ r202 = Room.objects.create(room_number="202", phone="2002", floor=f2, room_type=
 r301 = Room.objects.create(room_number="301", phone="3001", floor=f3, room_type=rt_single)
 r302 = Room.objects.create(room_number="302", phone="3002", floor=f3, room_type=rt_triple)
 
-# Клиенты
-c1 = Client.objects.create(passport_number="4010 100001", last_name="Иванов", first_name="Сергей", patronymic="Петрович", city="Москва")
-c2 = Client.objects.create(passport_number="4011 200002", last_name="Смирнова", first_name="Ольга", patronymic="Андреевна", city="Москва")
-c3 = Client.objects.create(passport_number="4012 300003", last_name="Кузнецов", first_name="Артём", patronymic="Игоревич", city="Казань")
-c4 = Client.objects.create(passport_number="4013 400004", last_name="Попова", first_name="Мария", patronymic="Сергеевна", city="Новосибирск")
-c5 = Client.objects.create(passport_number="4014 500005", last_name="Волков", first_name="Дмитрий", patronymic="Олегович", city="Москва")
+# Клиенты (residence — место жительства)
+c1 = Client.objects.create(passport_number="4010 100001", last_name="Иванов", first_name="Сергей", patronymic="Петрович", residence="Москва")
+c2 = Client.objects.create(passport_number="4011 200002", last_name="Смирнова", first_name="Ольга", patronymic="Андреевна", residence="Москва")
+c3 = Client.objects.create(passport_number="4012 300003", last_name="Кузнецов", first_name="Артём", patronymic="Игоревич", residence="Казань")
+c4 = Client.objects.create(passport_number="4013 400004", last_name="Попова", first_name="Мария", patronymic="Сергеевна", residence="Новосибирск")
+c5 = Client.objects.create(passport_number="4014 500005", last_name="Волков", first_name="Дмитрий", patronymic="Олегович", residence="Екатеринбург")
 
-# Проживания (завершённые и текущие в Q4 2026)
-Stay.objects.create(client=c1, room=r101, check_in_date=date(2026, 10, 5), check_out_date=date(2026, 10, 12), price_per_day=rt_single.price_per_day)
-Stay.objects.create(client=c2, room=r201, check_in_date=date(2026, 10, 8), check_out_date=date(2026, 10, 15), price_per_day=rt_double.price_per_day)
-Stay.objects.create(client=c3, room=r101, check_in_date=date(2026, 10, 20), check_out_date=date(2026, 10, 25), price_per_day=rt_single.price_per_day)
-Stay.objects.create(client=c4, room=r201, check_in_date=date(2026, 11, 10), check_out_date=None, price_per_day=rt_double.price_per_day)
-Stay.objects.create(client=c5, room=r202, check_in_date=date(2026, 11, 15), check_out_date=None, price_per_day=rt_triple.price_per_day)
-Stay.objects.create(client=c1, room=r202, check_in_date=date(2026, 11, 18), check_out_date=None, price_per_day=rt_triple.price_per_day)
+# Проживания (arrival_city — город прибытия в конкретную поездку)
+Stay.objects.create(client=c1, room=r101, arrival_city="Москва", check_in_date=date(2026, 10, 5), check_out_date=date(2026, 10, 12), price_per_day=rt_single.price_per_day)
+Stay.objects.create(client=c2, room=r201, arrival_city="Москва", check_in_date=date(2026, 10, 8), check_out_date=date(2026, 10, 15), price_per_day=rt_double.price_per_day)
+Stay.objects.create(client=c3, room=r101, arrival_city="Казань", check_in_date=date(2026, 10, 20), check_out_date=date(2026, 10, 25), price_per_day=rt_single.price_per_day)
+Stay.objects.create(client=c4, room=r201, arrival_city="Новосибирск", check_in_date=date(2026, 11, 10), check_out_date=None, price_per_day=rt_double.price_per_day)
+Stay.objects.create(client=c5, room=r202, arrival_city="Москва", check_in_date=date(2026, 11, 15), check_out_date=None, price_per_day=rt_triple.price_per_day)
+Stay.objects.create(client=c1, room=r202, arrival_city="Сочи", check_in_date=date(2026, 11, 18), check_out_date=None, price_per_day=rt_triple.price_per_day)
 
 # Служащие
 s1 = Staff.objects.create(last_name="Морозова", first_name="Елена", patronymic="Викторовна", hire_date=date(2024, 3, 1))

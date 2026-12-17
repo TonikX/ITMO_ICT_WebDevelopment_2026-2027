@@ -202,10 +202,10 @@ class ClientsByCityAnalyticsView(APIView):
         if not city:
             raise ValidationError({"city": "Укажите параметр 'city'."})
 
-        clients = Client.objects.filter(city__iexact=city)
+        clients = Client.objects.filter(stays__arrival_city__iexact=city).distinct()
         return Response(
             {
-                "city": city,
+                "arrival_city": city,
                 "clients_count": clients.count(),
                 "clients": ClientSerializer(clients, many=True).data,
             }

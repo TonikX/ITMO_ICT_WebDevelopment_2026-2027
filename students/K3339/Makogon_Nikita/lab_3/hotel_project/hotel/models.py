@@ -69,7 +69,7 @@ class Client(models.Model):
     last_name = models.CharField(max_length=100, verbose_name="Фамилия")
     first_name = models.CharField(max_length=100, verbose_name="Имя")
     patronymic = models.CharField(max_length=100, blank=True, default="", verbose_name="Отчество")
-    city = models.CharField(max_length=100, verbose_name="Город прибытия")
+    residence = models.CharField("Место жительства", max_length=150)
     rooms = models.ManyToManyField(
         Room,
         through="Stay",
@@ -109,6 +109,7 @@ class Stay(models.Model):
         validators=[MinValueValidator(0)],
         verbose_name="Стоимость суток на момент заселения",
     )
+    arrival_city = models.CharField("Город прибытия", max_length=100)
 
     class Meta:
         db_table = "stay"
