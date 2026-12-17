@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 1 - Сокеты</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --accent: #10b981;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #1e1b4b 0%, var(--card-bg) 100%);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(79, 70, 229, 0.2);
+            color: #818cf8;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            border: 1px solid rgba(129, 140, 248, 0.3);
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        .task-name {
+            font-weight: 500;
+            color: var(--text);
+        }
+        .task-proto {
+            font-family: monospace;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Лабораторная работа №1</h1>
+            <p class="subtitle">Работа с сетевыми сокетами в Python</p>
+            <span class="badge">HTTP-сервер на сокетах (socket.SOCK_STREAM)</span>
+        </header>
+
+        <div class="card">
+            <h2>Информация о странице</h2>
+            <p>Эта HTML-страница успешно передана клиенту по протоколу HTTP/1.1 через TCP-сокет без использования встроенных HTTP-фреймворков и библиотек high-level серверов (вроде <code>http.server</code> или Flask).</p>
+            <p>Сервер вручную прочитал файл <code>index.html</code>, вычислил размер в байтах для заголовка <code>Content-Length</code> и сформировал корректный HTTP-ответ со статус-кодом <code>200 OK</code>.</p>
+        </div>
+
+        <div class="card">
+            <h2>Структура лабораторной работы</h2>
+            <ul>
+                <li>
+                    <span class="task-name">Задание 1: Обмен сообщениями "Hello, server" / "Hello, client"</span>
+                    <span class="task-proto">UDP (SOCK_DGRAM)</span>
+                </li>
+                <li>
+                    <span class="task-name">Задание 2: Математические вычисления с параметрами от клиента</span>
+                    <span class="task-proto">TCP (SOCK_STREAM)</span>
+                </li>
+                <li>
+                    <span class="task-name">Задание 3: Раздача статической HTML-страницы по HTTP</span>
+                    <span class="task-proto">TCP / HTTP 1.1</span>
+                </li>
+                <li>
+                    <span class="task-name">Задание 4: Многопользовательский чат с идентификацией</span>
+                    <span class="task-proto">TCP + Threading</span>
+                </li>
+                <li>
+                    <span class="task-name">Задание 5: Веб-сервер с обработкой GET/POST (журнал оценок)</span>
+                    <span class="task-proto">TCP / HTTP Server</span>
+                </li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>ИТМО - Веб-программирование &bull; 2025-2026</p>
+        </footer>
+    </div>
+</body>
+</html>
