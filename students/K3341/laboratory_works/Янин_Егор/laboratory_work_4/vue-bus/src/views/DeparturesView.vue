@@ -6,7 +6,7 @@
       <v-btn variant="outlined" :disabled="!date || loading" @click="load">Обновить</v-btn>
     </div>
 
-    <v-alert v-if="error" type="error" variant="tonal">{{ error }}</v-alert>
+    <v-alert v-if="errorMessage" type="error" variant="tonal">{{ errorMessage }}</v-alert>
     <v-progress-linear v-else-if="loading" indeterminate color="primary" />
     <v-card v-else variant="outlined">
       <v-card-text v-if="!rows.length" class="text-center py-8">
@@ -25,11 +25,11 @@
         </thead>
         <tbody>
           <tr v-for="row in rows" :key="row.id ?? pair(row)">
-            <td>{{ routes[row.route] || '#' + row.route }}</td>
-            <td>{{ buses[row.bus] || '#' + row.bus }}</td>
+            <td>{{ routeName(row.route) }}</td>
+            <td>{{ busName(row.bus) }}</td>
             <td>
-              <v-chip size="small" :color="statuses[row.status].color">
-                {{ statuses[row.status].label }}
+              <v-chip size="small" :color="statuses[row.status]?.color || 'secondary'">
+                {{ statuses[row.status]?.label || row.status }}
               </v-chip>
             </td>
             <td>{{ row.actual_departure?.slice(0, 5) || '—' }}</td>
@@ -53,8 +53,8 @@
       <v-card v-if="draft" title="Регистрация выхода">
         <v-card-text>
           <p class="mb-4">
-            Маршрут {{ routes[draft.route] || '#' + draft.route }} ·
-            Автобус {{ buses[draft.bus] || '#' + draft.bus }} ·
+            Маршрут {{ routeName(draft.route) }} ·
+            Автобус {{ busName(draft.bus) }} ·
             {{ draft.service_date.split('-').reverse().join('.') }}
           </p>
           <v-alert v-if="saveError" type="error" class="mb-4">{{ saveError }}</v-alert>
@@ -100,11 +100,26 @@
 <script>
 import api from '@/api'
 
+function localDateString(date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+function listFromResponse(data, resourceName) {
+  const results = Array.isArray(data) ? data : data?.results
+  if (!Array.isArray(results)) {
+    throw new Error(`Сервер вернул некорректный список: ${resourceName}.`)
+  }
+  return results
+}
+
 export default {
   name: 'DeparturesView',
   data() {
     return {
-      date: new Date().toLocaleDateString('sv-SE'),
+      date: localDateString(new Date()),
       statuses: {
         planned: { label: 'Запланирован', color: 'primary' },
         departed: { label: 'На маршруте', color: 'success' },
@@ -116,10 +131,10 @@ export default {
         other: 'Другая причина',
       },
       rows: [],
-      routes: {},
-      buses: {},
+      routes: [],
+      buses: [],
       loading: false,
-      error: '',
+      errorMessage: '',
       dialog: false,
       draft: null,
       saving: false,
@@ -137,43 +152,61 @@ export default {
     },
   },
   watch: {
-    date: { immediate: true, handler: 'load' },
+    date() {
+      this.load()
+    },
   },
   methods: {
     pair(row) {
       return row.bus + ':' + row.route
     },
+    routeName(id) {
+      const route = this.routes.find((item) => String(item.id) === String(id))
+      return route ? route.route_number : `#${id}`
+    },
+    busName(id) {
+      const bus = this.buses.find((item) => String(item.id) === String(id))
+      return bus ? bus.registration_number : `#${id}`
+    },
     async load() {
       const id = ++this.requestId
       const date = this.date
       this.rows = []
-      this.error = ''
+      this.errorMessage = ''
       this.loading = Boolean(date)
       if (!date) return
       try {
-        const [statuses, schedules, buses, routes] = await Promise.all([
+        const [statusResponse, scheduleResponse, busResponse, routeResponse] = await Promise.all([
           api.get('/api/line-statuses/', { params: { service_date: date } }),
           api.get('/api/schedules/', { params: { work_date: date } }),
           api.get('/api/buses/all/'),
           api.get('/api/routes/all/'),
         ])
         if (id !== this.requestId) return
-        this.buses = Object.fromEntries(buses.data.map(b => [b.id, b.registration_number]))
-        this.routes = Object.fromEntries(routes.data.map(r => [r.id, r.route_number]))
+        const rows = listFromResponse(statusResponse.data, 'выходы')
+        const schedules = listFromResponse(scheduleResponse.data, 'расписание')
+        this.buses = listFromResponse(busResponse.data, 'автобусы')
+        this.routes = listFromResponse(routeResponse.data, 'маршруты')
 
-        // У статуса нет ссылки на смену: дополняем только отсутствующие пары за день.
-        const rows = [...statuses.data]
-        const known = new Set(rows.map(this.pair))
-        for (const shift of schedules.data) {
+        const known = new Set(rows.map((row) => this.pair(row)))
+        for (const shift of schedules) {
           const key = this.pair(shift)
           if (known.has(key)) continue
           known.add(key)
-          rows.push({ bus: shift.bus, route: shift.route, service_date: date, status: 'planned' })
+          rows.push({
+            bus: shift.bus,
+            route: shift.route,
+            service_date: date,
+            status: 'planned',
+          })
         }
         this.rows = rows
       } catch (error) {
         if (id === this.requestId) {
-          this.error = error.response?.data?.detail || 'Не удалось загрузить выходы автобусов.'
+          this.errorMessage =
+            error.response?.data?.detail ||
+            error.message ||
+            'Не удалось загрузить выходы автобусов.'
         }
       } finally {
         if (id === this.requestId) this.loading = false
@@ -223,6 +256,9 @@ export default {
         this.saving = false
       }
     },
+  },
+  mounted() {
+    this.load()
   },
 }
 </script>
