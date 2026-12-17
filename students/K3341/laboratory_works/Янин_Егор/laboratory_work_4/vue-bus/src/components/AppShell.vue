@@ -48,6 +48,7 @@ export default {
         { name: 'Buses', label: 'Автобусы' },
         { name: 'Routes', label: 'Маршруты' },
         { name: 'Schedules', label: 'Расписания' },
+        { name: 'Reports', label: 'Отчеты' },
       ],
     }
   },

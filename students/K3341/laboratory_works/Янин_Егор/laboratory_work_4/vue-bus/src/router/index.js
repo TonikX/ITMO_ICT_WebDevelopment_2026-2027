@@ -6,6 +6,7 @@ import BusManagment from '@/views/BusManagment.vue'
 import BusDetails from '@/views/BusDetails.vue'
 import RouteManagement from '@/views/RouteManagement.vue'
 import RouteDetails from '@/views/RouteDetails.vue'
+import ReportsView from '@/views/ReportsView.vue'
 import HomeView from '@/views/HomeView.vue'
 import AuthView from '@/views/AuthView.vue'
 import SectionPlaceholder from '@/views/SectionPlaceholder.vue'
@@ -64,6 +65,11 @@ const router = createRouter({
             title: 'Расписания',
             description: 'Раздел управления расписаниями пока не реализован.',
           },
+        },
+        {
+          path: 'reports',
+          name: 'Reports',
+          component: ReportsView,
         },
       ],
     },

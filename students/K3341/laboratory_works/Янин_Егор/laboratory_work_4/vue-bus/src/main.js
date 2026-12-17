@@ -29,6 +29,9 @@ import {
   VTextField,
   VToolbarTitle,
   VDivider,
+  VTabs,
+  VTab,
+  VTable,
 } from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 
@@ -58,6 +61,9 @@ const vuetify = createVuetify({
     VTextField,
     VToolbarTitle,
     VDivider,
+    VTabs,
+    VTab,
+    VTable,
   },
   directives,
 })
