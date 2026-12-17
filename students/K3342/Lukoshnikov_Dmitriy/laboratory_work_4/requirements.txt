@@ -1,0 +1,6 @@
+Django==5.2.20
+djangorestframework==3.17.2
+django-cors-headers==4.9.0
+djoser==2.3.5
+psycopg[binary]==3.3.10
+pgserver==0.1.4
