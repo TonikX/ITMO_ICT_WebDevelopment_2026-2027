@@ -11,6 +11,7 @@ import HomeView from '@/views/HomeView.vue'
 import AuthView from '@/views/AuthView.vue'
 import SectionPlaceholder from '@/views/SectionPlaceholder.vue'
 import ProfileView from '@/views/ProfileView.vue'
+import Schedules from '@/views/Schedules.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -61,11 +62,7 @@ const router = createRouter({
         {
           path: 'management/schedules',
           name: 'Schedules',
-          component: SectionPlaceholder,
-          props: {
-            title: 'Расписания',
-            description: 'Раздел управления расписаниями пока не реализован.',
-          },
+          component: Schedules,
         },
         {
           path: 'reports',
