@@ -10,6 +10,14 @@ class UserSerializer(serializers.ModelSerializer):
         fields = ('id', 'username', 'phone', 'role')
 
 
+class DjoserUserSerializer(serializers.ModelSerializer):
+    role = serializers.CharField(read_only=True)
+
+    class Meta:
+        model = User
+        fields = ('id', 'username', 'email', 'first_name', 'last_name', 'phone', 'role')
+
+
 class BusTypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = BusType

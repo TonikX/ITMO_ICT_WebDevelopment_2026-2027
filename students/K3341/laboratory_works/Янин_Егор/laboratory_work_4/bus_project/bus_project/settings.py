@@ -144,6 +144,13 @@ REST_FRAMEWORK = {
     ],
 }
 
+DJOSER = {
+    'SERIALIZERS': {
+        'current_user': 'bus.serializers.DjoserUserSerializer',
+        'user': 'bus.serializers.DjoserUserSerializer',
+    },
+}
+
 SIMPLE_JWT = {
    'AUTH_HEADER_TYPES': ('JWT',),
 }
