@@ -1,0 +1,35 @@
+.page-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.v-data-table th {
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Ссылки внутри страниц — в цвете темы, без подчёркивания */
+.v-main a:not(.v-btn):not(.v-list-item),
+.v-overlay a:not(.v-btn):not(.v-list-item) {
+  color: rgb(var(--v-theme-primary));
+  text-decoration: none;
+}
+.v-main a:not(.v-btn):not(.v-list-item):hover,
+.v-overlay a:not(.v-btn):not(.v-list-item):hover {
+  text-decoration: underline;
+}
+
+@media print {
+  .v-navigation-drawer,
+  .v-app-bar,
+  .v-btn {
+    display: none !important;
+  }
+  .v-main {
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,34 @@
+site_name: "Laboratory Work 4 : Vue.js"
+site_description: Клиентская часть информационной системы библиотеки (вариант 2) на Vue.js и Vuetify
+docs_dir: docs
+theme:
+  name: material
+  language: ru
+  palette:
+    primary: green
+  features:
+    - navigation.sections
+    - content.code.copy
+nav:
+  - Главная: index.md
+  - Практические работы:
+      - "4.2. Введение во Vue.js": practice4_2.md
+      - "4.3. Настройка CORS": practice4_3.md
+  - "Вариант 2 «Библиотека»":
+      - Список интерфейсов: lab4/interfaces.md
+      - Установка и запуск: lab4/setup.md
+      - Архитектура клиента: lab4/architecture.md
+      - Авторизация и профиль: lab4/auth.md
+      - Читатели и выдачи: lab4/readers.md
+      - Книги и экземпляры: lab4/books.md
+      - Справочники: lab4/dictionaries.md
+      - Аналитика и отчёт: lab4/analytics.md
+  - Вывод: conclusion.md
+markdown_extensions:
+  - toc:
+      permalink: true
+  - tables
+  - admonition
+  - attr_list
+  - pymdownx.highlight
+  - pymdownx.superfences
