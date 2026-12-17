@@ -1,0 +1,25 @@
+site_name: Гостиничный сервис · ЛР №4
+site_author: Петрова Мария
+site_description: Клиентская часть системы администрирования гостиницы на React
+use_directory_urls: false
+theme:
+  name: mkdocs
+  locale: ru
+  highlightjs: false
+nav:
+  - Цель работы: index.md
+  - Постановка задачи: task.md
+  - Технологии: technologies.md
+  - Реализация: implementation.md
+  - Авторизация: auth.md
+  - Интерфейсы: interface.md
+  - Вывод: conclusion.md
+validation:
+  links:
+    not_found: warn
+    absolute_links: warn
+    anchors: warn
+site_dir: .tools/site-lab4
+
+markdown_extensions:
+  - attr_list

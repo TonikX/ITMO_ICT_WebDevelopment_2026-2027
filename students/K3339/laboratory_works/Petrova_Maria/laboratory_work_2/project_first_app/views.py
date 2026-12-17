@@ -214,7 +214,6 @@ def create_review(request, room_id):
             'room': room,
         }
     )
-
 @login_required
 def recent_guests(request):
     if not request.user.is_staff:
@@ -232,8 +231,62 @@ def recent_guests(request):
         'room__hotel'
     ).order_by('-check_in')
 
+    reservations = Reservation.objects.select_related(
+        'user',
+        'room',
+        'room__hotel'
+    ).order_by('check_in')
+
     return render(
         request,
         'project_first_app/recent_guests.html',
-        {'stays': stays}
+        {
+            'stays': stays,
+            'reservations': reservations,
+        }
     )
+
+@login_required
+def check_in_guest(request, reservation_id):
+    if not request.user.is_staff:
+        return redirect('room_list')
+
+    reservation = get_object_or_404(
+        Reservation,
+        id=reservation_id
+    )
+
+    if request.method == 'POST':
+        check_in = timezone.now()
+
+        exists = Stay.objects.filter(
+            user=reservation.user,
+            room=reservation.room,
+            check_out__isnull=True
+        ).exists()
+
+        if not exists:
+            Stay.objects.create(
+                user=reservation.user,
+                room=reservation.room,
+                check_in=check_in
+            )
+
+    return redirect('recent_guests')
+
+
+@login_required
+def check_out_guest(request, stay_id):
+    if not request.user.is_staff:
+        return redirect('room_list')
+
+    stay = get_object_or_404(
+        Stay,
+        id=stay_id
+    )
+
+    if request.method == 'POST' and stay.check_out is None:
+        stay.check_out = timezone.now()
+        stay.save()
+
+    return redirect('recent_guests')

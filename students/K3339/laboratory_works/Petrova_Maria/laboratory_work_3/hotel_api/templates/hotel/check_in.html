@@ -11,9 +11,17 @@
 </select>
 </div>
 <div class="col-md-6">
-<label class="form-label" for="guests">Гости</label>
-<select class="form-select" id="guests" name="guests" required multiple size=6>
-</select>
+<label class="form-label" for="guests-toggle">Гости</label>
+<div class="guest-picker" id="guest-picker">
+<button class="form-select text-start" type="button" id="guests-toggle" aria-expanded="false" aria-controls="guests-panel" disabled>Выберите гостей</button>
+<div class="guest-picker-panel" id="guests-panel" hidden>
+<label class="visually-hidden" for="guests-search">Поиск гостей по ФИО</label>
+<input class="form-control mb-2" type="search" id="guests-search" placeholder="Поиск по ФИО" autocomplete="off">
+<div class="guest-picker-options" id="guests-options" role="group" aria-label="Гости"></div>
+<p class="text-secondary small mb-0" id="guests-empty" role="status" hidden>Гости не найдены.</p>
+</div>
+<select id="guests" name="guests" multiple hidden></select>
+</div>
 </div>
 <div class="col-md-6">
 <label class="form-label" for="check_in">Дата заселения</label>
@@ -24,7 +32,7 @@
 <input class="form-control" type="date" id="planned_check_out" name="planned_check_out" required>
 </div>
 <div class="col-12">
-<p class="text-secondary">Для выбора нескольких гостей удерживайте Ctrl (Command на macOS). Вместимость, даты и стоимость проверяет сервер.</p>
+
 <button type="submit" class="btn btn-primary" disabled>Заселить</button>
 </div>
 </form>
@@ -36,8 +44,8 @@ async function loadOptions() {
         api("{% url 'hotel_app:room-list' %}"), api("{% url 'hotel_app:guest-list' %}")
     ]);
     fillSelect('room', rooms, room => room.number);
-    fillSelect('guests', guests, guest => `${guest.last_name} ${guest.first_name} ${guest.middle_name} (ID ${guest.id})`);
-    document.querySelector('#create-form button').disabled = !rooms.length || !guests.length;
+    fillGuestPicker(guests);
+    document.querySelector('#create-form button[type=submit]').disabled = !rooms.length || !guests.length;
     if (!rooms.length || !guests.length) showMessage('Сначала добавьте хотя бы один номер и одного гостя.');
 }
 bindForm("{% url 'hotel_app:check-in' %}", 'Заселение выполнено.');

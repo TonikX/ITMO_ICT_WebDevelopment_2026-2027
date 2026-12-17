@@ -43,6 +43,77 @@ function fillSelect(id, items, label) {
     if (!select.multiple) select.add(new Option('Выберите…', ''));
     items.forEach(item => select.add(new Option(label(item), item.id)));
 }
+function fillGuestPicker(guests) {
+    const picker = document.getElementById('guest-picker');
+    const toggle = document.getElementById('guests-toggle');
+    const panel = document.getElementById('guests-panel');
+    const search = document.getElementById('guests-search');
+    const options = document.getElementById('guests-options');
+    const empty = document.getElementById('guests-empty');
+    const select = document.getElementById('guests');
+    const fullName = guest => [guest.last_name, guest.first_name, guest.middle_name].filter(Boolean).join(' ');
+    fillSelect('guests', guests, fullName);
+    options.replaceChildren();
+    const updateLabel = () => {
+        const count = select.selectedOptions.length;
+        toggle.textContent = count ? `Выбрано гостей: ${count}` : 'Выберите гостей';
+    };
+    const setOpen = open => {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) search.focus();
+    };
+    guests.forEach((guest, index) => {
+        const label = document.createElement('label');
+        label.className = 'guest-picker-option';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'form-check-input';
+        const name = document.createElement('span');
+        name.textContent = fullName(guest);
+        checkbox.addEventListener('change', () => {
+            select.options[index].selected = checkbox.checked;
+            updateLabel();
+        });
+        label.append(checkbox, name);
+        options.append(label);
+    });
+    const filter = () => {
+        const query = search.value.trim().toLocaleLowerCase('ru');
+        let visible = 0;
+        Array.from(options.children).forEach(label => {
+            label.hidden = !label.textContent.toLocaleLowerCase('ru').includes(query);
+            if (!label.hidden) visible++;
+        });
+        empty.hidden = visible > 0;
+    };
+    toggle.disabled = !guests.length;
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    search.addEventListener('input', filter);
+    document.addEventListener('click', event => {
+        if (!picker.contains(event.target)) setOpen(false);
+    });
+    picker.addEventListener('focusout', event => {
+        if (!picker.contains(event.relatedTarget)) setOpen(false);
+    });
+    picker.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    select.form.addEventListener('reset', () => {
+        queueMicrotask(() => {
+            options.querySelectorAll('input').forEach(checkbox => { checkbox.checked = false; });
+            search.value = '';
+            filter();
+            updateLabel();
+            setOpen(false);
+        });
+    });
+    updateLabel();
+    filter();
+}
 function fillTable(id, rows) {
     const body = document.getElementById(id);
     body.replaceChildren();
@@ -55,6 +126,11 @@ function bindForm(url, successText, afterSave) {
     const form = document.getElementById('create-form');
     form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (form.elements.guests && !form.elements.guests.selectedOptions.length) {
+            showMessage('Выберите хотя бы одного гостя.');
+            document.getElementById('guests-toggle').focus();
+            return;
+        }
         const button = form.querySelector('button[type=submit]');
         button.disabled = true;
         try {
