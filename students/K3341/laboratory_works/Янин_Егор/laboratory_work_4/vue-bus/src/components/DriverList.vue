@@ -36,7 +36,7 @@
 export default {
     name: 'DriverList',
     props: {
-        drivers: {
+        buses: {
             type: Array,
             required: true
         },
@@ -54,7 +54,7 @@ export default {
     computed: {
         filteredDrivers() {
             const search = (this.nameFilter || '').trim().toLocaleLowerCase();
-            return this.drivers.filter((driver) => {
+            return this.buses.filter((driver) => {
                 const driverClassId = typeof driver.driver_class === 'object'
                     ? driver.driver_class?.id
                     : driver.driver_class;

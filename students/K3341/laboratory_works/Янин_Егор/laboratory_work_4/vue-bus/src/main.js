@@ -28,6 +28,7 @@ import {
   VSpacer,
   VTextField,
   VToolbarTitle,
+  VDivider,
 } from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 
@@ -56,6 +57,7 @@ const vuetify = createVuetify({
     VSpacer,
     VTextField,
     VToolbarTitle,
+    VDivider,
   },
   directives,
 })

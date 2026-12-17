@@ -5,7 +5,7 @@
     <DriverForm @saved="fetchDrivers" />
     <v-divider class="my-4"></v-divider>
     <h2 class="text-h4">Список водителей</h2>
-    <DriverList :drivers="drivers" :driver-classes="driverClasses" />
+    <DriverList :buses="drivers" :driver-classes="driverClasses" />
   </div>
   </v-container>
 </template>
