@@ -49,6 +49,7 @@ export default {
         { name: 'Routes', label: 'Маршруты' },
         { name: 'Schedules', label: 'Расписания' },
         { name: 'Reports', label: 'Отчеты' },
+        { name: 'Profile', label: 'Личный кабинет' },
       ],
     }
   },
