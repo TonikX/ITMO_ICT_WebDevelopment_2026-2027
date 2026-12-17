@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+db.sqlite3
+
+# Node / Vue
+node_modules/
+dist/
+.vite/
+
+# MkDocs
+site/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# демо-данные воинов для практики 4.2
+!practice_4_2/warriors_project/db.sqlite3
