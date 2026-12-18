@@ -26,6 +26,7 @@ router.register("reports", ReportViewSet, basename="reports")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api-auth/", include("rest_framework.urls", namespace="rest_framework")),
     path("api/auth/users/", UserViewSet.as_view({"post": "create"}), name="user-list"),
     path(
         "api/auth/users/me/",
