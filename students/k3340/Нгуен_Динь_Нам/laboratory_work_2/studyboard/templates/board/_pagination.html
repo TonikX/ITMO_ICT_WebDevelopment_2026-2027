@@ -1,0 +1,23 @@
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Страницы списка">
+    {% if page_obj.has_previous %}
+    <a
+      class="button secondary"
+      href="?page={{ page_obj.previous_page_number }}{% if filter_query %}&amp;{{ filter_query }}{% endif %}"
+      >Назад</a
+    >
+    {% endif %}
+
+    <span>
+      Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+    <a
+      class="button secondary"
+      href="?page={{ page_obj.next_page_number }}{% if filter_query %}&amp;{{ filter_query }}{% endif %}"
+      >Далее</a
+    >
+    {% endif %}
+</nav>
+{% endif %}

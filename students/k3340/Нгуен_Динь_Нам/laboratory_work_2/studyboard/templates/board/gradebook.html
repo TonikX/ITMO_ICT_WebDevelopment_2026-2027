@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Журнал оценок{% endblock title %}
+
+{% block content %}
+<h1>Журнал оценок</h1>
+<p class="muted">Результаты всех учеников класса по домашним заданиям.</p>
+
+<form class="filters" method="get" aria-label="Поиск и фильтрация">
+    <div class="filter-search">
+        <label for="q">Ученик</label>
+        <input
+        id="q"
+        name="q"
+        value="{{ q }}"
+        placeholder="Имя, фамилия или логин"
+        >
+    </div>
+
+    <div>
+        <label for="subject">Предмет</label>
+        <select id="subject" name="subject">
+        <option value="">Все предметы</option>
+
+        {% for item in subjects %}
+            <option
+            value="{{ item.pk }}"
+            {% if subject == item.pk|stringformat:"s" %}selected{% endif %}
+            >{{ item.name }}</option>
+        {% endfor %}
+        </select>
+    </div>
+
+    <button class="button" type="submit">Найти</button>
+    <a href="{% url 'gradebook' %}">Сбросить</a>
+</form>
+
+<p class="muted">
+    Учеников: {{ page_obj.paginator.count }}
+</p>
+
+<div class="table-wrap gradebook">
+    <table>
+        <thead>
+        <tr>
+            <th class="student-column" scope="col">Ученик</th>
+
+            {% for task in assignments %}
+            <th scope="col">
+                <a href="{% url 'assignment_detail' task.pk %}">
+                {{ task.title }}
+                </a>
+                <span class="subline">{{ task.subject.name }}</span>
+            </th>
+            {% empty %}
+            <th scope="col">Заданий пока нет</th>
+            {% endfor %}
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for row in rows %}
+            <tr>
+            <th class="student-column" scope="row">
+                {% with student=row.student %}
+                {{ student.get_full_name|default:student.username }}
+                <span class="subline">@{{ student.username }}</span>
+                {% endwith %}
+            </th>
+
+            {% for cell in row.cells %}
+                <td>
+                {% if cell %}
+                    {% if cell.grade != None %}
+                    <span class="grade-number">{{ cell.grade }}</span>
+                    {% else %}
+                    <span class="pending-grade">На проверке</span>
+                    {% endif %}
+                {% else %}
+                    <span class="muted">—</span>
+                {% endif %}
+                </td>
+            {% empty %}
+                <td>—</td>
+            {% endfor %}
+            </tr>
+        {% empty %}
+            <tr>
+            <td class="empty-cell" colspan="{{ column_count }}">
+                Ученики не найдены.
+            </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% include "board/_pagination.html" %}
+{% endblock content %}

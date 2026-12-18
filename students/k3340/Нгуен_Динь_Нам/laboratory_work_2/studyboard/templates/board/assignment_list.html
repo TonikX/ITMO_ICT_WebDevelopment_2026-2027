@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Задания{% endblock %}
+
+{% block content %}
+<h1>Домашние задания</h1>
+<p class="muted">Задания по всем предметам, сроки сдачи и условия выполнения.</p>
+
+<form class="filters" method="get" aria-label="Поиск и фильтрация">
+  <div class="filter-search">
+    <label for="q">Поиск</label>
+    <input
+      id="q"
+      name="q"
+      value="{{ q }}"
+      placeholder="Название, тема или предмет"
+    >
+  </div>
+
+  <div>
+    <label for="subject">Предмет</label>
+    <select id="subject" name="subject">
+      <option value="">Все предметы</option>
+      {% for item in subjects %}
+        <option
+          value="{{ item.pk }}"
+          {% if subject == item.pk|stringformat:"s" %}selected{% endif %}
+        >{{ item.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <label for="period">Срок сдачи</label>
+    <select id="period" name="period">
+      <option value="">Все задания</option>
+      <option value="open" {% if period == "open" %}selected{% endif %}>
+        Срок открыт
+      </option>
+      <option value="overdue" {% if period == "overdue" %}selected{% endif %}>
+        Срок прошёл
+      </option>
+    </select>
+  </div>
+
+  <button class="button" type="submit">Найти</button>
+  <a href="{% url 'assignment_list' %}">Сбросить</a>
+</form>
+
+<p class="muted">Найдено заданий: {{ page_obj.paginator.count }}</p>
+
+<div class="card-grid">
+  {% for task in page_obj %}
+    <article class="panel assignment-card">
+      <span class="subject-chip">{{ task.subject.name }}</span>
+      <h2>
+        <a href="{% url 'assignment_detail' task.pk %}">{{ task.title }}</a>
+      </h2>
+
+      <p class="muted">
+        {{ task.teacher.get_full_name|default:task.teacher.username }}
+      </p>
+
+      <p class="card-description">{{ task.description|truncatewords:25 }}</p>
+
+      <div class="card-bottom">
+        <div>
+          <span class="muted">Сдать до</span><br>
+          <strong>{{ task.deadline|date:"d.m.Y H:i" }}</strong>
+          {% if task.is_overdue %}
+            <span class="late-text">Срок прошёл</span>
+          {% endif %}
+        </div>
+        <a class="button secondary" href="{% url 'assignment_detail' task.pk %}">
+          Открыть
+        </a>
+      </div>
+    </article>
+  {% empty %}
+    <p class="panel">Заданий не найдено. Измените условия поиска.</p>
+  {% endfor %}
+</div>
+
+{% include "board/_pagination.html" %}
+{% endblock %}

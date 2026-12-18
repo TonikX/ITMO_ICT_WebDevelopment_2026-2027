@@ -1,0 +1,195 @@
+[
+{
+  "model": "project_first_app.carowner",
+  "pk": 1,
+  "fields": {
+    "last_name": "Hoang",
+    "first_name": "Ngoc Dat",
+    "birth_date": "1997-12-20T05:00:00Z"
+  }
+},
+{
+  "model": "project_first_app.carowner",
+  "pk": 2,
+  "fields": {
+    "last_name": "Nguyen",
+    "first_name": "Duc Hao",
+    "birth_date": "1996-02-23T05:30:00Z"
+  }
+},
+{
+  "model": "project_first_app.carowner",
+  "pk": 3,
+  "fields": {
+    "last_name": "Pham",
+    "first_name": "Thuy Duong",
+    "birth_date": "2000-11-11T10:32:07Z"
+  }
+},
+{
+  "model": "project_first_app.carowner",
+  "pk": 4,
+  "fields": {
+    "last_name": "Nguyen",
+    "first_name": "Van Chinh",
+    "birth_date": "2000-02-23T16:00:00Z"
+  }
+},
+{
+  "model": "project_first_app.carowner",
+  "pk": 5,
+  "fields": {
+    "last_name": "Nguyen",
+    "first_name": "Van Chinh",
+    "birth_date": "2000-02-23T16:00:00Z"
+  }
+},
+{
+  "model": "project_first_app.carowner",
+  "pk": 6,
+  "fields": {
+    "last_name": "Cao",
+    "first_name": "Ngoc Tuan",
+    "birth_date": "1997-02-28T00:00:00Z"
+  }
+},
+{
+  "model": "project_first_app.carowner",
+  "pk": 7,
+  "fields": {
+    "last_name": "Nguyen",
+    "first_name": "Hoang Tung",
+    "birth_date": "2000-05-15T05:00:00Z"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 1,
+  "fields": {
+    "license_plate": "A123AA133",
+    "brand": "Mercedes",
+    "model": "C200",
+    "color": "Чёрный"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 2,
+  "fields": {
+    "license_plate": "A123AA111",
+    "brand": "Kia",
+    "model": "Morning",
+    "color": "Белый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 3,
+  "fields": {
+    "license_plate": "E444EE123",
+    "brand": "BMW",
+    "model": "X7",
+    "color": "Чёрный"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 4,
+  "fields": {
+    "license_plate": "Y111KK178",
+    "brand": "Vinfast",
+    "model": "VF8",
+    "color": "Синий"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 5,
+  "fields": {
+    "license_plate": "C323CC112",
+    "brand": "Lamborghini",
+    "model": "Urus",
+    "color": "Чёрный"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 6,
+  "fields": {
+    "license_plate": "T122TA232",
+    "brand": "Tesla",
+    "model": "CyberTruck",
+    "color": "Чёрный"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 7,
+  "fields": {
+    "license_plate": "W244WF565",
+    "brand": "Audi",
+    "model": "A3",
+    "color": "Белый"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 1,
+  "fields": {
+    "owner": 1,
+    "car": 1,
+    "start_date": "2019-01-01T20:20:14Z",
+    "end_date": "2022-12-31T13:20:00Z"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 2,
+  "fields": {
+    "owner": 1,
+    "car": 2,
+    "start_date": "2019-01-01T12:20:14Z",
+    "end_date": "2022-12-31T15:20:00Z"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 3,
+  "fields": {
+    "owner": 1,
+    "car": 3,
+    "start_date": "2021-01-01T10:20:00Z",
+    "end_date": "2024-12-31T13:20:00Z"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 4,
+  "fields": {
+    "owner": 2,
+    "car": 1,
+    "start_date": "2024-01-01T20:23:25Z",
+    "end_date": null
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 5,
+  "fields": {
+    "owner": 2,
+    "car": 3,
+    "start_date": "2025-01-01T13:00:55Z",
+    "end_date": null
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 6,
+  "fields": {
+    "owner": 2,
+    "car": 4,
+    "start_date": "2024-05-01T20:20:14Z",
+    "end_date": null
+  }
+}
+]

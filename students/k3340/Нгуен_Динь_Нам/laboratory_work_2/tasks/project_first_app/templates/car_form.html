@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Данные автомобиля</title>
+    </head>
+    <body>
+        {% if object %}
+            <h1>Редактирование автомобиля</h1>
+        {% else %}
+            <h1>Добавление автомобиля</h1>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Сохранить</button>
+        </form>
+
+        <p>
+            <a href="{% url 'car_list' %}">
+                Назад к списку автомобилей
+            </a>
+        </p>
+    </body>
+</html>

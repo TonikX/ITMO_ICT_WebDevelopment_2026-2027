@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Проверка ответа{% endblock title %}
+
+{% block content %}
+<a class="back-link" href="{% url 'submission_queue' %}">
+    ← Все работы
+</a>
+
+<h1>Проверка работы</h1>
+
+{% with student=submission.student %}
+    <p class="muted">
+        {{ student.get_full_name|default:student.username }}
+        · {{ submission.assignment.title }}
+    </p>
+{% endwith %}
+
+<div class="grading-layout">
+    <section class="panel">
+        <h2>Ответ ученика</h2>
+
+        <p class="muted">
+        Отправлено: {{ submission.submitted_at|date:"d.m.Y H:i" }}
+        </p>
+
+        {% if submission.is_late %}
+        <p class="notice">Работа сдана после срока.</p>
+        {% endif %}
+
+        <div class="prose">{{ submission.answer|linebreaks }}</div>
+
+        <details class="assignment-context">
+        <summary>Условие задания</summary>
+        <div class="prose">
+            {{ submission.assignment.description|linebreaks }}
+        </div>
+        </details>
+
+        <h3>Условия штрафов</h3>
+        <div class="prose">
+        {{ submission.assignment.penalty_info|linebreaks }}
+        </div>
+    </section>
+
+    <form class="panel" method="post">
+        {% csrf_token %}
+
+        <h2>Оценка и комментарий</h2>
+        {% include "board/_fields.html" %}
+
+        <p class="help">
+        Введите итоговую оценку с учётом условий задания.
+        Если применён штраф, укажите причину в комментарии.
+        </p>
+
+        <div class="form-actions">
+        <button class="button" type="submit">Сохранить оценку</button>
+        <a class="button secondary" href="{% url 'submission_queue' %}">
+            Отмена
+        </a>
+        </div>
+    </form>
+</div>
+{% endblock content %}
