@@ -1,0 +1,27 @@
+digraph insurance {
+  graph [rankdir=LR, bgcolor="white", nodesep=0.48, ranksep=0.85, pad=0.2, splines=polyline];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#F1F5F9", color="#64748B", margin="0.12,0.08"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowhead=vee, arrowsize=0.65];
+  Organization [label="{Organization|PK id\lcode (UQ)\lfull_name\lshort_name\laddress\lbank_number\lspecialization\l}"];
+  Agent [label="{Agent|PK id\lfull_name\lpassport (UQ)\lphone\lemail\l}"];
+  Person [label="{Person|PK id\lfull_name\lage\l}"];
+  Employment [label="{EmploymentContract|PK id\lnumber (UQ)\lFK agent\lsigned_at\lstart_date\lend_date (NULL)\l}"];
+  Contract [label="{InsuranceContract|PK id\lnumber (UQ)\lcontract_type\lFK agent\lFK organization (NULL)\lFK person (NULL)\lsigned_at\lstart_date\lend_date\lindividual_sum (NULL)\l}", fillcolor="#DBEAFE"];
+  Risk [label="{RiskCategory|PK id\lname (UQ)\l}"];
+  Rate [label="{ContractRate|PK id\lFK contract\lFK category\linsured_sum\lUQ (contract, category)\l}"];
+  Member [label="{ContractMember|PK id\lFK contract\lFK person\lFK rate\lUQ (contract, person)\l}", fillcolor="#DBEAFE"];
+  Case [label="{InsuranceCase|PK id\lFK contract\lFK person\levent_date\lreason\ldecision\lpayout\l}"];
+  {rank=same; Agent; Organization; Person; Risk;}
+  {rank=same; Employment; Contract;}
+  Agent -> Employment [label="1 : N"];
+  Agent -> Contract [label="1 : N"];
+  Organization -> Contract [label="1 : N (optional)"];
+  Person -> Contract [label="1 : N (individual)"];
+  Contract -> Rate [label="1 : N"];
+  Risk -> Rate [label="1 : N"];
+  Contract -> Member [label="1 : N"];
+  Rate -> Member [label="1 : N"];
+  Person -> Member [label="1 : N"];
+  Contract -> Case [label="1 : N"];
+  Person -> Case [label="1 : N"];
+}
