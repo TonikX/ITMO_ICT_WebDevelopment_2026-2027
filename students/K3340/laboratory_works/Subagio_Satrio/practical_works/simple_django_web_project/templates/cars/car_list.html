@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Автомобили{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Автомобили</h1>
+    <a href="{% url 'car_create' %}" class="btn btn-success">Добавить автомобиль</a>
+</div>
+
+<p class="text-muted">Вывод реализован классовым представлением (ListView).</p>
+
+{% if cars %}
+    <div class="table-responsive">
+        <table class="table table-striped bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Марка</th>
+                    <th>Модель</th>
+                    <th>Госномер</th>
+                    <th>Год</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for car in cars %}
+                    <tr>
+                        <td>{{ car.get_brand_display }}</td>
+                        <td>{{ car.model_name }}</td>
+                        <td>{{ car.state_number }}</td>
+                        <td>{{ car.year }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'car_detail' car.pk %}"
+                               class="btn btn-sm btn-outline-primary">Открыть</a>
+                            <a href="{% url 'car_update' car.pk %}"
+                               class="btn btn-sm btn-outline-secondary">Изменить</a>
+                            <a href="{% url 'car_delete' car.pk %}"
+                               class="btn btn-sm btn-outline-danger">Удалить</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">Автомобилей пока нет.</div>
+{% endif %}
+{% endblock %}

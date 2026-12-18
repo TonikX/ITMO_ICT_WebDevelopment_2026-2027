@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ car }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'car_list' %}">Автомобили</a></li>
+        <li class="breadcrumb-item active">{{ car }}</li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h4">{{ car.get_brand_display }} {{ car.model_name }}</h1>
+        <ul class="list-unstyled">
+            <li><strong>Госномер:</strong> {{ car.state_number }}</li>
+            <li><strong>Год выпуска:</strong> {{ car.year }}</li>
+        </ul>
+
+        <h2 class="h6 mt-4">Владельцы</h2>
+        <ul>
+            {% for ownership in car.ownerships.all %}
+                <li>
+                    {{ ownership.owner }} —
+                    с {{ ownership.start_date }}
+                    {% if ownership.end_date %}
+                        по {{ ownership.end_date }}
+                    {% else %}
+                        (текущий владелец)
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li class="text-muted">Владельцы не указаны</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'car_update' car.pk %}" class="btn btn-outline-secondary btn-sm">
+            Изменить
+        </a>
+        <a href="{% url 'car_list' %}" class="btn btn-outline-primary btn-sm">К списку</a>
+    </div>
+</div>
+{% endblock %}

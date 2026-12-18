@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Владельцы автомобилей{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Владельцы автомобилей</h1>
+    <a href="{% url 'owner_create' %}" class="btn btn-success">Добавить владельца</a>
+</div>
+
+<p class="text-muted">Вывод реализован функциональным представлением (FBV).</p>
+
+{% if owners %}
+    <div class="table-responsive">
+        <table class="table table-striped bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Фамилия</th>
+                    <th>Имя</th>
+                    <th>Дата рождения</th>
+                    <th>Паспорт</th>
+                    <th>Адрес</th>
+                    <th>Национальность</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for owner in owners %}
+                    <tr>
+                        <td>{{ owner.last_name }}</td>
+                        <td>{{ owner.first_name }}</td>
+                        <td>{{ owner.birth_date|default:"—" }}</td>
+                        <td>{{ owner.passport_number|default:"—" }}</td>
+                        <td>{{ owner.home_address|default:"—" }}</td>
+                        <td>{{ owner.nationality|default:"—" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        Владельцев пока нет. <a href="{% url 'owner_create' %}" class="alert-link">
+        Добавьте первого</a>.
+    </div>
+{% endif %}
+{% endblock %}
