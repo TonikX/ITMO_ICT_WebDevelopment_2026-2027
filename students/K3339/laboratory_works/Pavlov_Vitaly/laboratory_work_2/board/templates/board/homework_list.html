@@ -1,0 +1,50 @@
+{% extends "board/base.html" %}
+
+{% block content %}
+<form class="row g-2 mb-4" method="get">
+    <div class="col-md-6">
+        <input class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Поиск по теме и тексту">
+    </div>
+    <div class="col-md-4">
+        <select class="form-select" name="subject">
+            <option value="">Все предметы</option>
+            {% for subject in subjects %}
+                <option value="{{ subject.id }}" {% if request.GET.subject == subject.id|stringformat:"s" %}selected{% endif %}>
+                    {{ subject }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Найти</button>
+    </div>
+</form>
+
+{% for homework in object_list %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <span class="badge bg-secondary">{{ homework.subject }}</span>
+            <h5 class="card-title mt-2">
+                <a class="text-decoration-none" href="{% url 'homework_detail' homework.pk %}">{{ homework.title }}</a>
+            </h5>
+            <p class="card-text">{{ homework.text|truncatechars:150 }}</p>
+            <small class="text-muted">
+                Выдано: {{ homework.issue_date|date:"d.m.Y" }} · Сдать до: {{ homework.deadline|date:"d.m.Y" }}
+                · {{ homework.teacher }}
+            </small>
+        </div>
+    </div>
+{% empty %}
+    <p>Заданий не найдено.</p>
+{% endfor %}
+
+{% if is_paginated %}
+    <ul class="pagination">
+        {% for number in paginator.page_range %}
+            <li class="page-item {% if number == page_obj.number %}active{% endif %}">
+                <a class="page-link" href="?page={{ number }}&q={{ request.GET.q|urlencode }}&subject={{ request.GET.subject|urlencode }}">{{ number }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

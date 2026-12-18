@@ -1,0 +1,56 @@
+{% extends "board/base.html" %}
+
+{% block content %}
+<span class="badge bg-secondary">{{ homework.subject }}</span>
+<h2 class="mt-2">{{ homework.title }}</h2>
+<p class="text-muted">
+    Преподаватель: {{ homework.teacher }} · Выдано: {{ homework.issue_date|date:"d.m.Y" }}
+    · Сдать до: {{ homework.deadline|date:"d.m.Y" }}
+</p>
+<p>{{ homework.text|linebreaksbr }}</p>
+{% if homework.penalty %}
+    <div class="alert alert-warning">Штрафы: {{ homework.penalty }}</div>
+{% endif %}
+
+{% if user.is_staff %}
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'homework_update' homework.pk %}">Изменить</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'homework_delete' homework.pk %}">Удалить</a>
+
+    <h4 class="mt-4">Сданные работы</h4>
+    <table class="table table-bordered bg-white">
+        <tr><th>Ученик</th><th>Класс</th><th>Ответ</th><th>Сдано</th><th>Оценка</th><th></th></tr>
+        {% for item in homework.submissions.all %}
+            <tr>
+                <td>{{ item.student }}</td>
+                <td>{{ item.student.school_class }}</td>
+                <td>{{ item.text|truncatechars:80 }}</td>
+                <td>{{ item.submitted_at|date:"d.m.Y H:i" }}</td>
+                <td>{{ item.grade|default:"—" }}</td>
+                <td><a href="{% url 'admin:board_submission_change' item.pk %}">Оценить</a></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6">Работ пока нет.</td></tr>
+        {% endfor %}
+    </table>
+{% elif user.is_authenticated %}
+    <h4 class="mt-4">Моя работа</h4>
+    {% if submission %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <p>{{ submission.text|linebreaksbr }}</p>
+                <small class="text-muted">Сдано: {{ submission.submitted_at|date:"d.m.Y H:i" }}</small>
+            </div>
+        </div>
+        {% if submission.grade %}
+            <p>Оценка: <span class="badge bg-success fs-6">{{ submission.grade }}</span></p>
+        {% else %}
+            <p class="text-muted">Работа ещё не проверена.</p>
+            <a class="btn btn-outline-primary" href="{% url 'submit' homework.pk %}">Изменить ответ</a>
+        {% endif %}
+    {% else %}
+        <a class="btn btn-primary" href="{% url 'submit' homework.pk %}">Сдать задание</a>
+    {% endif %}
+{% else %}
+    <p><a href="{% url 'login' %}">Войдите</a>, чтобы сдать задание.</p>
+{% endif %}
+{% endblock %}

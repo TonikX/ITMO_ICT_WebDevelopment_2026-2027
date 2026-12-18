@@ -1,0 +1,356 @@
+[
+{
+  "model": "board.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$HyzoaxjGV4kUoIOQE8rMsC$R2sG8FdXN8Wb+Fw/Tjz0PrAktWF0qcGs00pm7fPo+l4=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "teacher",
+    "first_name": "Ирина",
+    "last_name": "Смирнова",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-25T03:18:03.014Z",
+    "school_class": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "board.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$oW5gkKCkhoUG7Qoo0mKLxD$leSeL0CIFwqa/FwrIO1N+je8T/1V9lqgdHI/55U6AMc=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "ivanov",
+    "first_name": "Иван",
+    "last_name": "Иванов",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-25T03:18:03.552Z",
+    "school_class": "10А",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "board.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$m8WgPIuPRkalBESK88lQkb$j9loAUlzRBoExQl+QmHdquPtugIXTGjoymOI3HmDvtc=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "petrova",
+    "first_name": "Мария",
+    "last_name": "Петрова",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-25T03:18:04.034Z",
+    "school_class": "10А",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "board.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$zuz20aekKQV50g3Re2Qx21$uBJ2ZGgymED4/UqIm3QeYLLZpI0SJvhRc73faTRCX7s=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "sidorov",
+    "first_name": "Алексей",
+    "last_name": "Сидоров",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-25T03:18:04.524Z",
+    "school_class": "10А",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "board.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$MHaFFMgwjcj2iGib9NXRrm$n41v9f92q4hWInK0uvvcVfvjcBqSx+P1xeFpOr2JCmw=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "kuznetsov",
+    "first_name": "Дмитрий",
+    "last_name": "Кузнецов",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-25T03:18:05.040Z",
+    "school_class": "10Б",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "board.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$rBIXWZs2WkaDG0aNRDorq1$iz5+QVet8lOR70Ns6FqzwJyE6ZXhRW0TtrA3OJOLEHw=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "orlova",
+    "first_name": "Анна",
+    "last_name": "Орлова",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-25T03:18:05.580Z",
+    "school_class": "10Б",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "board.subject",
+  "pk": 1,
+  "fields": {
+    "name": "Математика"
+  }
+},
+{
+  "model": "board.subject",
+  "pk": 2,
+  "fields": {
+    "name": "Физика"
+  }
+},
+{
+  "model": "board.subject",
+  "pk": 3,
+  "fields": {
+    "name": "Информатика"
+  }
+},
+{
+  "model": "board.subject",
+  "pk": 4,
+  "fields": {
+    "name": "Литература"
+  }
+},
+{
+  "model": "board.homework",
+  "pk": 1,
+  "fields": {
+    "subject": 1,
+    "teacher": 1,
+    "title": "Квадратные уравнения",
+    "text": "Решить задачи № 12–18 из параграфа 4. Решение оформить с дискриминантом.",
+    "issue_date": "2026-11-02",
+    "deadline": "2026-11-09",
+    "penalty": "Минус балл за каждый день просрочки"
+  }
+},
+{
+  "model": "board.homework",
+  "pk": 2,
+  "fields": {
+    "subject": 2,
+    "teacher": 1,
+    "title": "Законы Ньютона",
+    "text": "Ответить письменно на вопросы 1–5 после параграфа 12.",
+    "issue_date": "2026-11-03",
+    "deadline": "2026-11-10",
+    "penalty": ""
+  }
+},
+{
+  "model": "board.homework",
+  "pk": 3,
+  "fields": {
+    "subject": 3,
+    "teacher": 1,
+    "title": "Циклы в Python",
+    "text": "Написать программу, которая выводит таблицу умножения от 1 до 9.",
+    "issue_date": "2026-11-05",
+    "deadline": "2026-11-12",
+    "penalty": "После срока оценка не выше 4"
+  }
+},
+{
+  "model": "board.homework",
+  "pk": 4,
+  "fields": {
+    "subject": 4,
+    "teacher": 1,
+    "title": "Сочинение по роману «Отцы и дети»",
+    "text": "Сочинение на тему «Конфликт поколений в романе», не менее 200 слов.",
+    "issue_date": "2026-11-09",
+    "deadline": "2026-11-23",
+    "penalty": "Минус балл за объём меньше 200 слов"
+  }
+},
+{
+  "model": "board.homework",
+  "pk": 5,
+  "fields": {
+    "subject": 1,
+    "teacher": 1,
+    "title": "Теорема Виета",
+    "text": "Решить задачи № 20–25 из параграфа 5 без вычисления дискриминанта.",
+    "issue_date": "2026-11-10",
+    "deadline": "2026-11-17",
+    "penalty": "Минус балл за каждый день просрочки"
+  }
+},
+{
+  "model": "board.homework",
+  "pk": 6,
+  "fields": {
+    "subject": 2,
+    "teacher": 1,
+    "title": "Сила трения",
+    "text": "Решить задачи 3, 4 и 7 из сборника, раздел «Сила трения».",
+    "issue_date": "2026-11-12",
+    "deadline": "2026-11-19",
+    "penalty": ""
+  }
+},
+{
+  "model": "board.homework",
+  "pk": 7,
+  "fields": {
+    "subject": 3,
+    "teacher": 1,
+    "title": "Списки и словари",
+    "text": "Написать программу подсчёта частоты слов в тексте.",
+    "issue_date": "2026-11-16",
+    "deadline": "2026-11-26",
+    "penalty": "После срока оценка не выше 4"
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 1,
+  "fields": {
+    "homework": 1,
+    "student": 2,
+    "text": "x1 = 2, x2 = 3; x1 = -1, x2 = 4; корней нет; x = 5.",
+    "submitted_at": "2026-11-25T03:18:06.217Z",
+    "grade": 5
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 2,
+  "fields": {
+    "homework": 2,
+    "student": 2,
+    "text": "1. Тело сохраняет скорость, пока на него не действуют силы. 2. F = ma.",
+    "submitted_at": "2026-11-25T03:18:06.230Z",
+    "grade": 4
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 3,
+  "fields": {
+    "homework": 3,
+    "student": 2,
+    "text": "for i in range(1, 10):\n    for j in range(1, 10):\n        print(i, '*', j, '=', i * j)",
+    "submitted_at": "2026-11-25T03:18:06.241Z",
+    "grade": 5
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 4,
+  "fields": {
+    "homework": 5,
+    "student": 2,
+    "text": "Сумма корней равна -b/a, произведение c/a. Ответы: 3 и 4; -2 и 5.",
+    "submitted_at": "2026-11-25T03:18:06.253Z",
+    "grade": null
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 5,
+  "fields": {
+    "homework": 1,
+    "student": 3,
+    "text": "x1 = 2, x2 = 3; x1 = -1, x2 = 4; x = 5.",
+    "submitted_at": "2026-11-25T03:18:06.264Z",
+    "grade": 4
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 6,
+  "fields": {
+    "homework": 3,
+    "student": 3,
+    "text": "Программа с двумя вложенными циклами for, вывод через print.",
+    "submitted_at": "2026-11-25T03:18:06.279Z",
+    "grade": 5
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 7,
+  "fields": {
+    "homework": 4,
+    "student": 3,
+    "text": "В романе Тургенева конфликт поколений показан через спор Базарова и Павла Петровича.",
+    "submitted_at": "2026-11-25T03:18:06.292Z",
+    "grade": 5
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 8,
+  "fields": {
+    "homework": 1,
+    "student": 4,
+    "text": "x1 = 2, x2 = 3.",
+    "submitted_at": "2026-11-25T03:18:06.304Z",
+    "grade": 3
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 9,
+  "fields": {
+    "homework": 2,
+    "student": 4,
+    "text": "Первый закон про инерцию, второй F = ma, третий про действие и противодействие.",
+    "submitted_at": "2026-11-25T03:18:06.315Z",
+    "grade": 4
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 10,
+  "fields": {
+    "homework": 1,
+    "student": 5,
+    "text": "x1 = 2, x2 = 3; x1 = -1, x2 = 4; корней нет; x = 5.",
+    "submitted_at": "2026-11-25T03:18:06.329Z",
+    "grade": 5
+  }
+},
+{
+  "model": "board.submission",
+  "pk": 11,
+  "fields": {
+    "homework": 3,
+    "student": 6,
+    "text": "Таблица умножения через цикл while.",
+    "submitted_at": "2026-11-25T03:18:06.340Z",
+    "grade": 4
+  }
+}
+]
