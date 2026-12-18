@@ -1,6 +1,7 @@
 from uuid import uuid4
 
 from django.db import models
+from django.contrib.auth.models import AbstractUser
 
 
 class EmployeeRole(models.TextChoices):
@@ -24,6 +25,10 @@ class OrderStatus(models.TextChoices):
 class TransactionType(models.TextChoices):
     INCOME = "income", "Приход"
     EXPENSE = "expense", "Расход"
+
+
+class User(AbstractUser):
+    pass
 
 
 class Author(models.Model):

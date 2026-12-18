@@ -2,6 +2,9 @@ from os import environ
 
 from django.core.exceptions import ImproperlyConfigured
 
+from dotenv import load_dotenv
+load_dotenv()
+
 DEBUG = environ.get("DJANGO_DEBUG", "0") == "1"
 SECRET_KEY = environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
@@ -30,6 +33,8 @@ INSTALLED_APPS = [
     "django_filters",
     "shop",
 ]
+
+AUTH_USER_MODEL = "shop.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -62,7 +67,7 @@ DATABASES = {
         "USER": environ.get("POSTGRES_USER", "postgres"),
         "PASSWORD": environ.get("POSTGRES_PASSWORD", ""),
         "HOST": environ.get("POSTGRES_HOST", "localhost"),
-        "PORT": environ.get("POSTGRES_PORT", "5432"),
+        "PORT": environ.get("POSTGRES_PORT", "5433"),
     },
 }
 
