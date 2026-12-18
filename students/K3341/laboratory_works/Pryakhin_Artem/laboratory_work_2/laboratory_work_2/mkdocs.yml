@@ -1,0 +1,12 @@
+site_name: Лабораторная работа №2 — AutoRegistry
+site_description: Учёт автомобилей и их владельцев на Django
+theme:
+  name: readthedocs
+  language: ru
+nav:
+  - Главная: index.md
+  - Индивидуальный вариант: variant.md
+  - Архитектура и модели: architecture.md
+  - Интерфейсы: interfaces.md
+  - Запуск проекта: setup.md
+  - Вывод: conclusion.md

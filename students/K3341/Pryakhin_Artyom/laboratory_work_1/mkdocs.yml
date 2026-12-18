@@ -1,0 +1,6 @@
+site_name: Лабораторная работа №1 — Сокеты
+site_description: Клиент-серверное взаимодействие на Python
+theme:
+  name: readthedocs
+nav:
+  - Отчёт: index.md

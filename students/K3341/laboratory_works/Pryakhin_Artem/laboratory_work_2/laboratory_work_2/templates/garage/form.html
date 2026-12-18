@@ -1,0 +1,21 @@
+{% extends "garage/base.html" %}
+{% block title %}{{ page_title or "Форма" }}{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h1 class="h3 fw-bold mb-4">{{ page_title or "Заполните форму" }}</h1>
+    <form method="post">
+        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
+            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+        {% for error in form.non_field_errors() %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+        <a class="btn btn-light" href="{{ url('car_list') }}">Отмена</a>
+    </form>
+</div>
+{% endblock %}

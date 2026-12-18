@@ -1,0 +1,61 @@
+:root {
+    --ink: #172033;
+    --muted: #667085;
+    --surface: #ffffff;
+    --page: #f4f6fb;
+    --primary: #3659d9;
+    --line: #e6eaf2;
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.navbar {
+    background: #111a2e;
+}
+
+.navbar-brand, .navbar .nav-link {
+    color: #fff !important;
+}
+
+.hero {
+    background: linear-gradient(120deg, #172b59, #3659d9);
+    color: white;
+    border-radius: 22px;
+    padding: 38px;
+}
+
+.surface, .car-card, .detail-card, .form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 8px 26px rgba(24, 39, 75, .05);
+}
+
+.car-card {
+    height: 100%;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(24, 39, 75, .1);
+}
+
+.muted { color: var(--muted); }
+.form-card { max-width: 760px; margin: 0 auto; padding: 28px; }
+.form-card input, .form-card select, .form-card textarea {
+    width: 100%;
+    border: 1px solid #d8deea;
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-top: 5px;
+}
+
+.form-card label { font-weight: 600; margin-top: 12px; }
+.pagination .page-link { color: var(--primary); }
+.pagination .active .page-link { background: var(--primary); border-color: var(--primary); }
+footer { color: var(--muted); }
