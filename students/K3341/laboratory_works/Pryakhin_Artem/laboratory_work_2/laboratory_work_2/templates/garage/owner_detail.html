@@ -1,0 +1,22 @@
+{% extends "garage/base.html" %}
+{% block title %}{{ owner }} — владелец{% endblock %}
+{% block content %}
+<div class="mb-3"><a href="{{ url('owner_list') }}" class="text-decoration-none">← К списку владельцев</a></div>
+<section class="detail-card p-4 p-lg-5">
+    <h1 class="h2 fw-bold">{{ owner.get_full_name() or owner.username }}</h1>
+    <p class="muted">@{{ owner.username }}</p>
+    <div class="row g-4">
+        <div class="col-md-6"><div class="small muted">Номер паспорта</div><strong>{{ owner.passport_number }}</strong></div>
+        <div class="col-md-6"><div class="small muted">Национальность</div><strong>{{ owner.nationality }}</strong></div>
+        <div class="col-md-6"><div class="small muted">Домашний адрес</div><strong>{{ owner.home_address }}</strong></div>
+        <div class="col-md-6"><div class="small muted">Электронная почта</div><strong>{{ owner.email or "Не указана" }}</strong></div>
+    </div>
+    <hr class="my-4"><h2 class="h4">Автомобили владельца</h2>
+    {% for record in owner.ownership_records.all() %}
+    <div class="border rounded-3 p-3 mb-2">
+        <a class="fw-semibold" href="{{ url('car_detail', args=[record.car.pk]) }}">{{ record.car }}</a>
+        <div class="small muted">{{ record.start_date }} — {{ record.end_date or "по настоящее время" }}</div>
+    </div>
+    {% else %}<p class="muted">У пользователя пока нет записей о владении автомобилями.</p>{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "garage/base.html" %}
+{% block title %}{{ car.brand }} {{ car.model_name }}{% endblock %}
+{% block content %}
+<div class="mb-3"><a href="{{ url('car_list') }}" class="text-decoration-none">← К списку автомобилей</a></div>
+<section class="detail-card p-4 p-lg-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div><span class="badge text-bg-primary mb-2">{{ car.year }}</span><h1 class="display-6 fw-bold">{{ car.brand }} {{ car.model_name }}</h1><p class="muted">{{ car.registration_number }}</p></div>
+        {% if user.is_authenticated and user.is_staff %}
+        <div><a class="btn btn-primary" href="{{ url('car_update', args=[car.pk]) }}">Редактировать</a><a class="btn btn-outline-danger" href="{{ url('car_delete', args=[car.pk]) }}">Удалить</a></div>
+        {% endif %}
+    </div>
+    <div class="row g-4 mt-2">
+        <div class="col-md-6"><div class="small muted">VIN</div><strong>{{ car.vin }}</strong></div>
+        <div class="col-md-6"><div class="small muted">Цвет</div><strong>{{ car.color or "Не указан" }}</strong></div>
+    </div>
+    <hr class="my-4">
+    <h2 class="h4">История владения</h2>
+    {% for item in car.ownership_records.all() %}
+    <div class="border rounded-3 p-3 mb-2">
+        <a href="{{ url('owner_detail', args=[item.owner.pk]) }}" class="fw-semibold">{{ item.owner }}</a>
+        <div class="small muted">{{ item.start_date }} — {{ item.end_date or "по настоящее время" }}</div>
+    </div>
+    {% else %}
+    <p class="muted">История владения пока не заполнена.</p>
+    {% endfor %}
+</section>
+{% endblock %}

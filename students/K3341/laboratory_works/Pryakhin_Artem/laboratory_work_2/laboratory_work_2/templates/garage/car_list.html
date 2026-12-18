@@ -1,0 +1,85 @@
+{% extends "garage/base.html" %}
+{% block title %}Автомобили — AutoRegistry{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <div class="text-uppercase small opacity-75 mb-2">Реестр транспортных средств</div>
+            <h1 class="display-6 fw-bold">Автомобили и история владения</h1>
+            <p class="mb-0 opacity-75">Единая система учёта автомобилей и информации об их владельцах.</p>
+        </div>
+        {% if user.is_authenticated and user.is_staff %}
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+            <a class="btn btn-light" href="{{ url('car_create') }}">Добавить автомобиль</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+<form method="get" class="surface p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label">Поиск</label>
+            <input class="form-control" name="q" value="{{ query }}" placeholder="Марка, модель, номер или VIN">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Марка</label>
+            <select class="form-select" name="brand">
+                <option value="">Все марки</option>
+                {% for item in brands %}
+                <option value="{{ item }}" {% if selected_brand == item %}selected{% endif %}>{{ item }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Год</label>
+            <input class="form-control" type="number" name="year" value="{{ selected_year }}" placeholder="Например, 2020">
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-primary">Найти</button>
+        </div>
+    </div>
+</form>
+<div class="row g-3">
+    {% for car in cars %}
+    <div class="col-md-6 col-xl-4">
+        <article class="car-card p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge text-bg-primary">{{ car.year }}</span>
+                <span class="small muted">{{ car.registration_number }}</span>
+            </div>
+            <h2 class="h5 fw-bold">{{ car.brand }} {{ car.model_name }}</h2>
+            <p class="muted mb-2">Цвет: {{ car.color or "не указан" }}</p>
+            <p class="small mb-3">VIN: {{ car.vin }}</p>
+            <div class="small muted mb-3">
+                {% for record in car.ownership_records.all() %}
+                    {% if not record.end_date %}Текущий владелец: {{ record.owner }}{% endif %}
+                {% else %}
+                    Владелец пока не назначен
+                {% endfor %}
+            </div>
+            <a class="btn btn-outline-primary btn-sm" href="{{ url('car_detail', args=[car.pk]) }}">Подробнее</a>
+            {% if user.is_authenticated and user.is_staff %}
+                <a class="btn btn-outline-secondary btn-sm" href="{{ url('car_update', args=[car.pk]) }}">Изменить</a>
+            {% endif %}
+        </article>
+    </div>
+    {% else %}
+    <div class="col-12"><div class="surface p-5 text-center"><h3 class="h5">Автомобили не найдены</h3><p class="muted mb-0">Измените параметры поиска или добавьте первую запись.</p></div></div>
+    {% endfor %}
+</div>
+{% if is_paginated %}
+<nav class="mt-4" aria-label="Навигация по страницам">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous() %}
+            <li class="page-item"><a class="page-link" href="?q={{ query }}&brand={{ selected_brand }}&year={{ selected_year }}&page={{ page_obj.previous_page_number() }}">Назад</a></li>
+        {% endif %}
+        {% for number in paginator.page_range %}
+            <li class="page-item {% if number == page_obj.number %}active{% endif %}"><a class="page-link" href="?q={{ query }}&brand={{ selected_brand }}&year={{ selected_year }}&page={{ number }}">{{ number }}</a></li>
+        {% endfor %}
+        {% if page_obj.has_next() %}
+            <li class="page-item"><a class="page-link" href="?q={{ query }}&brand={{ selected_brand }}&year={{ selected_year }}&page={{ page_obj.next_page_number() }}">Вперёд</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
