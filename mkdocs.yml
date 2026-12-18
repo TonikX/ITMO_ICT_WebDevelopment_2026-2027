@@ -19,9 +19,9 @@ nav:
       - Администратор гостиницы: lr3/report_hotel.md
 
   - ЛР4:
-      - Практика 4.1: lr4/task_4_1.md
-      - Практика 4.2: lr4/task_4_2.md
-      - Практика 4.3: lr4/task_4_3.md
+      - Практика 4.1: lr4/report_4_1.md
+      - Практика 4.2: lr4/report_4_2.md
+      - Практика 4.3: lr4/report_4_3.md
       - Администратор гостиницы — клиентская часть: lr4/hotel.md
 
 markdown_extensions:

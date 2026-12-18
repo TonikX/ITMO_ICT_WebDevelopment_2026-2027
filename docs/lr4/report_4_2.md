@@ -336,7 +336,7 @@ npm.cmd run build
 
 Vite формирует готовые файлы приложения в каталоге `dist`.
 
-![Результат сборки проекта Vue.js](img/task_4_2/image_11.png)
+![Результат сборки проекта Vue.js](img/task_4_2/image-11.png)
 
 ## 8. Подключение Vuetify
 
