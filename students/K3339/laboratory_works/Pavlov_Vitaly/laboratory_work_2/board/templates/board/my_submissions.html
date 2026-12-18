@@ -1,0 +1,18 @@
+{% extends "board/base.html" %}
+
+{% block content %}
+<h2 class="mb-3">Мои работы</h2>
+<table class="table table-bordered bg-white">
+    <tr><th>Предмет</th><th>Задание</th><th>Сдано</th><th>Оценка</th></tr>
+    {% for submission in submissions %}
+        <tr>
+            <td>{{ submission.homework.subject }}</td>
+            <td><a href="{% url 'homework_detail' submission.homework.pk %}">{{ submission.homework.title }}</a></td>
+            <td>{{ submission.submitted_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ submission.grade|default:"не проверено" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4">Вы ещё ничего не сдавали.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

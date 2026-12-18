@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автомобили</title>
+</head>
+<body>
+    <h1>Автомобили</h1>
+    <ul>
+        {% for car in object_list %}
+            <li>
+                <a href="{% url 'car_detail' car.pk %}">{{ car }}</a>
+                <a href="{% url 'car_update' car.pk %}">изменить</a>
+                <a href="{% url 'car_delete' car.pk %}">удалить</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'car_create' %}">Добавить автомобиль</a> |
+    <a href="{% url 'owner_list' %}">Владельцы</a>
+</body>
+</html>

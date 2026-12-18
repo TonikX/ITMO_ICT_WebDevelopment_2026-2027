@@ -7,3 +7,5 @@ theme:
 nav:
   - Главная: index.md
   - ЛР1. Сокеты: lab1.md
+  - Практики 2.1–2.3: practice2.md
+  - ЛР2. Django: lab2.md
