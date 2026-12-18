@@ -12,3 +12,12 @@ nav:
   - Главная: index.md
   - ЛР1. Работа с сокетами: lr1/report.md
   - ЛР2. Простой сайт на Django: lr2/report.md
+
+  - ЛР3. Django REST Framework:
+      - Описание и запуск: lr3/index.md
+      - Модель базы данных: lr3/design.md
+      - REST API: lr3/endpoints.md
+      - Аналитические запросы: lr3/analytics.md
+      - Запуск практик: lr3/practice.md
+      - Практика 3.1: lr3/orm.md
+      - Практика 3.2: lr3/api.md
