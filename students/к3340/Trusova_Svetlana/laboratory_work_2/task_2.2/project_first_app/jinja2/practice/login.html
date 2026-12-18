@@ -1,0 +1,13 @@
+{% extends 'practice/base.html' %}
+{% from 'ui.html' import fields %}
+{% block content %}
+  <section class="panel form-page">
+    <h1>Вход в реестр</h1>
+    <form method="post">
+      {{ csrf_input }}
+      <input type="hidden" name="next" value="{{ next }}">
+      {{ fields(form) }}
+      <button class="button" type="submit">Войти</button>
+    </form>
+  </section>
+{% endblock %}

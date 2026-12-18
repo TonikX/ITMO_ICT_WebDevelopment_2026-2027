@@ -1,0 +1,72 @@
+Table room {
+  id bigint [pk, increment]
+  number varchar(20) [not null, unique]
+}
+
+Table teacher {
+  id bigint [pk, increment]
+  last_name varchar(100) [not null]
+  first_name varchar(100) [not null]
+  home_room_id bigint [null, ref: > room.id]
+}
+
+Table teacher_subject {
+  id bigint [pk, increment]
+  teacher_id bigint [not null, ref: > teacher.id]
+  subject_id bigint [not null, ref: > subject.id]
+  indexes {
+    (teacher_id, subject_id) [unique]
+  }
+}
+
+Table subject {
+  id bigint [pk, increment]
+  name varchar(150) [not null, unique]
+}
+
+Table lesson {
+  id bigint [pk, increment]
+  room_id bigint [not null, ref: > room.id]
+  teacher_id bigint [not null, ref: > teacher.id]
+  subject_id bigint [not null, ref: > subject.id]
+  group_id bigint [not null, ref: > study_group.id]
+  semester_id bigint [not null, ref: > semester.id]
+  weekday smallint [not null]
+  lesson_no smallint [not null]
+  indexes {
+    (semester_id, weekday, lesson_no, teacher_id) [unique]
+    (semester_id, weekday, lesson_no, group_id) [unique]
+    (semester_id, weekday, lesson_no, room_id) [unique]
+  }
+}
+
+Table study_group {
+  id bigint [pk, increment]
+  code varchar(30) [not null, unique]
+  course smallint [not null]
+}
+
+Table semester {
+  id bigint [pk, increment]
+  starts_on date [not null, unique]
+  ends_on date [not null]
+}
+
+Table grade {
+  id bigint [pk, increment]
+  subject_id bigint [not null, ref: > subject.id]
+  semester_id bigint [not null, ref: > semester.id]
+  student_id bigint [not null, ref: > student.id]
+  mark smallint [not null]
+  indexes {
+    (student_id, subject_id, semester_id) [unique]
+  }
+}
+
+Table student {
+  id bigint [pk, increment]
+  group_id bigint [not null, ref: > study_group.id]
+  last_name varchar(100) [not null]
+  first_name varchar(100) [not null]
+}
+

@@ -1,0 +1,18 @@
+{% set brand = 'Реестр автовладельцев' %}
+{% extends 'base.html' %}
+{% block header %}
+  <a class="brand" href="{{ url('practice:owners') }}"><span class="brand-mark" aria-hidden="true">АВ</span>{{ brand }}</a>
+  <nav class="nav" aria-label="Основное меню">
+    <a href="{{ url('practice:owners') }}">Владельцы</a>
+    <a href="{{ url('practice:cars') }}">Автомобили</a>
+    {% if request.user.is_staff %}<a href="{{ url('admin:index') }}">Django-admin</a>{% endif %}
+  </nav>
+  <div class="account">
+    {% if request.user.is_authenticated %}
+      <form method="post" action="{{ url('practice:logout') }}">{{ csrf_input }}<button class="button secondary" type="submit">Выйти</button></form>
+    {% else %}
+      <a href="{{ url('practice:login') }}">Войти</a>
+    {% endif %}
+    <a class="button" href="{{ url('practice:owner_create') }}">Новый владелец</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'homework/base.html' %}
+{% from 'ui.html' import fields %}
+{% block title %}Оценивание · {{ brand }}{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url('homework:review_queue') }}">← Проверка работ</a>
+  <section class="panel detail grade-page">
+    <span class="pill">{{ submission.assignment.subject.name }}</span>
+    <h1>{{ submission.assignment.title }}</h1>
+    <p class="muted">{{ submission.student.display_name }} · {{ submission.submitted_at|datetime_ru }}</p>
+    <h2>Ответ ученика</h2>
+    <p class="long-text answer">{{ submission.answer }}</p>
+    {% if submission.late %}
+      <p class="notice">Ответ сдан после срока. {{ submission.assignment.penalties }}</p>
+    {% endif %}
+    <form method="post">
+      {{ csrf_input }}
+      {{ fields(form) }}
+      <button class="button" type="submit">Сохранить оценку</button>
+    </form>
+  </section>
+{% endblock %}

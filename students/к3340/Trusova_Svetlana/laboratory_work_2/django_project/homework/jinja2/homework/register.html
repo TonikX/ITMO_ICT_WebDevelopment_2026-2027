@@ -1,0 +1,18 @@
+{% extends 'homework/base.html' %}
+{% from 'ui.html' import fields %}
+{% block title %}Регистрация · {{ brand }}{% endblock %}
+{% block content %}
+  <section class="panel form-page">
+    <h1>Регистрация</h1>
+    {% if not form.fields.school_class.queryset.exists() %}
+      <p class="notice">Регистрация откроется, когда администратор добавит учебный класс.</p>
+    {% else %}
+      <form method="post">
+        {{ csrf_input }}
+        {{ fields(form) }}
+        <button class="button" type="submit">Создать аккаунт</button>
+      </form>
+    {% endif %}
+    <p class="muted">Уже есть аккаунт? <a href="{{ url('homework:login') }}">Войти</a></p>
+  </section>
+{% endblock %}

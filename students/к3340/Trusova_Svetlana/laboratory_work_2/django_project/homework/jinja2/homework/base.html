@@ -1,0 +1,27 @@
+{% set brand = 'Доска домашних заданий' %}
+{% set user = request.user %}
+{% extends 'base.html' %}
+{% block header %}
+  <a class="brand" href="{{ url('homework:board') }}">
+    <span class="brand-mark" aria-hidden="true">ДЗ</span><span>{{ brand }}</span>
+  </a>
+  <nav class="nav" aria-label="Основное меню">
+    <a href="{{ url('homework:board') }}"{% if request.resolver_match.url_name in ['board', 'assignment'] %} aria-current="page"{% endif %}>Задания</a>
+    {% if user.is_authenticated %}
+      <a href="{{ url('homework:journal') }}"{% if request.resolver_match.url_name == 'journal' %} aria-current="page"{% endif %}>Журнал</a>
+    {% endif %}
+    {% if user.is_staff %}
+      <a href="{{ url('homework:review_queue') }}"{% if request.resolver_match.url_name in ['review_queue', 'grade_submission'] %} aria-current="page"{% endif %}>Проверка работ</a>
+      <a href="{{ url('admin:index') }}">Django-admin</a>
+    {% endif %}
+  </nav>
+  <div class="account">
+    {% if user.is_authenticated %}
+      <span>{{ user.display_name }}</span>
+      <form method="post" action="{{ url('homework:logout') }}">{{ csrf_input }}<button class="button secondary" type="submit">Выйти</button></form>
+    {% else %}
+      <a href="{{ url('homework:login') }}">Войти</a>
+      <a class="button" href="{{ url('homework:register') }}">Регистрация</a>
+    {% endif %}
+  </div>
+{% endblock %}

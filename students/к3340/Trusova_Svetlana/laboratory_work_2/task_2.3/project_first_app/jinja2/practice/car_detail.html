@@ -1,0 +1,18 @@
+{% extends 'practice/base.html' %}
+{% block content %}
+  <a class="back" href="{{ url('practice:cars') }}">← Автомобили</a>
+  <section class="panel detail grade-page">
+    <h1>{{ object.brand }} {{ object.model }}</h1>
+    <p>{{ object.license_plate }} · {{ object.color }}</p>
+    <h2>История владения</h2>
+    <ul>
+    {% for period in object.ownerships.all() %}
+      <li><a href="{{ url('practice:owner_detail', args=[period.owner_id]) }}">{{ period.owner }}</a> · {{ period.started_on|date_ru }} — {{ period.ended_on|date_ru if period.ended_on else 'по настоящее время' }}</li>
+    {% else %}<li>Нет записей</li>{% endfor %}
+    </ul>
+    {% if request.user.is_staff %}
+      <a class="button" href="{{ url('practice:car_update', args=[object.pk]) }}">Редактировать</a>
+      <a class="button secondary" href="{{ url('practice:car_delete', args=[object.pk]) }}">Удалить</a>
+    {% endif %}
+  </section>
+{% endblock %}

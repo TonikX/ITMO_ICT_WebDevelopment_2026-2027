@@ -1,0 +1,15 @@
+site_name: ЛР3 · Учебная часть колледжа · К3340
+site_author: Трусова Светлана
+use_directory_urls: false
+theme:
+  name: mkdocs
+  locale: ru
+nav:
+  - ЛР3: index.md
+  - Модель: design.md
+  - API: endpoints.md
+  - Аналитика: analytics.md
+  - Практики:
+    - Запуск: practice.md
+    - Практика 3.1: orm.md
+    - Практика 3.2: api.md
