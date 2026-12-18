@@ -1,0 +1,159 @@
+[
+{
+  "model": "club.club",
+  "pk": 1,
+  "fields": {
+    "name": "Высота",
+    "country": "Россия",
+    "city": "Москва",
+    "contact": "Иван Петров",
+    "email": "club@example.org",
+    "phone": "+70000000000"
+  }
+},
+{
+  "model": "club.club",
+  "pk": 2,
+  "fields": {
+    "name": "Север",
+    "country": "Россия",
+    "city": "Кировск",
+    "contact": "Иван Петров",
+    "email": "club@example.org",
+    "phone": "+70000000000"
+  }
+},
+{
+  "model": "club.climber",
+  "pk": 1,
+  "fields": {
+    "name": "Иван Петров",
+    "address": "Москва, ул. Горная, 1",
+    "club": 1
+  }
+},
+{
+  "model": "club.climber",
+  "pk": 2,
+  "fields": {
+    "name": "Анна Орлова",
+    "address": "Кировск, ул. Мира, 7",
+    "club": 2
+  }
+},
+{
+  "model": "club.mountain",
+  "pk": 1,
+  "fields": {
+    "name": "Эльбрус",
+    "height": 5642,
+    "country": "Россия",
+    "region": "Кавказ"
+  }
+},
+{
+  "model": "club.mountain",
+  "pk": 2,
+  "fields": {
+    "name": "Казбек",
+    "height": 5033,
+    "country": "Грузия / Россия",
+    "region": "Кавказ"
+  }
+},
+{
+  "model": "club.ascent",
+  "pk": 1,
+  "fields": {
+    "group_name": "Рассвет",
+    "organizer": 1,
+    "mountain": 1,
+    "route": "Южный маршрут",
+    "planned_duration": "2 00:00:00",
+    "planned_start": "2026-06-01T07:00:00Z",
+    "planned_end": "2026-06-03T07:00:00Z",
+    "actual_start": "2026-06-01T07:00:00Z",
+    "actual_end": "2026-06-03T07:00:00Z",
+    "success": true,
+    "details": ""
+  }
+},
+{
+  "model": "club.ascent",
+  "pk": 2,
+  "fields": {
+    "group_name": "Восток",
+    "organizer": 1,
+    "mountain": 1,
+    "route": "Южный маршрут",
+    "planned_duration": "2 00:00:00",
+    "planned_start": "2026-06-11T07:00:00Z",
+    "planned_end": "2026-06-13T07:00:00Z",
+    "actual_start": "2026-06-11T07:00:00Z",
+    "actual_end": "2026-06-13T07:00:00Z",
+    "success": true,
+    "details": ""
+  }
+},
+{
+  "model": "club.participation",
+  "pk": 1,
+  "fields": {
+    "ascent": 1,
+    "climber": 1,
+    "success": true,
+    "incident": "",
+    "details": ""
+  }
+},
+{
+  "model": "club.participation",
+  "pk": 2,
+  "fields": {
+    "ascent": 1,
+    "climber": 2,
+    "success": true,
+    "incident": "",
+    "details": ""
+  }
+},
+{
+  "model": "club.participation",
+  "pk": 3,
+  "fields": {
+    "ascent": 2,
+    "climber": 1,
+    "success": true,
+    "incident": "",
+    "details": ""
+  }
+},
+{
+  "model": "practice.profession",
+  "pk": 1,
+  "fields": {
+    "name": "Разведчик",
+    "description": "Поиск пути"
+  }
+},
+{
+  "model": "practice.skill",
+  "pk": 1,
+  "fields": {
+    "name": "Ориентирование"
+  }
+},
+{
+  "model": "practice.warrior",
+  "pk": 1,
+  "fields": {
+    "name": "Ивар",
+    "race": "Человек",
+    "level": 3,
+    "profession": 1,
+    "skills": [
+      1
+    ]
+  }
+}
+]
