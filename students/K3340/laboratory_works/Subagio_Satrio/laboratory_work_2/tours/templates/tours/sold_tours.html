@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Проданные туры по странам{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-1">Проданные туры по странам</h1>
+<p class="text-muted">
+    Отчёт для сотрудников: учитываются только <strong>подтверждённые</strong> бронирования.
+</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <div class="text-muted small">Бронирований</div>
+                <div class="fs-3 fw-bold">{{ totals.reservations }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <div class="text-muted small">Туристов</div>
+                <div class="fs-3 fw-bold">{{ totals.tourists }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <div class="text-muted small">Выручка</div>
+                <div class="fs-3 fw-bold">{{ totals.revenue }} ₽</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if rows %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Страна</th>
+                    <th class="text-end">Туров</th>
+                    <th class="text-end">Бронирований</th>
+                    <th class="text-end">Туристов</th>
+                    <th class="text-end">Выручка, ₽</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>{{ row.country_title }}</td>
+                        <td class="text-end">{{ row.tours_count }}</td>
+                        <td class="text-end">{{ row.reservations_count }}</td>
+                        <td class="text-end">{{ row.tourists }}</td>
+                        <td class="text-end">{{ row.revenue }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot class="table-group-divider fw-bold">
+                <tr>
+                    <td>Итого</td>
+                    <td></td>
+                    <td class="text-end">{{ totals.reservations }}</td>
+                    <td class="text-end">{{ totals.tourists }}</td>
+                    <td class="text-end">{{ totals.revenue }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-warning">
+        Пока нет подтверждённых бронирований. Подтвердите их в
+        <a href="/admin/tours/reservation/" class="alert-link">админ-панели</a>.
+    </div>
+{% endif %}
+{% endblock %}

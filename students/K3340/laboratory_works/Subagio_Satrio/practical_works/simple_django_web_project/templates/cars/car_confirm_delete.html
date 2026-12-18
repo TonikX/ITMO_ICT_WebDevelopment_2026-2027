@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление автомобиля{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <h1 class="h4 text-danger mb-3">Удалить автомобиль?</h1>
+                <p>Вы собираетесь удалить:</p>
+                <p class="fw-bold">{{ car }}</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Да, удалить</button>
+                    <a href="{% url 'car_list' %}" class="btn btn-outline-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

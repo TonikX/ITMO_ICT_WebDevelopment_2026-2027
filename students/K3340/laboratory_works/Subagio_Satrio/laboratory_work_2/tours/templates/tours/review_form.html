@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Отзыв о туре{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'tour_list' %}">Туры</a></li>
+        <li class="breadcrumb-item">
+            <a href="{% url 'tour_detail' tour.pk %}">{{ tour.name }}</a>
+        </li>
+        <li class="breadcrumb-item active">Отзыв</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h4 mb-3">Отзыв о туре «{{ tour.name }}»</h1>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                    <a href="{% url 'tour_detail' tour.pk %}"
+                       class="btn btn-outline-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

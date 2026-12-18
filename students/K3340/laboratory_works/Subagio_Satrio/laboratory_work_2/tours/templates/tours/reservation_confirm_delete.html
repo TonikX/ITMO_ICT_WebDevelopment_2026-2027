@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление бронирования{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <h1 class="h4 text-danger mb-3">Удалить бронирование?</h1>
+
+                <p>Вы собираетесь удалить бронирование тура:</p>
+                <ul class="list-unstyled">
+                    <li><strong>Тур:</strong> {{ reservation.tour.name }}</li>
+                    <li><strong>Период:</strong>
+                        {{ reservation.tour.start_date|date:"d.m.Y" }} —
+                        {{ reservation.tour.end_date|date:"d.m.Y" }}
+                    </li>
+                    <li><strong>Человек:</strong> {{ reservation.people_count }}</li>
+                    <li><strong>Итого:</strong> {{ reservation.total_price }} ₽</li>
+                </ul>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Да, удалить</button>
+                    <a href="{% url 'my_reservations' %}"
+                       class="btn btn-outline-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
