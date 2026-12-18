@@ -1,0 +1,21 @@
+{% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Страницы">
+        {% if page_obj.has_previous %}
+            <a
+                class="btn ghost small"
+                href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}{% if status %}status={{ status|urlencode }}&amp;{% endif %}{% if car_class %}car_class={{ car_class|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+            >
+                ← Назад
+            </a>
+        {% endif %}
+        <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a
+                class="btn ghost small"
+                href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}{% if status %}status={{ status|urlencode }}&amp;{% endif %}{% if car_class %}car_class={{ car_class|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+            >
+                Далее →
+            </a>
+        {% endif %}
+    </nav>
+{% endif %}

@@ -1,0 +1,76 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}RaceBoard{% endblock %} · Horizon Festival</title>
+        <link rel="stylesheet" href="{% static 'racing/style.css' %}?v=3">
+        <!-- RaceBoard motion layer -->
+        <link rel="stylesheet" href="{% static 'racing/animations.css' %}?v=3">
+        <script defer src="{% static 'racing/animations.js' %}?v=3"></script>
+    </head>
+    <body>
+        <a class="skip" href="#content">К содержанию</a>
+        <header class="top">
+            <div class="wrap nav">
+                <a class="brand" href="{% url 'racing:home' %}">
+                    <span class="brand-icon">R<span>↗</span></span>
+                    <span>RACE<span class="pink">BOARD</span><small>JAPAN · FESTIVAL SERIES</small></span>
+                </a>
+                <nav aria-label="Главное меню">
+                    <a
+                        href="{% url 'racing:home' %}"
+                        {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}
+                    >
+                        Главная
+                    </a>
+                    <a
+                        href="{% url 'racing:races' %}"
+                        {% if request.resolver_match.url_name == 'races' or request.resolver_match.url_name == 'race_detail' %}class="active"{% endif %}
+                    >
+                        Гонки
+                    </a>
+                    <a
+                        href="{% url 'racing:drivers' %}"
+                        {% if request.resolver_match.url_name == 'drivers' %}class="active"{% endif %}
+                    >
+                        Пилоты
+                    </a>
+                    <a
+                        href="{% url 'racing:leaderboard' %}"
+                        {% if request.resolver_match.url_name == 'leaderboard' %}class="active"{% endif %}
+                    >
+                        Табло
+                    </a>
+                </nav>
+                <div class="account">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'racing:profile' %}">{{ user.username }}</a>
+                        {% if user.is_staff %}
+                            <a href="{% url 'admin:index' %}">Admin</a>
+                        {% endif %}
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="text-btn">Выйти</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}">Войти</a>
+                        <a class="btn small" href="{% url 'signup' %}">Регистрация</a>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+        <main id="content" class="wrap main">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}" role="status">{{ message }}</div>
+            {% endfor %}
+            {% block content %}
+            {% endblock %}
+        </main>
+        <footer class="wrap footer">
+            <span><b>RACEBOARD</b> / JAPAN FESTIVAL</span>
+            <span>Учебный проект · ЛР №2 · Вариант 6<br>Независимый проект, вдохновлённый эстетикой гоночных игр.</span>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ race.title }}
+{% endblock %}
+{% block content %}
+    <a class="arrow-link back" href="{% url 'racing:races' %}">← Все гонки</a>
+    <section class="detail-hero">
+        <div>
+            <span class="eyebrow">FESTIVAL EVENT / {{ race.discipline|upper }}</span>
+            <h1>{{ race.title }}</h1>
+            <p>{{ race.location }} · {{ race.date|date:'d.m.Y' }}</p>
+            <p>{{ race.description }}</p>
+            <span class="status {{ race.status }}">{{ race.get_status_display }}</span>
+        </div>
+        {% if race.status == 'upcoming' %}
+            <a class="btn" href="{% url 'racing:register_driver' race.pk %}">Зарегистрировать гонщика ↗</a>
+        {% endif %}
+    </section>
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">GRID / 01</span>
+            <h2>Участники</h2>
+        </div>
+    </div>
+    <div class="cards">
+        {% for driver in drivers %}
+            {% include 'racing/driver_card.html' %}
+        {% empty %}
+            <div class="panel empty">Участников пока нет.</div>
+        {% endfor %}
+    </div>
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">TIMING / 02</span>
+            <h2>Все заезды и результаты</h2>
+        </div>
+    </div>
+    <div class="panel">
+        {% include 'racing/result_table.html' %}
+    </div>
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">COMMUNITY / 03</span>
+            <h2>Комментарии и отзывы</h2>
+        </div>
+    </div>
+    <div class="comment-layout">
+        <div>
+            {% for comment in comments %}
+                <article class="panel comment">
+                    <div class="comment-head">
+                        <strong>{{ comment.author.username }}</strong>
+                        <span class="rating">{{ comment.rating }}<small>/10</small></span>
+                    </div>
+                    <div class="meta">{{ comment.get_kind_display }} · Заезд {{ comment.run_date|date:'d.m.Y' }}</div>
+                    <p>{{ comment.text|linebreaksbr }}</p>
+                    <small>{{ comment.created_at|date:'d.m.Y H:i' }}</small>
+                </article>
+            {% empty %}
+                <div class="panel empty">Будь первым, кто оставит отзыв.</div>
+            {% endfor %}
+        </div>
+        <div class="panel form-panel">
+            <h3>Оставить комментарий</h3>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'racing:add_comment' race.pk %}">
+                    {% csrf_token %}
+                    {% include 'racing/fields.html' %}
+                    <button class="btn">Опубликовать ↗</button>
+                </form>
+            {% else %}
+                <p>Чтобы написать комментарий, войди в аккаунт.</p>
+                <a class="btn" href="{% url 'login' %}?next={{ request.path|urlencode }}">Войти</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Вход
+{% endblock %}
+{% block content %}
+    <h1>Вход в систему</h1>
+    <div class="panel form-panel">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button type="submit">Войти</button>
+        </form>
+    </div>
+    <p>Нет аккаунта? <a href="{% url 'owner_create' %}">Создать пользователя</a></p>
+{% endblock %}

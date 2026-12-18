@@ -1,0 +1,126 @@
+/* RaceBoard motion layer. Does not replace the site's existing styles. */
+:root {
+    --rb-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rb-enter-left {
+    from {
+        opacity: 0;
+        translate: -38px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes rb-enter-up {
+    from {
+        opacity: 0;
+        translate: 0 26px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes rb-second-line {
+    from {
+        opacity: 0;
+        left: -22px;
+    }
+
+    to {
+        opacity: 1;
+        left: 0;
+    }
+}
+
+/* The original heading, line break, spacing and typography stay intact. */
+@media (prefers-reduced-motion: no-preference) {
+    .hero.rb-intro .hero-content .eyebrow {
+        animation: rb-enter-left 700ms var(--rb-motion-ease) 50ms both;
+    }
+
+    .hero.rb-intro .hero-content h1 {
+        animation: rb-enter-left 950ms var(--rb-motion-ease) 140ms both;
+    }
+
+    .hero.rb-intro .hero-content h1 em {
+        position: relative;
+        animation: rb-second-line 850ms var(--rb-motion-ease) 350ms both;
+    }
+
+    .hero.rb-intro .hero-content p {
+        animation: rb-enter-left 850ms var(--rb-motion-ease) 490ms both;
+    }
+
+    .hero.rb-intro .hero-content .actions>.btn {
+        animation: rb-enter-up 750ms var(--rb-motion-ease) 660ms both;
+    }
+
+    .hero.rb-intro .hero-content .actions>.btn:nth-child(2) {
+        animation-delay: 790ms;
+    }
+
+    /* translate is independent of the existing hover transform. */
+    .rb-reveal-pending {
+        opacity: 0;
+        translate: 0 26px;
+    }
+
+    .rb-reveal-active {
+        animation: rb-enter-up 780ms var(--rb-motion-ease) var(--rb-reveal-delay, 0ms) both;
+    }
+
+    /* Keyboard users can always see the element they focus. */
+    .rb-reveal-pending:focus-within,
+    .rb-reveal-active:focus-within {
+        opacity: 1;
+        translate: none;
+        animation: none;
+    }
+
+    .hero.rb-intro .hero-content .actions>.btn:focus-visible {
+        opacity: 1;
+        translate: none;
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rb-page .page-title .eyebrow {
+        animation: rb-enter-left 700ms var(--rb-motion-ease) 50ms both;
+    }
+
+    .rb-page .page-title h1 {
+        animation: rb-enter-left 900ms var(--rb-motion-ease) 150ms both;
+    }
+
+    .rb-page .page-title p {
+        animation: rb-enter-left 850ms var(--rb-motion-ease) 320ms both;
+    }
+
+    .rb-page .filters {
+        animation: rb-enter-up 800ms var(--rb-motion-ease) 400ms both;
+    }
+
+    .rb-page .back {
+        animation: rb-enter-left 650ms var(--rb-motion-ease) 50ms both;
+    }
+
+    .rb-page .detail-hero {
+        animation: rb-enter-up 850ms var(--rb-motion-ease) 120ms both;
+    }
+
+    .rb-page .filters:focus-within,
+    .rb-page .detail-hero:focus-within,
+    .rb-page .back:focus-visible {
+        opacity: 1;
+        translate: none;
+        animation: none;
+    }
+}

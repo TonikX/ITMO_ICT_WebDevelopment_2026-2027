@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Главная
+{% endblock %}
+{% block content %}
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow"><i></i> JAPAN FESTIVAL / SEASON 01</span>
+            <h1>ТВОЯ ГОНКА.<br><em>ТВОИ ПРАВИЛА.</em></h1>
+            <p>Открой фестиваль скорости. Выбирай соревнования, регистрируй гонщиков и следи за результатами каждого заезда.</p>
+            <div class="actions">
+                <a class="btn" href="{% url 'racing:races' %}">К гонкам <span>↗</span></a>
+                <a class="btn ghost" href="{% url 'racing:leaderboard' %}">Табло лидеров</a>
+            </div>
+        </div>
+        <div class="hero-index">
+            01 <span>/ FESTIVAL</span>
+        </div>
+    </section>
+    <!--
+        <section class="stats" aria-label="Статистика">
+            <div>
+                <small>01 / СОБЫТИЯ</small>
+                <strong>{{ race_count|stringformat:'02d' }}</strong>
+                <span>Гонок</span>
+            </div>
+            <div>
+                <small>02 / УЧАСТНИКИ</small>
+                <strong>{{ driver_count|stringformat:'02d' }}</strong>
+                <span>Пилотов</span>
+            </div>
+            <div>
+                <small>03 / КОМАНДЫ</small>
+                <strong>{{ team_count|stringformat:'02d' }}</strong>
+                <span>Команд</span>
+            </div>
+            <div>
+                <small>04 / РЕЗУЛЬТАТЫ</small>
+                <strong>{{ result_count|stringformat:'02d' }}</strong>
+                <span>Заездов</span>
+            </div>
+        </section>
+    -->
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">NEXT EVENTS / 01</span>
+            <h2>Ближайшие гонки</h2>
+        </div>
+        <a class="arrow-link" href="{% url 'racing:races' %}">Все гонки ↗</a>
+    </div>
+    <div class="cards">
+        {% for race in upcoming %}
+            {% include 'racing/race_card.html' %}
+        {% empty %}
+            <p>Пока нет открытых гонок.</p>
+        {% endfor %}
+    </div>
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">LEADERBOARD / 02</span>
+            <h2>Последние результаты</h2>
+        </div>
+        <a class="arrow-link" href="{% url 'racing:leaderboard' %}">Полное табло ↗</a>
+    </div>
+    {% if latest %}
+        <div class="panel">
+            <div class="panel-head">
+                <div>
+                    <span class="eyebrow">RACE RESULTS</span>
+                    <h3>{{ latest.title }}</h3>
+                </div>
+                <span class="status finished">Завершена</span>
+            </div>
+            {% include 'racing/result_table.html' %}
+        </div>
+    {% else %}
+        <div class="panel empty">Результаты появятся после добавления заездов администратором.</div>
+    {% endif %}
+{% endblock %}

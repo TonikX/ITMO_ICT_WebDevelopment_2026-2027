@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Пилоты
+{% endblock %}
+{% block content %}
+    <div class="page-title">
+        <span class="eyebrow">FESTIVAL GRID</span>
+        <h1>Пилоты <em>фестиваля</em></h1>
+        <p>Участники по гонкам, их команды, автомобили и классы.</p>
+    </div>
+    <form method="get" class="filters panel">
+        <label>Поиск<input name="q" type="search" value="{{ q }}" placeholder="Пилот, команда, автомобиль"></label>
+        <label>
+            Класс
+            <select name="car_class">
+                <option value="">Все классы</option>
+                {% for value,label in classes %}
+                    <option value="{{ value }}" {% if car_class == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="btn">Найти</button>
+        <a class="arrow-link" href="{% url 'racing:drivers' %}">Сбросить</a>
+    </form>
+    <div class="cards">
+        {% for driver in page_obj %}
+            {% include 'racing/driver_card.html' %}
+        {% empty %}
+            <div class="panel empty">Пилоты не найдены.</div>
+        {% endfor %}
+    </div>
+    {% include 'racing/pagination.html' %}
+{% endblock %}

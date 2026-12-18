@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Гонки
+{% endblock %}
+{% block content %}
+    <div class="page-title">
+        <span class="eyebrow">FESTIVAL EVENTS</span>
+        <h1>Гоночный <em>календарь</em></h1>
+        <p>Выбери соревнование, посмотри участников и зарегистрируй гонщика.</p>
+    </div>
+    <form class="filters panel" method="get">
+        <label>Поиск<input type="search" name="q" value="{{ q }}" placeholder="Название, место, дисциплина"></label>
+        <label>
+            Статус
+            <select name="status">
+                <option value="">Все статусы</option>
+                {% for value,label in statuses %}
+                    <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="btn">Найти</button>
+        <a class="arrow-link" href="{% url 'racing:races' %}">Сбросить</a>
+    </form>
+    <div class="cards">
+        {% for race in page_obj %}
+            {% include 'racing/race_card.html' %}
+        {% empty %}
+            <div class="panel empty">Ничего не найдено.</div>
+        {% endfor %}
+    </div>
+    {% include 'racing/pagination.html' %}
+{% endblock %}

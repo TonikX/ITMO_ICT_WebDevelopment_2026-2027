@@ -1,0 +1,11 @@
+<article class="panel driver-card">
+    <div class="driver-top">
+        <div class="driver-avatar">{{ driver.full_name|first }}</div>
+        <span class="class-badge">{{ driver.car_class }}</span>
+    </div>
+    <h3>{{ driver.full_name }}</h3>
+    <div class="meta">{{ driver.team }} · Опыт: {{ driver.experience }} лет</div>
+    <div class="car-info">{{ driver.car_description }}</div>
+    <p>{{ driver.bio }}</p>
+    <a class="arrow-link" href="{% url 'racing:race_detail' driver.race.pk %}">{{ driver.race.title }} ↗</a>
+</article>
