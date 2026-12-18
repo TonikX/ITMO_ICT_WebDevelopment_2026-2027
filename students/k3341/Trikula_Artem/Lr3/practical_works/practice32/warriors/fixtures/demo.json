@@ -1,0 +1,9 @@
+[
+  {"model": "warriors.profession", "pk": 1, "fields": {"title": "Разведчик", "description": "Исследует местность"}},
+  {"model": "warriors.skill", "pk": 1, "fields": {"title": "Картография"}},
+  {"model": "warriors.skill", "pk": 2, "fields": {"title": "Первая помощь"}},
+  {"model": "warriors.warrior", "pk": 1, "fields": {"name": "Анна", "race": "d", "level": 12, "profession": 1}},
+  {"model": "warriors.warrior", "pk": 2, "fields": {"name": "Олег", "race": "s", "level": 3, "profession": null}},
+  {"model": "warriors.warriorskill", "pk": 1, "fields": {"warrior": 1, "skill": 1, "level": 5}},
+  {"model": "warriors.warriorskill", "pk": 2, "fields": {"warrior": 1, "skill": 2, "level": 2}}
+]
