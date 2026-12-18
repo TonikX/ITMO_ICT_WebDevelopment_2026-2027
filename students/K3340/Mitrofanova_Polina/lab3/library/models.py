@@ -81,6 +81,7 @@ class Reader(models.Model):
 
 class BookLoan(models.Model):
     """Закрепление (выдача) книги за читателем"""
+    # Одна выдача связывает книгу, читателя и зал, в котором её оформили.
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="loans", verbose_name="Книга")
     reader = models.ForeignKey(Reader, on_delete=models.CASCADE, related_name="loans", verbose_name="Читатель")
     reading_room = models.ForeignKey(ReadingRoom, on_delete=models.CASCADE, verbose_name="Зал выдачи")

@@ -4,6 +4,8 @@ from datetime import date, timedelta
 from django.db.models import Sum, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -249,17 +251,22 @@ class ReaderViewSet(viewsets.ModelViewSet):
         return Response({'expelled_count': count})
 
     # Запрос 1: Какие книги закреплены за заданным читателем?
+    @extend_schema(responses=BookLoanSerializer(many=True))
     @action(detail=True, methods=['get'], url_path='assigned-books')
     def assigned_books(self, request, pk=None):
         reader = self.get_object()
+        # У активной выдачи дата возврата ещё не заполнена.
         active_loans = BookLoan.objects.filter(reader=reader, return_date__isnull=True)
         return Response(BookLoanSerializer(active_loans, many=True).data)
 
 
 class BookLoanViewSet(viewsets.ModelViewSet):
+    # POST /loans/ создаёт выдачу стандартным действием create через сериализатор.
     queryset = BookLoan.objects.all()
     serializer_class = BookLoanSerializer
 
+    # detail=True добавляет ID конкретной выдачи в адрес /loans/<id>/return-book/.
+    @extend_schema(request=None, responses=BookLoanSerializer)
     @action(detail=True, methods=['post'], url_path='return-book')
     def return_book(self, request, pk=None):
         loan = self.get_object()
@@ -268,6 +275,7 @@ class BookLoanViewSet(viewsets.ModelViewSet):
                 {'error': 'Книга уже возвращена'},
                 status=status.HTTP_400_BAD_REQUEST,
             )
+        # При возврате обновляем дату в той же записи, сохраняя историю выдачи.
         loan.return_date = timezone.localdate()
         loan.save(update_fields=['return_date'])
         return Response(BookLoanSerializer(loan).data)
@@ -284,6 +292,7 @@ def _years_ago(today, years):
 class LibraryAnalyticsView(APIView):
     """Аналитические запросы библиотекаря (Запросы 2, 3, 4, 5)"""
 
+    @extend_schema(responses=OpenApiTypes.OBJECT)
     def get(self, request):
         today = timezone.localdate()
         month_ago = today - timedelta(days=30)
@@ -330,6 +339,7 @@ class LibraryAnalyticsView(APIView):
 class MonthlyReportView(APIView):
     """Ежемесячный отчет о работе библиотеки (?year=2026&month=11)"""
 
+    @extend_schema(responses=OpenApiTypes.OBJECT)
     def get(self, request):
         today = timezone.localdate()
         try:

@@ -4,3 +4,6 @@ djoser>=2.2.0
 psycopg2-binary>=2.9.9
 mkdocs>=1.6.0
 mkdocs-material>=9.5.0
+
+django-cors-headers>=4.7,<5
+drf-spectacular[sidecar]==0.30.0

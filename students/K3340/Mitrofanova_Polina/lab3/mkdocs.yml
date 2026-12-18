@@ -1,6 +1,11 @@
-site_name: Информационная система библиотеки — API Документация
+site_name: Информационная система библиотеки
 theme:
   name: material
+  language: ru
+exclude_docs: |
+  /docs/
+  /mkdocs.yml
 nav:
   - Главная: index.md
-  - Описание Endpoint-ов: api.md
+  - Лабораторная №3 — API: api.md
+  - Лабораторная №4 — клиент: client.md

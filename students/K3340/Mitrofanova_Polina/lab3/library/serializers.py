@@ -9,7 +9,7 @@ class ReadingRoomSerializer(serializers.ModelSerializer):
         model = ReadingRoom
         fields = ['id', 'number', 'name', 'capacity', 'current_readers_count']
 
-    def get_current_readers_count(self, obj):
+    def get_current_readers_count(self, obj) -> int:
         return obj.readers.filter(expulsion_date__isnull=True).count()
 
 
@@ -33,7 +33,7 @@ class BookSerializer(serializers.ModelSerializer):
             'write_off_date', 'total_copies', 'allocations'
         ]
 
-    def get_total_copies(self, obj):
+    def get_total_copies(self, obj) -> int:
         return sum(a.copies_count for a in obj.allocations.all())
 
 
@@ -51,6 +51,7 @@ class ReaderSerializer(serializers.ModelSerializer):
 
 
 class BookLoanSerializer(serializers.ModelSerializer):
+    # На входе принимаем ID связанных записей, а в ответ добавляем названия и имя читателя.
     book_title = serializers.CharField(source='book.title', read_only=True)
     book_cipher = serializers.CharField(source='book.cipher', read_only=True)
     reader_name = serializers.CharField(source='reader.full_name', read_only=True)
