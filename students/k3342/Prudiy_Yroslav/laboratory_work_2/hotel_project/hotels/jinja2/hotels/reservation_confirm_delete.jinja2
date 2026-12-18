@@ -1,0 +1,22 @@
+{% extends "base.jinja2" %}
+
+{% block title %}Удаление бронирования{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="auth-card card border-0 shadow-sm mx-auto">
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h2 fw-bold">Удалить бронирование?</h1>
+            <p class="text-secondary">{{ reservation.room.hotel.name }}, {{ reservation.check_in_date|date_ru }} — {{ reservation.check_out_date|date_ru }}</p>
+            <div class="alert alert-warning">Восстановить удалённое бронирование будет невозможно.</div>
+            <form method="post">
+                {{ csrf_input }}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">Удалить</button>
+                    <a href="{{ url('hotels:reservation_list') }}" class="btn btn-outline-secondary">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

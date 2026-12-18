@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Владельцы</title>
+</head>
+<body>
+    <h1>Владельцы автомобилей</h1>
+
+    <ul>
+        {% for owner in owners %}
+            <li>
+                <a href="{% url 'project_first_app:owner_detail' owner.pk %}">
+                    {{ owner.get_full_name|default:owner.username }}
+                </a>
+
+                <ul>
+                    {% for ownership in owner.ownerships.all %}
+                        <li>
+                            {{ ownership.car.brand }}
+                            {{ ownership.car.model }}
+                        </li>
+                    {% empty %}
+                        <li>Нет автомобилей</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% empty %}
+            <li>Владельцы отсутствуют</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Владелец автомобиля</title>
+</head>
+<body>
+    <h1>{{ owner.get_full_name|default:owner.username }}</h1>
+
+    <p>Username: {{ owner.username }}</p>
+    <p>Дата рождения: {{ owner.birth_date|default:"Не указана" }}</p>
+    <p>Номер паспорта: {{ owner.passport_number }}</p>
+    <p>Домашний адрес: {{ owner.home_address }}</p>
+    <p>Национальность: {{ owner.nationality }}</p>
+
+    <h2>Автомобили</h2>
+
+    <ul>
+        {% for ownership in ownerships %}
+            <li>
+                {{ ownership.car.brand }}
+                {{ ownership.car.model }}
+                ({{ ownership.car.license_plate }}):
+                {{ ownership.start_date }} —
+                {{ ownership.end_date|default:"владеет сейчас" }}
+            </li>
+        {% empty %}
+            <li>Автомобили отсутствуют</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.jinja2" %}
+
+{% block title %}Мои бронирования{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h1 class="fw-bold mb-4">Мои бронирования</h1>
+    <div class="row g-4">
+        {% for reservation in reservations %}
+            <div class="col-lg-6">
+                <article class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between gap-3">
+                            <div>
+                                <h2 class="h4 fw-bold">{{ reservation.room.hotel.name }}</h2>
+                                <p class="text-secondary">{{ reservation.room.room_type.name }}, номер {{ reservation.room.number }}</p>
+                            </div>
+                            <span class="badge status-{{ reservation.status }} h-100">{{ reservation.get_status_display() }}</span>
+                        </div>
+                        <hr>
+                        <p><i class="bi bi-calendar-event"></i> {{ reservation.check_in_date|date_ru }} — {{ reservation.check_out_date|date_ru }}</p>
+                        <p><i class="bi bi-people"></i> Гостей: {{ reservation.guests_count }}</p>
+                        <strong class="text-primary">{{ reservation.total_price|currency }} ₽</strong>
+
+                        {% if reservation.status in ("pending", "confirmed") %}
+                            <div class="d-flex gap-2 mt-4">
+                                <a href="{{ url('hotels:reservation_update', kwargs={'pk': reservation.pk}) }}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Изменить</a>
+                                <a href="{{ url('hotels:reservation_delete', kwargs={'pk': reservation.pk}) }}" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Удалить</a>
+                            </div>
+                        {% elif reservation.status == "completed" and not reservation.has_review %}
+                            <a href="{{ url('hotels:review_create', kwargs={'reservation_pk': reservation.pk}) }}" class="btn btn-warning mt-4">
+                                <i class="bi bi-star"></i> Оставить отзыв
+                            </a>
+                        {% elif reservation.has_review %}
+                            <div class="text-success mt-4"><i class="bi bi-check-circle"></i> Отзыв опубликован</div>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="empty-state text-center">
+                    <h2 class="h4">У вас пока нет бронирований</h2>
+                    <a href="{{ url('hotels:hotel_list') }}" class="btn btn-primary mt-3">Выбрать отель</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

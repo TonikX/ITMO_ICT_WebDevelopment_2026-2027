@@ -1,0 +1,112 @@
+{% extends "base.jinja2" %}
+
+{% block title %}Каталог отелей{% endblock %}
+
+{% block content %}
+<section class="hero-section py-5">
+    <div class="container py-4">
+        <div class="col-lg-8">
+            <span class="badge text-bg-light text-primary mb-3">Найдите место для отдыха</span>
+            <h1 class="display-4 fw-bold mb-3">Отели для вашего следующего путешествия</h1>
+            <p class="lead mb-0">Сравнивайте условия, выбирайте номера и бронируйте онлайн.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <form method="get" class="filter-panel card border-0 shadow-sm mb-5">
+        <div class="card-body p-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-4">
+                    <label class="form-label fw-semibold">Поиск</label>
+                    <input class="form-control" name="q" value="{{ filters.get('q', '') }}" placeholder="Название, адрес или описание">
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label class="form-label fw-semibold">Гостей</label>
+                    <input class="form-control" type="number" min="1" name="capacity" value="{{ filters.get('capacity', '') }}">
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label class="form-label fw-semibold">Цена от</label>
+                    <input class="form-control" type="number" min="0" name="min_price" value="{{ filters.get('min_price', '') }}">
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label class="form-label fw-semibold">Цена до</label>
+                    <input class="form-control" type="number" min="0" name="max_price" value="{{ filters.get('max_price', '') }}">
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label class="form-label fw-semibold">Удобство</label>
+                    <select class="form-select" name="amenity">
+                        <option value="">Любое</option>
+                        {% for amenity in amenities %}
+                            <option value="{{ amenity.pk }}" {{ 'selected' if filters.get('amenity') == amenity.pk|string else '' }}>{{ amenity.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-lg-4">
+                    <label class="form-label fw-semibold">Сортировка</label>
+                    <select class="form-select" name="ordering">
+                        <option value="name" {{ 'selected' if filters.get('ordering', 'name') == 'name' else '' }}>По названию</option>
+                        <option value="price_asc" {{ 'selected' if filters.get('ordering') == 'price_asc' else '' }}>Сначала дешевле</option>
+                        <option value="price_desc" {{ 'selected' if filters.get('ordering') == 'price_desc' else '' }}>Сначала дороже</option>
+                        <option value="rating" {{ 'selected' if filters.get('ordering') == 'rating' else '' }}>По рейтингу</option>
+                    </select>
+                </div>
+                <div class="col-lg-8 d-flex gap-2">
+                    <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Найти</button>
+                    <a class="btn btn-outline-secondary" href="{{ url('hotels:hotel_list') }}">Сбросить</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Доступные отели</h2>
+            <p class="text-secondary mb-0">Найдено: {{ page_obj.paginator.count }}</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for hotel in hotels %}
+            <div class="col-md-6 col-xl-4">
+                <article class="card hotel-card h-100 border-0 shadow-sm">
+                    {% if hotel.image_url %}
+                        <img src="{{ hotel.image_url }}" class="card-img-top hotel-image" alt="{{ hotel.name }}">
+                    {% else %}
+                        <div class="hotel-placeholder"><i class="bi bi-building"></i></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between gap-2">
+                            <h3 class="h5 fw-bold">{{ hotel.name }}</h3>
+                            {% if hotel.average_rating %}
+                                <span class="badge text-bg-warning"><i class="bi bi-star-fill"></i> {{ "%.1f"|format(hotel.average_rating) }}</span>
+                            {% endif %}
+                        </div>
+                        <p class="text-secondary"><i class="bi bi-geo-alt"></i> {{ hotel.address }}</p>
+                        <p class="card-text">{{ hotel.description|truncate(130) }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-4">
+                        {% if hotel.min_price is not none %}
+                            <strong class="text-primary">от {{ hotel.min_price|currency }} ₽ / ночь</strong>
+                            <a href="{{ url('hotels:hotel_detail', kwargs={'pk': hotel.pk}) }}" class="btn btn-primary w-100 mt-3">
+                                Подробнее <i class="bi bi-arrow-right"></i>
+                            </a>
+                        {% else %}
+                            <span class="text-secondary">Номера пока не добавлены</span>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="empty-state text-center">
+                    <i class="bi bi-search display-4 text-primary"></i>
+                    <h2 class="h4 mt-3">Ничего не найдено</h2>
+                    <p class="text-secondary mb-0">Попробуйте изменить параметры поиска.</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% include "includes/pagination.jinja2" %}
+</section>
+{% endblock %}

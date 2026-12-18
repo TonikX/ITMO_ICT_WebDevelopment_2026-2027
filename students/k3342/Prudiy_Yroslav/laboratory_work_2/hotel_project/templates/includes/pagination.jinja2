@@ -1,0 +1,28 @@
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+    {% set visible_pages = page_range if page_range is defined else page_obj.paginator.page_range %}
+    <nav class="mt-5" aria-label="Навигация по страницам">
+        <ul class="pagination justify-content-center flex-wrap">
+            <li class="page-item {{ 'disabled' if not page_obj.has_previous() else '' }}">
+                <a class="page-link" href="?{{ query_string }}{{ '&' if query_string else '' }}page=1">Первая</a>
+            </li>
+            <li class="page-item {{ 'disabled' if not page_obj.has_previous() else '' }}">
+                <a class="page-link" href="?{{ query_string }}{{ '&' if query_string else '' }}page={{ page_obj.previous_page_number() if page_obj.has_previous() else 1 }}">Назад</a>
+            </li>
+            {% for page_number in visible_pages %}
+                {% if ellipsis is defined and page_number == ellipsis %}
+                    <li class="page-item disabled"><span class="page-link">{{ ellipsis }}</span></li>
+                {% else %}
+                    <li class="page-item {{ 'active' if page_number == page_obj.number else '' }}">
+                        <a class="page-link" href="?{{ query_string }}{{ '&' if query_string else '' }}page={{ page_number }}">{{ page_number }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            <li class="page-item {{ 'disabled' if not page_obj.has_next() else '' }}">
+                <a class="page-link" href="?{{ query_string }}{{ '&' if query_string else '' }}page={{ page_obj.next_page_number() if page_obj.has_next() else page_obj.number }}">Вперёд</a>
+            </li>
+            <li class="page-item {{ 'disabled' if not page_obj.has_next() else '' }}">
+                <a class="page-link" href="?{{ query_string }}{{ '&' if query_string else '' }}page={{ page_obj.paginator.num_pages }}">Последняя</a>
+            </li>
+        </ul>
+    </nav>
+{% endif %}

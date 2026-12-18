@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление автомобиля</title>
+</head>
+<body>
+    <h1>Удаление автомобиля</h1>
+
+    <p>
+        Удалить {{ object.brand }} {{ object.model }}
+        ({{ object.license_plate }})?
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Да, удалить</button>
+    </form>
+
+    <p>
+        <a href="{% url 'project_first_app:car_detail' object.pk %}">
+            Отмена
+        </a>
+    </p>
+</body>
+</html>
