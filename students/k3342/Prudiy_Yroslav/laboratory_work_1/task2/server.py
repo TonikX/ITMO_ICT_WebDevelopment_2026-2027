@@ -9,7 +9,7 @@ def run_server():
         server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         server.bind((HOST, PORT))
         server.listen()
-        print(f"TCP-сервер запущен на {HOST}:{PORT}")
+        print(f"TCP-сервер запущен")
 
         while True:
             connection, _ = server.accept()

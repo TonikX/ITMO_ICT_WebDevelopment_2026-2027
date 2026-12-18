@@ -49,7 +49,7 @@ def run_server():
         server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         server.bind((HOST, PORT))
         server.listen()
-        print(f"Сервер чата запущен на {HOST}:{PORT}")
+        print(f"Сервер чата запущен")
         while True:
             client, _ = server.accept()
             threading.Thread(target=handle_client, args=(client,), daemon=True).start()
