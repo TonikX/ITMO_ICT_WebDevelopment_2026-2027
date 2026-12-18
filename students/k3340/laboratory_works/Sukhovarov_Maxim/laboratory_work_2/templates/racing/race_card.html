@@ -1,0 +1,14 @@
+<article class="race-card">
+    <div class="race-art art-{% cycle '1' '2' '3' %}">
+        <span class="status {{ race.status }}">{{ race.get_status_display }}</span>
+        <span class="art-label">{{ race.discipline|upper }}</span>
+    </div>
+    <div class="card-body">
+        <div class="meta">
+            {{ race.date|date:'d.m.Y' }} <span>·</span> {{ race.location }}
+        </div>
+        <h3>{{ race.title }}</h3>
+        <p>{{ race.description|truncatechars:105 }}</p>
+        <a class="arrow-link" href="{% url 'racing:race_detail' race.pk %}">Подробнее ↗</a>
+    </div>
+</article>

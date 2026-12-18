@@ -1,0 +1,314 @@
+[
+    {
+        "model": "project_first_app.owner",
+        "pk": 1,
+        "fields": {
+            "password": "!KNRmMSU6cB2rSKl9L5EFniIf1UmBVwTCDMj2toF4",
+            "last_login": null,
+            "is_superuser": false,
+            "username": "owner1",
+            "email": "",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-12-17T23:50:54.007Z",
+            "last_name": "Иванов",
+            "first_name": "Иван",
+            "birth_date": "1996-07-10T22:25:14Z",
+            "passport_number": "DEMO-0001",
+            "home_address": "Учебный адрес 1",
+            "nationality": "Не указана",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "project_first_app.owner",
+        "pk": 2,
+        "fields": {
+            "password": "!iU5FJ7exKRVheP8Pv32K4V5VGbBCk6SwcIQJCOhg",
+            "last_login": null,
+            "is_superuser": false,
+            "username": "owner2",
+            "email": "",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-12-17T23:50:54.013Z",
+            "last_name": "Петров",
+            "first_name": "Алексей",
+            "birth_date": "1997-08-11T22:26:42Z",
+            "passport_number": "DEMO-0002",
+            "home_address": "Учебный адрес 2",
+            "nationality": "Не указана",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "project_first_app.owner",
+        "pk": 3,
+        "fields": {
+            "password": "!gL6qNhlTXGKrHHHh50f3ReG2bCtq7MZkdqfsf2RO",
+            "last_login": null,
+            "is_superuser": false,
+            "username": "owner3",
+            "email": "",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-12-17T23:50:54.015Z",
+            "last_name": "Сидоров",
+            "first_name": "Алексей",
+            "birth_date": "1995-06-15T00:00:00Z",
+            "passport_number": "DEMO-0003",
+            "home_address": "Учебный адрес 3",
+            "nationality": "Не указана",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "project_first_app.owner",
+        "pk": 4,
+        "fields": {
+            "password": "!StFj692NQ758Oh6LqT6hBW7ZMoLnNtJjeOczEMdW",
+            "last_login": null,
+            "is_superuser": false,
+            "username": "owner4",
+            "email": "owner4@example.test",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-12-17T23:50:54.062Z",
+            "last_name": "Кузнецова",
+            "first_name": "Мария",
+            "birth_date": "1998-04-15T08:00:00Z",
+            "passport_number": "DEMO-0004",
+            "home_address": "Учебный адрес 4",
+            "nationality": "Не указана",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "project_first_app.owner",
+        "pk": 5,
+        "fields": {
+            "password": "!lhRmVoIwUe9bDMbPRuG06BsALWD9LBkmHegCq6Bl",
+            "last_login": null,
+            "is_superuser": false,
+            "username": "owner5",
+            "email": "owner5@example.test",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-12-17T23:50:54.653Z",
+            "last_name": "Смирнов",
+            "first_name": "Дмитрий",
+            "birth_date": "1998-04-15T08:00:00Z",
+            "passport_number": "DEMO-0005",
+            "home_address": "Учебный адрес 5",
+            "nationality": "Не указана",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "project_first_app.owner",
+        "pk": 6,
+        "fields": {
+            "password": "!wHjXOE4QIbAasivgi60BpwTp9sN6wZ9kB22GfBIf",
+            "last_login": null,
+            "is_superuser": false,
+            "username": "owner6",
+            "email": "owner6@example.test",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-12-17T23:50:55.119Z",
+            "last_name": "Волкова",
+            "first_name": "Анна",
+            "birth_date": "1998-04-15T08:00:00Z",
+            "passport_number": "DEMO-0006",
+            "home_address": "Учебный адрес 6",
+            "nationality": "Не указана",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "project_first_app.car",
+        "pk": 1,
+        "fields": {
+            "registration_number": "А123АА78",
+            "brand": "Toyota",
+            "model": "Camry",
+            "color": "Чёрный"
+        }
+    },
+    {
+        "model": "project_first_app.car",
+        "pk": 2,
+        "fields": {
+            "registration_number": "В456ВВ78",
+            "brand": "BMW",
+            "model": "X5",
+            "color": "Белый"
+        }
+    },
+    {
+        "model": "project_first_app.car",
+        "pk": 3,
+        "fields": {
+            "registration_number": "С789СС78",
+            "brand": "Kia",
+            "model": "Rio",
+            "color": "Серый"
+        }
+    },
+    {
+        "model": "project_first_app.car",
+        "pk": 4,
+        "fields": {
+            "registration_number": "Е321ЕЕ78",
+            "brand": "Hyundai",
+            "model": "Solaris",
+            "color": "Синий"
+        }
+    },
+    {
+        "model": "project_first_app.car",
+        "pk": 5,
+        "fields": {
+            "registration_number": "А345ВС178",
+            "brand": "Toyota",
+            "model": "Corolla",
+            "color": "Белый"
+        }
+    },
+    {
+        "model": "project_first_app.car",
+        "pk": 6,
+        "fields": {
+            "registration_number": "М111ММ78",
+            "brand": "Skoda",
+            "model": "Octavia",
+            "color": "Серебристый"
+        }
+    },
+    {
+        "model": "project_first_app.car",
+        "pk": 7,
+        "fields": {
+            "registration_number": "Н222НН78",
+            "brand": "Ford",
+            "model": "Focus",
+            "color": "Красный"
+        }
+    },
+    {
+        "model": "project_first_app.car",
+        "pk": 8,
+        "fields": {
+            "registration_number": "О333ОО78",
+            "brand": "Lada",
+            "model": "Vesta",
+            "color": "Белый"
+        }
+    },
+    {
+        "model": "project_first_app.ownership",
+        "pk": 1,
+        "fields": {
+            "owner": 1,
+            "car": 1,
+            "start_date": "2020-01-01T00:00:00Z",
+            "end_date": "2022-01-01T00:00:00Z"
+        }
+    },
+    {
+        "model": "project_first_app.ownership",
+        "pk": 2,
+        "fields": {
+            "owner": 1,
+            "car": 2,
+            "start_date": "2021-01-01T00:00:00Z",
+            "end_date": "2023-01-01T00:00:00Z"
+        }
+    },
+    {
+        "model": "project_first_app.ownership",
+        "pk": 3,
+        "fields": {
+            "owner": 1,
+            "car": 3,
+            "start_date": "2022-01-01T00:00:00Z",
+            "end_date": "2024-01-01T00:00:00Z"
+        }
+    },
+    {
+        "model": "project_first_app.ownership",
+        "pk": 4,
+        "fields": {
+            "owner": 2,
+            "car": 1,
+            "start_date": "2023-01-01T00:00:00Z",
+            "end_date": "2025-01-01T00:00:00Z"
+        }
+    },
+    {
+        "model": "project_first_app.ownership",
+        "pk": 5,
+        "fields": {
+            "owner": 2,
+            "car": 2,
+            "start_date": "2024-01-01T00:00:00Z",
+            "end_date": "2026-01-01T00:00:00Z"
+        }
+    },
+    {
+        "model": "project_first_app.ownership",
+        "pk": 6,
+        "fields": {
+            "owner": 2,
+            "car": 4,
+            "start_date": "2022-01-01T00:00:00Z",
+            "end_date": "2025-01-01T00:00:00Z"
+        }
+    },
+    {
+        "model": "project_first_app.ownership",
+        "pk": 7,
+        "fields": {
+            "owner": 3,
+            "car": 5,
+            "start_date": "2023-09-01T00:00:00Z",
+            "end_date": null
+        }
+    },
+    {
+        "model": "project_first_app.driverlicense",
+        "pk": 1,
+        "fields": {
+            "owner": 1,
+            "license_number": "7810123456",
+            "license_type": "B",
+            "issue_date": "2019-06-15T00:00:00Z"
+        }
+    },
+    {
+        "model": "project_first_app.driverlicense",
+        "pk": 2,
+        "fields": {
+            "owner": 2,
+            "license_number": "7812654321",
+            "license_type": "B",
+            "issue_date": "2020-08-10T00:00:00Z"
+        }
+    },
+    {
+        "model": "project_first_app.driverlicense",
+        "pk": 3,
+        "fields": {
+            "owner": 3,
+            "license_number": "7803456789",
+            "license_type": "B",
+            "issue_date": "2022-06-15T00:00:00Z"
+        }
+    }
+]

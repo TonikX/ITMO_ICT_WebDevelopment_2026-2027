@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Удаление заявки
+{% endblock %}
+{% block content %}
+    <div class="page-title">
+        <span class="eyebrow">MANAGE ENTRY</span>
+        <h1>Удалить регистрацию?</h1>
+    </div>
+    <div class="panel form-panel narrow">
+        <p>{{ registration.full_name }} · {{ registration.race.title }}</p>
+        <p>Вместе с регистрацией будут удалены связанные результаты этого участника. Действие необратимо.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button class="btn danger">Удалить</button>
+                <a class="btn ghost" href="{% url 'racing:profile' %}">Отмена</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

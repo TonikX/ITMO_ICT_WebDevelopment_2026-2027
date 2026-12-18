@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ owner }}
+{% endblock %}
+{% block content %}
+    <a href="{% url 'owner_list' %}">← Все владельцы</a>
+    <h1>{{ owner }}</h1>
+    <section class="panel">
+        <h2>Данные пользователя</h2>
+        <dl>
+            <dt>ID</dt>
+            <dd>{{ owner.pk }}</dd>
+            <dt>Имя пользователя</dt>
+            <dd>{{ owner.username }}</dd>
+            <dt>Имя</dt>
+            <dd>{{ owner.first_name }}</dd>
+            <dt>Фамилия</dt>
+            <dd>{{ owner.last_name }}</dd>
+            <dt>Дата рождения</dt>
+            <dd>{{ owner.birth_date|date:"d.m.Y"|default:"—" }}</dd>
+            <dt>Email</dt>
+            <dd>{{ owner.email|default:"—" }}</dd>
+            <dt>Номер паспорта</dt>
+            <dd>{{ owner.passport_number|default:"—" }}</dd>
+            <dt>Домашний адрес</dt>
+            <dd>{{ owner.home_address|default:"—" }}</dd>
+            <dt>Национальность</dt>
+            <dd>{{ owner.nationality|default:"—" }}</dd>
+        </dl>
+    </section>
+    <section class="panel">
+        <h2>История владения</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Автомобиль</th>
+                    <th>Начало</th>
+                    <th>Окончание</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in owner.ownership_set.all %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'car_detail' item.car.pk %}">{{ item.car }} · {{ item.car.registration_number }}</a>
+                        </td>
+                        <td>{{ item.start_date|date:"d.m.Y" }}</td>
+                        <td>{{ item.end_date|date:"d.m.Y"|default:"По настоящее время" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">Нет записей о владении.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    <section class="panel">
+        <h2>Водительские удостоверения</h2>
+        <ul>
+            {% for license in owner.driverlicense_set.all %}
+                <li>
+                    {{ license.license_number }} — категория {{ license.license_type }}, выдано {{ license.issue_date|date:"d.m.Y" }}
+                </li>
+            {% empty %}
+                <li>Нет удостоверений.</li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

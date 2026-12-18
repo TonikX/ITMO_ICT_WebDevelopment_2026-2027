@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Добавление владельца
+{% endblock %}
+{% block content %}
+    <h1>Добавление владельца</h1>
+    <div class="panel form-panel">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="actions">
+                <button type="submit">Создать пользователя</button>
+                <a href="{% url 'owner_list' %}">Отмена</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

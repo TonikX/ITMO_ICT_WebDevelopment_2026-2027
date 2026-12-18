@@ -1,0 +1,773 @@
+[
+    {
+        "model": "auth.user",
+        "pk": 1,
+        "fields": {
+            "password": "!",
+            "last_login": null,
+            "is_superuser": false,
+            "username": "demo_festival",
+            "first_name": "",
+            "last_name": "",
+            "email": "",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-12-18T00:00:00Z",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "racing.race",
+        "pk": 1,
+        "fields": {
+            "title": "Tokyo Night Sprint",
+            "location": "Токио · Сибуя",
+            "date": "2026-12-25",
+            "discipline": "Уличный спринт",
+            "description": "Неоновая трасса, быстрые повороты и ночной город.",
+            "status": "upcoming"
+        }
+    },
+    {
+        "model": "racing.race",
+        "pk": 2,
+        "fields": {
+            "title": "Fuji Mountain Run",
+            "location": "Фудзи · Горный маршрут",
+            "date": "2027-01-01",
+            "discipline": "Горная гонка",
+            "description": "Технический маршрут на фоне горы Фудзи.",
+            "status": "upcoming"
+        }
+    },
+    {
+        "model": "racing.race",
+        "pk": 3,
+        "fields": {
+            "title": "Osaka Drift Festival",
+            "location": "Осака · Порт",
+            "date": "2027-01-08",
+            "discipline": "Дрифт",
+            "description": "Фестивальный заезд на закрытой трассе.",
+            "status": "upcoming"
+        }
+    },
+    {
+        "model": "racing.race",
+        "pk": 4,
+        "fields": {
+            "title": "Sakura Circuit",
+            "location": "Киото · Кольцевая трасса",
+            "date": "2027-01-15",
+            "discipline": "Кольцевая гонка",
+            "description": "Классическая кольцевая трасса с длинной прямой.",
+            "status": "upcoming"
+        }
+    },
+    {
+        "model": "racing.race",
+        "pk": 5,
+        "fields": {
+            "title": "Neon Coast Cup",
+            "location": "Йокогама · Побережье",
+            "date": "2026-12-16",
+            "discipline": "Спринт",
+            "description": "Скоростная трасса у залива. Два зачётных заезда.",
+            "status": "finished"
+        }
+    },
+    {
+        "model": "racing.race",
+        "pk": 6,
+        "fields": {
+            "title": "Sunset Apex",
+            "location": "Нагоя · Автодром",
+            "date": "2026-12-09",
+            "discipline": "Кольцевая гонка",
+            "description": "Финальный заезд под закатным небом.",
+            "status": "finished"
+        }
+    },
+    {
+        "model": "racing.race",
+        "pk": 7,
+        "fields": {
+            "title": "Midnight Legends",
+            "location": "Токио · Автодром",
+            "date": "2026-12-02",
+            "discipline": "Спринт",
+            "description": "Ночная серия закрытых соревнований.",
+            "status": "finished"
+        }
+    },
+    {
+        "model": "racing.race",
+        "pk": 8,
+        "fields": {
+            "title": "Harbor Challenge",
+            "location": "Кобе · Порт",
+            "date": "2027-01-22",
+            "discipline": "Спринт",
+            "description": "Соревнования любителей и профессионалов.",
+            "status": "upcoming"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 1,
+        "fields": {
+            "race": 1,
+            "owner": 1,
+            "full_name": "Александр Волков",
+            "team": "Redline",
+            "car_description": "Nissan GT-R · AWD, 600 л.с.",
+            "bio": "Специалист по скоростным трассам.",
+            "experience": 7,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.302Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 2,
+        "fields": {
+            "race": 1,
+            "owner": 1,
+            "full_name": "Мария Орлова",
+            "team": "Velocity",
+            "car_description": "Toyota GR Supra · RWD, 450 л.с.",
+            "bio": "Участница кольцевых чемпионатов.",
+            "experience": 5,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.303Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 3,
+        "fields": {
+            "race": 2,
+            "owner": 1,
+            "full_name": "Александр Волков",
+            "team": "Redline",
+            "car_description": "Nissan GT-R · AWD, 600 л.с.",
+            "bio": "Специалист по скоростным трассам.",
+            "experience": 7,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.305Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 4,
+        "fields": {
+            "race": 2,
+            "owner": 1,
+            "full_name": "Мария Орлова",
+            "team": "Velocity",
+            "car_description": "Toyota GR Supra · RWD, 450 л.с.",
+            "bio": "Участница кольцевых чемпионатов.",
+            "experience": 5,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.306Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 5,
+        "fields": {
+            "race": 3,
+            "owner": 1,
+            "full_name": "Александр Волков",
+            "team": "Redline",
+            "car_description": "Nissan GT-R · AWD, 600 л.с.",
+            "bio": "Специалист по скоростным трассам.",
+            "experience": 7,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.307Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 6,
+        "fields": {
+            "race": 3,
+            "owner": 1,
+            "full_name": "Мария Орлова",
+            "team": "Velocity",
+            "car_description": "Toyota GR Supra · RWD, 450 л.с.",
+            "bio": "Участница кольцевых чемпионатов.",
+            "experience": 5,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.308Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 7,
+        "fields": {
+            "race": 4,
+            "owner": 1,
+            "full_name": "Александр Волков",
+            "team": "Redline",
+            "car_description": "Nissan GT-R · AWD, 600 л.с.",
+            "bio": "Специалист по скоростным трассам.",
+            "experience": 7,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.309Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 8,
+        "fields": {
+            "race": 4,
+            "owner": 1,
+            "full_name": "Мария Орлова",
+            "team": "Velocity",
+            "car_description": "Toyota GR Supra · RWD, 450 л.с.",
+            "bio": "Участница кольцевых чемпионатов.",
+            "experience": 5,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.311Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 9,
+        "fields": {
+            "race": 5,
+            "owner": 1,
+            "full_name": "Александр Волков",
+            "team": "Redline",
+            "car_description": "Nissan GT-R · AWD, 600 л.с.",
+            "bio": "Специалист по скоростным трассам.",
+            "experience": 7,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.312Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 10,
+        "fields": {
+            "race": 5,
+            "owner": 1,
+            "full_name": "Мария Орлова",
+            "team": "Velocity",
+            "car_description": "Toyota GR Supra · RWD, 450 л.с.",
+            "bio": "Участница кольцевых чемпионатов.",
+            "experience": 5,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.315Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 11,
+        "fields": {
+            "race": 5,
+            "owner": 1,
+            "full_name": "Дмитрий Соколов",
+            "team": "Apex Racing",
+            "car_description": "Mazda RX-7 · RWD, 400 л.с.",
+            "bio": "Пилот с опытом дрифта.",
+            "experience": 4,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.317Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 12,
+        "fields": {
+            "race": 5,
+            "owner": 1,
+            "full_name": "Елена Морозова",
+            "team": "Redline",
+            "car_description": "Honda NSX · RWD, 500 л.с.",
+            "bio": "Любит технические повороты.",
+            "experience": 6,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.320Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 13,
+        "fields": {
+            "race": 6,
+            "owner": 1,
+            "full_name": "Александр Волков",
+            "team": "Redline",
+            "car_description": "Nissan GT-R · AWD, 600 л.с.",
+            "bio": "Специалист по скоростным трассам.",
+            "experience": 7,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.324Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 14,
+        "fields": {
+            "race": 6,
+            "owner": 1,
+            "full_name": "Мария Орлова",
+            "team": "Velocity",
+            "car_description": "Toyota GR Supra · RWD, 450 л.с.",
+            "bio": "Участница кольцевых чемпионатов.",
+            "experience": 5,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.326Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 15,
+        "fields": {
+            "race": 6,
+            "owner": 1,
+            "full_name": "Дмитрий Соколов",
+            "team": "Apex Racing",
+            "car_description": "Mazda RX-7 · RWD, 400 л.с.",
+            "bio": "Пилот с опытом дрифта.",
+            "experience": 4,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.329Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 16,
+        "fields": {
+            "race": 6,
+            "owner": 1,
+            "full_name": "Елена Морозова",
+            "team": "Redline",
+            "car_description": "Honda NSX · RWD, 500 л.с.",
+            "bio": "Любит технические повороты.",
+            "experience": 6,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.331Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 17,
+        "fields": {
+            "race": 7,
+            "owner": 1,
+            "full_name": "Александр Волков",
+            "team": "Redline",
+            "car_description": "Nissan GT-R · AWD, 600 л.с.",
+            "bio": "Специалист по скоростным трассам.",
+            "experience": 7,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.333Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 18,
+        "fields": {
+            "race": 7,
+            "owner": 1,
+            "full_name": "Мария Орлова",
+            "team": "Velocity",
+            "car_description": "Toyota GR Supra · RWD, 450 л.с.",
+            "bio": "Участница кольцевых чемпионатов.",
+            "experience": 5,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.335Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 19,
+        "fields": {
+            "race": 7,
+            "owner": 1,
+            "full_name": "Дмитрий Соколов",
+            "team": "Apex Racing",
+            "car_description": "Mazda RX-7 · RWD, 400 л.с.",
+            "bio": "Пилот с опытом дрифта.",
+            "experience": 4,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.336Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 20,
+        "fields": {
+            "race": 7,
+            "owner": 1,
+            "full_name": "Елена Морозова",
+            "team": "Redline",
+            "car_description": "Honda NSX · RWD, 500 л.с.",
+            "bio": "Любит технические повороты.",
+            "experience": 6,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.337Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 21,
+        "fields": {
+            "race": 8,
+            "owner": 1,
+            "full_name": "Александр Волков",
+            "team": "Redline",
+            "car_description": "Nissan GT-R · AWD, 600 л.с.",
+            "bio": "Специалист по скоростным трассам.",
+            "experience": 7,
+            "car_class": "S1",
+            "created_at": "2026-12-18T01:19:15.340Z"
+        }
+    },
+    {
+        "model": "racing.registration",
+        "pk": 22,
+        "fields": {
+            "race": 8,
+            "owner": 1,
+            "full_name": "Мария Орлова",
+            "team": "Velocity",
+            "car_description": "Toyota GR Supra · RWD, 450 л.с.",
+            "bio": "Участница кольцевых чемпионатов.",
+            "experience": 5,
+            "car_class": "A",
+            "created_at": "2026-12-18T01:19:15.340Z"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 1,
+        "fields": {
+            "registration": 9,
+            "run_number": 1,
+            "run_date": "2026-12-16",
+            "elapsed": "85.531",
+            "position": 1,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 2,
+        "fields": {
+            "registration": 9,
+            "run_number": 2,
+            "run_date": "2026-12-16",
+            "elapsed": "84.531",
+            "position": 1,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 3,
+        "fields": {
+            "registration": 10,
+            "run_number": 1,
+            "run_date": "2026-12-16",
+            "elapsed": "86.765",
+            "position": 2,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 4,
+        "fields": {
+            "registration": 10,
+            "run_number": 2,
+            "run_date": "2026-12-16",
+            "elapsed": "85.765",
+            "position": 2,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 5,
+        "fields": {
+            "registration": 11,
+            "run_number": 1,
+            "run_date": "2026-12-16",
+            "elapsed": "87.999",
+            "position": 3,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 6,
+        "fields": {
+            "registration": 11,
+            "run_number": 2,
+            "run_date": "2026-12-16",
+            "elapsed": "86.999",
+            "position": 3,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 7,
+        "fields": {
+            "registration": 12,
+            "run_number": 1,
+            "run_date": "2026-12-16",
+            "elapsed": "89.233",
+            "position": 4,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 8,
+        "fields": {
+            "registration": 12,
+            "run_number": 2,
+            "run_date": "2026-12-16",
+            "elapsed": "88.233",
+            "position": 4,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 9,
+        "fields": {
+            "registration": 13,
+            "run_number": 1,
+            "run_date": "2026-12-09",
+            "elapsed": "85.531",
+            "position": 1,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 10,
+        "fields": {
+            "registration": 13,
+            "run_number": 2,
+            "run_date": "2026-12-09",
+            "elapsed": "84.531",
+            "position": 1,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 11,
+        "fields": {
+            "registration": 14,
+            "run_number": 1,
+            "run_date": "2026-12-09",
+            "elapsed": "86.765",
+            "position": 2,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 12,
+        "fields": {
+            "registration": 14,
+            "run_number": 2,
+            "run_date": "2026-12-09",
+            "elapsed": "85.765",
+            "position": 2,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 13,
+        "fields": {
+            "registration": 15,
+            "run_number": 1,
+            "run_date": "2026-12-09",
+            "elapsed": "87.999",
+            "position": 3,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 14,
+        "fields": {
+            "registration": 15,
+            "run_number": 2,
+            "run_date": "2026-12-09",
+            "elapsed": "86.999",
+            "position": 3,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 15,
+        "fields": {
+            "registration": 16,
+            "run_number": 1,
+            "run_date": "2026-12-09",
+            "elapsed": "89.233",
+            "position": 4,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 16,
+        "fields": {
+            "registration": 16,
+            "run_number": 2,
+            "run_date": "2026-12-09",
+            "elapsed": "88.233",
+            "position": 4,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 17,
+        "fields": {
+            "registration": 17,
+            "run_number": 1,
+            "run_date": "2026-12-02",
+            "elapsed": "85.531",
+            "position": 1,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 18,
+        "fields": {
+            "registration": 17,
+            "run_number": 2,
+            "run_date": "2026-12-02",
+            "elapsed": "84.531",
+            "position": 1,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 19,
+        "fields": {
+            "registration": 18,
+            "run_number": 1,
+            "run_date": "2026-12-02",
+            "elapsed": "86.765",
+            "position": 2,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 20,
+        "fields": {
+            "registration": 18,
+            "run_number": 2,
+            "run_date": "2026-12-02",
+            "elapsed": "85.765",
+            "position": 2,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 21,
+        "fields": {
+            "registration": 19,
+            "run_number": 1,
+            "run_date": "2026-12-02",
+            "elapsed": "87.999",
+            "position": 3,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 22,
+        "fields": {
+            "registration": 19,
+            "run_number": 2,
+            "run_date": "2026-12-02",
+            "elapsed": "86.999",
+            "position": 3,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 23,
+        "fields": {
+            "registration": 20,
+            "run_number": 1,
+            "run_date": "2026-12-02",
+            "elapsed": "89.233",
+            "position": 4,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.result",
+        "pk": 24,
+        "fields": {
+            "registration": 20,
+            "run_number": 2,
+            "run_date": "2026-12-02",
+            "elapsed": "88.233",
+            "position": 4,
+            "note": "Финиш"
+        }
+    },
+    {
+        "model": "racing.comment",
+        "pk": 1,
+        "fields": {
+            "race": 5,
+            "author": 1,
+            "run_date": "2026-12-16",
+            "text": "Отличная организация и очень интересная трасса!",
+            "kind": "other",
+            "rating": 9,
+            "created_at": "2026-12-18T01:19:15.322Z"
+        }
+    },
+    {
+        "model": "racing.comment",
+        "pk": 2,
+        "fields": {
+            "race": 6,
+            "author": 1,
+            "run_date": "2026-12-09",
+            "text": "Отличная организация и очень интересная трасса!",
+            "kind": "other",
+            "rating": 9,
+            "created_at": "2026-12-18T01:19:15.332Z"
+        }
+    },
+    {
+        "model": "racing.comment",
+        "pk": 3,
+        "fields": {
+            "race": 7,
+            "author": 1,
+            "run_date": "2026-12-02",
+            "text": "Отличная организация и очень интересная трасса!",
+            "kind": "other",
+            "rating": 9,
+            "created_at": "2026-12-18T01:19:15.339Z"
+        }
+    }
+]

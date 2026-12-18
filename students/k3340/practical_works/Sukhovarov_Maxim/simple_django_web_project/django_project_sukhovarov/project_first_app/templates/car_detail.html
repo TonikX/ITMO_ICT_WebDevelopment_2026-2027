@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ car }}
+{% endblock %}
+{% block content %}
+    <a href="{% url 'car_list' %}">← Все автомобили</a>
+    <h1>{{ car }}</h1>
+    <section class="panel">
+        <dl>
+            <dt>Марка</dt>
+            <dd>{{ car.brand }}</dd>
+            <dt>Модель</dt>
+            <dd>{{ car.model }}</dd>
+            <dt>Госномер</dt>
+            <dd>{{ car.registration_number }}</dd>
+            <dt>Цвет</dt>
+            <dd>{{ car.color|default:"—" }}</dd>
+        </dl>
+        <div class="actions">
+            <a class="button" href="{% url 'car_update' car.pk %}">Редактировать</a>
+            <a class="button danger" href="{% url 'car_delete' car.pk %}">Удалить</a>
+        </div>
+    </section>
+    <section class="panel">
+        <h2>История владения</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Владелец</th>
+                    <th>Начало</th>
+                    <th>Окончание</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in car.ownership_set.all %}
+                    <tr>
+                        <td><a href="{% url 'owner_detail' item.owner.pk %}">{{ item.owner }}</a></td>
+                        <td>{{ item.start_date|date:"d.m.Y" }}</td>
+                        <td>{{ item.end_date|date:"d.m.Y"|default:"По настоящее время" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">Нет записей о владении.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

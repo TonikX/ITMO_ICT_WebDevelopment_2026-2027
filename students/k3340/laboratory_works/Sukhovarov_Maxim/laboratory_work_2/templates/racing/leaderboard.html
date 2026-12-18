@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Табло лидеров
+{% endblock %}
+{% block content %}
+    <div class="page-title">
+        <span class="eyebrow">OFFICIAL TIMING</span>
+        <h1>Табло <em>лидеров</em></h1>
+        <p>Результаты всех заездов выбранной гонки.</p>
+    </div>
+    <form class="filters panel" method="get">
+        <label>
+            Гонка
+            <select name="race">
+                {% for event in races %}
+                    <option value="{{ event.pk }}" {% if race.pk == event.pk %}selected{% endif %}>
+                        {{ event.title }} · {{ event.date|date:'d.m.Y' }}
+                    </option>
+                {% empty %}
+                    <option value="">Нет гонок с результатами</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="btn">Показать</button>
+    </form>
+    <div class="panel">
+        <div class="panel-head">
+            <div>
+                <span class="eyebrow">RESULTS / LIVE BOARD</span>
+                <h3>{{ race.title|default:'Результаты' }}</h3>
+            </div>
+            {% if race %}
+                <a class="arrow-link" href="{% url 'racing:race_detail' race.pk %}">К гонке ↗</a>
+            {% endif %}
+        </div>
+        {% include 'racing/result_table.html' %}
+    </div>
+{% endblock %}
