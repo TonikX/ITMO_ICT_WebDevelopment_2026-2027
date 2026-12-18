@@ -1,0 +1,22 @@
+site_name: ЛР №4
+site_description: Документация лабораторной работы №4
+
+theme:
+  name: material
+  language: ru
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  
+nav:
+  - Обзор: index.md
+  - Главная страница: home.md
+  - Авторизация: auth.md
+  - Отправления: departures.md
+  - Управление: management.md
+  - Отчёты: reports.md
+  - API: api.md
