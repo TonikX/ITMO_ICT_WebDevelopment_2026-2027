@@ -1,0 +1,68 @@
+Project mountaineering_club {
+  database_type: 'PostgreSQL'
+}
+
+Table club [headercolor: #DCE7E1] {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  country varchar(100) [not null]
+  city varchar(100) [not null]
+  contact_name varchar(150) [not null]
+  email varchar(254) [not null]
+  phone varchar(30) [not null]
+}
+
+Table climber [headercolor: #DCE7E1] {
+  id bigint [pk, increment]
+  club_id bigint [not null]
+  full_name varchar(150) [not null]
+  address varchar(250) [not null]
+}
+
+Table mountain [headercolor: #DCE7E1] {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  height_m integer [not null]
+  country varchar(100) [not null]
+  region varchar(150) [not null]
+
+  checks {
+    `height_m > 0`
+  }
+}
+
+Table ascent [headercolor: #DCE7E1] {
+  id bigint [pk, increment]
+  organizer_club_id bigint [not null]
+  mountain_id bigint [not null]
+  route_description text [not null]
+  planned_start_at timestamptz [not null]
+  planned_end_at timestamptz [not null]
+  actual_start_at timestamptz
+  actual_end_at timestamptz
+  group_success boolean
+  group_notes text [not null, default: '']
+
+  checks {
+    `planned_end_at >= planned_start_at`
+    `actual_end_at IS NULL OR (actual_start_at IS NOT NULL AND actual_end_at >= actual_start_at)`
+  }
+}
+
+Table participation [headercolor: #DCE7E1] {
+  id bigint [pk, increment]
+  climber_id bigint [not null]
+  ascent_id bigint [not null]
+  summit_reached boolean
+  incident text [not null, default: '']
+
+  indexes {
+    (ascent_id, climber_id) [unique]
+  }
+}
+
+Ref: climber.club_id > club.id
+Ref: ascent.organizer_club_id > club.id
+Ref: ascent.mountain_id > mountain.id
+Ref: participation.climber_id > climber.id
+Ref: participation.ascent_id > ascent.id

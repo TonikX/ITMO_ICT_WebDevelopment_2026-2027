@@ -1,0 +1,11 @@
+site_name: Альпинистский клуб
+site_description: Документация к лабораторной работе 3 по веб-программированию
+theme:
+  name: mkdocs
+  locale: ru
+nav:
+  - Лабораторная работа 3: index.md
+  - API: api.md
+  - Практические работы: practices.md
+markdown_extensions:
+  - attr_list
