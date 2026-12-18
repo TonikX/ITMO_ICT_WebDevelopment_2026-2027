@@ -18,11 +18,11 @@ nav:
       - Практическая работа 3.2: lr3/report_3_2.md
       - Администратор гостиницы: lr3/report_hotel.md
 
-  - ЛР4. Vue.js:
+  - ЛР4:
       - Практика 4.1: lr4/task_4_1.md
       - Практика 4.2: lr4/task_4_2.md
       - Практика 4.3: lr4/task_4_3.md
-      - Лабораторная работа 4: lr4/hotel.md
+      - Администратор гостиницы — клиентская часть: lr4/hotel.md
 
 markdown_extensions:
   - pymdownx.superfences:
