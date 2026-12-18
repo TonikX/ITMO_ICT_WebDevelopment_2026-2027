@@ -22,7 +22,7 @@ nav:
       - Практика 4.1: lr4/task_4_1.md
       - Практика 4.2: lr4/task_4_2.md
       - Практика 4.3: lr4/task_4_3.md
-      - Лабораторная работа 4: lr4/lab_4.md
+      - Лабораторная работа 4: lr4/hotel.md
 
 markdown_extensions:
   - pymdownx.superfences:

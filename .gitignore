@@ -233,3 +233,8 @@ __pycache__/
 .env.*
 !.env.example
 site/
+
+node_modules/
+dist/
+.venv/
+ITMO_ICT_WebDevelopment_Examples/
