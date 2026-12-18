@@ -2,6 +2,6 @@ namespace HotelAdminBoard.DTO.Requests;
 
 public class CredentialRequest
 {
-    public string Email { get; set; } = string.Empty;
-    public string Password { get; set; } = string.Empty;
+    public required string Email { get; set; } 
+    public required string Password { get; set; }
 }

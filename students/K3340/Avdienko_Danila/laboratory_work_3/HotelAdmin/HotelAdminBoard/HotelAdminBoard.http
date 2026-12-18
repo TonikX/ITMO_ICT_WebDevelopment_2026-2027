@@ -1,6 +1,0 @@
-@HotelAdminBoard_HostAddress = http://localhost:5038
-
-GET {{HotelAdminBoard_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
