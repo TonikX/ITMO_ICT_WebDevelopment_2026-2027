@@ -1,0 +1,48 @@
+{% extends 'base.jinja' %}
+{% block content %}
+    <h1>{{ title }}</h1>
+    {% if not staff %}
+        <a class="button" href="{{ url('booking-create') }}">Создать заявку</a>
+    {% endif %}
+    {% if bookings %}
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Аудитория</th><th scope="col">Время</th><th scope="col">Цель</th>
+                        {% if staff %}<th scope="col">Заявитель</th>{% endif %}
+                        <th scope="col">Статус</th><th scope="col">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.room }}</td>
+                            <td>{{ booking.day.strftime('%d.%m.%Y') }}<br>{{ booking.get_slot_display() }}</td>
+                            <td>{{ booking.purpose }}</td>
+                            {% if staff %}<td>{{ booking.owner.username }}</td>{% endif %}
+                            <td>{{ booking.get_status_display() }}</td>
+                            <td>
+                                {% if staff and booking.status == 'pending' %}
+                                    <form action="{{ url('booking-decide', args=[booking.id]) }}" method="post">
+                                        {{ csrf_input }}
+                                        <button name="status" value="approved">Подтвердить</button>
+                                        <button class="quiet" name="status" value="rejected">Отклонить</button>
+                                    </form>
+                                {% elif not staff %}
+                                    <a href="{{ url('booking-edit', args=[booking.id]) }}">Изменить</a>
+                                    <form action="{{ url('booking-delete', args=[booking.id]) }}" method="post">
+                                        {{ csrf_input }}
+                                        <button class="quiet" type="submit">Удалить</button>
+                                    </form>
+                                {% else %}—{% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Заявок пока нет.</p>
+    {% endif %}
+{% endblock %}

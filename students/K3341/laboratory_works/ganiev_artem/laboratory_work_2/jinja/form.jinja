@@ -1,0 +1,17 @@
+{% extends 'base.jinja' %}
+{% block content %}
+    <h1>{{ title }}</h1>
+    <form class="edit-form" method="post">
+        {{ csrf_input }}
+        {{ form.as_div() }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <div class="form-actions">
+            <button type="submit">{{ submit_label }}</button>
+            {% if request.resolver_match.url_name == 'login' %}
+                <a href="{{ url('register') }}">Зарегистрироваться</a>
+            {% elif request.resolver_match.url_name == 'register' %}
+                <a href="{{ url('login') }}">У меня есть аккаунт</a>
+            {% endif %}
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.jinja' %}
+{% set title = 'Каталог аудиторий' %}
+{% block content %}
+    <h1 class="catalog-title">{{ title }}</h1>
+    <div class="catalog-layout">
+        <form class="catalog-filters" method="get" aria-label="Фильтры каталога">
+            {{ filters.as_div() }}
+            <div class="search-actions">
+                <button type="submit">Найти</button>
+                <a href="{{ url('catalog') }}">Сбросить</a>
+            </div>
+        </form>
+        <section class="catalog-results" aria-label="Результаты поиска">
+            <p class="count">Найдено аудиторий: {{ page.paginator.count }}</p>
+            <div class="room-list">
+                {% if page.object_list %}
+                    <div class="room-columns" aria-hidden="true">
+                        <span>№</span><span>Аудитория</span><span>Оснащение</span><span>Места</span>
+                    </div>
+                {% endif %}
+                {% for room in page.object_list %}
+                    <article class="room-row">
+                        <p class="room-code">{{ room.code }}</p>
+                        <div class="room-name">
+                            <h2><a href="{{ url('room-detail', args=[room.id]) }}">{{ room.name }} <span class="room-arrow" aria-hidden="true">→</span></a></h2>
+                            <p>{{ room.building.name }}</p>
+                        </div>
+                        <ul class="equipment" aria-label="Оснащение">
+                            {% for item in room.features.all() %}<li>{{ item.name }}</li>{% endfor %}
+                        </ul>
+                        <p class="capacity">Мест: {{ room.capacity }}</p>
+                    </article>
+                {% else %}
+                    <p class="catalog-empty">По этим фильтрам аудиторий нет. Попробуйте изменить условия поиска.</p>
+                {% endfor %}
+            </div>
+            {% if page.has_other_pages() %}
+                <nav class="pagination" aria-label="Страницы каталога">
+                    {% if page.has_previous() %}
+                        <a href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number() }}">Назад</a>
+                    {% endif %}
+                    <span aria-current="page">{{ page.number }} из {{ page.paginator.num_pages }}</span>
+                    {% if page.has_next() %}
+                        <a href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number() }}">Вперёд</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

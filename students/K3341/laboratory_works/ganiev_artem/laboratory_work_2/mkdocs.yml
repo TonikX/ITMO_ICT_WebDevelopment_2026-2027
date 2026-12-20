@@ -1,0 +1,5 @@
+site_name: ЛР2 · Бронирование аудиторий
+site_dir: site
+nav:
+  - Отчёт: index.md
+theme: mkdocs

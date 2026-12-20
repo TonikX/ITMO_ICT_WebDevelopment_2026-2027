@@ -1,0 +1,26 @@
+{% extends 'base.jinja' %}
+{% set title = room.name %}
+{% block content %}
+    <p><a href="{{ url('catalog') }}">Каталог аудиторий</a></p>
+    <h1>{{ room.code }} · {{ room.name }}</h1>
+    <dl class="room-details">
+        <dt>Корпус</dt><dd>{{ room.building.name }} / {{ room.building.address }}</dd>
+        <dt>Вместимость</dt><dd>{{ room.capacity }}</dd>
+        <dt>Оснащение</dt>
+        <dd>
+            <ul class="equipment">
+                {% for item in room.features.all() %}
+                    <li>{{ item.name }}</li>
+                {% else %}
+                    <li>Сведения не добавлены</li>
+                {% endfor %}
+            </ul>
+        </dd>
+    </dl>
+    {% if room.description %}<p>{{ room.description }}</p>{% endif %}
+    {% if viewer.is_authenticated %}
+        <a class="button" href="{{ url('booking-create') }}?room={{ room.id }}">Забронировать</a>
+    {% else %}
+        <a class="button" href="{{ url('login') }}?next={{ url('booking-create')|urlencode }}%3Froom%3D{{ room.id }}">Войти для бронирования</a>
+    {% endif %}
+{% endblock %}

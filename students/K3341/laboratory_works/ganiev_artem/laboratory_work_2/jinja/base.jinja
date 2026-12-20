@@ -1,0 +1,36 @@
+{% set current_user = viewer|default(request.user) %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title|default('Аудитории') }} · Кампус</title>
+    <link rel="stylesheet" href="{{ static('rooms.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <nav aria-label="Основная навигация">
+                <a href="{{ url('catalog') }}"{% if request.resolver_match.url_name == 'catalog' %} aria-current="page"{% endif %}>Каталог</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url('mine') }}"{% if request.resolver_match.url_name == 'mine' %} aria-current="page"{% endif %}>Мои бронирования</a>
+                    {% if current_user.is_staff %}
+                        <a href="{{ url('moderation') }}"{% if request.resolver_match.url_name == 'moderation' %} aria-current="page"{% endif %}>Модерация</a>
+                        <a href="{{ url('admin:index') }}">Django Admin</a>
+                    {% endif %}
+                    <form action="{{ url('logout') }}" method="post">
+                        {{ csrf_input }}
+                        <button class="quiet" type="submit">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url('login') }}"{% if request.resolver_match.url_name in ('login', 'register') %} aria-current="true"{% endif %}>Вход и регистрация</a>
+                {% endif %}
+            </nav>
+            <a class="brand" href="{{ url('catalog') }}">Кампус <span>Аудитории</span></a>
+        </div>
+    </header>
+    <main class="shell">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
