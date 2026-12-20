@@ -1,0 +1,5 @@
+site_name: ЛР3 · REST API бронирования
+site_dir: site
+nav:
+  - Отчёт и API: index.md
+theme: mkdocs

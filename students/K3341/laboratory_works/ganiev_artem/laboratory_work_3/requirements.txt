@@ -1,0 +1,4 @@
+-r ../laboratory_work_2/requirements.txt
+djangorestframework==3.18.2
+Djoser==2.3.5
+django-cors-headers==4.9.0
