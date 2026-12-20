@@ -1,0 +1,5 @@
+site_name: ЛР4 · Vue-клиент бронирования
+site_dir: site
+nav:
+  - Отчёт: index.md
+theme: mkdocs
