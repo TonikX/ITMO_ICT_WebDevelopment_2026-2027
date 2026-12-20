@@ -1,0 +1,6 @@
+site_name: 'ИТМО · ЛР1. Работа с сокетами'
+theme:
+  name: mkdocs
+  locale: ru
+nav:
+  - Отчёт по ЛР1: index.md
