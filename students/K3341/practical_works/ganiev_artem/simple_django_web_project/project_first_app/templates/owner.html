@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Карточка владельца{% endblock %}
+{% block content %}
+    <h1>{{ owner.get_full_name }}</h1>
+    <dl>
+        <dt>Дата рождения</dt>
+        <dd>{{ owner.birth_date|date:"d.m.Y"|default:"Не указана" }}</dd>
+    </dl>
+    <h2>История владения</h2>
+    <ul>
+        {% for period in periods %}
+            <li>
+                <a href="{% url 'car-detail' period.car_id %}">{{ period.car }}</a>
+                · {{ period.start_date|date:"d.m.Y" }} — {{ period.end_date|date:"d.m.Y"|default:"по настоящее время" }}
+            </li>
+        {% empty %}
+            <li>Записей о владении нет.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

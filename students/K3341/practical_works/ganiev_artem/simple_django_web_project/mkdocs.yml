@@ -1,0 +1,7 @@
+site_name: "Web-программирование · Django и DRF"
+theme:
+  name: mkdocs
+  locale: ru
+nav:
+  - Практики и защита: index.md
+  - API: api.md

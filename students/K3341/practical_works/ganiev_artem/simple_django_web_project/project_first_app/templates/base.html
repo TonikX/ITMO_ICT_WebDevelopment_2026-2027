@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Реестр автомобилей{% endblock %}</title>
+</head>
+<body>
+    <nav aria-label="Основная навигация">
+        <a href="{% url 'car-list' %}">Автомобили</a>
+        {% if user.is_staff %}
+            <a href="{% url 'owner-list' %}">Владельцы</a>
+            <a href="{% url 'admin:index' %}">Администрирование</a>
+        {% else %}
+            <a href="{% url 'admin:login' %}">Вход сотрудника</a>
+        {% endif %}
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

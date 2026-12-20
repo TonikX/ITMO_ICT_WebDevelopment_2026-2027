@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Карточка автомобиля{% endblock %}
+{% block content %}
+    <h1>{{ car.make }} {{ car.model }}</h1>
+    <dl>
+        <dt>Госномер</dt><dd>{{ car.registration_number }}</dd>
+        <dt>Цвет</dt><dd>{{ car.color|default:"Не указан" }}</dd>
+    </dl>
+    {% if user.is_staff %}
+        <a href="{% url 'car-update' car.pk %}">Редактировать</a>
+        <a href="{% url 'car-delete' car.pk %}">Удалить</a>
+    {% endif %}
+{% endblock %}

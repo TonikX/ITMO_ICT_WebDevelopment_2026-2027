@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Автомобили{% endblock %}
+{% block content %}
+    <h1>Автомобили</h1>
+    {% if user.is_staff %}
+        <p><a href="{% url 'car-create' %}">Добавить автомобиль</a></p>
+    {% endif %}
+    <ul>
+        {% for car in cars %}
+            <li><a href="{% url 'car-detail' car.pk %}">{{ car }}</a></li>
+        {% empty %}
+            <li>Автомобили пока не добавлены.</li>
+        {% endfor %}
+    </ul>
+    {% if is_paginated %}
+        <nav aria-label="Страницы списка">
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Назад</a>{% endif %}
+            <span>{{ page_obj.number }} / {{ paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Далее</a>{% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}

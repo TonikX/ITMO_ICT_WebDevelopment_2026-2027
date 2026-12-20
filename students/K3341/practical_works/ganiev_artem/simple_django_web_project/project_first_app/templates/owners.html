@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Владельцы автомобилей{% endblock %}
+{% block content %}
+    <h1>Владельцы автомобилей</h1>
+    <p><a href="{% url 'owner-create' %}">Добавить владельца</a></p>
+    <ul>
+        {% for owner in owners %}
+            <li><a href="{% url 'owner-detail' owner.pk %}">{{ owner.get_full_name }}</a></li>
+        {% empty %}
+            <li>Владельцы пока не добавлены.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
