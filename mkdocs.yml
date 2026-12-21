@@ -21,6 +21,9 @@ nav:
       - Отчёт и API: lr3/report.md
       - Схема базы данных: lr3/schema-proposal.md
       - Практики 3.1 и 3.2: lr3/practices.md
+  - ЛР4:
+      - Клиент биржи: lr4/report.md
+      - Практика 4.2: lr4/practice.md
 markdown_extensions:
   - admonition
   - pymdownx.highlight
