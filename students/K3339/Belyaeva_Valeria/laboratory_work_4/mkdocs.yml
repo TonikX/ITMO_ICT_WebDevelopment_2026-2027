@@ -1,0 +1,10 @@
+docs_dir: ../docs/lr4
+site_name: Беляева Валерия · Веб-программирование · ЛР4
+theme:
+  name: material
+  language: ru
+nav:
+  - ЛР4 — Завуч школы: index.md
+  - Вход и профиль: account.md
+  - Школа: school.md
+  - Учебный процесс: study.md
