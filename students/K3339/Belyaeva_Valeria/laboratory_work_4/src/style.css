@@ -1,0 +1,197 @@
+:root {
+  font-family: system-ui, sans-serif;
+}
+
+.v-application {
+  font-family: inherit;
+}
+
+.masthead {
+  border-bottom: 1px solid #d6ddd4;
+  background: #e7ece3;
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 75rem;
+  min-height: 4.5rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page {
+  width: min(100% - 2.5rem, 63rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 9vw, 7rem);
+}
+
+.access-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 27rem);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5.5rem);
+}
+
+.access-heading {
+  padding-top: 1.75rem;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 6vw, 4.25rem);
+  font-weight: 650;
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+}
+
+.access-heading p,
+.profile-heading p {
+  margin-top: 0.9rem;
+  color: #53665e;
+  font-size: 1.1rem;
+}
+
+.profile-layout {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.profile-heading,
+.session-message {
+  margin-bottom: 1.75rem;
+}
+
+.form-card {
+  border-color: #d6ddd4;
+  background: #fffefa;
+}
+
+.form-card .v-card-text {
+  padding: clamp(1.1rem, 4vw, 1.75rem);
+}
+
+.form-card .v-tabs {
+  border-bottom: 1px solid #d6ddd4;
+}
+
+@media (max-width: 690px) {
+  .access-layout {
+    grid-template-columns: 1fr;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .access-heading {
+    padding-top: 0;
+  }
+}
+
+.workspace {
+  width: min(94%, 86rem);
+  margin: 2rem auto;
+}
+.masthead-inner { max-width: 90rem; padding-inline: 3%; }
+.school { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem; }
+:where(.school) button:where(:not(.v-btn)) {
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+.school nav { display: flex; flex-direction: column; gap: .15rem; }
+.school nav small {
+  margin: 1.4rem 0 .45rem .8rem;
+  color: #64746b;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 650;
+  font-size: .72rem;
+}
+.school nav small:first-child { margin-top: .5rem; }
+.school nav button, .tabs button {
+  text-align: left;
+  border-radius: .55rem;
+  padding: .6rem .8rem;
+  font-size: .94rem;
+}
+.school nav button:not([aria-current]):hover, .tabs button[aria-pressed=false]:hover, .slot:hover { background: #e3e9de; }
+.school nav [aria-current], .tabs [aria-pressed=true] { background: #244941; color: white; }
+.content h1 { font-size: clamp(1.9rem, 3vw, 2.7rem); margin-bottom: 1.5rem; }
+.school dialog h2 { margin: 0; }
+.school h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.school h3 { font-size: 1rem; margin-top: .9rem; }
+.tools, .tabs, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .9rem;
+  margin: 1rem 0;
+}
+.tabs { gap: .2rem; }
+.tools p, .tools output, .tools button { align-self: center; }
+.tools label ~ button { align-self: end; }
+.tools input[type=number] { width: 5rem; }
+.school label { display: grid; gap: .3rem; color: #50635c; font-size: .86rem; min-width: 0; }
+.school input, .school select {
+  color: #203d34;
+  font: inherit;
+  font-size: .96rem;
+  height: 2.6rem;
+  padding: 0 .75rem;
+  border: 1px solid #becbc0;
+  border-radius: .5rem;
+  background: #fffefa;
+  max-width: 100%;
+  min-width: 0;
+  appearance: auto;
+}
+.school :focus-visible { outline: 2px solid #427f70; outline-offset: 2px; }
+.sheet, .panel, .empty {
+  margin: 1.25rem 0;
+  border-radius: .85rem;
+  border: 1px solid #d5ded3;
+  background: #fffefa;
+  overflow-x: auto;
+}
+.panel, .empty { padding: 1.25rem; }
+.sheet .empty { border: none; margin: 0; }
+.school table { border-collapse: collapse; width: 100%; font-size: .93rem; text-align: left; }
+.school th, .school td { padding: .85rem; border-bottom: 1px solid #e4e9df; }
+.school th, .school tfoot { background: #e6ece3; color: #37544b; font-weight: 650; }
+.school tbody tr:last-child td { border-bottom: none; }
+.link { font-size: .9rem; font-weight: 600; color: #216253; padding: .42rem .45rem; }
+td .link { display: block; white-space: nowrap; padding: .2rem 0; }
+.link:hover { text-decoration: underline; }
+.danger, .workspace [role=alert] { color: #9c362a; }
+.workspace [role=alert] { margin: 1rem 0; }
+.muted, .empty { color: #596c63; }
+.school .week { table-layout: fixed; min-width: 51rem; }
+.week th:first-child { width: 2.6rem; }
+.school .week th { text-align: center; padding: .7rem .15rem; font-size: .82rem; }
+.school .week td { padding: .22rem; border-left: 1px solid #e4e9df; vertical-align: top; }
+.lesson, .slot { width: 100%; min-height: 3rem; border-radius: .5rem; }
+.slot { color: #71847c; font-size: 1.15rem; }
+.lesson { display: grid; text-align: left; font-size: .79rem; padding: .55rem; background: #e2ece2; gap: .3rem; overflow-wrap: anywhere; }
+.lesson:hover { box-shadow: inset 0 0 0 1px #244941; }
+.lesson.completed { background: #e4eef5; }
+.lesson.cancelled { background: #efece8; color: #725a51; }
+.lesson b { color: #86401b; }
+.school dialog { border: 1px solid #becbc0; margin: auto; width: min(32rem, 94vw); border-radius: 1rem; color: inherit; background: #fffefa; padding: 1.6rem; }
+.school dialog::backdrop { background: rgb(20 40 33 / 42%); }
+.fields { display: grid; grid-template-columns: minmax(0,1fr); gap: .8rem; margin-block: 1.25rem; }
+.school dialog p { margin-top: 1rem; }
+.school dialog .actions { justify-content: flex-end; margin-bottom: 0; }
+@media (max-width: 990px) {
+  .school { display: block; }
+  .school nav { flex-direction: row; overflow-x: auto; white-space: nowrap; padding-bottom: .6rem; margin-bottom: 1.2rem; }
+  .school nav small { display: none; }
+  .workspace { margin-top: 1rem; }
+  .tools label { max-width: 100%; }
+  .masthead-inner .v-btn { padding-inline: .5rem; }
+}
