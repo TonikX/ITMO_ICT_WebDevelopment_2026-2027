@@ -8,33 +8,6 @@
 - [Классы, сотрудники и справочники](school.md)
 - [Расписание, замены, оценки и аналитика](study.md)
 
-## Запуск
-
-Если сервер взят из ветки lab3 без настроек CORS, выполните из папки laboratory_work_3 `git apply ../laboratory_work_4/cors.patch`. Для уже настроенного сервера этот шаг пропустите.
-
-Нужны Node.js 20.19–20.x или от 22.12, npm, Python и PostgreSQL 16. На Mac из папки ЛР3 выполните:
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-./start.command
-```
-
-Скрипт запускает PostgreSQL, применяет миграции, загружает демонстрационные данные и запускает Django на порту 8003. В существующей базе используйте свою учётную запись. Для первого администратора в другом терминале из папки ЛР3 выполните:
-
-```bash
-DJANGO_SECRET_KEY="$(cat .runtime/django-key)" .venv/bin/python manage.py createsuperuser
-```
-
-В папке ЛР4 выполните:
-
-```bash
-npm ci
-npm run dev
-```
-
-Откройте [клиент](http://127.0.0.1:5173/). Для проверки выберите 7А, неделю 23 ноября 2026 года и вторую четверть. Команда `npm run build` собирает клиент в `dist/`. Для сборки документации выполните `python -m mkdocs build --strict` в окружении ЛР3 из каталога ЛР4.
-
 ## Как проходит запрос
 
 ```text
