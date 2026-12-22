@@ -27,6 +27,7 @@ from .serializers import (
     IncidentSerializer,
     PeriodSerializer,
 )
+from django.db.models.deletion import ProtectedError
 
 def ascents_in_period(params):
     serializer = PeriodSerializer(data=params)
@@ -51,6 +52,13 @@ class MountainViewSet(viewsets.ModelViewSet):
     queryset = Mountain.objects.order_by("id")
     serializer_class = MountainSerializer
     permission_classes = [IsAdminUser]
+    def perform_destroy(self, instance):
+        try:
+            instance.delete()
+        except ProtectedError:
+            raise ValidationError({
+                "detail": "Нельзя удалить гору, у которой есть маршруты."
+            })
     @action(detail=False, methods=["get"], url_path="summit-counts")
     def summit_counts(self, request):
         mountains = (
@@ -119,6 +127,14 @@ class RouteViewSet(viewsets.ModelViewSet):
     serializer_class = RouteSerializer
     permission_classes = [IsAdminUser]
 
+    def perform_destroy(self, instance):
+        try:
+            instance.delete()
+        except ProtectedError:
+            raise ValidationError({
+                "detail": "Нельзя удалить маршрут, связанный с восхождениями."
+            })
+
 
 class RoutePointViewSet(viewsets.ModelViewSet):
     queryset = RoutePoint.objects.order_by("route_id", "position")
@@ -129,6 +145,14 @@ class ClubViewSet(viewsets.ModelViewSet):
     queryset = Club.objects.order_by("id")
     serializer_class = ClubSerializer
     permission_classes = [IsAdminUser]
+
+    def perform_destroy(self, instance):
+        try:
+            instance.delete()
+        except ProtectedError:
+            raise ValidationError({
+                "detail": "Нельзя удалить клуб, связанный с альпинистами или группами."
+            })
     
 
 
@@ -136,6 +160,13 @@ class ClimberViewSet(viewsets.ModelViewSet):
     queryset = Climber.objects.order_by("id")
     serializer_class = ClimberSerializer
     permission_classes = [IsAdminUser]
+    def perform_destroy(self, instance):
+        try:
+            instance.delete()
+        except ProtectedError:
+            raise ValidationError({
+                "detail": "Нельзя удалить альпиниста, состоящего в группе."
+            })
     @action(detail=False, methods=["get"], url_path="ascent-counts")
     def ascent_counts(self, request):
         mountain_field = "team__ascent__route__mountain_id"
@@ -184,15 +215,60 @@ class ClimberViewSet(viewsets.ModelViewSet):
 
 
 class TeamViewSet(viewsets.ModelViewSet):
-    queryset = Team.objects.prefetch_related("memberships__climber").order_by("id")
+    queryset = Team.objects.prefetch_related(
+        "memberships__climber"
+    ).order_by("id")
     serializer_class = TeamSerializer
     permission_classes = [IsAdminUser]
 
+    def perform_destroy(self, instance):
+        try:
+            instance.delete()
+        except ProtectedError:
+            raise ValidationError({
+                "detail": "Нельзя удалить группу, связанную с восхождением."
+            })
+
 
 class MembershipViewSet(viewsets.ModelViewSet):
-    queryset = Membership.objects.select_related("climber").order_by("id")
+    queryset = Membership.objects.select_related(
+        "climber"
+    ).order_by("id")
     serializer_class = MembershipSerializer
     permission_classes = [IsAdminUser]
+
+    def check_team(self, team):
+        if Ascent.objects.filter(
+            team=team,
+            actual_start__isnull=False
+        ).exists():
+            raise ValidationError({
+                "detail": "После начала восхождения состав группы нельзя изменить."
+            })
+
+    def perform_create(self, serializer):
+        self.check_team(serializer.validated_data["team"])
+        serializer.save(outcome=Membership.Outcome.PLANNED)
+
+    def perform_update(self, serializer):
+        self.check_team(serializer.instance.team)
+
+        team = serializer.validated_data.get(
+            "team", serializer.instance.team
+        )
+
+        self.check_team(team)
+        serializer.save(outcome=serializer.instance.outcome)
+
+    def perform_destroy(self, instance):
+        self.check_team(instance.team)
+
+        try:
+            instance.delete()
+        except ProtectedError:
+            raise ValidationError({
+                "detail": "Нельзя удалить участника, связанного с происшествием."
+            })
 
 class AscentViewSet(viewsets.ModelViewSet):
     queryset = Ascent.objects.order_by("id")

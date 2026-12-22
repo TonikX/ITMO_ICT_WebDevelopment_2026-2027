@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from .models import Climber, Club, Membership, Mountain, Route, RoutePoint, Team, Ascent, Incident
-
+from django.contrib.auth.models import User
 
 class MountainSerializer(serializers.ModelSerializer):
     class Meta:
@@ -132,3 +132,12 @@ class PeriodSerializer(serializers.Serializer):
                 "date_to": "Конец периода должен быть не раньше его начала."
             })
         return attrs
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = [
+            "id", "username", "email",
+            "first_name", "last_name", "is_staff"
+        ]
+        read_only_fields = ["id", "username", "is_staff"]

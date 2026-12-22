@@ -4,7 +4,8 @@ cffi==2.1.1
 charset-normalizer==3.5.3
 cryptography==51.0.1
 defusedxml==0.7.1
-Django==3.2.25
+Django==5.2.20
+django-cors-headers==4.9.0
 django-templated-mail==1.1.1
 djangorestframework==3.14.0
 djangorestframework-simplejwt==5.3.1
