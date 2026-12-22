@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о владельце</title>
+</head>
+<body>
+    <h1>Информация о владельце автомобиля</h1>
+    Логин: {{ owner.username }} <br>
+    Имя: {{ owner.first_name }}, Фамилия: {{ owner.last_name }} <br>
+    Дата рождения: {{ owner.birth_date|default:"—" }} <br>
+    Номер паспорта: {{ owner.passport_number|default:"—" }} <br>
+    Домашний адрес: {{ owner.home_address|default:"—" }} <br>
+    Национальность: {{ owner.nationality|default:"—" }} <br>
+    <br>
+    <a href="{% url 'owner_list' %}">Назад к списку</a>
+</body>
+</html>
