@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% if object %}
+            Редактирование автомобиля
+        {% else %}
+            Добавление автомобиля
+        {% endif %}
+    </title>
+</head>
+<body>
+    <h1>
+        {% if object %}
+            Редактирование автомобиля
+        {% else %}
+            Добавление автомобиля
+        {% endif %}
+    </h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">
+            {% if object %}
+                Сохранить
+            {% else %}
+                Создать
+            {% endif %}
+        </button>
+    </form>
+
+    {% if object %}
+        <a href="{% url 'project_first_app:car_detail' object.id %}">
+            Отмена
+        </a>
+    {% else %}
+        <a href="{% url 'project_first_app:cars_list' %}">
+            Отмена
+        </a>
+    {% endif %}
+</body>
+</html>

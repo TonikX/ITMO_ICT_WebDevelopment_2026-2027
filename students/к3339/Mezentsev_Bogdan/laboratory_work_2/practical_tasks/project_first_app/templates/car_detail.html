@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ car.brand }} {{ car.model }}</title>
+</head>
+<body>
+    <h1>{{ car.brand }} {{ car.model }}</h1>
+
+    <p><strong>Госномер:</strong> {{ car.state_number }}</p>
+    <p><strong>Цвет:</strong> {{ car.color|default:"не указан" }}</p>
+
+    <h2>История владения</h2>
+
+    <ul>
+        {% for ownership in car.ownerships.all %}
+            <li>
+                {{ ownership.owner.first_name }}
+                {{ ownership.owner.last_name }}:
+                {{ ownership.start_date|date:"d.m.Y" }}
+                —
+                {% if ownership.end_date %}
+                    {{ ownership.end_date|date:"d.m.Y" }}
+                {% else %}
+                    настоящее время
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Информация о владельцах отсутствует.</li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        <a href="{% url 'project_first_app:car_update' car.id %}">
+            Редактировать автомобиль
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'project_first_app:car_delete' car.id %}">
+            Удалить автомобиль
+        </a>
+    </p>
+
+    <a href="{% url 'project_first_app:cars_list' %}">
+        Назад к списку
+    </a>
+</body>
+</html>
