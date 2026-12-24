@@ -1,0 +1,59 @@
+7 objects imported automatically (use -v 2 for details).
+
+
+Созданные владельцы и их автомобили:
+('Иванов Олег', [('Toyota', 'Camry'), ('Toyota', 'Corolla')])
+('Смирнова Анна', [('Toyota', 'Camry'), ('BMW', 'X3')])
+('Соколов Илья', [('Kia', 'Rio')])
+('Петров Олег', [('Kia', 'Rio'), ('Hyundai', 'Solaris')])
+('Кузнецова Мария', [('Hyundai', 'Solaris')])
+('Волков Денис', [('Lada', 'Vesta')])
+('Орлова Алина', [('Toyota', 'Corolla'), ('BMW', 'X3'), ('Lada', 'Vesta')])
+
+Toyota:
+Toyota Camry (PR31001)
+Toyota Corolla (PR31002)
+
+Водители по имени Олег:
+Иванов Олег
+Петров Олег
+
+Удостоверение владельца 1:
+PR310001 (B)
+
+Владельцы красных машин:
+Иванов Олег
+Смирнова Анна
+Соколов Илья
+Петров Олег
+
+Владельцы с началом владения в 2010:
+Иванов Олег
+
+Самое раннее удостоверение: {'oldest': datetime.date(2008, 4, 12)}
+Последняя дата окончания владения Camry: {'latest': datetime.date(2021, 12, 31)}
+
+Количество автомобилей по водителям:
+{'username': 'practice31_1', 'car_count': 2}
+{'username': 'practice31_2', 'car_count': 2}
+{'username': 'practice31_3', 'car_count': 1}
+{'username': 'practice31_4', 'car_count': 2}
+{'username': 'practice31_5', 'car_count': 1}
+{'username': 'practice31_6', 'car_count': 1}
+{'username': 'practice31_7', 'car_count': 3}
+
+Количество автомобилей по маркам:
+{'brand': 'BMW', 'car_count': 1}
+{'brand': 'Hyundai', 'car_count': 1}
+{'brand': 'Kia', 'car_count': 1}
+{'brand': 'Lada', 'car_count': 1}
+{'brand': 'Toyota', 'car_count': 2}
+
+Владельцы по дате выдачи удостоверения:
+{'username': 'practice31_1', 'first_license': datetime.date(2008, 4, 12)}
+{'username': 'practice31_2', 'first_license': datetime.date(2009, 4, 12)}
+{'username': 'practice31_3', 'first_license': datetime.date(2010, 4, 12)}
+{'username': 'practice31_4', 'first_license': datetime.date(2011, 4, 12)}
+{'username': 'practice31_5', 'first_license': datetime.date(2012, 4, 12)}
+{'username': 'practice31_6', 'first_license': datetime.date(2013, 4, 12)}
+{'username': 'practice31_7', 'first_license': datetime.date(2014, 4, 12)}
