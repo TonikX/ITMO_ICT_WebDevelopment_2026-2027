@@ -25,9 +25,14 @@ class UserCustomSerializer(serializers.ModelSerializer):
 
 
 class UserSerializer(serializers.ModelSerializer):
+    club_name = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ("id", "username", "email", "full_name", "role", "club", "phone", "address")
+        fields = ("id", "username", "email", "full_name", "role", "club", "club_name", "phone", "address", "is_staff", "is_superuser",)
+
+    def get_club_name(self, obj):
+        return obj.club.name if obj.club_id else None
 
 
 class ClubSerializer(serializers.ModelSerializer):
