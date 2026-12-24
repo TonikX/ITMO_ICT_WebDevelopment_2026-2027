@@ -9,3 +9,6 @@ This project contains implementations of basic **Web applications** in Python.
 - **Lab 1 / Task 3** — Html Server Message from server
 - **Lab 1 / Task 4** — Multi-client chat (server & client using sockets and threads).
 - **Lab 1 / Task 5** — Simple HTTP server for managing grades (GET + POST form).
+
+- [Лабораторная №3 — API библиотеки](library/index.md)
+- [Лабораторная №4 — рабочее место библиотекаря на Vue](library/client.md)

@@ -37,7 +37,6 @@ class BookViewSet(viewsets.ModelViewSet):
     queryset = Book.objects.all()
     serializer_class = BookSerializer
 
-    # Операция: Принять книгу в фонд библиотеки с распределением по залам
     @action(detail=False, methods=['post'], url_path='accept')
     def accept_book(self, request):
         """
@@ -302,14 +301,12 @@ class LibraryAnalyticsView(APIView):
         overdue_loans = BookLoan.objects.filter(return_date__isnull=True, issue_date__lt=month_ago)
         readers_over_month = Reader.objects.filter(loans__in=overdue_loans).distinct()
 
-        # Запрос 3: За кем закреплены книги, количество экземпляров которых в библиотеке <= 2?
         rare_books = Book.objects.annotate(
             total_copies=Sum('allocations__copies_count')
         ).filter(total_copies__lte=2)
         rare_book_loans = BookLoan.objects.filter(return_date__isnull=True, book__in=rare_books)
         readers_with_rare_books = Reader.objects.filter(loans__in=rare_book_loans).distinct()
 
-        # Запрос 4: Сколько в библиотеке читателей младше 20 лет?
         active_readers = Reader.objects.filter(expulsion_date__isnull=True)
         under_20_count = active_readers.filter(birth_date__gt=twenty_years_ago).count()
 

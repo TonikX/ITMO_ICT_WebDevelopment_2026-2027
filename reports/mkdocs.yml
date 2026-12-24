@@ -8,6 +8,10 @@ nav:
       - Task 3 (Html Server Message from server): lab1/task3.md
       - Task 4 (Chat Server & Client): lab1/task4.md
       - Task 5 (HTTP Grade Journal): lab1/task5.md
+  - Лабораторная №3:
+      - Библиотека: library/index.md
+      - API: library/api.md
+  - Лабораторная №4 — Vue-клиент: library/client.md
 theme:
   name: material
   language: en
