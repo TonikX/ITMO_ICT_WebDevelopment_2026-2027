@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.venv/
+.env
+.env.local
+*.local
+*.log
+*.tsbuildinfo
+.eslintcache
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
