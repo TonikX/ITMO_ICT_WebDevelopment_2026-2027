@@ -1,0 +1,19 @@
+body { background:#f6f5ef; color:#173c36; }
+header { background:#113e38; color:#fff; }
+nav a { color:#d5e7df; text-decoration:none; padding:.35rem 0; border-bottom:2px solid transparent }
+nav a:hover, nav a.router-link-active { color:#ffda90; border-color:currentColor }
+h1,h2,nav strong { font-family:Georgia,serif }
+h2 { font-size:1.55rem }
+small { color:#657c74; font:500 1.25rem system-ui }
+.panel { background:white; border:1px solid #dfe4dc; border-radius:1rem; padding:clamp(1rem,3vw,2rem); box-shadow:0 6px 24px #113e3807 }
+.account,dialog { width:min(100%,28rem); color:inherit }
+.account { margin-top:5vh; border-top:5px solid #d19b49 }
+dialog::backdrop { background:#092a25a6 }
+label { display:block; margin:1rem 0; font-weight:500 }
+label .form-control,label select { margin-top:.3rem }
+.btn-primary { --bs-btn-bg:#156453; --bs-btn-border-color:#156453; --bs-btn-hover-bg:#103d34; --bs-btn-hover-border-color:#103d34 }
+.btn-link { color:#126354; text-decoration:none }
+th { white-space:nowrap; font-size:.86rem; --bs-table-color:#536a62; --bs-table-bg:#f3f6f3 }
+td { min-width:6rem }
+td:last-child { max-width:18rem }
+summary { padding:.4rem 0 }

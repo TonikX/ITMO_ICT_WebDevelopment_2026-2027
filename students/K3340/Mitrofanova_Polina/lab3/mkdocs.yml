@@ -1,0 +1,11 @@
+site_name: Информационная система библиотеки
+theme:
+  name: material
+  language: ru
+exclude_docs: |
+  /docs/
+  /mkdocs.yml
+nav:
+  - Главная: index.md
+  - Лабораторная №3 — API: api.md
+  - Лабораторная №4 — клиент: client.md
