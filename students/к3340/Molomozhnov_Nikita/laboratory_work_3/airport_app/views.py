@@ -17,6 +17,7 @@ from .serializers import (
 class CompanyListCreateView(generics.ListCreateAPIView):
     queryset = Company.objects.all()
     serializer_class = CompanySerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class CompanyDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -28,6 +29,7 @@ class CompanyDetailView(generics.RetrieveUpdateDestroyAPIView):
 class AircraftListCreateView(generics.ListCreateAPIView):
     queryset = Aircraft.objects.all()
     serializer_class = AircraftSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class AircraftDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -39,17 +41,19 @@ class AircraftDetailView(generics.RetrieveUpdateDestroyAPIView):
 class FlightListCreateView(generics.ListCreateAPIView):
     queryset = Flight.objects.all()
     serializer_class = FlightSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class FlightDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Flight.objects.all()
-    serializer_class = FlightFullSerializer
+    serializer_class = FlightSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class CrewListCreateView(generics.ListCreateAPIView):
     queryset = Crew.objects.all()
     serializer_class = CrewSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class CrewDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -61,6 +65,7 @@ class CrewDetailView(generics.RetrieveUpdateDestroyAPIView):
 class EmployeeListCreateView(generics.ListCreateAPIView):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class EmployeeDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -72,26 +77,31 @@ class EmployeeDetailView(generics.RetrieveUpdateDestroyAPIView):
 class AirportListCreateView(generics.ListCreateAPIView):
     queryset = Airport.objects.all()
     serializer_class = AirportSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class RouteListCreateView(generics.ListCreateAPIView):
     queryset = Route.objects.all()
     serializer_class = RouteSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class CrewMemberListCreateView(generics.ListCreateAPIView):
     queryset = CrewMember.objects.all()
     serializer_class = CrewMemberSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class AdmissionListCreateView(generics.ListCreateAPIView):
     queryset = Admission.objects.all()
     serializer_class = AdmissionSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class TransitStopListCreateView(generics.ListCreateAPIView):
     queryset = TransitStop.objects.all()
     serializer_class = TransitStopSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 class CompanyTypeDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = CompanyType.objects.all()
@@ -132,4 +142,14 @@ class CrewMemberDetailView(generics.RetrieveUpdateDestroyAPIView):
 class AdmissionDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Admission.objects.all()
     serializer_class = AdmissionSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
+class AircraftTypeListCreateView(generics.ListCreateAPIView):
+    queryset = AircraftType.objects.all()
+    serializer_class = AircraftTypeSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
+class CompanyTypeListCreateView(generics.ListCreateAPIView):
+    queryset = CompanyType.objects.all()
+    serializer_class = CompanyTypeSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]

@@ -7,6 +7,7 @@ nav:
   - ЛР1 — Работа с сокетами: lr1/report.md
   - ЛР2 — Табло авиаперелётов: lr2/report.md
   - ЛР3 — Аэропорт (DRF + PostgreSQL): lr3/report.md
+  - ЛР4 — Клиентская часть на Vue.js: lr4/report.md
 markdown_extensions:
   - tables
   - fenced_code

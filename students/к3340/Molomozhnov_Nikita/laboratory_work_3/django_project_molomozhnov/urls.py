@@ -24,4 +24,5 @@ urlpatterns = [
     path("auth/", include("djoser.urls")),
     path("auth/", include("djoser.urls.authtoken")),
     path("api/airport/", include("airport_app.urls")),
+    path('api-auth/', include('rest_framework.urls')),
 ]

@@ -45,4 +45,6 @@ urlpatterns = [
     path("transit-stops/<int:pk>/", TransitStopDetailView.as_view()),
     path("crew-members/<int:pk>/", CrewMemberDetailView.as_view()),
     path("admissions/<int:pk>/", AdmissionDetailView.as_view()),
+    path("aircraft-types/", views.AircraftTypeListCreateView.as_view()),
+    path("company-types/", views.CompanyTypeListCreateView.as_view()),
 ]
