@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Flight Board{% endblock %}
+
+{% block content %}
+
+<section class="home-hero p-4 p-md-5 mb-4 rounded-4 shadow-sm"
+         aria-labelledby="home-title">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+
+            <span class="badge text-bg-primary mb-3">
+                FLIGHT INFORMATION SYSTEM
+            </span>
+
+            <header>
+                <h1 id="home-title" class="display-5 fw-bold text-white">
+                    Добро пожаловать в Flight Board
+                </h1>
+
+                <p class="lead text-white-50 mt-3">
+                    Актуальная информация об авиарейсах,
+                    удобное бронирование мест и управление билетами
+                    в одном месте.
+                </p>
+            </header>
+
+            <nav aria-label="Действия на главной странице" class="mt-4">
+
+                <a href="{{ url('flight_list') }}"
+                   class="btn btn-primary btn-lg me-2 mb-2">
+                    Посмотреть рейсы
+                </a>
+
+                {% if not request.user.is_authenticated %}
+
+                    <a href="{{ url('register') }}"
+                       class="btn btn-outline-light btn-lg mb-2">
+                        Создать аккаунт
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url('my_reservations') }}"
+                       class="btn btn-outline-light btn-lg mb-2">
+                        Мои бронирования
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+        <div class="col-lg-4 text-center d-none d-lg-block">
+            <div class="hero-plane">
+                ✈
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="row g-3 mb-4" aria-label="Возможности сайта">
+
+    <div class="col-md-4">
+        <article class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Расписание рейсов</h2>
+
+                <p class="text-secondary mb-0">
+                    Просматривайте прилёты и отлёты,
+                    используйте поиск и фильтры.
+                </p>
+            </div>
+        </article>
+    </div>
+
+    <div class="col-md-4">
+        <article class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Бронирование мест</h2>
+
+                <p class="text-secondary mb-0">
+                    Выбирайте свободные места
+                    и управляйте своими бронированиями.
+                </p>
+            </div>
+        </article>
+    </div>
+
+    <div class="col-md-4">
+        <article class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Отзывы пассажиров</h2>
+
+                <p class="text-secondary mb-0">
+                    Читайте отзывы и делитесь впечатлениями
+                    о совершённых перелётах.
+                </p>
+            </div>
+        </article>
+    </div>
+
+</section>
+
+{% endblock %}

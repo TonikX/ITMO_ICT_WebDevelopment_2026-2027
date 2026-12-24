@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автовладельцы</title>
+</head>
+<body>
+    <h1>Список автовладельцев</h1>
+
+    <ul>
+        {% for owner in owners %}
+            <li>
+                <a href="{% url 'owner_detail' owner.id_owner %}">
+                    {{ owner.last_name }} {{ owner.first_name }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Владельцев пока нет.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Flight Board{% endblock %}
+
+{% block content %}
+
+<section class="auth-section" aria-labelledby="register-title">
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <header class="mb-4">
+                <h1 id="register-title">Регистрация</h1>
+                <p class="text-secondary">
+                    Создайте аккаунт для бронирования авиабилетов.
+                </p>
+            </header>
+
+            <form method="post" action="{{ url('register') }}">
+                {{ csrf_input }}
+
+                {{ form.as_p() }}
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Зарегистрироваться
+                </button>
+            </form>
+
+            <p class="mt-3 mb-0">
+                Уже есть аккаунт?
+                <a href="{{ url('login') }}">Войти</a>
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

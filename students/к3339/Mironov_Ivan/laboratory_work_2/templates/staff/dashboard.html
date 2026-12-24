@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Панель администратора — Flight Board{% endblock %}
+
+{% block content %}
+
+<section aria-labelledby="staff-title">
+
+    <header class="mb-4">
+        <h1 id="staff-title">Панель администратора</h1>
+        <p class="text-secondary">
+            Управление рейсами, пассажирами и билетами.
+        </p>
+    </header>
+
+    <section class="row g-3 mb-4" aria-label="Управление данными">
+
+        <div class="col-md-4">
+            <article class="card shadow-sm h-100 staff-card">
+                <div class="card-body">
+                    <h2 class="h5">Авиарейсы</h2>
+                    <p>Добавление, редактирование и удаление рейсов.</p>
+
+                    <a href="{{ url('admin:flights_flight_changelist') }}"
+                       class="btn btn-primary">
+                        Управление рейсами
+                    </a>
+
+                    <a href="{{ url('admin:flights_flight_add') }}"
+                       class="btn btn-outline-primary mt-2">
+                        Добавить рейс
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="card shadow-sm h-100 staff-card">
+                <div class="card-body">
+                    <h2 class="h5">Бронирования и билеты</h2>
+                    <p>Регистрация пассажиров и оформление билетов.</p>
+
+                    <a href="{{ url('admin:flights_reservation_changelist') }}"
+                       class="btn btn-primary">
+                        Управление бронированиями
+                    </a>
+
+                    <a href="{{ url('admin:flights_reservation_add') }}"
+                       class="btn btn-outline-primary mt-2">
+                        Зарегистрировать пассажира
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="card shadow-sm h-100 staff-card">
+                <div class="card-body">
+                    <h2 class="h5">Отзывы</h2>
+                    <p>Просмотр и управление отзывами пассажиров.</p>
+
+                    <a href="{{ url('admin:flights_flightreview_changelist') }}"
+                       class="btn btn-primary">
+                        Управление отзывами
+                    </a>
+                </div>
+            </article>
+        </div>
+
+    </section>
+
+    <section aria-labelledby="flights-title">
+
+        <h2 id="flights-title" class="h4 mb-3">
+            Список рейсов
+        </h2>
+
+        {% if flights %}
+
+            <div class="table-responsive card shadow-sm">
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Номер рейса</th>
+                            <th>Авиакомпания</th>
+                            <th>Время отлёта</th>
+                            <th>Пассажиры</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for flight in flights %}
+                            <tr>
+                                <td>{{ flight.flight_number }}</td>
+                                <td>{{ flight.airline }}</td>
+
+                                <td>
+                                    {{ flight.departure.strftime('%d.%m.%Y %H:%M') }}
+                                </td>
+
+                                <td>
+                                    <a href="{{ url('flight_passengers', flight.pk) }}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Посмотреть пассажиров
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-info">
+                Рейсов пока нет.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+{% endblock %}
