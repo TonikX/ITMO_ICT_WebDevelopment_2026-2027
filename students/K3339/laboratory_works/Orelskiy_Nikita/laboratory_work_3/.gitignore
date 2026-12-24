@@ -1,0 +1,10 @@
+.venv/
+.idea/
+.run/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.env*
+.DS_Store
