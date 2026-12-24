@@ -1,0 +1,11 @@
+[project]
+name = "web-practice-42"
+version = "1.0.0"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "Django>=5.2,<5.3",
+  "djangorestframework",
+  "django-cors-headers",
+  "django-filter",
+  "Pillow",
+]
