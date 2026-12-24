@@ -1,0 +1,13 @@
+site_name: Web-программирование — ЛР3
+theme:
+  name: material
+  language: ru
+nav:
+  - Главная: index.md
+  - Практика 3.1: practice31.md
+  - Практика 3.2: practice32.md
+  - Модель БД: schema.md
+  - REST API: api.md
+  - Авторизация: auth.md
+  - Аналитика: analytics.md
+  - Проверка и сдача: submission.md
