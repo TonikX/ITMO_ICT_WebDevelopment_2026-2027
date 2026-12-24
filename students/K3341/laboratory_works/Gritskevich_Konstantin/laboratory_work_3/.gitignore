@@ -1,0 +1,10 @@
+clinic.sqlite3*
+.DS_Store
+.prototype.zip
+site/
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.sqlite3*
