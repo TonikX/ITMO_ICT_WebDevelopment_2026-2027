@@ -1,0 +1,26 @@
+site_name: ЛР4 · Администратор гостиницы
+site_author: Влад Глухов
+theme:
+  name: material
+  language: ru
+  font: false
+  palette:
+    primary: teal
+    accent: teal
+  features:
+  - navigation.tabs
+  - navigation.top
+  - content.code.copy
+markdown_extensions:
+- admonition
+- attr_list
+- tables
+- pymdownx.details
+- pymdownx.highlight
+- pymdownx.snippets:
+    check_paths: true
+- pymdownx.superfences
+nav:
+- Главная: index.md
+- Работа с гостиницей: lr4/report.md
+- Практики: lr4/practice.md
