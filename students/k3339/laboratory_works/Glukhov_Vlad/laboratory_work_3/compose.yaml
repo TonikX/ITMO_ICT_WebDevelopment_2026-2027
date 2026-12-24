@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: coursework
+      POSTGRES_PASSWORD: coursework
+      POSTGRES_DB: coursework
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - coursework-data:/var/lib/postgresql/data
+      - ./init-postgres.sql:/docker-entrypoint-initdb.d/10-schemas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coursework"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  coursework-data:
