@@ -31,3 +31,12 @@ nav:
       - Модель данных: lr2/lab_model.md
       - Интерфейсы сайта: lr2/lab_interfaces.md
       - Запуск проекта: lr2/lab_run.md
+  - Лабораторная работа 3:
+      - О работе: lr3/index.md
+      - Практика 3.1: lr3/practice31.md
+      - Практика 3.2: lr3/practice32.md
+      - Модель БД: lr3/schema.md
+      - REST API: lr3/api.md
+      - Авторизация: lr3/auth.md
+      - Аналитические запросы: lr3/analytics.md
+      - Проверка и сдача: lr3/submission.md
