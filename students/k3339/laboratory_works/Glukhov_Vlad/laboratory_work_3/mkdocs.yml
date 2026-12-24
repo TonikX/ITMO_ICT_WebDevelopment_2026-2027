@@ -1,0 +1,27 @@
+site_name: ЛР3 · Администратор гостиницы
+site_author: Влад Глухов
+theme:
+  name: material
+  language: ru
+  font: false
+  palette:
+    primary: teal
+    accent: teal
+  features:
+  - navigation.tabs
+  - navigation.top
+  - content.code.copy
+markdown_extensions:
+- admonition
+- attr_list
+- tables
+- pymdownx.details
+- pymdownx.highlight
+- pymdownx.snippets:
+    check_paths: true
+- pymdownx.superfences
+nav:
+- Главная: index.md
+- Модель и логика: lr3/report.md
+- Справочник API: lr3/api.md
+- Практики: lr3/practice.md
