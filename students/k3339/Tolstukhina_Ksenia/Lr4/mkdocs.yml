@@ -1,0 +1,7 @@
+site_name: Альпинистский клуб — ЛР4
+nav:
+  - Главная: index.md
+  - Авторизация: auth.md
+  - Интерфейсы: interfaces.md
+  - API: api.md
+theme: readthedocs
