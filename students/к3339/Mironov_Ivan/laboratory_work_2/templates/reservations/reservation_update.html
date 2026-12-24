@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Изменение бронирования — Flight Board{% endblock %}
+
+{% block content %}
+
+<section class="auth-section" aria-labelledby="update-title">
+
+    <article class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <header class="mb-4">
+                <h1 id="update-title">Изменение бронирования</h1>
+
+                <p class="text-secondary">
+                    Рейс {{ reservation.flight.flight_number }},
+                    {{ reservation.flight.airline }}
+                </p>
+
+                <p>
+                    Код брони: <strong>{{ reservation.booking_code }}</strong>
+                </p>
+            </header>
+
+            <form method="post">
+                {{ csrf_input }}
+
+                <div class="mb-3">
+                    <label class="form-label" for="id_seat_number">
+                        Выберите новое место
+                    </label>
+
+                    {{ form.seat_number }}
+
+                    {% if form.seat_number.errors %}
+                        <div class="text-danger">
+                            {{ form.seat_number.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Сохранить изменения
+                </button>
+
+                <a href="{{ url('my_reservations') }}"
+                   class="btn btn-outline-secondary">
+                    Отмена
+                </a>
+            </form>
+
+        </div>
+    </article>
+
+</section>
+
+{% endblock %}

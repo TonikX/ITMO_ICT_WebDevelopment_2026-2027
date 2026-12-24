@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Flight Board{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" href="{{ static('css/style.css') }}">
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="{{ url('home') }}">
+                <span class="brand-icon">✈</span>
+                FLIGHT BOARD
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavigation"
+                    aria-controls="mainNavigation"
+                    aria-expanded="false"
+                    aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavigation">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url('home') }}">
+                            Главная
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url('flight_list') }}">
+                            Табло рейсов
+                        </a>
+                    </li>
+
+                    {% if request.user.is_authenticated %}
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="{{ url('my_reservations') }}">
+                                Мои бронирования
+                            </a>
+                        </li>
+
+                        {% if request.user.is_staff %}
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   href="{{ url('staff_dashboard') }}">
+                                    Панель администратора
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        <li class="nav-item">
+                            <span class="nav-link user-name">
+                                {{ request.user.username }}
+                            </span>
+                        </li>
+
+                        <li class="nav-item">
+                            <form method="post" action="{{ url('logout') }}">
+                                {{ csrf_input }}
+
+                                <button type="submit"
+                                        class="btn btn-outline-light btn-sm">
+                                    Выйти
+                                </button>
+                            </form>
+                        </li>
+
+                    {% else %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('login') }}">
+                                Войти
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-primary btn-sm px-3"
+                               href="{{ url('register') }}">
+                                Регистрация
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container py-4">
+
+    {% for message in messages %}
+        <div class="alert alert-{{ 'danger' if message.tags == 'error' else (message.tags or 'info') }} alert-dismissible fade show"
+             role="alert">
+
+            {{ message }}
+
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Закрыть"></button>
+        </div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p class="mb-1">FLIGHT BOARD</p>
+        <small>Информационная система авиаперелётов</small>
+        <small class="d-block mt-2">© 2026</small>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

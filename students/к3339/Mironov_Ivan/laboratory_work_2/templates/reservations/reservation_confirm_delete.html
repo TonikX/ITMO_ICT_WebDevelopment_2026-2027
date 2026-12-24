@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Удаление бронирования — Flight Board{% endblock %}
+
+{% block content %}
+
+<section class="auth-section" aria-labelledby="delete-title">
+
+    <article class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <header>
+                <h1 id="delete-title">Удаление бронирования</h1>
+            </header>
+
+            <p>
+                Вы действительно хотите удалить бронирование
+                рейса <strong>{{ reservation.flight.flight_number }}</strong>,
+                место <strong>{{ reservation.seat_number }}</strong>?
+            </p>
+
+            <p>
+                Код брони: {{ reservation.booking_code }}
+            </p>
+
+            <form method="post">
+                {{ csrf_input }}
+
+                <button type="submit" class="btn btn-danger">
+                    Да, удалить
+                </button>
+
+                <a href="{{ url('my_reservations') }}"
+                   class="btn btn-outline-secondary">
+                    Отмена
+                </a>
+            </form>
+
+        </div>
+    </article>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}Мои бронирования — Flight Board{% endblock %}
+
+{% block content %}
+
+<section aria-labelledby="reservations-title">
+
+    <header class="mb-4">
+        <h1 id="reservations-title">Мои бронирования</h1>
+        <p class="text-secondary">
+            Здесь находятся ваши бронирования и информация об оформленных билетах.
+        </p>
+    </header>
+
+    {% if reservations %}
+
+        <div class="table-responsive card shadow-sm">
+            <table class="table table-hover align-middle mb-0 reservation-table">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Код брони</th>
+                        <th>Рейс</th>
+                        <th>Место</th>
+                        <th>Вылет</th>
+                        <th>Номер билета</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for reservation in reservations %}
+                        <tr>
+                            <td class="fw-bold">
+                                {{ reservation.booking_code }}
+                            </td>
+
+                            <td>
+                                {{ reservation.flight.flight_number }}
+                                <br>
+                                <small class="text-secondary">
+                                    {{ reservation.flight.airline }}
+                                </small>
+                            </td>
+
+                            <td>{{ reservation.seat_number }}</td>
+
+                            <td>
+                                {{ reservation.flight.departure.strftime('%d.%m.%Y %H:%M') }}
+                            </td>
+
+                            <td>
+                                {% if reservation.ticket_number %}
+                                    <strong>{{ reservation.ticket_number }}</strong>
+                                {% else %}
+                                    <span class="text-secondary">
+                                        Пока не присвоен
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if reservation.ticket_number %}
+                                    <span class="badge text-bg-success">
+                                        Билет оформлен
+                                    </span>
+                                {% else %}
+                                    <span class="badge text-bg-warning">
+                                        Ожидает оформления
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if not reservation.ticket_number %}
+                                    <div class="d-flex gap-2">
+                                        <a
+                                            href="{{ url('reservation_update', reservation.pk) }}"
+                                            class="btn btn-sm btn-outline-primary"
+                                        >
+                                            Изменить
+                                        </a>
+
+                                        <a
+                                            href="{{ url('reservation_delete', reservation.pk) }}"
+                                            class="btn btn-sm btn-outline-danger"
+                                        >
+                                            Удалить
+                                        </a>
+                                    </div>
+                                {% else %}
+                                    <span class="text-secondary">
+                                        Оформлено
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-info">
+            У вас пока нет бронирований.
+            <a href="{{ url('flight_list') }}">Посмотреть рейсы</a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

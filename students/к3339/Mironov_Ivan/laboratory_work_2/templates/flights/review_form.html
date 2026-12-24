@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Отзыв о рейсе — Flight Board{% endblock %}
+
+{% block content %}
+
+<section class="auth-section" aria-labelledby="review-title">
+
+    <article class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <header class="mb-4">
+                <h1 id="review-title">Отзыв о рейсе {{ flight.flight_number }}</h1>
+
+                <p class="text-secondary">
+                    {{ flight.airline }}
+                </p>
+            </header>
+
+            <form method="post" action="{{ url('review_create', flight.pk) }}">
+                {{ csrf_input }}
+                {{ form.as_p() }}
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Опубликовать отзыв
+                </button>
+            </form>
+
+            <footer class="mt-3">
+                <a href="{{ url('flight_detail', flight.pk) }}"
+                   class="btn btn-outline-secondary">
+                    Вернуться к рейсу
+                </a>
+            </footer>
+
+        </div>
+    </article>
+
+</section>
+
+{% endblock %}
