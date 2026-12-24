@@ -278,10 +278,12 @@ class FreeRoomsAnalyticsView(APIView):
     """4. Количество свободных номеров в гостинице."""
 
     def get(self, request):
+        occupied_room_ids = Stay.objects.filter(
+            check_out_date__isnull=True
+        ).values("room_id")
         free_rooms = (
             Room.objects.select_related("floor", "room_type")
-            .exclude(stays__check_out_date__isnull=True)
-            .distinct()
+            .exclude(id__in=occupied_room_ids)
         )
         return Response(
             {

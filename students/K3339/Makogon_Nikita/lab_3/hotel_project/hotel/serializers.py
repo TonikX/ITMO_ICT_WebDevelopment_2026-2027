@@ -265,3 +265,7 @@ class DismissStaffSerializer(serializers.Serializer):
 
 class CheckOutSerializer(serializers.Serializer):
     check_out_date = serializers.DateField(required=False, default=date.today)
+
+
+
+    # аналитческий запрос разбор на видео 
