@@ -1,0 +1,8 @@
+site_name: ЛР4. Рабочее место клиники
+site_author: Грицкевич Константин, K3341
+theme:
+  name: material
+  language: ru
+markdown_extensions:
+  - tables
+  - fenced_code
