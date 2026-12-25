@@ -1,0 +1,18 @@
+site_name: Hotel Management — практика и лабораторная № 3
+site_description: Django ORM, Django REST Framework и администратор гостиницы
+site_dir: .local/docs-site
+theme:
+  name: mkdocs
+  locale: ru
+nav:
+  - Начало: index.md
+  - Практика 3.1 — Django ORM: practice31.md
+  - Практика 3.2 — REST API: practice32.md
+  - Модель гостиницы: model.md
+  - API гостиницы: api.md
+  - Проверка работы: verification.md
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true

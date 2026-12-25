@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1060" viewBox="0 0 1380 1060">
+<rect width="1380" height="1060" fill="#f7f8fa"/>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.7" fill="#dce0e5"/></pattern></defs>
+<rect width="1380" height="1060" fill="url(#grid)"/>
+<style>text{font-family:Menlo,Consolas,monospace;font-size:13px;fill:#253343}.head{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:#fff}.type{fill:#637082}.key{font-size:11px;font-weight:bold;fill:#967023}path.link{fill:none;stroke:#64768a;stroke-width:1.6}</style>
+<path class="link" d="M360 100 H430 V160 H500"/>
+<path class="link" d="M368,93 L368,107"/>
+<path class="link" d="M375,93 L375,107"/>
+<path class="link" d="M499,168 L485,160 L499,152"/>
+<circle cx="476" cy="160" r="5" fill="#f7f8fa" stroke="#64768a" stroke-width="1.6"/>
+<path class="link" d="M980 100 H910 V190 H840"/>
+<path class="link" d="M972,107 L972,93"/>
+<path class="link" d="M965,107 L965,93"/>
+<path class="link" d="M841,182 L855,190 L841,198"/>
+<circle cx="864" cy="190" r="5" fill="#f7f8fa" stroke="#64768a" stroke-width="1.6"/>
+<path class="link" d="M120 144 V310 H20 V485 H40"/>
+<path class="link" d="M127,152 L113,152"/>
+<path class="link" d="M127,159 L113,159"/>
+<path class="link" d="M39,493 L25,485 L39,477"/>
+<circle cx="16" cy="485" r="5" fill="#f7f8fa" stroke="#64768a" stroke-width="1.6"/>
+<path class="link" d="M650 234 V300 H470 V455 H500"/>
+<path class="link" d="M657,242 L643,242"/>
+<path class="link" d="M657,249 L643,249"/>
+<path class="link" d="M499,463 L485,455 L499,447"/>
+<circle cx="476" cy="455" r="5" fill="#f7f8fa" stroke="#64768a" stroke-width="1.6"/>
+<path class="link" d="M120 745 V690 H20 V455 H40"/>
+<path class="link" d="M113,737 L127,737"/>
+<path class="link" d="M113,730 L127,730"/>
+<path class="link" d="M39,463 L25,455 L39,447"/>
+<circle cx="16" cy="455" r="5" fill="#f7f8fa" stroke="#64768a" stroke-width="1.6"/>
+<path class="link" d="M660 569 V650 H700 V835 H740"/>
+<path class="link" d="M667,577 L653,577"/>
+<path class="link" d="M667,584 L653,584"/>
+<path class="link" d="M739,843 L725,835 L739,827"/>
+<path class="link" d="M717,842 L717,828"/>
+<path class="link" d="M1160 569 V680 H1210 V865 H1160"/>
+<path class="link" d="M1167,577 L1153,577"/>
+<path class="link" d="M1167,584 L1153,584"/>
+<path class="link" d="M1161,857 L1175,865 L1161,873"/>
+<circle cx="1184" cy="865" r="5" fill="#f7f8fa" stroke="#64768a" stroke-width="1.6"/>
+<rect x="43" y="43" width="320" height="104" rx="3" fill="#000" opacity="0.08"/>
+<rect x="40" y="40" width="320" height="104" rx="3" fill="white" stroke="#a5afb9"/>
+<path d="M43 40 H357 Q360 40 360 43 V80 H40 V43 Q40 40 43 40" fill="#336791"/>
+<text class="head" x="54" y="67">public.floor</text>
+<text class="key" x="48" y="100">PK</text>
+<text x="96" y="100">id</text>
+<text class="type" x="350" y="100" text-anchor="end">bigint</text>
+<rect x="41" y="110" width="318" height="30" fill="#f1f4f7"/>
+<text class="key" x="48" y="130">UQ</text>
+<text x="96" y="130">number</text>
+<text class="type" x="350" y="130" text-anchor="end">integer</text>
+<rect x="503" y="43" width="340" height="194" rx="3" fill="#000" opacity="0.08"/>
+<rect x="500" y="40" width="340" height="194" rx="3" fill="white" stroke="#a5afb9"/>
+<path d="M503 40 H837 Q840 40 840 43 V80 H500 V43 Q500 40 503 40" fill="#336791"/>
+<text class="head" x="514" y="67">public.room</text>
+<text class="key" x="508" y="100">PK</text>
+<text x="556" y="100">id</text>
+<text class="type" x="830" y="100" text-anchor="end">bigint</text>
+<rect x="501" y="110" width="338" height="30" fill="#f1f4f7"/>
+<text class="key" x="508" y="130">UQ</text>
+<text x="556" y="130">number</text>
+<text class="type" x="830" y="130" text-anchor="end">varchar(10)</text>
+<text class="key" x="508" y="160">FK</text>
+<text x="556" y="160">floor_id</text>
+<text class="type" x="830" y="160" text-anchor="end">bigint</text>
+<rect x="501" y="170" width="338" height="30" fill="#f1f4f7"/>
+<text class="key" x="508" y="190">FK</text>
+<text x="556" y="190">room_type_id</text>
+<text class="type" x="830" y="190" text-anchor="end">bigint</text>
+<text class="key" x="508" y="220"></text>
+<text x="556" y="220">phone</text>
+<text class="type" x="830" y="220" text-anchor="end">varchar(20)</text>
+<rect x="983" y="43" width="360" height="164" rx="3" fill="#000" opacity="0.08"/>
+<rect x="980" y="40" width="360" height="164" rx="3" fill="white" stroke="#a5afb9"/>
+<path d="M983 40 H1337 Q1340 40 1340 43 V80 H980 V43 Q980 40 983 40" fill="#336791"/>
+<text class="head" x="994" y="67">public.room_type</text>
+<text class="key" x="988" y="100">PK</text>
+<text x="1036" y="100">id</text>
+<text class="type" x="1330" y="100" text-anchor="end">bigint</text>
+<rect x="981" y="110" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="988" y="130">UQ</text>
+<text x="1036" y="130">name</text>
+<text class="type" x="1330" y="130" text-anchor="end">varchar(20)</text>
+<text class="key" x="988" y="160"></text>
+<text x="1036" y="160">capacity</text>
+<text class="type" x="1330" y="160" text-anchor="end">smallint</text>
+<rect x="981" y="170" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="988" y="190"></text>
+<text x="1036" y="190">daily_price</text>
+<text class="type" x="1330" y="190" text-anchor="end">numeric(10,2)</text>
+<rect x="43" y="368" width="360" height="224" rx="3" fill="#000" opacity="0.08"/>
+<rect x="40" y="365" width="360" height="224" rx="3" fill="white" stroke="#a5afb9"/>
+<path d="M43 365 H397 Q400 365 400 368 V405 H40 V368 Q40 365 43 365" fill="#336791"/>
+<text class="head" x="54" y="392">public.cleaning_schedule</text>
+<text class="key" x="48" y="425">PK</text>
+<text x="96" y="425">id</text>
+<text class="type" x="390" y="425" text-anchor="end">bigint</text>
+<rect x="41" y="435" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="48" y="455">FK</text>
+<text x="96" y="455">employee_id</text>
+<text class="type" x="390" y="455" text-anchor="end">bigint</text>
+<text class="key" x="48" y="485">FK</text>
+<text x="96" y="485">floor_id</text>
+<text class="type" x="390" y="485" text-anchor="end">bigint</text>
+<rect x="41" y="495" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="48" y="515"></text>
+<text x="96" y="515">weekday</text>
+<text class="type" x="390" y="515" text-anchor="end">smallint</text>
+<text class="key" x="48" y="545"></text>
+<text x="96" y="545">valid_from</text>
+<text class="type" x="390" y="545" text-anchor="end">date</text>
+<rect x="41" y="555" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="48" y="575"></text>
+<text x="96" y="575">valid_to</text>
+<text class="type" x="390" y="575" text-anchor="end">date NULL</text>
+<rect x="503" y="368" width="340" height="194" rx="3" fill="#000" opacity="0.08"/>
+<rect x="500" y="365" width="340" height="194" rx="3" fill="white" stroke="#a5afb9"/>
+<path d="M503 365 H837 Q840 365 840 368 V405 H500 V368 Q500 365 503 365" fill="#336791"/>
+<text class="head" x="514" y="392">public.stay</text>
+<text class="key" x="508" y="425">PK</text>
+<text x="556" y="425">id</text>
+<text class="type" x="830" y="425" text-anchor="end">bigint</text>
+<rect x="501" y="435" width="338" height="30" fill="#f1f4f7"/>
+<text class="key" x="508" y="455">FK</text>
+<text x="556" y="455">room_id</text>
+<text class="type" x="830" y="455" text-anchor="end">bigint</text>
+<text class="key" x="508" y="485"></text>
+<text x="556" y="485">check_in</text>
+<text class="type" x="830" y="485" text-anchor="end">date</text>
+<rect x="501" y="495" width="338" height="30" fill="#f1f4f7"/>
+<text class="key" x="508" y="515"></text>
+<text x="556" y="515">check_out</text>
+<text class="type" x="830" y="515" text-anchor="end">date NULL</text>
+<text class="key" x="508" y="545"></text>
+<text x="556" y="545">daily_rate</text>
+<text class="type" x="830" y="545" text-anchor="end">numeric(10,2)</text>
+<rect x="983" y="368" width="360" height="194" rx="3" fill="#000" opacity="0.08"/>
+<rect x="980" y="365" width="360" height="194" rx="3" fill="white" stroke="#a5afb9"/>
+<path d="M983 365 H1337 Q1340 365 1340 368 V405 H980 V368 Q980 365 983 365" fill="#336791"/>
+<text class="head" x="994" y="392">public.guest</text>
+<text class="key" x="988" y="425">PK</text>
+<text x="1036" y="425">id</text>
+<text class="type" x="1330" y="425" text-anchor="end">bigint</text>
+<rect x="981" y="435" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="988" y="455">UQ</text>
+<text x="1036" y="455">passport_number</text>
+<text class="type" x="1330" y="455" text-anchor="end">varchar(20)</text>
+<text class="key" x="988" y="485"></text>
+<text x="1036" y="485">last_name</text>
+<text class="type" x="1330" y="485" text-anchor="end">varchar(100)</text>
+<rect x="981" y="495" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="988" y="515"></text>
+<text x="1036" y="515">first_name</text>
+<text class="type" x="1330" y="515" text-anchor="end">varchar(100)</text>
+<text class="key" x="988" y="545"></text>
+<text x="1036" y="545">patronymic</text>
+<text class="type" x="1330" y="545" text-anchor="end">varchar(100) NULL</text>
+<rect x="43" y="748" width="360" height="224" rx="3" fill="#000" opacity="0.08"/>
+<rect x="40" y="745" width="360" height="224" rx="3" fill="white" stroke="#a5afb9"/>
+<path d="M43 745 H397 Q400 745 400 748 V785 H40 V748 Q40 745 43 745" fill="#336791"/>
+<text class="head" x="54" y="772">public.employee</text>
+<text class="key" x="48" y="805">PK</text>
+<text x="96" y="805">id</text>
+<text class="type" x="390" y="805" text-anchor="end">bigint</text>
+<rect x="41" y="815" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="48" y="835"></text>
+<text x="96" y="835">last_name</text>
+<text class="type" x="390" y="835" text-anchor="end">varchar(100)</text>
+<text class="key" x="48" y="865"></text>
+<text x="96" y="865">first_name</text>
+<text class="type" x="390" y="865" text-anchor="end">varchar(100)</text>
+<rect x="41" y="875" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="48" y="895"></text>
+<text x="96" y="895">patronymic</text>
+<text class="type" x="390" y="895" text-anchor="end">varchar(100) NULL</text>
+<text class="key" x="48" y="925"></text>
+<text x="96" y="925">hired_on</text>
+<text class="type" x="390" y="925" text-anchor="end">date</text>
+<rect x="41" y="935" width="358" height="30" fill="#f1f4f7"/>
+<text class="key" x="48" y="955"></text>
+<text x="96" y="955">dismissed_on</text>
+<text class="type" x="390" y="955" text-anchor="end">date NULL</text>
+<rect x="743" y="748" width="420" height="164" rx="3" fill="#000" opacity="0.08"/>
+<rect x="740" y="745" width="420" height="164" rx="3" fill="white" stroke="#a5afb9"/>
+<path d="M743 745 H1157 Q1160 745 1160 748 V785 H740 V748 Q740 745 743 745" fill="#336791"/>
+<text class="head" x="754" y="772">public.stay_guest</text>
+<text class="key" x="748" y="805">PK</text>
+<text x="796" y="805">id</text>
+<text class="type" x="1150" y="805" text-anchor="end">bigint</text>
+<rect x="741" y="815" width="418" height="30" fill="#f1f4f7"/>
+<text class="key" x="748" y="835">FK,UQ</text>
+<text x="796" y="835">stay_id</text>
+<text class="type" x="1150" y="835" text-anchor="end">bigint</text>
+<text class="key" x="748" y="865">FK,UQ</text>
+<text x="796" y="865">guest_id</text>
+<text class="type" x="1150" y="865" text-anchor="end">bigint</text>
+<rect x="741" y="875" width="418" height="30" fill="#f1f4f7"/>
+<text class="key" x="748" y="895"></text>
+<text x="796" y="895">origin_city</text>
+<text class="type" x="1150" y="895" text-anchor="end">varchar(100)</text>
+</svg>
