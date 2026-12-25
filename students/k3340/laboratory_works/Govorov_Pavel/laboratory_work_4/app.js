@@ -37,6 +37,9 @@ createApp({
     const animalDialog = ref(false);
     const detailsDialog = ref(false);
     const moveDialog = ref(false);
+    const moveError = ref("");
+    const savingMove = ref(false);
+    const moveDateMin = ref(today());
     const selectedAnimal = ref(null);
     const editingAnimal = ref(false);
     const animalForm = reactive({ id: null, name: "", birth_date: "", sex: "unknown", kind: "mammal", habitat: null, department: null, temp_c: "", arrival_date: "", owned_since: null, seller: null, staff_ids: [], cage_stays: [], diet_history: [], winter_trips: [], hibernations: [], rentals: [] });
@@ -113,6 +116,7 @@ createApp({
       return data;
     }
     function clearMessages() { error.value = ""; notice.value = ""; }
+    function goHome() { tab.value = "overview"; }
     function showError(reason) { error.value = reason?.message || String(reason); notice.value = ""; }
     function today() { const date = new Date(); return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`; }
     function staffName(person) { return [person.last_name, person.first_name, person.middle_name].filter(Boolean).join(" "); }
@@ -233,29 +237,46 @@ createApp({
       catch (reason) { showError(reason); }
     }
     function openDetails(animal) { selectedAnimal.value = animal; detailsDialog.value = true; }
+    function nextDate(date) {
+      const [year, month, day] = date.split("-").map(Number);
+      const next = new Date(year, month - 1, day + 1);
+      return `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}-${String(next.getDate()).padStart(2, "0")}`;
+    }
     function openMove(animal) {
       const currentDate = today();
       const active = (animal.cage_stays || []).filter((stay) => stay.start_date <= currentDate && (!stay.end_date || stay.end_date > currentDate)).sort((a, b) => a.start_date.localeCompare(b.start_date)).at(-1);
       if (!active) { showError(new Error("У животного нет открытого периода размещения.")); return; }
       selectedAnimal.value = animal;
-      Object.assign(moveForm, { animal: animal.id, currentCage: active.cage, cage: null, start_date: today() });
+      moveDateMin.value = active.start_date >= currentDate ? nextDate(active.start_date) : currentDate;
+      Object.assign(moveForm, { animal: animal.id, currentCage: active.cage, cage: null, start_date: moveDateMin.value });
+      moveError.value = "";
       moveDialog.value = true;
     }
     async function saveMove() {
-      clearMessages();
+      if (savingMove.value) return;
+      moveError.value = "";
+      savingMove.value = true;
       try {
+        if (!availableMoveCages.value.length) throw new Error("На выбранную дату нет свободного вольера. Выберите другую дату или добавьте вольер в справочник.");
         if (!moveForm.cage) throw new Error("Выберите новый вольер.");
         if (Number(moveForm.cage) === Number(moveForm.currentCage)) throw new Error("Выберите другой вольер.");
-        if (moveForm.start_date < today()) throw new Error("Дата переселения не может быть в прошлом.");
+        if (moveForm.start_date < moveDateMin.value) throw new Error("Дата переселения должна быть позже начала текущего размещения.");
         if (!availableMoveCages.value.some((cage) => Number(cage.id) === Number(moveForm.cage))) throw new Error("Вольер занят на эту дату. Выбери другой вольер или дату.");
         const stays = JSON.parse(JSON.stringify(selectedAnimal.value.cage_stays));
         const current = stays.filter((stay) => !stay.end_date).sort((a, b) => a.start_date.localeCompare(b.start_date)).at(-1);
         if (!current || moveForm.start_date <= current.start_date) throw new Error("Дата переселения должна быть позже даты начала текущего размещения.");
         current.end_date = moveForm.start_date;
-        stays.push({ cage: moveForm.cage, start_date: moveForm.start_date, end_date: null });
+        stays.push({ cage: Number(moveForm.cage), start_date: moveForm.start_date, end_date: null });
         await api(`/api/animals/${moveForm.animal}/`, { method: "PATCH", body: JSON.stringify({ cage_stays: stays }) });
-        moveDialog.value = false; notice.value = "Переселение добавлено в историю размещения."; await loadData();
-      } catch (reason) { showError(reason); }
+        moveDialog.value = false;
+        moveError.value = "";
+        notice.value = "Переселение добавлено в историю размещения.";
+        await loadData();
+      } catch (reason) {
+        moveError.value = reason?.message || String(reason);
+      } finally {
+        savingMove.value = false;
+      }
     }
     function openCatalog(resource, item = null) {
       resourceKey.value = resource; editingCatalog.value = Boolean(item);
@@ -296,7 +317,7 @@ createApp({
     }
     function openReport(title, path) { tab.value = "reports"; runReport(title, path); }
     onMounted(async () => { if (token.value && await loadProfile()) await loadData(); });
-    return { token, user, tab, error, notice, busy, savingAnimal, login, registration, isRegister, animals, counts, catalogs, report, reportTitle, reportSections, reportLabels, reportActions, quickAnimalId, extraPanel, neighborId, animalDialog, detailsDialog, moveDialog, selectedAnimal, editingAnimal, animalForm, historyJson, moveForm, resourceKey, quickResource, catalogDialog, editingCatalog, catalogForm, newCageId, newDietId, RESOURCES, LABELS, loggedIn, totalAnimals, currentResource, keeperOptions, selectedKeeperCount, availableAnimalCages, availableMoveCages, today, staffName, departmentName, cageName, relatedName, catalogValue, reportLabel, reportValue, signIn, signUp, saveAccount, signOut, loadData, openNewAnimal, closeAnimalDialog, openEditAnimal, openAnimalExtrasFromHome, saveAnimal, removeAnimal, openDetails, openMove, openCatalog, addQuickCatalog, saveCatalog, removeCatalog, runReport, openReport, runNeighbors };
+    return { token, user, tab, error, notice, busy, savingAnimal, login, registration, isRegister, animals, counts, catalogs, report, reportTitle, reportSections, reportLabels, reportActions, quickAnimalId, extraPanel, neighborId, animalDialog, detailsDialog, moveDialog, moveError, savingMove, moveDateMin, selectedAnimal, editingAnimal, animalForm, historyJson, moveForm, resourceKey, quickResource, catalogDialog, editingCatalog, catalogForm, newCageId, newDietId, RESOURCES, LABELS, loggedIn, totalAnimals, currentResource, keeperOptions, selectedKeeperCount, availableAnimalCages, availableMoveCages, today, staffName, departmentName, cageName, relatedName, catalogValue, reportLabel, reportValue, signIn, signUp, saveAccount, signOut, loadData, goHome, openNewAnimal, closeAnimalDialog, openEditAnimal, openAnimalExtrasFromHome, saveAnimal, removeAnimal, openDetails, openMove, saveMove, openCatalog, addQuickCatalog, saveCatalog, removeCatalog, runReport, openReport, runNeighbors };
   },
   template: `
   <v-app>
@@ -326,13 +347,18 @@ createApp({
       <v-app-bar class="topbar px-4" height="68">
         <div class="brand"><span class="brand-mark"><v-icon icon="mdi-paw" /></span><span>Зоопарк</span></div>
         <v-spacer />
+        <v-btn class="mr-1" prepend-icon="mdi-home-outline" variant="tonal" @click="goHome">На главную</v-btn>
         <v-btn class="d-none d-sm-flex" prepend-icon="mdi-refresh" variant="text" :loading="busy" @click="loadData">Обновить</v-btn>
         <v-btn prepend-icon="mdi-logout" variant="text" @click="signOut">Выйти</v-btn>
-      </v-app-bar>
-      <v-tabs v-model="tab" color="primary" align-tabs="center" show-arrows>
-        <v-tab value="overview">Обзор</v-tab><v-tab value="animals">Животные</v-tab><v-tab value="catalogs">Справочники</v-tab><v-tab value="reports">Отчёты</v-tab><v-tab value="account">Личный кабинет</v-tab>
-      </v-tabs>
-      <v-main><main class="page">
+        </v-app-bar>
+        <nav class="main-nav" aria-label="Разделы зоопарка">
+          <button type="button" class="nav-link" :class="{ active: tab === 'overview' }" @click="tab = 'overview'">Обзор</button>
+          <button type="button" class="nav-link" :class="{ active: tab === 'animals' }" @click="tab = 'animals'">Животные</button>
+          <button type="button" class="nav-link" :class="{ active: tab === 'catalogs' }" @click="tab = 'catalogs'">Справочники</button>
+          <button type="button" class="nav-link" :class="{ active: tab === 'reports' }" @click="tab = 'reports'">Отчёты</button>
+          <button type="button" class="nav-link" :class="{ active: tab === 'account' }" @click="tab = 'account'">Личный кабинет</button>
+        </nav>
+        <v-main><main class="page">
         <v-alert v-if="error" class="mb-4" type="error" variant="tonal" closable @click:close="error = ''">{{ error }}</v-alert>
         <v-alert v-if="notice" class="mb-4" type="success" variant="tonal" closable @click:close="notice = ''">{{ notice }}</v-alert>
         <template v-if="tab === 'overview'">
@@ -364,7 +390,7 @@ createApp({
         <div class="section-title mt-3 mb-2">Рационы</div><div class="muted text-caption mb-2">Историю рационов можно изменить в формате JSON-массива.</div><v-textarea v-model="historyJson.diet_history" rows="3" variant="outlined" /></template>
         <v-expansion-panels v-model="extraPanel" class="mb-3"><v-expansion-panel title="Дополнительные данные"><v-expansion-panel-text><div class="muted text-caption mb-2">У птиц winter_trips содержит place, leave_date и return_date. У рептилий hibernations содержит start_date и end_date. rentals содержит zoo, direction, start_date, end_date и cost.</div><v-textarea v-model="historyJson.winter_trips" label="Зимовки птиц (JSON)" rows="2" variant="outlined" /><v-textarea v-model="historyJson.hibernations" label="Спячка рептилий (JSON)" rows="2" variant="outlined" /><v-textarea v-model="historyJson.rentals" label="Аренда (JSON)" rows="2" variant="outlined" /></v-expansion-panel-text></v-expansion-panel></v-expansion-panels>
       </v-card-text><v-card-actions class="pa-6 pt-0"><v-spacer /><v-btn variant="text" :disabled="savingAnimal" @click="closeAnimalDialog">Отмена</v-btn><v-btn color="primary" :loading="savingAnimal" :disabled="savingAnimal || (!editingAnimal && !availableAnimalCages.length)" @click="saveAnimal">{{ savingAnimal ? 'Сохраняю…' : 'Сохранить' }}</v-btn></v-card-actions></v-card></v-dialog>
-      <v-dialog v-model="moveDialog" max-width="560"><v-card rounded="xl"><v-card-title class="pa-6"><div class="eyebrow">История размещения</div><div class="section-title">Переселение {{ selectedAnimal?.name }}</div></v-card-title><v-card-text class="px-6"><v-text-field :model-value="cageName(moveForm.currentCage)" label="Текущий вольер" readonly variant="outlined" /><v-text-field v-model="moveForm.start_date" type="date" label="Дата переселения" :min="today()" variant="outlined" /><v-select v-model="moveForm.cage" label="Свободный вольер на выбранную дату" :items="availableMoveCages.map(item=>({title:item.code,value:item.id}))" :disabled="!availableMoveCages.length" variant="outlined" /><v-alert v-if="!availableMoveCages.length" type="warning" variant="tonal">На эту дату нет свободных вольеров в отделе. Выбери другую дату или добавь вольер в справочниках.</v-alert></v-card-text><v-card-actions class="pa-6 pt-0"><v-spacer /><v-btn variant="text" @click="moveDialog = false">Отмена</v-btn><v-btn color="primary" :disabled="!availableMoveCages.length" @click="saveMove">Оформить переселение</v-btn></v-card-actions></v-card></v-dialog>
+      <v-dialog v-model="moveDialog" max-width="560"><v-card rounded="xl"><v-card-title class="pa-6"><div class="eyebrow">История размещения</div><div class="section-title">Переселение {{ selectedAnimal?.name }}</div></v-card-title><v-card-text class="px-6"><v-alert v-if="moveError" class="mb-3" type="error" variant="tonal">{{ moveError }}</v-alert><v-text-field :model-value="cageName(moveForm.currentCage)" label="Текущий вольер" readonly variant="outlined" /><v-text-field v-model="moveForm.start_date" type="date" label="Дата переселения" :min="moveDateMin" variant="outlined" @update:model-value="moveError = &quot;&quot;" /><v-select v-model="moveForm.cage" label="Свободный вольер на выбранную дату" :items="availableMoveCages.map(item=>({title:item.code,value:item.id}))" :disabled="!availableMoveCages.length" variant="outlined" @update:model-value="moveError = &quot;&quot;" /><v-alert v-if="!availableMoveCages.length" type="warning" variant="tonal">На эту дату нет свободных вольеров в отделе. Выбери другую дату или добавь вольер в справочниках.</v-alert></v-card-text><v-card-actions class="pa-6 pt-0"><v-spacer /><v-btn variant="text" :disabled="savingMove" @click="moveDialog = false">Отмена</v-btn><v-btn color="primary" :loading="savingMove" @click="saveMove">Оформить переселение</v-btn></v-card-actions></v-card></v-dialog>
       <v-dialog v-model="detailsDialog" max-width="720"><v-card v-if="selectedAnimal" rounded="xl"><v-card-title class="pa-6"><div class="eyebrow">Карточка животного № {{ selectedAnimal.id }}</div><div class="section-title">{{ selectedAnimal.name }}</div></v-card-title><v-card-text class="px-6"><v-row><v-col cols="6"><div class="muted">Вид</div>{{ LABELS[selectedAnimal.kind] }}</v-col><v-col cols="6"><div class="muted">Пол</div>{{ LABELS[selectedAnimal.sex] }}</v-col><v-col cols="6"><div class="muted">Дата рождения</div>{{ selectedAnimal.birth_date }}</v-col><v-col cols="6"><div class="muted">Отдел</div>{{ departmentName(selectedAnimal.department) }}</v-col><v-col cols="12"><div class="muted">Зона обитания</div>{{ relatedName('habitats', selectedAnimal.habitat) }}</v-col><v-col cols="12"><div class="muted">Закреплённые сотрудники</div><v-chip v-for="person in selectedAnimal.staff" :key="person.staff_no" class="mr-1 mt-1" size="small">{{ staffName(person) }} · {{ LABELS[person.job] }}</v-chip></v-col><v-col cols="12"><div class="muted mb-1">История размещения</div><div v-for="stay in selectedAnimal.cage_stays" :key="stay.start_date">{{ cageName(stay.cage) }} · {{ stay.start_date }} — {{ stay.end_date || 'по настоящее время' }}</div></v-col><v-col cols="12"><div class="muted mb-1">Рационы</div><div v-for="diet in selectedAnimal.diet_history" :key="diet.start_date">{{ relatedName('diets', diet.diet) }} · {{ diet.start_date }} — {{ diet.end_date || 'по настоящее время' }}</div></v-col></v-row></v-card-text><v-card-actions class="pa-6 pt-0"><v-spacer /><v-btn color="primary" @click="detailsDialog = false">Закрыть</v-btn></v-card-actions></v-card></v-dialog>
       <v-dialog v-model="catalogDialog" max-width="650"><v-card rounded="xl"><v-card-title class="pa-6"><div class="section-title">{{ editingCatalog ? 'Изменить' : 'Добавить' }} · {{ currentResource.title }}</div></v-card-title><v-card-text class="px-6"><template v-for="field in currentResource.fields" :key="field[0]"><v-select v-if="field[2] === 'select'" v-model="catalogForm[field[0]]" :label="field[1]" :items="(catalogs[field[3]] || []).map(item=>({title:item.name || item.code,value:item.id ?? item.code}))" variant="outlined" :clearable="field[4]" /><v-select v-else-if="field[2] === 'choice'" v-model="catalogForm[field[0]]" :label="field[1]" :items="field[3].map(pair=>({title:pair[1],value:pair[0]}))" variant="outlined" /><v-checkbox v-else-if="field[2] === 'boolean'" v-model="catalogForm[field[0]]" :label="field[1]" /><v-text-field v-else v-model="catalogForm[field[0]]" :label="field[1]" :type="field[2] === 'number' ? 'number' : field[2] === 'date' ? 'date' : 'text'" variant="outlined" :disabled="editingCatalog && field[0] === (currentResource.key || '')" /></template></v-card-text><v-card-actions class="pa-6 pt-0"><v-spacer /><v-btn variant="text" @click="catalogDialog = false">Отмена</v-btn><v-btn color="primary" @click="saveCatalog">Сохранить</v-btn></v-card-actions></v-card></v-dialog>
     </div>

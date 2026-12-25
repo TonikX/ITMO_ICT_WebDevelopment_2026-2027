@@ -8,6 +8,12 @@ body { margin: 0; min-width: 360px; }
 .v-application { background: #f4f7f2 !important; }
 .shell { min-height: 100vh; }
 .topbar { background: #19493b !important; color: #fff !important; }
+.main-nav { position: sticky; top: 68px; z-index: 1005; background: #fff; border-bottom: 1px solid #e1e9e1; }
+.main-nav { display: flex; gap: 6px; padding: 6px max(16px, calc((100% - 1400px) / 2)); overflow-x: auto; }
+.nav-link { flex: 0 0 auto; border: 0; border-radius: 10px; padding: 9px 14px; color: #315a49; background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+.nav-link:hover { background: #edf4e5; }
+.nav-link.active { color: #fff; background: #28664d; }
+.nav-link:focus-visible { outline: 3px solid #d7ed9f; outline-offset: 2px; }
 .brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; }
 .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #19493b; background: #d7ed9f; }
 .page { max-width: 1400px; margin: auto; padding: 28px 24px 48px; }
