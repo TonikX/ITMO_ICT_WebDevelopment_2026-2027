@@ -20,8 +20,10 @@ for prefix, serializer in (
     views.register_catalog(router, prefix, serializer)
 
 urlpatterns = [
+    path("api-auth/", include("rest_framework.urls")),
     path("auth/users/", UserViewSet.as_view({"post": "create"}), name="user-list"),
-    path("auth/users/me/", UserViewSet.as_view({"get": "me"}), name="user-me"),
+    path("auth/users/me/", UserViewSet.as_view({"get": "me", "patch": "me"}), name="user-me"),
+    path("auth/users/set_password/", UserViewSet.as_view({"post": "set_password"}), name="user-set-password"),
     path("auth/token/login/", TokenCreateView.as_view(), name="login"),
     path("auth/token/logout/", TokenDestroyView.as_view(), name="logout"),
     path("api/departments/counts/", views.department_counts),

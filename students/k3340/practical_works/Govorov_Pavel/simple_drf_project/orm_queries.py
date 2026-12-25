@@ -1,7 +1,19 @@
+import os
+import sys
 from datetime import date
+from pathlib import Path
 
+import django
+from django.apps import apps
 from django.db import transaction
 from django.db.models import Count, Max, Min
+
+if not apps.ready:
+    project_dir = Path(__file__).resolve().parents[1] / "simple_django_web_project"
+    sys.path.insert(0, str(project_dir))
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "django_project_govorov.settings")
+    django.setup()
+
 from project_first_app.models import Car, DrivingLicense, Owner, Ownership
 
 cars_data = [

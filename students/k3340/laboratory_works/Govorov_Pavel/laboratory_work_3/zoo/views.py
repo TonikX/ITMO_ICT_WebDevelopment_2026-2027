@@ -8,6 +8,7 @@ from django.utils.timezone import localdate
 from rest_framework import serializers, viewsets
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import NotFound
+from rest_framework.renderers import BrowsableAPIRenderer, JSONRenderer
 from rest_framework.response import Response
 
 from . import models
@@ -15,6 +16,8 @@ from . import serializers as output
 
 
 class ZooViewSet(viewsets.ModelViewSet):
+    renderer_classes = (JSONRenderer, BrowsableAPIRenderer)
+
     def handle_exception(self, exc):
         if isinstance(exc, models.Animal.DoesNotExist):
             exc = NotFound()
