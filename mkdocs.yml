@@ -12,6 +12,8 @@ nav:
   - ЛР3:
       - Отчёт: lr3/report.md
       - Практика 3.1: lr3/practice.md
+  - ЛР4:
+      - Отчёт: lr4/report.md
 markdown_extensions:
   - pymdownx.highlight
   - pymdownx.superfences:
