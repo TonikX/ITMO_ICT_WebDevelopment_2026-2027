@@ -128,7 +128,7 @@ class FlightDetailSerializer(FlightSerializer):
     class Meta(FlightSerializer.Meta):
         fields = FlightSerializer.Meta.fields + ("transit_stops", "crew_ready")
 
-    def get_crew_ready(self, flight):
+    def get_crew_ready(self, flight) -> bool:
         return services.crew_is_ready(flight.crew_assignments.all())
 
 

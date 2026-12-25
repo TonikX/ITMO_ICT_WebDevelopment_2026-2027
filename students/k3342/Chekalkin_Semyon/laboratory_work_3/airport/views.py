@@ -4,7 +4,8 @@ from django.db import IntegrityError, transaction
 from django.db.models import BigIntegerField, Count, Exists, F, OuterRef, Prefetch, Q, Window
 from django.db.models.deletion import ProtectedError
 from django.db.models.functions import Cast, DenseRank
-from rest_framework import mixins, status, viewsets
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import mixins, serializers as drf_serializers, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import APIException, NotFound
 from rest_framework.response import Response
@@ -79,6 +80,7 @@ class AirlineViewSet(AirportCRUDViewSet):
             raise Conflict("Сначала передайте владение другой авиакомпании.")
         super().perform_destroy(instance)
 
+    @extend_schema(request=None, responses=serializers.AirlineSerializer)
     @action(detail=True, methods=["post"], url_path="set-owner")
     def set_owner(self, request, pk=None):
         airline_id = self.get_object().pk
@@ -89,6 +91,11 @@ class AirlineViewSet(AirportCRUDViewSet):
             raise NotFound() from error
         return Response(self.get_serializer(airline).data)
 
+    @extend_schema(parameters=[serializers.EmployeeCountQuerySerializer], responses=inline_serializer(
+        name="EmployeeCountReport",
+        fields={"airline_id": drf_serializers.IntegerField(), "date": drf_serializers.DateField(),
+                "employee_count": drf_serializers.IntegerField()},
+    ))
     @action(detail=True, methods=["get"], url_path="employee-count")
     def employee_count(self, request, pk=None):
         airline = self.get_object()
@@ -114,6 +121,9 @@ class AircraftViewSet(AirportCRUDViewSet):
     def save_object(self, serializer):
         services.save_aircraft(serializer)
 
+    @extend_schema(responses=inline_serializer(
+        name="RepairCountReport", fields={"repair_count": drf_serializers.IntegerField()},
+    ))
     @action(detail=False, methods=["get"], url_path="repair-count")
     def repair_count(self, request):
         count = self.get_queryset().filter(is_under_repair=True).count()
@@ -129,6 +139,7 @@ class RouteViewSet(AirportCRUDViewSet):
     queryset = models.Route.objects.order_by("pk")
     serializer_class = serializers.RouteSerializer
 
+    @extend_schema(responses=serializers.TopAircraftModelSerializer(many=True))
     @action(detail=True, methods=["get"], url_path="top-models")
     def top_models(self, request, pk=None):
         route = self.get_object()
@@ -141,6 +152,7 @@ class RouteViewSet(AirportCRUDViewSet):
         )
         return Response(serializers.TopAircraftModelSerializer(leaders, many=True).data)
 
+    @extend_schema(parameters=[serializers.OccupancyThresholdSerializer], responses=serializers.RouteSerializer(many=True))
     @action(detail=False, methods=["get"], url_path="under-occupied")
     def under_occupied(self, request):
         query = serializers.OccupancyThresholdSerializer(data=request.query_params)
@@ -208,6 +220,12 @@ class FlightViewSet(AirportCRUDViewSet):
     def save_object(self, serializer):
         services.save_flight(serializer)
 
+    @extend_schema(responses=inline_serializer(
+        name="FreeSeatsReport",
+        fields={"flight_id": drf_serializers.IntegerField(), "seat_capacity": drf_serializers.IntegerField(),
+                "tickets_sold": drf_serializers.IntegerField(), "free_seats": drf_serializers.IntegerField(),
+                "has_free_seats": drf_serializers.BooleanField()},
+    ))
     @action(detail=True, methods=["get"], url_path="free-seats")
     def free_seats(self, request, pk=None):
         flight = self.get_object()
@@ -243,6 +261,12 @@ class FlightCrewAssignmentViewSet(
 
 
 class OwnerFleetReportView(APIView):
+    @extend_schema(responses=inline_serializer(
+        name="OwnerFleetReport",
+        fields={"airline_id": drf_serializers.IntegerField(), "airline_name": drf_serializers.CharField(),
+                "total_aircraft": drf_serializers.IntegerField(),
+                "models": serializers.FleetModelSerializer(many=True)},
+    ))
     def get(self, request):
         owner = models.Airline.objects.filter(is_airport_owner=True).first()
         if owner is None:
