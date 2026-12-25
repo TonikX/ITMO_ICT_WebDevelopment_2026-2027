@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  color: #233039;
+  font: 16px/1.5 Arial, sans-serif;
+}
+
+main {
+  max-width: 700px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #cbd4da;
+}
+
+a {
+  color: #155e66;
+}
+
+nav a {
+  text-decoration: none;
+  padding-bottom: 10px;
+}
+
+.router-link-active {
+  border-bottom: 2px solid;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+form {
+  background: #f3f6f7;
+  padding: 18px;
+}
+
+.fields {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  flex: 1 1 175px;
+  gap: 4px;
+}
+
+input, select, button {
+  min-width: 0;
+  height: 40px;
+  box-sizing: border-box;
+  background: white;
+  border: 1px solid #aebdc3;
+  border-radius: 4px;
+  font: inherit;
+  padding: 0 10px;
+}
+
+button {
+  background: #155e66;
+  border-color: #155e66;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.refresh {
+  margin: 24px 0 12px;
+  color: #155e66;
+  background: white;
+}
+
+[role="alert"] {
+  color: #9c2920;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  text-align: left;
+  border-bottom: 1px solid #cbd4da;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
