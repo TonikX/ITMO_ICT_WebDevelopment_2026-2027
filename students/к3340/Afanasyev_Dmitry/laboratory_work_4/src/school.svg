@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" aria-hidden="true">
+  <circle cx="332" cy="106" r="82" fill="#ffca62" />
+  <path fill="#b6d8ff" d="M0 231L240 145 480 230V320H0Z" />
+  <path fill="#90bdf8" d="M64 149H428V269H64Z" />
+  <path fill="#e4efff" d="M52 157H414V269H52Z" />
+  <defs>
+    <g id="window" fill="#3975cc">
+      <path d="M0 0h28v21H0z M0 34h28v21H0z M0 68h28v21H0z"/>
+      <path stroke="#fff" d="M14 0V90"/>
+    </g>
+  </defs>
+  <g transform="translate(0 171)">
+    <use href="#window" x="61"/>
+    <use href="#window" x="104"/>
+    <use href="#window" x="147"/>
+    <use href="#window" x="190"/>
+    <use href="#window" x="233"/>
+    <use href="#window" x="276"/>
+    <use href="#window" x="319"/>
+    <use href="#window" x="362"/>
+  </g>
+  <path stroke="#fff" stroke-width="3" d="M232 102V42" />
+  <path fill="#ffca62" d="M233 43L275 53 233 64Z" />
+  <path fill="#fff" d="M172 269V125L232 87 292 125V269Z" />
+  <path fill="#103e87" d="M164 124L232 79 300 124V135L232 92 164 135ZM203 269V213H262V269Z" />
+  <path stroke="#fff" stroke-width="3" d="M232 214V269" />
+  <circle cx="232" cy="151" r="25" fill="#ffca62" />
+  <path d="M232 134V151L246 158" stroke="#103e87" stroke-width="4" fill="none" />
+  <path fill="#fff" d="M203 269H262L320 320H145Z" />
+  <g fill="#103e87">
+    <ellipse cx="38" cy="227" rx="26" ry="47"/>
+    <ellipse cx="87" cy="242" rx="26" ry="47"/>
+    <ellipse cx="391" cy="242" rx="26" ry="47"/>
+    <ellipse cx="445" cy="242" rx="26" ry="47"/>
+    <path d="M38 235v60M87 235v60M391 235v60M445 235v60" stroke="#fff" stroke-width="3"/>
+  </g>
+</svg>

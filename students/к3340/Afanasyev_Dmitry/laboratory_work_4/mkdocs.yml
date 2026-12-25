@@ -1,0 +1,9 @@
+site_name: ЛР4. Завуч школы
+theme:
+  name: material
+  language: ru
+  palette:
+    primary: blue
+nav:
+  - Интерфейсы: index.md
+  - Практики: practices.md
