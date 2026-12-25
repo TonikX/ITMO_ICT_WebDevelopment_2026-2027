@@ -1,0 +1,13 @@
+{% extends "conferences/base.html" %}
+{% block title %}Удалить заявку — Научные конференции{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h1>Удалить заявку?</h1>
+    <p>Заявка «{{ object.paper_title }}» для конференции «{{ object.conference.title }}» будет удалена.</p>
+    <form method="post">
+        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+        <button class="button button-danger" type="submit">Да, удалить</button>
+        <a class="button button-muted" href="{{ url('conference_detail', kwargs={'slug': object.conference.slug}) }}">Отмена</a>
+    </form>
+</section>
+{% endblock %}
