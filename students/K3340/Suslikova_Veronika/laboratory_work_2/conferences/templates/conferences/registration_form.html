@@ -1,0 +1,17 @@
+{% extends "conferences/base.html" %}
+{% block title %}Заявка на выступление — Научные конференции{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">{{ conference.title }}</p>
+    <h1>{% if object %}Редактировать заявку{% else %}Заявка на выступление{% endif %}</h1>
+    <p>Укажите сведения о докладе. Заявка будет привязана к вашему аккаунту.</p>
+    <form method="post" novalidate>
+        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+        {{ form.as_p() }}
+        <div class="form-actions">
+            <button class="button" type="submit">Сохранить заявку</button>
+            <a class="button button-muted" href="{{ url('conference_detail', kwargs={'slug': conference.slug}) }}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
