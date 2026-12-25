@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автомобиль</title>
+</head>
+<body>
+    <h1>{{ object.brand }} {{ object.model }}</h1>
+    <p>Гос. номер: {{ object.state_number }}</p>
+    <p>Цвет: {{ object.color }}</p>
+    <h2>Владельцы</h2>
+    <ul>
+        {% for ownership in object.ownerships.all %}
+            <li>{{ ownership.owner }}: {{ ownership.start_date }} — {{ ownership.end_date|default:"по настоящее время" }}</li>
+        {% empty %}
+            <li>Владельцев нет</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'car_list' %}">Все автомобили</a>
+</body>
+</html>

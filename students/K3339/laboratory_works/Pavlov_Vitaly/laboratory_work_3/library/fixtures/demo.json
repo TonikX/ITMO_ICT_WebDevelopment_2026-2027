@@ -1,0 +1,556 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$7NR8ExpEVi5HQDGVb6eEs3$lv8+EFR7qGhG5Ahiapmbyajo5xwAEIBp/GHQcXYJYCk=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "librarian",
+    "first_name": "Анна",
+    "last_name": "Смирнова",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-25T15:50:37.593Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "library.author",
+  "pk": 1,
+  "fields": {
+    "full_name": "Булгаков М. А."
+  }
+},
+{
+  "model": "library.author",
+  "pk": 2,
+  "fields": {
+    "full_name": "Стругацкий А. Н."
+  }
+},
+{
+  "model": "library.author",
+  "pk": 3,
+  "fields": {
+    "full_name": "Стругацкий Б. Н."
+  }
+},
+{
+  "model": "library.author",
+  "pk": 4,
+  "fields": {
+    "full_name": "Донован А."
+  }
+},
+{
+  "model": "library.author",
+  "pk": 5,
+  "fields": {
+    "full_name": "Керниган Б."
+  }
+},
+{
+  "model": "library.author",
+  "pk": 6,
+  "fields": {
+    "full_name": "Ландау Л. Д."
+  }
+},
+{
+  "model": "library.author",
+  "pk": 7,
+  "fields": {
+    "full_name": "Лифшиц Е. М."
+  }
+},
+{
+  "model": "library.author",
+  "pk": 8,
+  "fields": {
+    "full_name": "Лотман Ю. М."
+  }
+},
+{
+  "model": "library.hall",
+  "pk": 1,
+  "fields": {
+    "number": 1,
+    "name": "Зал художественной литературы",
+    "capacity": 40
+  }
+},
+{
+  "model": "library.hall",
+  "pk": 2,
+  "fields": {
+    "number": 2,
+    "name": "Научный зал",
+    "capacity": 25
+  }
+},
+{
+  "model": "library.hall",
+  "pk": 3,
+  "fields": {
+    "number": 3,
+    "name": "Технический зал",
+    "capacity": 30
+  }
+},
+{
+  "model": "library.book",
+  "pk": 1,
+  "fields": {
+    "title": "Мастер и Маргарита",
+    "publisher": "АСТ",
+    "year": 2019,
+    "section": "Художественная литература",
+    "cipher": "84-Б90",
+    "authors": [
+      1
+    ]
+  }
+},
+{
+  "model": "library.book",
+  "pk": 2,
+  "fields": {
+    "title": "Пикник на обочине",
+    "publisher": "АСТ",
+    "year": 2016,
+    "section": "Художественная литература",
+    "cipher": "84-С87",
+    "authors": [
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "library.book",
+  "pk": 3,
+  "fields": {
+    "title": "Язык программирования Go",
+    "publisher": "Вильямс",
+    "year": 2016,
+    "section": "Информатика",
+    "cipher": "32-Д67",
+    "authors": [
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "library.book",
+  "pk": 4,
+  "fields": {
+    "title": "Механика",
+    "publisher": "Физматлит",
+    "year": 2012,
+    "section": "Физика",
+    "cipher": "22-Л22",
+    "authors": [
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "library.book",
+  "pk": 5,
+  "fields": {
+    "title": "Беседы о русской культуре",
+    "publisher": "Искусство",
+    "year": 1994,
+    "section": "История",
+    "cipher": "63-Л80",
+    "authors": [
+      8
+    ]
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 1,
+  "fields": {
+    "book": 1,
+    "hall": 1,
+    "inventory_number": "INV-001",
+    "acquired_date": "2024-02-05",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 2,
+  "fields": {
+    "book": 1,
+    "hall": 1,
+    "inventory_number": "INV-002",
+    "acquired_date": "2024-02-05",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 3,
+  "fields": {
+    "book": 1,
+    "hall": 2,
+    "inventory_number": "INV-003",
+    "acquired_date": "2025-03-01",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 4,
+  "fields": {
+    "book": 2,
+    "hall": 1,
+    "inventory_number": "INV-004",
+    "acquired_date": "2024-02-05",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 5,
+  "fields": {
+    "book": 2,
+    "hall": 1,
+    "inventory_number": "INV-005",
+    "acquired_date": "2024-02-05",
+    "written_off_date": "2026-12-08"
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 6,
+  "fields": {
+    "book": 2,
+    "hall": 3,
+    "inventory_number": "INV-006",
+    "acquired_date": "2026-12-03",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 7,
+  "fields": {
+    "book": 3,
+    "hall": 3,
+    "inventory_number": "INV-007",
+    "acquired_date": "2025-09-01",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 8,
+  "fields": {
+    "book": 3,
+    "hall": 3,
+    "inventory_number": "INV-008",
+    "acquired_date": "2025-09-01",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 9,
+  "fields": {
+    "book": 3,
+    "hall": 2,
+    "inventory_number": "INV-009",
+    "acquired_date": "2026-12-10",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 10,
+  "fields": {
+    "book": 3,
+    "hall": 3,
+    "inventory_number": "INV-010",
+    "acquired_date": "2026-12-10",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 11,
+  "fields": {
+    "book": 4,
+    "hall": 2,
+    "inventory_number": "INV-011",
+    "acquired_date": "2024-05-20",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.copy",
+  "pk": 12,
+  "fields": {
+    "book": 5,
+    "hall": 2,
+    "inventory_number": "INV-012",
+    "acquired_date": "2024-05-20",
+    "written_off_date": null
+  }
+},
+{
+  "model": "library.reader",
+  "pk": 1,
+  "fields": {
+    "last_name": "Иванов",
+    "first_name": "Пётр",
+    "patronymic": "Сергеевич",
+    "passport": "4015 100001",
+    "birth_date": "2008-04-12",
+    "address": "ул. Ломоносова, 9",
+    "phone": "+7 900 000-00-01",
+    "education": "secondary",
+    "has_degree": false
+  }
+},
+{
+  "model": "library.reader",
+  "pk": 2,
+  "fields": {
+    "last_name": "Соколова",
+    "first_name": "Мария",
+    "patronymic": "Игоревна",
+    "passport": "4015 100002",
+    "birth_date": "1985-11-03",
+    "address": "Невский пр., 20",
+    "phone": "+7 900 000-00-02",
+    "education": "higher",
+    "has_degree": true
+  }
+},
+{
+  "model": "library.reader",
+  "pk": 3,
+  "fields": {
+    "last_name": "Кузнецов",
+    "first_name": "Олег",
+    "patronymic": "Андреевич",
+    "passport": "4015 100003",
+    "birth_date": "1999-07-25",
+    "address": "Кронверкский пр., 49",
+    "phone": "+7 900 000-00-03",
+    "education": "higher",
+    "has_degree": false
+  }
+},
+{
+  "model": "library.reader",
+  "pk": 4,
+  "fields": {
+    "last_name": "Орлова",
+    "first_name": "Дарья",
+    "patronymic": "Павловна",
+    "passport": "4015 100004",
+    "birth_date": "2014-02-14",
+    "address": "ул. Чайковского, 11",
+    "phone": "+7 900 000-00-04",
+    "education": "primary",
+    "has_degree": false
+  }
+},
+{
+  "model": "library.reader",
+  "pk": 5,
+  "fields": {
+    "last_name": "Морозов",
+    "first_name": "Илья",
+    "patronymic": "",
+    "passport": "4015 100005",
+    "birth_date": "1972-01-30",
+    "address": "Литейный пр., 5",
+    "phone": "+7 900 000-00-05",
+    "education": "secondary",
+    "has_degree": false
+  }
+},
+{
+  "model": "library.reader",
+  "pk": 6,
+  "fields": {
+    "last_name": "Белова",
+    "first_name": "Елена",
+    "patronymic": "Викторовна",
+    "passport": "4015 100006",
+    "birth_date": "1990-09-09",
+    "address": "ул. Марата, 33",
+    "phone": "+7 900 000-00-06",
+    "education": "higher",
+    "has_degree": false
+  }
+},
+{
+  "model": "library.registration",
+  "pk": 1,
+  "fields": {
+    "reader": 1,
+    "hall": 1,
+    "card_number": "Б-001",
+    "date_start": "2026-09-02",
+    "date_end": "2026-12-07"
+  }
+},
+{
+  "model": "library.registration",
+  "pk": 2,
+  "fields": {
+    "reader": 1,
+    "hall": 3,
+    "card_number": "Б-001",
+    "date_start": "2026-12-07",
+    "date_end": null
+  }
+},
+{
+  "model": "library.registration",
+  "pk": 3,
+  "fields": {
+    "reader": 2,
+    "hall": 2,
+    "card_number": "Б-002",
+    "date_start": "2025-10-01",
+    "date_end": "2026-09-28"
+  }
+},
+{
+  "model": "library.registration",
+  "pk": 4,
+  "fields": {
+    "reader": 2,
+    "hall": 2,
+    "card_number": "Б-102",
+    "date_start": "2026-09-28",
+    "date_end": null
+  }
+},
+{
+  "model": "library.registration",
+  "pk": 5,
+  "fields": {
+    "reader": 3,
+    "hall": 3,
+    "card_number": "Б-003",
+    "date_start": "2026-12-02",
+    "date_end": null
+  }
+},
+{
+  "model": "library.registration",
+  "pk": 6,
+  "fields": {
+    "reader": 4,
+    "hall": 1,
+    "card_number": "Б-004",
+    "date_start": "2026-12-15",
+    "date_end": null
+  }
+},
+{
+  "model": "library.registration",
+  "pk": 7,
+  "fields": {
+    "reader": 5,
+    "hall": 1,
+    "card_number": "Б-005",
+    "date_start": "2025-06-10",
+    "date_end": null
+  }
+},
+{
+  "model": "library.registration",
+  "pk": 8,
+  "fields": {
+    "reader": 6,
+    "hall": 2,
+    "card_number": "Б-006",
+    "date_start": "2026-03-05",
+    "date_end": "2026-12-11"
+  }
+},
+{
+  "model": "library.issue",
+  "pk": 1,
+  "fields": {
+    "reader": 1,
+    "copy": 4,
+    "issue_date": "2026-10-12",
+    "return_date": null
+  }
+},
+{
+  "model": "library.issue",
+  "pk": 2,
+  "fields": {
+    "reader": 1,
+    "copy": 7,
+    "issue_date": "2026-12-08",
+    "return_date": null
+  }
+},
+{
+  "model": "library.issue",
+  "pk": 3,
+  "fields": {
+    "reader": 2,
+    "copy": 11,
+    "issue_date": "2026-11-05",
+    "return_date": null
+  }
+},
+{
+  "model": "library.issue",
+  "pk": 4,
+  "fields": {
+    "reader": 2,
+    "copy": 3,
+    "issue_date": "2026-10-01",
+    "return_date": "2026-10-20"
+  }
+},
+{
+  "model": "library.issue",
+  "pk": 5,
+  "fields": {
+    "reader": 3,
+    "copy": 8,
+    "issue_date": "2026-12-04",
+    "return_date": null
+  }
+},
+{
+  "model": "library.issue",
+  "pk": 6,
+  "fields": {
+    "reader": 5,
+    "copy": 1,
+    "issue_date": "2026-09-14",
+    "return_date": null
+  }
+},
+{
+  "model": "library.issue",
+  "pk": 7,
+  "fields": {
+    "reader": 6,
+    "copy": 12,
+    "issue_date": "2026-04-01",
+    "return_date": "2026-04-25"
+  }
+}
+]
