@@ -1,0 +1,17 @@
+{% if object %}
+    <h1>Редактирование автомобиля</h1>
+{% else %}
+    <h1>Добавление автомобиля</h1>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+</form>
+
+{% if object %}
+    <a href="{% url 'car_detail' object.pk %}">Отмена</a>
+{% else %}
+    <a href="{% url 'car_list' %}">Отмена</a>
+{% endif %}

@@ -1,0 +1,11 @@
+[
+  {"model": "warriors_app.profession", "pk": 1, "fields": {"title": "Backend-разработчик", "description": "Разрабатывает серверную часть."}},
+  {"model": "warriors_app.profession", "pk": 2, "fields": {"title": "Тестировщик", "description": "Проверяет работу приложения."}},
+  {"model": "warriors_app.skill", "pk": 1, "fields": {"title": "Python"}},
+  {"model": "warriors_app.skill", "pk": 2, "fields": {"title": "SQL"}},
+  {"model": "warriors_app.warrior", "pk": 1, "fields": {"name": "Анна", "race": "d", "level": 4, "profession": 1}},
+  {"model": "warriors_app.warrior", "pk": 2, "fields": {"name": "Илья", "race": "s", "level": 2, "profession": 2}},
+  {"model": "warriors_app.skillofwarrior", "pk": 1, "fields": {"warrior": 1, "skill": 1, "level": 5}},
+  {"model": "warriors_app.skillofwarrior", "pk": 2, "fields": {"warrior": 1, "skill": 2, "level": 3}},
+  {"model": "warriors_app.skillofwarrior", "pk": 3, "fields": {"warrior": 2, "skill": 1, "level": 2}}
+]

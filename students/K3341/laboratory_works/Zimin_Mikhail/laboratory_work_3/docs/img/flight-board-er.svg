@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 425" font-family="Arial, sans-serif" fill="#162b3c" role="img" aria-labelledby="title desc">
+  <title id="title">Связи таблиц сервиса табло рейсов и бронирования</title>
+  <desc id="desc">Аэропорт связан с рейсом как пункт вылета и прилёта. Авиакомпания выполняет рейсы. Пользователь и рейс связаны с бронью и отзывом. Все показанные связи имеют кратность один ко многим.</desc>
+  <rect x="1" y="1" width="1198" height="423" rx="13" fill="#f6f9fc" stroke="#cbdbe5"/>
+
+  <path stroke="#496b81" stroke-width="2" fill="none" d="M248 90H307V164H365 M248 133H284V212H365 M248 326H312V266H365"/>
+  <path stroke="#496b81" stroke-width="2" fill="none" d="M593 165H632V116H691 M593 267H632V319H691 M999 181H963V116H914 M999 232H963V319H914"/>
+
+  <g font-size="13" font-weight="bold">
+    <text x="255" y="83">1</text><text x="330" y="156">0…N</text>
+    <text x="255" y="125">1</text><text x="330" y="204">0…N</text>
+    <text x="255" y="318">1</text><text x="330" y="258">0…N</text>
+    <text x="603" y="157">1</text><text x="650" y="108">0…N</text>
+    <text x="603" y="259">1</text><text x="650" y="311">0…N</text>
+    <text x="979" y="173">1</text><text x="921" y="108">0…N</text>
+    <text x="979" y="224">1</text><text x="921" y="311">0…N</text>
+  </g>
+
+  <g transform="translate(24 43)">
+    <rect fill="#fff" stroke="#8ca6b7" stroke-width="1.5" width="224" height="121" rx="8"/>
+    <path fill="#e5eff5" d="M8 1H216Q223 1 223 8V40H1V8Q1 1 8 1"/>
+    <text font-size="19" font-weight="bold" x="12" y="27">Аэропорт</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="64">PK</text><text font-size="15" x="44" y="64">id</text>
+    <text font-size="15" x="44" y="87">iata_code</text>
+    <text font-size="15" x="44" y="108">name, city</text>
+  </g>
+
+  <g transform="translate(24 272)">
+    <rect fill="#fff" stroke="#8ca6b7" stroke-width="1.5" width="224" height="106" rx="8"/>
+    <path fill="#e5eff5" d="M8 1H216Q223 1 223 8V40H1V8Q1 1 8 1"/>
+    <text font-size="19" font-weight="bold" x="12" y="27">Авиакомпания</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="64">PK</text><text font-size="15" x="44" y="64">id</text>
+    <text font-size="15" x="44" y="88">code, name</text>
+  </g>
+
+  <g transform="translate(365 127)">
+    <rect fill="#fff" stroke="#8ca6b7" stroke-width="1.5" width="228" height="174" rx="8"/>
+    <path fill="#e5eff5" d="M8 1H220Q227 1 227 8V40H1V8Q1 1 8 1"/>
+    <text font-size="19" font-weight="bold" x="12" y="27">Рейс</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="64">PK</text><text font-size="15" x="44" y="64">id</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="87">FK</text><text font-size="15" x="44" y="87">origin_id</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="109">FK</text><text font-size="15" x="44" y="109">destination_id</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="131">FK</text><text font-size="15" x="44" y="131">airline_id</text>
+    <text font-size="15" x="44" y="154">number, status, время</text>
+  </g>
+
+  <g transform="translate(691 43)">
+    <rect fill="#fff" stroke="#8ca6b7" stroke-width="1.5" width="223" height="146" rx="8"/>
+    <path fill="#e5eff5" d="M8 1H215Q222 1 222 8V40H1V8Q1 1 8 1"/>
+    <text font-size="19" font-weight="bold" x="12" y="27">Бронь</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="64">PK</text><text font-size="15" x="44" y="64">id</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="85">FK</text><text font-size="15" x="44" y="85">flight_id</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="106">FK</text><text font-size="15" x="44" y="106">passenger_id</text>
+    <text font-size="15" x="44" y="129">место, статус, билет</text>
+  </g>
+
+  <g transform="translate(691 250)">
+    <rect fill="#fff" stroke="#8ca6b7" stroke-width="1.5" width="223" height="146" rx="8"/>
+    <path fill="#e5eff5" d="M8 1H215Q222 1 222 8V40H1V8Q1 1 8 1"/>
+    <text font-size="19" font-weight="bold" x="12" y="27">Отзыв</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="64">PK</text><text font-size="15" x="44" y="64">id</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="85">FK</text><text font-size="15" x="44" y="85">flight_id</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="106">FK</text><text font-size="15" x="44" y="106">author_id</text>
+    <text font-size="15" x="44" y="129">rating, text, created_at</text>
+  </g>
+
+  <g transform="translate(999 150)">
+    <rect fill="#fff" stroke="#8ca6b7" stroke-width="1.5" width="176" height="113" rx="8"/>
+    <path fill="#e5eff5" d="M8 1H168Q175 1 175 8V40H1V8Q1 1 8 1"/>
+    <text font-size="19" font-weight="bold" x="12" y="27">Пользователь</text>
+    <text font-size="13" font-weight="bold" fill="#32576f" x="12" y="64">PK</text><text font-size="15" x="44" y="64">id</text>
+    <text font-size="15" x="44" y="88">username, is_staff</text>
+    <text font-size="15" x="44" y="106">phone_number</text>
+  </g>
+</svg>

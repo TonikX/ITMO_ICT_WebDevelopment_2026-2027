@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Владелец автомобиля</title>
+</head>
+<body>
+    <h1>{{ owner }}</h1>
+    <p>ID владельца: {{ owner.id }}</p>
+    {% if owner.user.birth_date %}
+        <p>Дата рождения: {{ owner.user.birth_date|date:"d.m.Y" }}</p>
+    {% endif %}
+    <a href="{% url 'owner_list' %}">К списку владельцев</a>
+</body>
+</html>
