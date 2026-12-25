@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практика 4.1</title><style>
+body{font:16px system-ui;max-width:760px;margin:6vh auto;padding:16px;color:#162946}
+input,select,button{padding:10px;font:inherit;border:1px solid #b7c8e0;border-radius:8px;max-width:100%}
+button{color:white;background:#2355b0;cursor:pointer}form,div,li{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+li{justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:10px}ul{padding:0}
+</style></head><body>
+<a href="/hi">К практике 4.2</a><h1>Каталог воинов</h1>
+<form><input name="name" placeholder="Имя" required maxlength="120"><select name="race" aria-label="Раса"><option>Студент</option><option>Разработчик</option><option>Тимлид</option></select>
+<input name="level" type="number" min="0" step="1" required placeholder="Уровень"><button>Добавить</button></form>
+<div><input id="search" placeholder="Поиск по имени"><select id="race" aria-label="Фильтр"><option value="">Все расы</option><option>Студент</option><option>Разработчик</option><option>Тимлид</option></select>
+<label><input id="sort" type="checkbox"> По алфавиту</label></div>
+<p role="status">Загрузка…</p><ul></ul><script type="module" src="./main.js"></script></body></html>

@@ -1,0 +1,25 @@
+body,.v-application {font-family: "Segoe UI", Arial, sans-serif;color:#152949}
+.v-btn {text-transform:none;letter-spacing:normal;font-weight:600}
+.brand,.bar,.filters,.kicker {display:flex;align-items:center;gap:14px}
+.brand {padding:24px 20px;font-size:20px;font-weight:650}
+.wrap {width:min(1360px,100%);margin:auto;padding:clamp(16px,3vw,44px)}
+.welcome {background:linear-gradient(125deg,#10264c,#16427a 60%,#106c69);display:grid;place-items:center;min-height:100vh;padding:20px}
+.panel {background:white;border:1px solid #dfe6ef;border-radius:18px;padding:clamp(16px,2.4vw,32px);min-width:0;box-shadow:0 6px 24px #172e5207}
+.login {width:min(440px,100%);margin:auto}
+.kicker {font-size:13px;font-weight:650;color:#2355b0;letter-spacing:.04em}
+h1 {margin:12px 0 24px;font-size:30px}
+h2 {font-size:22px;font-weight:650}
+.bar {justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.bar:last-child {margin-bottom:0}
+form {display:grid;gap:18px;align-content:start}
+.columns {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
+.filters {flex-wrap:wrap;margin-bottom:22px}
+.filters>* {flex:1 1 200px;min-width:0}
+.filters>*:first-child {flex-basis:260px}
+.v-table th {background:#f0f4fa;color:#425675;font-weight:650!important;white-space:nowrap}
+.v-table td {max-width:380px;overflow-wrap:anywhere}
+.v-table td:first-child {font-weight:600}
+.actions {white-space:nowrap;width:1%}
+.empty {text-align:center;padding:36px 0;color:#526682}
+.v-dialog .panel {overflow-y:auto}
+@media(max-width:600px){h2{font-size:19px}.filters>*{flex-basis:100%}.v-table td{min-width:90px}.panel{padding:15px}.bar{gap:10px}}
