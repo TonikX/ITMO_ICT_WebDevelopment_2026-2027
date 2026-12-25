@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Номер {{ room.number }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'hotel_detail' room.hotel.pk %}" class="small">&laquo; {{ room.hotel.name }}</a>
+
+<div class="row mt-2">
+    <div class="col-md-7">
+        <h1>Номер {{ room.number }}</h1>
+        <p class="text-muted">{{ room.hotel.name }}, {{ room.hotel.city }}, {{ room.hotel.address }}</p>
+        <table class="table bg-white">
+            <tr><th>Тип</th><td>{{ room.room_type.name }}</td></tr>
+            <tr><th>Этаж</th><td>{{ room.floor }}</td></tr>
+            <tr><th>Стоимость</th><td class="price">{{ room.room_type.price|floatformat:0 }} руб. за ночь</td></tr>
+            <tr><th>Вместимость</th><td>до {{ room.room_type.capacity }} чел.</td></tr>
+            <tr>
+                <th>Удобства</th>
+                <td>
+                    {% for a in room.room_type.amenities.all %}
+                        <span class="badge badge-amenity">{{ a.name }}</span>
+                    {% empty %}не указаны{% endfor %}
+                </td>
+            </tr>
+            <tr>
+                <th>Средняя оценка</th>
+                <td>{% with r=room.avg_rating %}{% if r %}<span class="rating">{{ r }}</span> из 10{% else %}пока нет{% endif %}{% endwith %}</td>
+            </tr>
+        </table>
+        {% if room.room_type.description %}<p>{{ room.room_type.description }}</p>{% endif %}
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'reserve_room' room.pk %}" class="btn btn-main">Забронировать этот номер</a>
+        {% else %}
+            <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-main">Войдите, чтобы забронировать</a>
+        {% endif %}
+        {% if user.is_staff %}
+            <a href="{% url 'admin:hotels_room_change' room.pk %}" class="btn btn-outline-secondary">Изменить в админке</a>
+        {% endif %}
+    </div>
+
+    <div class="col-md-5">
+        <h5>Занятые даты</h5>
+        <ul class="list-group mb-3">
+            {% for b in busy %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ b.date_from|date:"d.m.Y" }} - {{ b.date_to|date:"d.m.Y" }}</span>
+                    {% if user.is_staff %}
+                        {# админ видит кто и в каком статусе #}
+                        <span class="small text-muted">{{ b.user }}, {{ b.get_status_display|lower }}</span>
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li class="list-group-item">Номер свободен на все ближайшие даты</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<h3 class="mt-4">Отзывы</h3>
+
+{% for review in reviews %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <b>{{ review.author }}</b>
+                    <span class="text-muted small">проживал(а) {{ review.stay_from|date:"d.m.Y" }} - {{ review.stay_to|date:"d.m.Y" }}</span>
+                </div>
+                <span class="rating">{{ review.rating }}</span>
+            </div>
+            <p class="mb-1 mt-2">{{ review.text|linebreaksbr }}</p>
+            <div class="d-flex justify-content-between">
+                <span class="small text-muted">{{ review.created_at|date:"d.m.Y H:i" }}</span>
+                {% if user == review.author or user.is_staff %}
+                    <form method="post" action="{% url 'delete_review' review.pk %}">
+                        {% csrf_token %}
+                        <button class="btn btn-link btn-sm text-danger p-0"
+                                onclick="return confirm('Удалить отзыв?')">Удалить</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% empty %}
+    <p class="text-muted">Отзывов пока нет. Будьте первым!</p>
+{% endfor %}
+
+{% include 'includes/pagination.html' %}
+
+{% if form %}
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5>Оставить отзыв</h5>
+            <form method="post" action="{% url 'add_review' room.pk %}">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-4">
+                        {% include 'includes/form_fields.html' %}
+                    </div>
+                </div>
+                <button class="btn btn-main">Отправить</button>
+            </form>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+Сюда нужно положить скриншоты с такими именами (они уже вставлены в отчёт):
+
+- admin_actions.png
+- all_reservations.png
+- catalog.png
+- guests_admin.png
+- guests_user.png
+- hotel_detail.png
+- my_reservations.png
+- p1_admin.png
+- p1_migrate.png
+- p1_owner.png
+- p1_structure.png
+- p2_car_delete.png
+- p2_car_detail.png
+- p2_cars.png
+- p2_owner_form.png
+- p2_owners.png
+- p3_admin_user.png
+- p3_create_user.png
+- register.png
+- room_detail.png

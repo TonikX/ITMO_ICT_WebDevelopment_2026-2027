@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Автовладельцы{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 0 15px; background: #fafafa; }
+        nav { background: #2c3e50; padding: 10px 15px; margin-bottom: 20px; }
+        nav a { color: #fff; margin-right: 15px; text-decoration: none; }
+        table { border-collapse: collapse; width: 100%; background: #fff; }
+        th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+        th { background: #eee; }
+        .btn { display: inline-block; padding: 5px 12px; background: #2c3e50; color: #fff; border: none;
+               text-decoration: none; border-radius: 3px; cursor: pointer; }
+        .btn-red { background: #c0392b; }
+        form p { margin: 8px 0; }
+        .errorlist { color: #c0392b; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{% url 'owner_list' %}">Владельцы</a>
+    <a href="{% url 'owner_create' %}">Добавить владельца</a>
+    <a href="{% url 'car_list' %}">Автомобили</a>
+    <a href="{% url 'car_create' %}">Добавить автомобиль</a>
+    <a href="/admin/">Админка</a>
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог отелей{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Каталог отелей</h1>
+
+<form method="get" class="filter-box mb-4">
+    <div class="row g-2">
+        <div class="col-md-4">
+            <input type="text" name="q" class="form-control" placeholder="Название, адрес или описание"
+                   value="{{ filters.q|default:'' }}">
+        </div>
+        <div class="col-md-2">
+            <select name="city" class="form-select">
+                <option value="">Любой город</option>
+                {% for c in cities %}
+                    <option value="{{ c }}" {% if filters.city == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="stars" class="form-select">
+                <option value="">Звёзды</option>
+                <option value="3" {% if filters.stars == '3' %}selected{% endif %}>от 3</option>
+                <option value="4" {% if filters.stars == '4' %}selected{% endif %}>от 4</option>
+                <option value="5" {% if filters.stars == '5' %}selected{% endif %}>только 5</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="amenity" class="form-select">
+                <option value="">Удобства</option>
+                {% for a in amenities %}
+                    <option value="{{ a.id }}" {% if filters.amenity == a.id|stringformat:'s' %}selected{% endif %}>{{ a.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="sort" class="form-select">
+                <option value="">По названию</option>
+                <option value="price" {% if filters.sort == 'price' %}selected{% endif %}>Сначала дешёвые</option>
+                <option value="price_desc" {% if filters.sort == 'price_desc' %}selected{% endif %}>Сначала дорогие</option>
+                <option value="stars" {% if filters.sort == 'stars' %}selected{% endif %}>По звёздам</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="max_price" class="form-control" placeholder="Цена за ночь до, руб."
+                   value="{{ filters.max_price|default:'' }}" min="0">
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="guests" class="form-control" placeholder="Гостей в номере"
+                   value="{{ filters.guests|default:'' }}" min="1">
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-main w-100">Найти</button>
+        </div>
+        <div class="col-md-3">
+            <a href="{% url 'hotel_list' %}" class="btn btn-outline-secondary w-100">Сбросить</a>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted">Найдено отелей: {{ paginator.count }}</p>
+
+<div class="row">
+    {% for hotel in hotels %}
+        <div class="col-md-6 mb-3">
+            <div class="card hotel-card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="card-title mb-1">
+                            <a href="{% url 'hotel_detail' hotel.pk %}" class="text-decoration-none">{{ hotel.name }}</a>
+                        </h5>
+                        <span class="stars">{% for i in "x"|ljust:hotel.stars %}★{% endfor %}</span>
+                    </div>
+                    <div class="text-muted small mb-2">{{ hotel.city }}, {{ hotel.address }}</div>
+                    <p class="card-text">{{ hotel.description|truncatewords:25 }}</p>
+                    <div class="mb-2">
+                        {% for a in hotel.amenities.all|slice:":5" %}
+                            <span class="badge badge-amenity">{{ a.name }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        {% if hotel.min_price %}
+                            <span class="price">от {{ hotel.min_price|floatformat:0 }} руб./ночь</span>
+                        {% else %}
+                            <span class="text-muted">Номера не добавлены</span>
+                        {% endif %}
+                        <a href="{% url 'hotel_detail' hotel.pk %}" class="btn btn-sm btn-main">Смотреть номера</a>
+                    </div>
+                    {% if user.is_staff %}
+                        <div class="mt-2 small">
+                            Владелец: {{ hotel.owner }} |
+                            <a href="{% url 'admin:hotels_hotel_change' hotel.pk %}">изменить в админке</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>По вашему запросу ничего не нашлось. Попробуйте убрать часть фильтров.</p>
+    {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

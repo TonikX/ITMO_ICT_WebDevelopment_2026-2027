@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ owner.last_name }} {{ owner.first_name }}</h1>
+<table>
+    <tr><th>Логин</th><td>{{ owner.username }}</td></tr>
+    <tr><th>Дата рождения</th><td>{{ owner.birth_date|date:"d.m.Y"|default:"-" }}</td></tr>
+    <tr><th>Номер паспорта</th><td>{{ owner.passport_number|default:"-" }}</td></tr>
+    <tr><th>Домашний адрес</th><td>{{ owner.home_address|default:"-" }}</td></tr>
+    <tr><th>Национальность</th><td>{{ owner.nationality|default:"-" }}</td></tr>
+</table>
+
+<h3>Автомобили</h3>
+<ul>
+    {% for own in owner.ownership_set.all %}
+        <li>
+            <a href="{% url 'car_detail' own.car.id %}">{{ own.car }}</a>,
+            с {{ own.start_date|date:"d.m.Y" }} по {{ own.end_date|date:"d.m.Y"|default:"наст. время" }}
+        </li>
+    {% empty %}
+        <li>Автомобилей нет</li>
+    {% endfor %}
+</ul>
+
+<h3>Водительские удостоверения</h3>
+<ul>
+    {% for lic in owner.licenses.all %}
+        <li>{{ lic.number }}, категория {{ lic.type }} ({{ lic.get_type_display }}), выдано {{ lic.issue_date|date:"d.m.Y" }}</li>
+    {% empty %}
+        <li>Нет</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'owner_list' %}">Назад</a>
+{% endblock %}

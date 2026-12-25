@@ -1,0 +1,140 @@
+GET /api/studios/1/games/ → 200
+{
+  "id": 1,
+  "name": "Northwind Studio",
+  "country": "Finland",
+  "games": [
+    {
+      "id": 1,
+      "title": "Moonlit Harbor",
+      "studio": 1,
+      "description": "Приключение в портовом городе."
+    },
+    {
+      "id": 2,
+      "title": "Amber Trail",
+      "studio": 1,
+      "description": "Путешествие через лесные острова."
+    }
+  ]
+}
+
+GET /api/games/1/details/ → 200
+{
+  "id": 1,
+  "title": "Moonlit Harbor",
+  "studio": {
+    "id": 1,
+    "name": "Northwind Studio",
+    "country": "Finland"
+  },
+  "description": "Приключение в портовом городе.",
+  "genres": [
+    {
+      "id": 1,
+      "name": "RPG"
+    },
+    {
+      "id": 2,
+      "name": "Adventure"
+    }
+  ],
+  "platforms": [
+    {
+      "id": 1,
+      "platform": {
+        "id": 1,
+        "name": "PC"
+      },
+      "release_date": "2024-05-10"
+    },
+    {
+      "id": 2,
+      "platform": {
+        "id": 2,
+        "name": "PlayStation 5"
+      },
+      "release_date": "2024-06-08"
+    }
+  ]
+}
+
+GET /api/stats/genres/ → 200
+[
+  {
+    "id": 2,
+    "name": "Adventure",
+    "game_count": 2
+  },
+  {
+    "id": 1,
+    "name": "RPG",
+    "game_count": 2
+  },
+  {
+    "id": 3,
+    "name": "Platformer",
+    "game_count": 1
+  },
+  {
+    "id": 4,
+    "name": "Strategy",
+    "game_count": 0
+  }
+]
+
+GET /api/stats/platforms/ → 200
+[
+  {
+    "id": 1,
+    "name": "PC",
+    "game_count": 3
+  },
+  {
+    "id": 3,
+    "name": "Nintendo Switch",
+    "game_count": 1
+  },
+  {
+    "id": 2,
+    "name": "PlayStation 5",
+    "game_count": 1
+  },
+  {
+    "id": 4,
+    "name": "Xbox Series",
+    "game_count": 0
+  }
+]
+
+GET /api/stats/popularity/ → 200
+[
+  {
+    "id": 1,
+    "title": "Moonlit Harbor",
+    "user_count": 2,
+    "average_rating": 7.333333333333333
+  },
+  {
+    "id": 2,
+    "title": "Amber Trail",
+    "user_count": 1,
+    "average_rating": 9.0
+  },
+  {
+    "id": 3,
+    "title": "Iron Garden",
+    "user_count": 1,
+    "average_rating": 8.0
+  }
+]
+
+POST /auth/users/ → 201
+POST /auth/token/login/ → 200 (токен не записан)
+GET /auth/users/me/ → 200 demo_http
+POST /api/library/ → 201
+PATCH /api/library/{id}/ → 200 150
+GET /api/stats/my/ → 200 [{'status': 'playing', 'game_count': 1, 'total_minutes': 150}]
+DELETE /api/library/{id}/ → 204
+POST /auth/token/logout/ → 204
+GET /auth/users/me/ с отозванным токеном → 401

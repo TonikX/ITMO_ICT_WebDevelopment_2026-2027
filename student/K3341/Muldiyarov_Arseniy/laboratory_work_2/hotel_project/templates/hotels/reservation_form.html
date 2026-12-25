@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Бронирование{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3>{% if editing %}Изменение брони{% else %}Бронирование номера{% endif %}</h3>
+                <p class="text-muted">
+                    {{ room.hotel.name }}, номер {{ room.number }} ({{ room.room_type.name }})<br>
+                    {{ room.room_type.price|floatformat:0 }} руб. за ночь, до {{ room.room_type.capacity }} гостей
+                </p>
+                <form method="post">
+                    {% csrf_token %}
+                    {% include 'includes/form_fields.html' %}
+                    <button class="btn btn-main">{% if editing %}Сохранить изменения{% else %}Забронировать{% endif %}</button>
+                    <a href="{% url 'room_detail' room.pk %}" class="btn btn-link">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

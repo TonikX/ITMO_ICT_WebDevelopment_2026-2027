@@ -1,0 +1,12 @@
+site_name: Web-программирование — ЛР4
+theme:
+  name: material
+  language: ru
+nav:
+  - О работе: index.md
+  - Практика 4.2: practice42.md
+  - Практика 4.3: practice43.md
+  - Интерфейсы и API: interfaces.md
+  - Авторизация и профиль: auth.md
+  - Проверка работы: testing.md
+  - Скриншоты: screenshots.md
