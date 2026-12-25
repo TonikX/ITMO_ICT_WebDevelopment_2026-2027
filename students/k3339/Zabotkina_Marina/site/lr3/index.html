@@ -1,0 +1,1362 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Заботкина Марина (К3339)">
+      
+      
+        <link rel="canonical" href="https://marinasunshine.github.io/ITMO_ICT_WebDevelopment_2026-2027/lr3/">
+      
+      
+        <link rel="prev" href="../lr2/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Лабораторная работа №3 - Отчеты по веб-разработке | Заботкина Марина</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no3-django-rest-api" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href=".." title="Отчеты по веб-разработке | Заботкина Марина" class="md-header__button md-logo" aria-label="Отчеты по веб-разработке | Заботкина Марина" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Отчеты по веб-разработке | Заботкина Марина
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Лабораторная работа №3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Темная тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Темная тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Отчеты по веб-разработке | Заботкина Марина" class="md-nav__button md-logo" aria-label="Отчеты по веб-разработке | Заботкина Марина" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Отчеты по веб-разработке | Заботкина Марина
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lr1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lr2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no3-django-rest-api">Лабораторная работа №3: Реализация серверной части на django rest. Документирование API</h1>
+<ul>
+<li><strong>Выполнила:</strong> Заботкина Марина</li>
+<li><strong>Группа:</strong> К3339</li>
+<li><strong>Вариант:</strong> 1 (Программная система для администратора гостиницы)</li>
+</ul>
+<hr />
+<h1 id="no31-django-orm">Практическая работа №3.1: Запросы в Django ORM</h1>
+<h3 id="1">Задание 1. Создание объектов</h3>
+<p>Написан скрипт создания 6 автовладельцев, 6 автомобилей, водительских удостоверений и связей владения (<code>Ownership</code>):
+<img alt="Результат задания 1" src="../images/LR3/prac1.png" />
+<img alt="Результат задания 1" src="../images/LR3/prac2.png" />
+<img alt="Результат задания 1" src="../images/LR3/prac3.png" />
+<img alt="Результат задания 1" src="../images/LR3/prac4.png" /></p>
+<hr />
+<h3 id="2">Задание 2. Фильтрация данных</h3>
+<p>Выполнены запросы: фильтрация автомобилей по марке, поиск водителей по имени, получение удостоверения по ID, выборка владельцев красных авто и владельцев с датой начала от 2010 года:
+<img alt="Результат задания 2" src="../images/LR3/prac2_1.png" />
+<img alt="Результат задания 2" src="../images/LR3/prac2_2.png" />
+<img alt="Результат задания 2" src="../images/LR3/prac2_3.png" />
+<img alt="Результат задания 2" src="../images/LR3/prac2_3_1.png" />
+<img alt="Результат задания 2" src="../images/LR3/prac2_4.png" />
+<img alt="Результат задания 2" src="../images/LR3/prac2_5.png" /></p>
+<hr />
+<h3 id="3">Задание 3. Агрегация и аннотация</h3>
+<p>Выполнены аналитические выборки с использованием агрегатных функций (<code>Min</code>, <code>Max</code>), группировки (<code>values</code>, <code>annotate</code>), подсчета количества связанных объектов (<code>Count</code>) и сортировки (<code>order_by</code>, <code>distinct</code>):
+<img alt="Результат задания 3" src="../images/LR3/prac3_1.png" />
+<img alt="Результат задания 3" src="../images/LR3/prac3_2.png" />
+<img alt="Результат задания 3" src="../images/LR3/prac3_3.png" />
+<img alt="Результат задания 3" src="../images/LR3/prac3_4.png" />
+<img alt="Результат задания 3" src="../images/LR3/prac3_5.png" /></p>
+<hr />
+<h1 id="no32-django-rest-framework">Практическая работа №3.2: Django REST Framework</h1>
+<h3 id="1-apiview">Задание 1. Добавление и просмотр скиллов через <code>APIView</code></h3>
+<p>Реализованы эндпоинты просмотра списка скиллов (<code>GET /war/skills/</code>) и создания нового скилла (<code>POST /war/skills/create/</code>):
+<img alt="Скиллы APIView" src="../images/LR3/prac3.2_1.png" />
+<img alt="Скиллы APIView" src="../images/LR3/prac3.2_2.png" /></p>
+<hr />
+<h3 id="2-generic-">Задание 2. Generic-классы и вложенные сериализаторы</h3>
+<p>Реализованы эндпоинты для вывода воинов с профессиями (<code>ListAPIView</code>), со скиллами, детального просмотра по ID (<code>RetrieveAPIView</code>), редактирования (<code>UpdateAPIView</code>) и удаления (<code>DestroyAPIView</code>):
+<img alt="Воины Generic Views" src="../images/LR3/prac3.2_3.png" />
+<img alt="Воины Generic Views" src="../images/LR3/prac3.2_4.png" /></p>
+<hr />
+<h1 id="_1">Лабораторная работа</h1>
+<h2 id="1_1">1. Задание</h2>
+<p><strong>Цель работы:</strong> овладеть практическими навыками реализации серверной части (backend) приложений средствами Django и Django REST Framework.</p>
+<h3 id="_2">Описание варианта ( Администратор гостиницы):</h3>
+<p>Система обеспечивает хранение сведений об имеющихся в гостинице номерах, о проживающих в гостинице клиентах и о служащих, убирающихся в номерах. Количество номеров в гостинице известно; имеются номера трех типов: одноместный, двухместный и трехместный, отличающиеся стоимостью проживания в сутки. В каждом номере есть телефон.</p>
+<p><strong>Необходимые запросы:</strong>
+1. О клиентах, проживавших в заданном номере, в заданный период времени.
+2. О количестве клиентов, прибывших из заданного города.
+3. О том, кто из служащих убирал номер указанного клиента в заданный день недели.
+4. Сколько в гостинице свободных номеров.
+5. Список клиентов с указанием места жительства, которые проживали в те же дни, что и заданный клиент, в определенный период времени.</p>
+<p><strong>Операции администратора:</strong>
+* Принять на работу или уволить служащего гостиницы.
+* Изменить расписание работы служащего.
+* Поселить или выселить клиента.</p>
+<p><strong>Отчет за указанный квартал текущего года:</strong>
+* Число клиентов за указанный период в каждом номере.
+* Количество номеров на каждом этаже.
+* Общая сумма дохода за каждый номер.
+* Суммарный доход по всей гостинице.</p>
+<h2 id="2_1">2. Схема базы данных</h2>
+<p>База данных гостиницы спроектирована в 3-й нормальной форме (3НФ) и состоит из 11 связанных сущностей:
+* <code>country</code>, <code>city</code>, <code>document_type</code> — справочники стран, городов и документов;
+* <code>room_type</code>, <code>hotel_floor</code>, <code>room</code> — справочники типов (1/2/3-местные), этажей и номеров;
+* <code>client</code>, <code>stay</code> — анкеты постояльцев и журнал проживаний;
+* <code>employee</code>, <code>employment</code>, <code>cleaning_schedule</code> — служащие гостиницы, учет периодов работы и расписание уборки этажей по дням недели.</p>
+<p><img alt="Физическая модель базы данных" src="../images/LR3/models.png" /></p>
+<h2 id="3_1">3. Исходный код проекта</h2>
+<h3 id="31-hotel_apimodelspy">3.1. Модели базы данных (<code>hotel_api/models.py</code>)</h3>
+<pre><code class="language-python">from datetime import date
+from django.db import models
+
+
+class Country(models.Model):
+    country_id = models.AutoField(primary_key=True)
+    iso_code = models.CharField(max_length=2, unique=True, verbose_name=&quot;Код ISO&quot;)
+    country_name = models.CharField(max_length=100, unique=True, verbose_name=&quot;Название страны&quot;)
+
+    class Meta:
+        db_table = &quot;country&quot;
+        verbose_name = &quot;Страна&quot;
+        verbose_name_plural = &quot;Страны&quot;
+
+    def __str__(self):
+        return f&quot;{self.country_name} ({self.iso_code})&quot;
+
+
+class DocumentType(models.Model):
+    doc_type_id = models.AutoField(primary_key=True)
+    type_name = models.CharField(max_length=100, unique=True, verbose_name=&quot;Название документа&quot;)
+
+    class Meta:
+        db_table = &quot;document_type&quot;
+        verbose_name = &quot;Тип документа&quot;
+        verbose_name_plural = &quot;Типы документов&quot;
+
+    def __str__(self):
+        return self.type_name
+
+
+class City(models.Model):
+    city_id = models.AutoField(primary_key=True)
+    city_name = models.CharField(max_length=100, verbose_name=&quot;Название города&quot;)
+    country = models.ForeignKey(
+        Country,
+        on_delete=models.PROTECT,
+        db_column=&quot;country_id&quot;,
+        related_name=&quot;cities&quot;,
+        verbose_name=&quot;Страна&quot;,
+    )
+
+    class Meta:
+        db_table = &quot;city&quot;
+        verbose_name = &quot;Город&quot;
+        verbose_name_plural = &quot;Города&quot;
+
+    def __str__(self):
+        return f&quot;{self.city_name} ({self.country.iso_code})&quot;
+
+
+class RoomType(models.Model):
+    type_id = models.AutoField(primary_key=True)
+    type_name = models.CharField(max_length=50, unique=True, verbose_name=&quot;Тип номера&quot;)
+    capacity = models.PositiveSmallIntegerField(verbose_name=&quot;Вместимость&quot;)
+    price_per_day = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=&quot;Стоимость в сутки&quot;)
+
+    class Meta:
+        db_table = &quot;room_type&quot;
+        verbose_name = &quot;Тип номера&quot;
+        verbose_name_plural = &quot;Типы номеров&quot;
+
+    def __str__(self):
+        return f&quot;{self.type_name} ({self.price_per_day} руб./сут.)&quot;
+
+
+class HotelFloor(models.Model):
+    floor_id = models.AutoField(primary_key=True)
+    floor_number = models.PositiveSmallIntegerField(unique=True, verbose_name=&quot;Номер этажа&quot;)
+
+    class Meta:
+        db_table = &quot;hotel_floor&quot;
+        verbose_name = &quot;Этаж&quot;
+        verbose_name_plural = &quot;Этажи&quot;
+        ordering = [&quot;floor_number&quot;]
+
+    def __str__(self):
+        return f&quot;Этаж {self.floor_number}&quot;
+
+
+class Room(models.Model):
+    room_id = models.AutoField(primary_key=True)
+    room_number = models.CharField(max_length=10, unique=True, verbose_name=&quot;Номер комнаты&quot;)
+    phone_number = models.CharField(max_length=20, unique=True, verbose_name=&quot;Телефон номера&quot;)
+    floor = models.ForeignKey(
+        HotelFloor,
+        on_delete=models.PROTECT,
+        db_column=&quot;floor_id&quot;,
+        related_name=&quot;rooms&quot;,
+        verbose_name=&quot;Этаж&quot;,
+    )
+    type = models.ForeignKey(
+        RoomType,
+        on_delete=models.PROTECT,
+        db_column=&quot;type_id&quot;,
+        related_name=&quot;rooms&quot;,
+        verbose_name=&quot;Тип номера&quot;,
+    )
+
+    class Meta:
+        db_table = &quot;room&quot;
+        verbose_name = &quot;Номер&quot;
+        verbose_name_plural = &quot;Номера&quot;
+        ordering = [&quot;room_number&quot;]
+
+    @property
+    def is_free(self):
+        return not self.stays.filter(check_out_date__isnull=True).exists()
+
+    def __str__(self):
+        return f&quot;№{self.room_number} ({self.type.type_name})&quot;
+
+
+class Client(models.Model):
+    client_id = models.AutoField(primary_key=True)
+    doc_type = models.ForeignKey(
+        DocumentType,
+        on_delete=models.PROTECT,
+        db_column=&quot;doc_type_id&quot;,
+        related_name=&quot;clients&quot;,
+        verbose_name=&quot;Тип документа&quot;,
+    )
+    doc_series = models.CharField(max_length=20, blank=True, null=True, verbose_name=&quot;Серия документа&quot;)
+    doc_number = models.CharField(max_length=30, verbose_name=&quot;Номер документа&quot;)
+    last_name = models.CharField(max_length=50, verbose_name=&quot;Фамилия&quot;)
+    first_name = models.CharField(max_length=50, verbose_name=&quot;Имя&quot;)
+    middle_name = models.CharField(max_length=50, blank=True, null=True, verbose_name=&quot;Отчество&quot;)
+    birth_date = models.DateField(verbose_name=&quot;Дата рождения&quot;)
+    citizenship = models.ForeignKey(
+        Country,
+        on_delete=models.PROTECT,
+        db_column=&quot;citizenship_id&quot;,
+        related_name=&quot;citizens&quot;,
+        verbose_name=&quot;Гражданство&quot;,
+    )
+    city = models.ForeignKey(
+        City,
+        on_delete=models.PROTECT,
+        db_column=&quot;city_id&quot;,
+        related_name=&quot;clients&quot;,
+        verbose_name=&quot;Город прибытия&quot;,
+    )
+    phone = models.CharField(max_length=20, blank=True, null=True, verbose_name=&quot;Телефон&quot;)
+    email = models.EmailField(blank=True, null=True, verbose_name=&quot;Email&quot;)
+
+    class Meta:
+        db_table = &quot;client&quot;
+        verbose_name = &quot;Клиент&quot;
+        verbose_name_plural = &quot;Клиенты&quot;
+        ordering = [&quot;last_name&quot;, &quot;first_name&quot;]
+
+    def __str__(self):
+        return f&quot;{self.last_name} {self.first_name} ({self.doc_number})&quot;
+
+
+class Stay(models.Model):
+    stay_id = models.AutoField(primary_key=True)
+    client = models.ForeignKey(
+        Client,
+        on_delete=models.CASCADE,
+        db_column=&quot;client_id&quot;,
+        related_name=&quot;stays&quot;,
+        verbose_name=&quot;Клиент&quot;,
+    )
+    room = models.ForeignKey(
+        Room,
+        on_delete=models.CASCADE,
+        db_column=&quot;room_id&quot;,
+        related_name=&quot;stays&quot;,
+        verbose_name=&quot;Выделенный номер&quot;,
+    )
+    check_in_date = models.DateField(verbose_name=&quot;Дата поселения&quot;)
+    check_out_date = models.DateField(blank=True, null=True, verbose_name=&quot;Дата выселения&quot;)
+
+    class Meta:
+        db_table = &quot;stay&quot;
+        verbose_name = &quot;Проживание&quot;
+        verbose_name_plural = &quot;Проживания&quot;
+        ordering = [&quot;-check_in_date&quot;]
+
+    @property
+    def total_days(self):
+        end = self.check_out_date or date.today()
+        return max((end - self.check_in_date).days, 1)
+
+    @property
+    def total_cost(self):
+        return self.total_days * self.room.type.price_per_day
+
+    def __str__(self):
+        return f&quot;{self.client.last_name} — комн. №{self.room.room_number} (с {self.check_in_date})&quot;
+
+
+class Employee(models.Model):
+    employee_id = models.AutoField(primary_key=True)
+    last_name = models.CharField(max_length=50, verbose_name=&quot;Фамилия&quot;)
+    first_name = models.CharField(max_length=50, verbose_name=&quot;Имя&quot;)
+    middle_name = models.CharField(max_length=50, blank=True, null=True, verbose_name=&quot;Отчество&quot;)
+
+    class Meta:
+        db_table = &quot;employee&quot;
+        verbose_name = &quot;Служащий&quot;
+        verbose_name_plural = &quot;Служащие&quot;
+        ordering = [&quot;last_name&quot;, &quot;first_name&quot;]
+
+    @property
+    def is_employed(self):
+        return self.employments.filter(dismissal_date__isnull=True).exists()
+
+    def __str__(self):
+        return f&quot;{self.last_name} {self.first_name}&quot;
+
+
+class Employment(models.Model):
+    employment_id = models.AutoField(primary_key=True)
+    employee = models.ForeignKey(
+        Employee,
+        on_delete=models.CASCADE,
+        db_column=&quot;employee_id&quot;,
+        related_name=&quot;employments&quot;,
+        verbose_name=&quot;Служащий&quot;,
+    )
+    hire_date = models.DateField(verbose_name=&quot;Дата приема на работу&quot;)
+    dismissal_date = models.DateField(blank=True, null=True, verbose_name=&quot;Дата увольнения&quot;)
+
+    class Meta:
+        db_table = &quot;employment&quot;
+        verbose_name = &quot;Занятость&quot;
+        verbose_name_plural = &quot;Занятость&quot;
+        ordering = [&quot;-hire_date&quot;]
+
+    def __str__(self):
+        status = &quot;работает&quot; if not self.dismissal_date else f&quot;уволен {self.dismissal_date}&quot;
+        return f&quot;{self.employee} ({status})&quot;
+
+
+class CleaningSchedule(models.Model):
+    DAYS = (
+        (1, &quot;Понедельник&quot;),
+        (2, &quot;Вторник&quot;),
+        (3, &quot;Среда&quot;),
+        (4, &quot;Четверг&quot;),
+        (5, &quot;Пятница&quot;),
+        (6, &quot;Суббота&quot;),
+        (7, &quot;Воскресенье&quot;),
+    )
+    schedule_id = models.AutoField(primary_key=True)
+    employee = models.ForeignKey(
+        Employee,
+        on_delete=models.CASCADE,
+        db_column=&quot;employee_id&quot;,
+        related_name=&quot;schedules&quot;,
+        verbose_name=&quot;Служащий&quot;,
+    )
+    floor = models.ForeignKey(
+        HotelFloor,
+        on_delete=models.CASCADE,
+        db_column=&quot;floor_id&quot;,
+        related_name=&quot;schedules&quot;,
+        verbose_name=&quot;Этаж уборки&quot;,
+    )
+    day_of_week = models.PositiveSmallIntegerField(choices=DAYS, verbose_name=&quot;День недели&quot;)
+
+    class Meta:
+        db_table = &quot;cleaning_schedule&quot;
+        verbose_name = &quot;График уборки&quot;
+        verbose_name_plural = &quot;Графики уборки&quot;
+        constraints = [
+            models.UniqueConstraint(fields=[&quot;employee&quot;, &quot;day_of_week&quot;], name=&quot;unique_emp_day&quot;),
+            models.UniqueConstraint(fields=[&quot;floor&quot;, &quot;day_of_week&quot;], name=&quot;unique_floor_day&quot;),
+        ]
+
+    def __str__(self):
+        return f&quot;{self.get_day_of_week_display()} — Этаж {self.floor.floor_number} ({self.employee.last_name})&quot;
+</code></pre>
+<h3 id="32-hotel_apiserializerspy">3.2. Сериализаторы (<code>hotel_api/serializers.py</code>)</h3>
+<pre><code class="language-python">from rest_framework import serializers
+from .models import (
+    City,
+    CleaningSchedule,
+    Client,
+    Country,
+    DocumentType,
+    Employee,
+    Employment,
+    HotelFloor,
+    Room,
+    RoomType,
+    Stay,
+)
+
+
+class CountrySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Country
+        fields = &quot;__all__&quot;
+
+
+class DocumentTypeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = DocumentType
+        fields = &quot;__all__&quot;
+
+
+class CitySerializer(serializers.ModelSerializer):
+    country_name = serializers.CharField(source=&quot;country.country_name&quot;, read_only=True)
+
+    class Meta:
+        model = City
+        fields = &quot;__all__&quot;
+
+
+class RoomTypeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = RoomType
+        fields = &quot;__all__&quot;
+
+
+class HotelFloorSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HotelFloor
+        fields = &quot;__all__&quot;
+
+
+class RoomReadSerializer(serializers.ModelSerializer):
+    floor_number = serializers.IntegerField(source=&quot;floor.floor_number&quot;, read_only=True)
+    type_info = RoomTypeSerializer(source=&quot;type&quot;, read_only=True)
+    is_free = serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = Room
+        fields = [&quot;room_id&quot;, &quot;room_number&quot;, &quot;phone_number&quot;, &quot;floor&quot;, &quot;floor_number&quot;, &quot;type&quot;, &quot;type_info&quot;, &quot;is_free&quot;]
+
+
+class RoomWriteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Room
+        fields = &quot;__all__&quot;
+
+
+class ClientReadSerializer(serializers.ModelSerializer):
+    doc_type_name = serializers.CharField(source=&quot;doc_type.type_name&quot;, read_only=True)
+    citizenship_name = serializers.CharField(source=&quot;citizenship.country_name&quot;, read_only=True)
+    city_name = serializers.CharField(source=&quot;city.city_name&quot;, read_only=True)
+
+    class Meta:
+        model = Client
+        fields = &quot;__all__&quot;
+
+
+class ClientWriteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Client
+        fields = &quot;__all__&quot;
+
+
+class StayReadSerializer(serializers.ModelSerializer):
+    client_info = ClientReadSerializer(source=&quot;client&quot;, read_only=True)
+    room_info = RoomReadSerializer(source=&quot;room&quot;, read_only=True)
+    total_days = serializers.IntegerField(read_only=True)
+    total_cost = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
+
+    class Meta:
+        model = Stay
+        fields = &quot;__all__&quot;
+
+
+class StayWriteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Stay
+        fields = &quot;__all__&quot;
+
+
+class EmploymentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Employment
+        fields = &quot;__all__&quot;
+
+
+class EmployeeSerializer(serializers.ModelSerializer):
+    is_employed = serializers.BooleanField(read_only=True)
+    employments = EmploymentSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Employee
+        fields = [&quot;employee_id&quot;, &quot;last_name&quot;, &quot;first_name&quot;, &quot;middle_name&quot;, &quot;is_employed&quot;, &quot;employments&quot;]
+
+
+class CleaningScheduleReadSerializer(serializers.ModelSerializer):
+    employee_name = serializers.SerializerMethodField()
+    floor_number = serializers.IntegerField(source=&quot;floor.floor_number&quot;, read_only=True)
+    day_name = serializers.CharField(source=&quot;get_day_of_week_display&quot;, read_only=True)
+
+    class Meta:
+        model = CleaningSchedule
+        fields = [&quot;schedule_id&quot;, &quot;employee&quot;, &quot;employee_name&quot;, &quot;floor&quot;, &quot;floor_number&quot;, &quot;day_of_week&quot;, &quot;day_name&quot;]
+
+    def get_employee_name(self, obj):
+        return f&quot;{obj.employee.last_name} {obj.employee.first_name}&quot;
+
+
+class CleaningScheduleWriteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CleaningSchedule
+        fields = &quot;__all__&quot;
+</code></pre>
+<h3 id="33-hotel_apiviewspy">3.3. Контроллеры (<code>hotel_api/views.py</code>)</h3>
+<pre><code class="language-python">from datetime import date
+from django.db.models import Count, Q
+from rest_framework import generics, status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from .models import (
+    City,
+    CleaningSchedule,
+    Client,
+    Country,
+    DocumentType,
+    Employee,
+    Employment,
+    HotelFloor,
+    Room,
+    RoomType,
+    Stay,
+)
+from .serializers import (
+    CitySerializer,
+    CleaningScheduleReadSerializer,
+    CleaningScheduleWriteSerializer,
+    ClientReadSerializer,
+    ClientWriteSerializer,
+    CountrySerializer,
+    DocumentTypeSerializer,
+    EmployeeSerializer,
+    HotelFloorSerializer,
+    RoomReadSerializer,
+    RoomTypeSerializer,
+    RoomWriteSerializer,
+    StayReadSerializer,
+    StayWriteSerializer,
+)
+
+
+class CountryListCreateView(generics.ListCreateAPIView):
+    queryset = Country.objects.all()
+    serializer_class = CountrySerializer
+
+
+class DocumentTypeListCreateView(generics.ListCreateAPIView):
+    queryset = DocumentType.objects.all()
+    serializer_class = DocumentTypeSerializer
+
+
+class CityListCreateView(generics.ListCreateAPIView):
+    queryset = City.objects.all()
+    serializer_class = CitySerializer
+
+
+class RoomTypeListCreateView(generics.ListCreateAPIView):
+    queryset = RoomType.objects.all()
+    serializer_class = RoomTypeSerializer
+
+
+class HotelFloorListCreateView(generics.ListCreateAPIView):
+    queryset = HotelFloor.objects.all()
+    serializer_class = HotelFloorSerializer
+
+
+class RoomListCreateView(generics.ListCreateAPIView):
+    queryset = Room.objects.all()
+
+    def get_serializer_class(self):
+        return RoomReadSerializer if self.request.method == &quot;GET&quot; else RoomWriteSerializer
+
+
+class RoomDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Room.objects.all()
+
+    def get_serializer_class(self):
+        return RoomReadSerializer if self.request.method == &quot;GET&quot; else RoomWriteSerializer
+
+
+class ClientListCreateView(generics.ListCreateAPIView):
+    queryset = Client.objects.all()
+
+    def get_serializer_class(self):
+        return ClientReadSerializer if self.request.method == &quot;GET&quot; else ClientWriteSerializer
+
+
+class ClientDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Client.objects.all()
+
+    def get_serializer_class(self):
+        return ClientReadSerializer if self.request.method == &quot;GET&quot; else ClientWriteSerializer
+
+
+class StayListCreateView(generics.ListCreateAPIView):
+    queryset = Stay.objects.all()
+
+    def get_serializer_class(self):
+        return StayReadSerializer if self.request.method == &quot;GET&quot; else StayWriteSerializer
+
+
+class StayDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Stay.objects.all()
+
+    def get_serializer_class(self):
+        return StayReadSerializer if self.request.method == &quot;GET&quot; else StayWriteSerializer
+
+
+class EmployeeListCreateView(generics.ListCreateAPIView):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+
+class EmployeeDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+
+class CleaningScheduleListCreateView(generics.ListCreateAPIView):
+    queryset = CleaningSchedule.objects.all()
+
+    def get_serializer_class(self):
+        return CleaningScheduleReadSerializer if self.request.method == &quot;GET&quot; else CleaningScheduleWriteSerializer
+
+
+class CleaningScheduleDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = CleaningSchedule.objects.all()
+
+    def get_serializer_class(self):
+        return CleaningScheduleReadSerializer if self.request.method == &quot;GET&quot; else CleaningScheduleWriteSerializer
+
+
+class HireEmployeeView(APIView):
+    def post(self, request):
+        emp_serializer = EmployeeSerializer(data=request.data)
+        if emp_serializer.is_valid(raise_exception=True):
+            employee = emp_serializer.save()
+            hire_date = request.data.get(&quot;hire_date&quot;, date.today())
+            Employment.objects.create(employee=employee, hire_date=hire_date)
+            return Response(EmployeeSerializer(employee).data, status=status.HTTP_201_CREATED)
+
+
+class DismissEmployeeView(APIView):
+    def post(self, request, pk):
+        try:
+            employee = Employee.objects.get(pk=pk)
+        except Employee.DoesNotExist:
+            return Response({&quot;error&quot;: &quot;Служащий не найден&quot;}, status=status.HTTP_404_NOT_FOUND)
+
+        active_emp = employee.employments.filter(dismissal_date__isnull=True).first()
+        if not active_emp:
+            return Response({&quot;error&quot;: &quot;Служащий уже уволен&quot;}, status=status.HTTP_400_BAD_REQUEST)
+
+        active_emp.dismissal_date = request.data.get(&quot;dismissal_date&quot;, date.today())
+        active_emp.save()
+        return Response({&quot;message&quot;: f&quot;Служащий {employee} уволен.&quot;})
+
+
+class CheckInClientView(APIView):
+    def post(self, request):
+        room_id = request.data.get(&quot;room&quot;)
+        client_id = request.data.get(&quot;client&quot;)
+        check_in_date = request.data.get(&quot;check_in_date&quot;, date.today())
+
+        try:
+            room = Room.objects.get(pk=room_id)
+            client = Client.objects.get(pk=client_id)
+        except (Room.DoesNotExist, Client.DoesNotExist, ValueError, TypeError):
+            return Response({&quot;error&quot;: &quot;Номер или клиент не найдены&quot;}, status=status.HTTP_404_NOT_FOUND)
+
+        if not room.is_free:
+            return Response({&quot;error&quot;: f&quot;Номер {room.room_number} сейчас занят!&quot;}, status=status.HTTP_400_BAD_REQUEST)
+
+        stay = Stay.objects.create(client=client, room=room, check_in_date=check_in_date)
+        stay.refresh_from_db()
+        return Response(StayReadSerializer(stay).data, status=status.HTTP_201_CREATED)
+
+
+class CheckOutClientView(APIView):
+    def post(self, request, pk):
+        try:
+            stay = Stay.objects.get(pk=pk)
+        except Stay.DoesNotExist:
+            return Response({&quot;error&quot;: &quot;Запись о проживании не найдена&quot;}, status=status.HTTP_404_NOT_FOUND)
+
+        if stay.check_out_date is not None:
+            return Response({&quot;error&quot;: &quot;Клиент уже выселен&quot;}, status=status.HTTP_400_BAD_REQUEST)
+
+        stay.check_out_date = request.data.get(&quot;check_out_date&quot;, date.today())
+        stay.save()
+        stay.refresh_from_db()
+        return Response(StayReadSerializer(stay).data)
+
+
+class RoomClientsInPeriodView(APIView):
+    def get(self, request, room_id):
+        start_str = request.GET.get(&quot;start_date&quot;)
+        end_str = request.GET.get(&quot;end_date&quot;)
+
+        stays = Stay.objects.filter(room_id=room_id)
+        if start_str and end_str:
+            stays = stays.filter(
+                Q(check_in_date__lte=end_str)
+                &amp; (Q(check_out_date__gte=start_str) | Q(check_out_date__isnull=True))
+            )
+
+        clients = Client.objects.filter(stays__in=stays).distinct()
+        return Response(ClientReadSerializer(clients, many=True).data)
+
+
+class ClientsByCityCountView(APIView):
+    def get(self, request):
+        city_name = request.GET.get(&quot;city&quot;, &quot;&quot;)
+        clients = Client.objects.filter(city__city_name__icontains=city_name)
+        return Response(
+            {
+                &quot;city_query&quot;: city_name,
+                &quot;clients_count&quot;: clients.count(),
+                &quot;clients&quot;: ClientReadSerializer(clients, many=True).data,
+            }
+        )
+
+
+class ClientRoomCleanerView(APIView):
+    def get(self, request, client_id):
+        day = request.GET.get(&quot;day&quot;)
+        try:
+            day_int = int(day)
+        except (TypeError, ValueError):
+            return Response({&quot;error&quot;: &quot;Укажите параметр ?day=1..7&quot;}, status=status.HTTP_400_BAD_REQUEST)
+        if day_int &lt; 1 or day_int &gt; 7:
+            return Response({&quot;error&quot;: &quot;Параметр day должен быть от 1 до 7&quot;}, status=status.HTTP_400_BAD_REQUEST)
+
+        stay = (
+            Stay.objects.filter(client_id=client_id, check_out_date__isnull=True).first()
+            or Stay.objects.filter(client_id=client_id).first()
+        )
+        if not stay:
+            return Response({&quot;error&quot;: &quot;У клиента нет проживаний&quot;}, status=status.HTTP_404_NOT_FOUND)
+
+        schedule = CleaningSchedule.objects.filter(floor=stay.room.floor, day_of_week=day_int).first()
+        if not schedule:
+            return Response({&quot;message&quot;: &quot;На этот день и этаж уборщик не назначен&quot;})
+
+        return Response(
+            {
+                &quot;client&quot;: str(stay.client),
+                &quot;room&quot;: stay.room.room_number,
+                &quot;floor&quot;: stay.room.floor.floor_number,
+                &quot;day_of_week&quot;: schedule.get_day_of_week_display(),
+                &quot;cleaner&quot;: EmployeeSerializer(schedule.employee).data,
+            }
+        )
+
+
+class FreeRoomsCountView(APIView):
+    def get(self, request):
+        free_rooms = Room.objects.exclude(stays__check_out_date__isnull=True)
+        return Response(
+            {
+                &quot;free_rooms_count&quot;: free_rooms.count(),
+                &quot;total_rooms_count&quot;: Room.objects.count(),
+                &quot;free_rooms&quot;: RoomReadSerializer(free_rooms, many=True).data,
+            }
+        )
+
+
+class OverlappingClientsView(APIView):
+    def get(self, request, client_id):
+        start_str = request.GET.get(&quot;start_date&quot;)
+        end_str = request.GET.get(&quot;end_date&quot;)
+
+        target_stays = Stay.objects.filter(client_id=client_id)
+        try:
+            start_dt = date.fromisoformat(start_str) if start_str else None
+            end_dt = date.fromisoformat(end_str) if end_str else None
+        except ValueError:
+            return Response({&quot;error&quot;: &quot;Неверный формат даты (нужен YYYY-MM-DD)&quot;}, status=status.HTTP_400_BAD_REQUEST)
+
+        if start_dt and end_dt:
+            target_stays = target_stays.filter(
+                Q(check_in_date__lte=end_dt)
+                &amp; (Q(check_out_date__gte=start_dt) | Q(check_out_date__isnull=True))
+            )
+
+        overlapping_client_ids = set()
+        for ts in target_stays:
+            ts_start = max(ts.check_in_date, start_dt) if start_dt else ts.check_in_date
+            ts_end = ts.check_out_date or date.today()
+            if end_dt:
+                ts_end = min(ts_end, end_dt)
+            if ts_end &lt; ts_start:
+                continue
+
+            overlaps = Stay.objects.exclude(client_id=client_id).filter(
+                Q(check_in_date__lte=ts_end)
+                &amp; (Q(check_out_date__gte=ts_start) | Q(check_out_date__isnull=True))
+            )
+            overlapping_client_ids.update(overlaps.values_list(&quot;client_id&quot;, flat=True))
+
+        clients = Client.objects.filter(client_id__in=overlapping_client_ids)
+        return Response(ClientReadSerializer(clients, many=True).data)
+
+
+class QuarterlyReportView(APIView):
+    def get(self, request):
+        today = date.today()
+        try:
+            year = int(request.GET.get(&quot;year&quot;, today.year))
+            quarter = int(request.GET.get(&quot;quarter&quot;, (today.month - 1) // 3 + 1))
+        except ValueError:
+            return Response({&quot;error&quot;: &quot;year и quarter должны быть целыми числами&quot;}, status=status.HTTP_400_BAD_REQUEST)
+
+        quarter_bounds = {
+            1: (date(year, 1, 1), date(year, 3, 31)),
+            2: (date(year, 4, 1), date(year, 6, 30)),
+            3: (date(year, 7, 1), date(year, 9, 30)),
+            4: (date(year, 10, 1), date(year, 12, 31)),
+        }
+        if quarter not in quarter_bounds:
+            return Response({&quot;error&quot;: &quot;Квартал должен быть от 1 до 4&quot;}, status=status.HTTP_400_BAD_REQUEST)
+
+        q_start, q_end = quarter_bounds[quarter]
+
+        rooms_stats = []
+        total_hotel_income = 0
+
+        for room in Room.objects.all():
+            stays = room.stays.filter(
+                Q(check_in_date__lte=q_end)
+                &amp; (Q(check_out_date__gte=q_start) | Q(check_out_date__isnull=True))
+            )
+            clients_count = stays.values(&quot;client&quot;).distinct().count()
+
+            room_income = 0
+            for s in stays:
+                eff_start = max(s.check_in_date, q_start)
+                eff_end = min(s.check_out_date or min(today, q_end), q_end)
+                if eff_end &gt;= eff_start:
+                    days = max((eff_end - eff_start).days, 1)
+                    room_income += float(days * room.type.price_per_day)
+
+            total_hotel_income += room_income
+            rooms_stats.append(
+                {
+                    &quot;room_number&quot;: room.room_number,
+                    &quot;floor&quot;: room.floor.floor_number,
+                    &quot;type&quot;: room.type.type_name,
+                    &quot;clients_count&quot;: clients_count,
+                    &quot;income&quot;: round(room_income, 2),
+                }
+            )
+
+        floors_stats = list(
+            HotelFloor.objects.annotate(rooms_count=Count(&quot;rooms&quot;)).values(&quot;floor_number&quot;, &quot;rooms_count&quot;)
+        )
+
+        return Response(
+            {
+                &quot;year&quot;: year,
+                &quot;quarter&quot;: quarter,
+                &quot;period&quot;: f&quot;{q_start} — {q_end}&quot;,
+                &quot;rooms_by_floor&quot;: floors_stats,
+                &quot;rooms_report&quot;: rooms_stats,
+                &quot;total_hotel_income&quot;: round(total_hotel_income, 2),
+            }
+        )
+</code></pre>
+<h3 id="34-url-hotel_apiurlspy">3.4. Маршрутизация URL (<code>hotel_api/urls.py</code>)</h3>
+<pre><code class="language-python">from django.urls import path
+from . import views
+
+urlpatterns = [
+    path(&quot;countries/&quot;, views.CountryListCreateView.as_view()),
+    path(&quot;document-types/&quot;, views.DocumentTypeListCreateView.as_view()),
+    path(&quot;cities/&quot;, views.CityListCreateView.as_view()),
+    path(&quot;room-types/&quot;, views.RoomTypeListCreateView.as_view()),
+    path(&quot;floors/&quot;, views.HotelFloorListCreateView.as_view()),
+    path(&quot;rooms/&quot;, views.RoomListCreateView.as_view()),
+    path(&quot;rooms/&lt;int:pk&gt;/&quot;, views.RoomDetailView.as_view()),
+    path(&quot;clients/&quot;, views.ClientListCreateView.as_view()),
+    path(&quot;clients/&lt;int:pk&gt;/&quot;, views.ClientDetailView.as_view()),
+    path(&quot;stays/&quot;, views.StayListCreateView.as_view()),
+    path(&quot;stays/&lt;int:pk&gt;/&quot;, views.StayDetailView.as_view()),
+    path(&quot;employees/&quot;, views.EmployeeListCreateView.as_view()),
+    path(&quot;employees/&lt;int:pk&gt;/&quot;, views.EmployeeDetailView.as_view()),
+    path(&quot;schedules/&quot;, views.CleaningScheduleListCreateView.as_view()),
+    path(&quot;schedules/&lt;int:pk&gt;/&quot;, views.CleaningScheduleDetailView.as_view()),
+    path(&quot;employees/hire/&quot;, views.HireEmployeeView.as_view()),
+    path(&quot;employees/&lt;int:pk&gt;/dismiss/&quot;, views.DismissEmployeeView.as_view()),
+    path(&quot;stays/check-in/&quot;, views.CheckInClientView.as_view()),
+    path(&quot;stays/&lt;int:pk&gt;/check-out/&quot;, views.CheckOutClientView.as_view()),
+    path(&quot;queries/room-clients/&lt;int:room_id&gt;/&quot;, views.RoomClientsInPeriodView.as_view()),
+    path(&quot;queries/clients-by-city/&quot;, views.ClientsByCityCountView.as_view()),
+    path(&quot;queries/client-cleaner/&lt;int:client_id&gt;/&quot;, views.ClientRoomCleanerView.as_view()),
+    path(&quot;queries/free-rooms/&quot;, views.FreeRoomsCountView.as_view()),
+    path(&quot;queries/overlapping-clients/&lt;int:client_id&gt;/&quot;, views.OverlappingClientsView.as_view()),
+    path(&quot;reports/quarterly/&quot;, views.QuarterlyReportView.as_view()),
+]
+</code></pre>
+<h2 id="4-api-endpoints">4. Спецификация API (Endpoints)</h2>
+<p>Все запросы к разделу <code>/api/</code> требуют заголовка авторизации <code>Authorization: Token &lt;ваш_токен&gt;</code> или активной сессии.</p>
+<h3 id="41-djoser">4.1. Djoser (Регистрация и токены)</h3>
+<ul>
+<li><code>POST /auth/users/</code> — регистрация нового администратора.</li>
+<li><code>POST /auth/token/login/</code> — вход в систему и получение токена авторизации.</li>
+<li><code>POST /auth/token/logout/</code> — выход из системы и отзыв токена.</li>
+<li><code>GET /auth/users/me/</code> — профиль текущего администратора.</li>
+</ul>
+<h3 id="42-crud-">4.2. Базовые CRUD-эндпоинты</h3>
+<ul>
+<li><code>/api/countries/</code>, <code>/api/document-types/</code>, <code>/api/cities/</code>, <code>/api/room-types/</code>, <code>/api/floors/</code> — справочники системы.</li>
+<li><code>/api/rooms/</code>, <code>/api/rooms/{id}/</code> — номерной фонд (15 комнат на 5 этажах).</li>
+<li><code>/api/clients/</code>, <code>/api/clients/{id}/</code> — база гостей.</li>
+<li><code>/api/stays/</code>, <code>/api/stays/{id}/</code> — журнал проживаний.</li>
+<li><code>/api/employees/</code>, <code>/api/employees/{id}/</code> — служащие гостиницы.</li>
+<li><code>/api/schedules/</code>, <code>/api/schedules/{id}/</code> — график уборки этажей по дням недели.</li>
+</ul>
+<h3 id="43">4.3. Операции администратора</h3>
+<ul>
+<li><code>POST /api/employees/hire/</code> — прием служащего на работу с фиксацией даты найма.</li>
+<li><code>POST /api/employees/{id}/dismiss/</code> — увольнение служащего с фиксацией даты увольнения.</li>
+<li><code>POST /api/stays/check-in/</code> — поселение клиента в номер (с проверкой, свободен ли номер).</li>
+<li><code>POST /api/stays/{id}/check-out/</code> — выселение клиента с автоматическим расчетом дней и стоимости.</li>
+</ul>
+<h3 id="44">4.4. Аналитические выборки и квартальный отчет</h3>
+<ul>
+<li><code>GET /api/queries/room-clients/{room_id}/?start_date=...&amp;end_date=...</code> — клиенты заданного номера за период.</li>
+<li><code>GET /api/queries/clients-by-city/?city=...</code> — количество и список клиентов из заданного города.</li>
+<li><code>GET /api/queries/client-cleaner/{client_id}/?day=1..7</code> — служащий, убирающий номер клиента в день недели.</li>
+<li><code>GET /api/queries/free-rooms/</code> — подсчет свободных номеров в гостинице на текущий момент.</li>
+<li><code>GET /api/queries/overlapping-clients/{client_id}/?start_date=...&amp;end_date=...</code> — клиенты, проживавшие в те же дни.</li>
+<li><code>GET /api/reports/quarterly/?year=...&amp;quarter=...</code> — автоматический отчет за квартал (клиенты по номерам, номера по этажам, доход по каждому номеру и суммарный доход гостиницы).</li>
+</ul>
+<h2 id="5">5. Результаты тестирования</h2>
+<h3 id="51-swagger-ui">5.1. Документация Swagger UI</h3>
+<p><img alt="Swagger UI" src="../images/LR3/swagger.png" /></p>
+<h3 id="52">5.2. Авторизация и получение токена</h3>
+<p><img alt="Djoser Token" src="../images/LR3/token.png" /></p>
+<h3 id="53">5.3. Выполнение аналитических запросов</h3>
+<p><img alt="Запросы API" src="../images/LR3/queries_1.png" /></p>
+<p><img alt="Запросы API" src="../images/LR3/queries_2.png" /></p>
+<h3 id="54">5.4. Квартальный отчет работы гостиницы</h3>
+<p><img alt="Квартальный отчет" src="../images/LR3/quarterly_report.png" /></p>
+<h2 id="6">6. Вывод</h2>
+<p>В ходе лабораторной работы №3 и практических заданий 3.1 и 3.2 был полностью освоен стек Django REST Framework:
+1. Изучены методы создания, сложной фильтрации, агрегации (<code>Min</code>, <code>Max</code>) и аннотации (<code>annotate</code>, <code>Count</code>) в Django ORM.
+2. Освоены принципы создания сериализаторов (<code>ModelSerializer</code>), вложенных связей и построения API на базе <code>APIView</code> и Generic-классов.
+3. Разработана серверная часть для администратора гостиницы по Варианту 1: спроектирована 11-табличная нормализованная база данных, реализованы CRUD-операции, бизнес-логика заселения/выселения, аналитические запросы и квартальный отчет, подключена токен-аутентификация через <strong>Djoser</strong> и развернута интерактивная документация <strong>Swagger UI</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

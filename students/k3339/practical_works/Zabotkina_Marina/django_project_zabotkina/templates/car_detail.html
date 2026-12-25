@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автомобиль</title>
+</head>
+<body>
+    <h1>{{ object }}</h1>
+    <p>Госномер: {{ object.car_number }}</p>
+    <p>Марка: {{ object.brand }}, модель: {{ object.model }}, цвет: {{ object.color|default:"—" }}</p>
+    <p>Владельцы:
+        {% for o in object.owners.all %}
+            <a href="{% url 'owner_detail' o.id %}">{{ o.last_name }} {{ o.first_name }}</a>{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            нет
+        {% endfor %}
+    </p>
+    <a href="{% url 'car_list' %}">Назад</a>
+</body>
+</html>

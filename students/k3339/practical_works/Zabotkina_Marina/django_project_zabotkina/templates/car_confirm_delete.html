@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление автомобиля</title>
+</head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+        <p>Удалить автомобиль «{{ object }}»?</p>
+        <input type="submit" value="Подтвердить">
+    </form>
+    <br>
+    <a href="{% url 'car_list' %}">Назад</a>
+</body>
+</html>
