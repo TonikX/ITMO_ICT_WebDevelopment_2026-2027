@@ -1,0 +1,60 @@
+{% extends "conferences/base.html" %}
+{% block title %}{{ conference.title }} — Научные конференции{% endblock %}
+{% block content %}
+<p class="breadcrumbs"><a href="{{ url('conference_list') }}">Конференции</a> / {{ conference.title }}</p>
+<section class="detail-hero">
+    <p class="eyebrow">{{ conference.start_date.strftime("%d.%m.%Y") }} — {{ conference.end_date.strftime("%d.%m.%Y") }}</p>
+    <h1>{{ conference.title }}</h1>
+    <div class="tag-list">{% for topic in conference.topics.all() %}<span class="tag">{{ topic.name }}</span>{% endfor %}</div>
+    {% if request.user.is_staff and not conference.is_published %}<p class="badge">Не опубликована</p>{% endif %}
+</section>
+<div class="detail-grid">
+    <section class="content-panel">
+        <h2>О конференции</h2>
+        <p>{{ conference.description }}</p>
+        <h2>Условия участия</h2>
+        <p>{{ conference.participation_conditions }}</p>
+        <h2>Место проведения</h2>
+        <h3>{{ conference.venue.name }}</h3>
+        <p>{{ conference.venue.address }}</p>
+        {% if conference.venue.description %}<p>{{ conference.venue.description }}</p>{% endif %}
+    </section>
+    <aside class="action-panel">
+        <h2>Участие</h2>
+        {% if request.user.is_authenticated %}
+            {% if user_registration %}
+                <p>Ваша заявка: <strong>{{ user_registration.paper_title }}</strong></p>
+                <p class="muted">Статус: {% if user_registration.recommended_for_publication is none %}на рассмотрении{% elif user_registration.recommended_for_publication %}рекомендован к публикации{% else %}не рекомендован к публикации{% endif %}</p>
+                <a class="button button-muted full-width" href="{{ url('registration_update', kwargs={'pk': user_registration.pk}) }}">Изменить заявку</a>
+                <a class="text-link" href="{{ url('registration_delete', kwargs={'pk': user_registration.pk}) }}">Удалить заявку</a>
+            {% else %}
+                <p>Подайте заявку автора, чтобы представить доклад на конференции.</p>
+                <a class="button full-width" href="{{ url('registration_create', kwargs={'slug': conference.slug}) }}">Подать заявку</a>
+            {% endif %}
+            {% if user_review %}
+                <p class="muted">Ваш отзыв: {{ user_review.rating }}/10</p>
+            {% else %}
+                <a class="button button-outline full-width" href="{{ url('review_create', kwargs={'slug': conference.slug}) }}">Оставить отзыв</a>
+            {% endif %}
+        {% else %}
+            <p><a href="{{ url('login') }}">Войдите</a>, чтобы подать заявку или оставить отзыв.</p>
+        {% endif %}
+        <p><a class="text-link" href="{{ url('participants') }}?conference={{ conference.id }}">Список участников →</a></p>
+    </aside>
+</div>
+<section class="content-panel section-gap">
+    <h2>Отзывы</h2>
+    {% for review in conference.reviews.all() %}
+        <article class="review">
+            <div class="review-heading">
+                <strong>{{ review.author.get_full_name() or review.author.username }}</strong>
+                <span class="rating">{{ review.rating }}/10</span>
+            </div>
+            <p class="muted">Даты конференции: {{ review.conference_start_date.strftime("%d.%m.%Y") }} — {{ review.conference_end_date.strftime("%d.%m.%Y") }} · {{ review.created_at.strftime("%d.%m.%Y") }}</p>
+            <p>{{ review.text }}</p>
+        </article>
+    {% else %}
+        <p class="muted">Отзывов пока нет.</p>
+    {% endfor %}
+</section>
+{% endblock %}

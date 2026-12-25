@@ -1,0 +1,17 @@
+{% extends "conferences/base.html" %}
+{% block title %}Отзыв — Научные конференции{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">{{ conference.title }}</p>
+    <h1>Оставить отзыв</h1>
+    <p>Оцените конференцию от 1 до 10 и поделитесь впечатлениями.</p>
+    <form method="post" novalidate>
+        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+        {{ form.as_p() }}
+        <div class="form-actions">
+            <button class="button" type="submit">Опубликовать отзыв</button>
+            <a class="button button-muted" href="{{ url('conference_detail', kwargs={'slug': conference.slug}) }}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
