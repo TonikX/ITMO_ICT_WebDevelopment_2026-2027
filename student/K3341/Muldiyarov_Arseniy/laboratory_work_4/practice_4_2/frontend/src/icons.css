@@ -1,0 +1,10 @@
+/* Символы для стандартных кнопок Vuetify без внешнего шрифта. */
+.mdi-menu-down::before { content: '▾'; }
+.mdi-chevron-up::before { content: '⌃'; }
+.mdi-chevron-down::before { content: '⌄'; }
+.mdi-chevron-left::before { content: '‹'; }
+.mdi-chevron-right::before { content: '›'; }
+.mdi-close::before, .mdi-close-circle::before { content: '×'; }
+.mdi-check::before, .mdi-check-circle::before { content: '✓'; }
+.mdi-information::before { content: 'ⓘ'; }
+.mdi-alert-circle::before { content: '!'; }

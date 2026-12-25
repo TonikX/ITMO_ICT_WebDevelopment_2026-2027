@@ -40,3 +40,11 @@ nav:
       - Авторизация: lr3/auth.md
       - Аналитические запросы: lr3/analytics.md
       - Проверка и сдача: lr3/submission.md
+  - Лабораторная работа 4:
+      - О работе: lr4/index.md
+      - Практика 4.2: lr4/practice42.md
+      - Практика 4.3: lr4/practice43.md
+      - Интерфейсы и API: lr4/interfaces.md
+      - Авторизация и профиль: lr4/auth.md
+      - Проверка работы: lr4/testing.md
+      - Скриншоты: lr4/screenshots.md

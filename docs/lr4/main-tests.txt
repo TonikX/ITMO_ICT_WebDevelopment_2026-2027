@@ -1,0 +1,19 @@
+15 objects imported automatically (use -v 2 for details).
+
+Creating test database for alias 'default'...
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.961s
+
+OK
+Destroying test database for alias 'default'...
+Found 9 test(s).
+System check identified no issues (0 silenced).
+
+> game-library@1.0.0 test:api
+> node tests/api-smoke.mjs
+
+PASS CORS, preflight, anonymous permissions
+PASS registration, profile, read-only role, nested GET, library CRUD, analytics
+PASS username, password change, token revocation, login/logout
+PASS staff catalog CRUD, relation CRUD and protected delete
