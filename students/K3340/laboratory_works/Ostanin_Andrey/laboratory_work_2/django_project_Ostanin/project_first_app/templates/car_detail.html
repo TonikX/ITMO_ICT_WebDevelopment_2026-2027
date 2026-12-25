@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Автомобиль: {{ car.mark }} {{ car.model }}</h1>
+    <p><strong>Номер:</strong> {{ car.license_plate }}</p>
+    <p><strong>Цвет:</strong> {{ car.color }}</p>
+
+    <br>
+    <a href="{% url 'car_update' car.id %}">Редактировать</a> | 
+    <a href="{% url 'car_list' %}">Назад к списку</a>
+</body>
+</html>

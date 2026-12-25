@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Список владельцев</h1>
+  <ul>
+      {% for owner in owners %}
+          <li>{{ owner.first_name }} {{ owner.last_name }} ({{ owner.birthday }})</li>
+      {% endfor %}
+  </ul>
+</body>
+</html>

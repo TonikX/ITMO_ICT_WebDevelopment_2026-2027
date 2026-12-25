@@ -1,0 +1,25 @@
+<h1>Список владельцев (пользователей)</h1>
+<p><a href="{% url 'user_create' %}">+ Добавить нового пользователя</a></p>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Логин</th>
+        <th>Имя</th>
+        <th>Фамилия</th>
+        <th>Паспорт</th>
+        <th>Адрес</th>
+        <th>Национальность</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ user.first_name }}</td>
+        <td>{{ user.last_name }}</td>
+        <td>{{ user.passport_number }}</td>
+        <td>{{ user.home_address }}</td>
+        <td>{{ user.nationality }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Пользователей пока нет</td></tr>
+    {% endfor %}
+</table>

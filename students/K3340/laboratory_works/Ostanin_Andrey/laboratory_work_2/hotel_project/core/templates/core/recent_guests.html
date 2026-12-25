@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Панель администратора — Постояльцы за последний месяц</h1>
+
+    <!-- Фильтр по отелю -->
+    <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+        <form method="get" class="flex gap-4 items-center">
+            <label class="font-semibold">Фильтр по отелю:</label>
+            <select name="hotel_id" onchange="this.form.submit()" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Все отели</option>
+                {% for hotel in hotels %}
+                    <option value="{{ hotel.id }}" {% if hotel_id == hotel.id|string %}selected{% endif %}>
+                        {{ hotel.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    {% if page_obj %}
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <table class="w-full">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Гость</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Отель</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Номер</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Заезд</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Выезд</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Статус</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Действия</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for booking in page_obj %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">{{ booking.user.username }}</div>
+                        <div class="text-sm text-gray-500">{{ booking.user.email }}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">{{ booking.room.hotel.name }}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">{{ booking.room.get_room_type_display() }}</div>
+                        <div class="text-sm text-gray-500">{{ booking.room.cost_per_night }} ₽/ночь</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ booking.check_in }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ booking.check_out }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        {% if booking.status == 'pending' %}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                Ожидает
+                            </span>
+                        {% elif booking.status == 'checked_in' %}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                Заселен
+                            </span>
+                        {% else %}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                                Выселен
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <form method="post" action="{{ url('change_booking_status', booking.id) }}" class="inline">
+                            {{ csrf_input }}
+                            {% if booking.status == 'pending' %}
+                                <button type="submit" 
+                                        class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700"
+                                        onclick="return confirm('Заселить гостя {{ booking.user.username }}?')">
+                                    Заселить
+                                </button>
+                            {% elif booking.status == 'checked_in' %}
+                                <button type="submit" 
+                                        class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700"
+                                        onclick="return confirm('Выселить гостя {{ booking.user.username }}?')">
+                                    Выселить
+                                </button>
+                            {% else %}
+                                <button type="submit" 
+                                        class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700"
+                                        onclick="return confirm('Вернуть в ожидание?')">
+                                    Вернуть
+                                </button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Пагинация -->
+    {% if page_obj.has_other_pages() %}
+    <div class="mt-6 flex justify-center">
+        <div class="flex space-x-2">
+            {% if page_obj.has_previous() %}
+                <a href="?page=1{% if hotel_id %}&hotel_id={{ hotel_id }}{% endif %}" 
+                   class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">« Первая</a>
+                <a href="?page={{ page_obj.previous_page_number() }}{% if hotel_id %}&hotel_id={{ hotel_id }}{% endif %}" 
+                   class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Назад</a>
+            {% endif %}
+
+            <span class="px-4 py-1 bg-blue-600 text-white rounded">
+                Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next() %}
+                <a href="?page={{ page_obj.next_page_number() }}{% if hotel_id %}&hotel_id={{ hotel_id }}{% endif %}" 
+                   class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Вперед</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}{% if hotel_id %}&hotel_id={{ hotel_id }}{% endif %}" 
+                   class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Последняя »</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="bg-white rounded-lg shadow-md p-12 text-center">
+        <p class="text-gray-500 text-lg mb-4">
+            {% if hotel_id %}
+                За последний месяц не было постояльцев в выбранном отеле.
+            {% else %}
+                За последний месяц не было бронирований.
+            {% endif %}
+        </p>
+        <a href="{{ url('hotel_list') }}" class="text-blue-600 hover:underline">Вернуться к списку отелей</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

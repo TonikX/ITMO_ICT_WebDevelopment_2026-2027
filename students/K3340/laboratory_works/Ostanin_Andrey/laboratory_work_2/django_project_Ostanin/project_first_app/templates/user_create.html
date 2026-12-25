@@ -1,0 +1,10 @@
+<h1>Создать нового пользователя (владельца)</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Создать пользователя</button>
+</form>
+
+<br>
+<a href="{% url 'user_list' %}">Назад к списку</a>

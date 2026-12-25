@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Список отелей</h1>
+
+    <form method="get" class="mb-8 flex gap-2">
+        <input type="text" name="q" value="{{ query }}" placeholder="Поиск по названию или адресу..." 
+               class="border border-gray-300 rounded p-2 flex-1 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Найти</button>
+    </form>
+
+    <div class="flex flex-wrap justify-center gap-6">
+        {% for hotel in page_obj %}
+        <div class="bg-white rounded-lg shadow-md p-5 hover:shadow-xl transition 
+                    w-full sm:w-80 lg:w-[360px]">
+            <h2 class="text-xl font-bold text-blue-700 mb-1">{{ hotel.name }}</h2>
+            <p class="text-sm text-gray-500 mb-3">📍 {{ hotel.address }}</p>
+            <p class="text-gray-700 mb-4 text-sm leading-relaxed">{{ hotel.description[:100] }}...</p>
+            <a href="{{ url('hotel_detail', hotel.id) }}" 
+               class="inline-block text-blue-600 font-semibold hover:underline">
+               Посмотреть номера →
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center py-16 w-full">
+            <p class="text-gray-500 text-lg">🏨 Отели не найдены.</p>
+            <a href="{{ url('hotel_list') }}" class="text-blue-600 hover:underline mt-2 inline-block">Сбросить поиск</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+    <div class="mt-auto pt-10">
+        <div class="flex justify-center space-x-2">
+            {% if page_obj.has_previous() %}
+                <a href="?page=1{% if query %}&q={{ query }}{% endif %}" 
+                   class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">« Первая</a>
+                <a href="?page={{ page_obj.previous_page_number() }}{% if query %}&q={{ query }}{% endif %}" 
+                   class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Назад</a>
+            {% endif %}
+
+            <span class="px-4 py-1 bg-blue-600 text-white rounded">
+                Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next() %}
+                <a href="?page={{ page_obj.next_page_number() }}{% if query %}&q={{ query }}{% endif %}" 
+                   class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Вперед</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}{% if query %}&q={{ query }}{% endif %}" 
+                   class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Последняя »</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

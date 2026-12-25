@@ -1,0 +1,9 @@
+<h1>Удаление автомобиля</h1>
+<p>Вы уверены, что хотите удалить автомобиль "<strong>{{ object.mark }} {{ object.model }}</strong>"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="color: red;">Да, удалить</button>
+</form>
+<br>
+<a href="{% url 'car_list' %}">Отмена</a>
