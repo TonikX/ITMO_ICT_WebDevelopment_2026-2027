@@ -17,7 +17,7 @@ const keepers = computed(() => catalogs.staff.filter((person) => person.job === 
 const availableCages = computed(() => {
   const date = form.arrival_date;
   const busyIds = new Set(props.animals.flatMap((animal) => (animal.cage_stays || [])
-    .filter((stay) => !stay.end_date || stay.end_date > date)
+    .filter((stay) => stay.start_date <= date && (!stay.end_date || stay.end_date > date))
     .map((stay) => Number(stay.cage))));
   return catalogs.cages.filter((cage) => Number(cage.department) === Number(form.department) && !busyIds.has(Number(cage.id)));
 });
