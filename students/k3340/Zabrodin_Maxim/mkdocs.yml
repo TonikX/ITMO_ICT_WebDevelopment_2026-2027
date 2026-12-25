@@ -1,0 +1,14 @@
+site_name: "Веб-программирование — Забродин Максим, K3340"
+site_url: https://hheym.github.io/ITMO_ICT_WebDevelopment_2026-2027/
+
+theme:
+  name: material
+  language: ru
+
+nav:
+  - Главная: index.md
+  - Лабораторная работа №1: lab1/index.md
+  - Лабораторная работа №2: lab2.md
+  - Лабораторная работа №3: lab3.md
+  - Лабораторная работа №4: lab4.md
+  - Практические работы: practice.md
