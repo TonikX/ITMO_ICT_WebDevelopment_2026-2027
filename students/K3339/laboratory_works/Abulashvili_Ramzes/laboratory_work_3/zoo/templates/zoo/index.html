@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зоопарк — навигация по API</title>
+  <style>
+    :root { font: 100%/1.5 "Segoe UI", sans-serif; color: #36191c; background: #fbefee; --red: #9d1d27; --red-dark: #74141d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1000px; margin: auto; padding: 36px 22px; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 4px; font-size: clamp(2.1rem, 5vw, 2.75rem); letter-spacing: -.035em; color: var(--red); }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    p { margin: 0; }
+    .muted { color: #704a4d; font-size: .88rem; }
+    .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; align-items: start; }
+    .column { display: grid; gap: 15px; min-width: 0; }
+    section { min-width: 0; padding: 17px 19px; background: white; border: 1px solid #e8c6c7; border-radius: 0; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li + li { border-top: 1px solid #f1dddd; }
+    li a { display: block; padding: 5px 0; }
+    a { color: var(--red); text-underline-offset: 3px; }
+    a:hover { color: var(--red-dark); }
+    details { margin-top: 9px; padding-top: 9px; border-top: 1px solid #f1dddd; }
+    summary { cursor: pointer; color: var(--red); font-weight: 600; }
+    label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+    input, select, button { font: inherit; border-radius: 0; min-height: 40px; }
+    select, input { width: 100%; border: 1px solid #c79a9c; background: white; padding: 6px 9px; color: inherit; }
+    select { appearance: none; padding-right: 27px; background-image: linear-gradient(45deg, transparent 50%, var(--red) 50%), linear-gradient(135deg, var(--red) 50%, transparent 50%); background-position: calc(100% - 17px) 52%, calc(100% - 12px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+    button { background: var(--red); color: white; border: 1px solid var(--red); cursor: pointer; font-weight: 600; padding: 6px 11px; white-space: nowrap; }
+    button:hover { background: var(--red-dark); }
+    a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    .field + .row, .row + p, .row + ul, ul + .row, ul + p { margin-top: 10px; }
+    .row { display: flex; align-items: end; gap: 8px; }
+    .row .field { flex: 1; min-width: 0; }
+    .report-date { margin-bottom: 8px; }
+    .report-date input { max-width: 180px; }
+    @media (max-width: 690px) {
+      main { padding: 20px 14px; }
+      .columns { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 420px), (min-width: 691px) and (max-width: 840px) {
+      .row { flex-direction: column; align-items: stretch; }
+      .row .field { flex: auto; }
+      button { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Зоопарк</h1>
+      <p class="muted">Навигация по API</p>
+    </header>
+    <div class="columns">
+      <div class="column">
+        <section>
+          <h2>Основные ресурсы</h2>
+          <ul>
+            <li><a href="{% url 'animals-list' %}">Животные</a></li>
+            <li><a href="{% url 'departments-list' %}">Отделы</a></li>
+            <li><a href="{% url 'enclosures-list' %}">Вольеры</a></li>
+            <li><a href="{% url 'placements-list' %}">История размещения</a></li>
+            <li><a href="{% url 'diets-list' %}">Рационы</a></li>
+            <li><a href="{% url 'employees-list' %}">Сотрудники</a></li>
+            <li><a href="{% url 'leases-list' %}">Договоры аренды</a></li>
+          </ul>
+          <details>
+            <summary>Другие ресурсы</summary>
+            <ul>
+              <li><a href="{% url 'habitats-list' %}">Зоны обитания</a></li>
+              <li><a href="{% url 'buildings-list' %}">Здания</a></li>
+              <li><a href="{% url 'diet-types-list' %}">Типы рационов</a></li>
+              <li><a href="{% url 'diet-assignments-list' %}">Назначения рационов</a></li>
+              <li><a href="{% url 'wintering-sites-list' %}">Места зимовки</a></li>
+              <li><a href="{% url 'bird-migrations-list' %}">Зимовки птиц</a></li>
+              <li><a href="{% url 'reptile-profiles-list' %}">Карточки рептилий</a></li>
+              <li><a href="{% url 'animal-employees-list' %}">Закрепление сотрудников</a></li>
+              <li><a href="{% url 'zoos-list' %}">Другие зоопарки</a></li>
+              <li><a href="{% url 'purchases-list' %}">Покупки животных</a></li>
+            </ul>
+          </details>
+        </section>
+        <section>
+          <h2>Карточка по ID</h2>
+          <form id="record-form">
+            <div class="field">
+              <label for="resource">Ресурс</label>
+              <select id="resource" name="resource">
+                <option value="{% url 'animals-list' %}">Животное</option>
+                <option value="{% url 'departments-list' %}">Отдел</option>
+                <option value="{% url 'enclosures-list' %}">Вольер</option>
+                <option value="{% url 'placements-list' %}">Размещение</option>
+                <option value="{% url 'diets-list' %}">Рацион</option>
+                <option value="{% url 'employees-list' %}">Сотрудник</option>
+                <option value="{% url 'leases-list' %}">Договор аренды</option>
+                <option value="{% url 'habitats-list' %}">Зона обитания</option>
+                <option value="{% url 'buildings-list' %}">Здание</option>
+                <option value="{% url 'diet-types-list' %}">Тип рациона</option>
+                <option value="{% url 'diet-assignments-list' %}">Назначение рациона</option>
+                <option value="{% url 'wintering-sites-list' %}">Место зимовки</option>
+                <option value="{% url 'bird-migrations-list' %}">Зимовка птицы</option>
+                <option value="{% url 'reptile-profiles-list' %}">Карточка рептилии</option>
+                <option value="{% url 'animal-employees-list' %}">Назначение сотрудника</option>
+                <option value="{% url 'zoos-list' %}">Другой зоопарк</option>
+                <option value="{% url 'purchases-list' %}">Покупка животного</option>
+              </select>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="record-id">ID записи</label>
+                <input id="record-id" name="record" inputmode="numeric" pattern="[1-9][0-9]*" placeholder="Например, 1" required>
+              </div>
+              <button type="submit">Открыть в DRF</button>
+            </div>
+            <p class="muted">ID указан в списке нужного ресурса.</p>
+          </form>
+        </section>
+      </div>
+      <div class="column">
+        <section>
+          <h2>Аналитические запросы</h2>
+          <div class="report-date">
+            <label for="report-date">Дата отчёта</label>
+            <input id="report-date" type="date">
+            <p class="muted">Если дата не выбрана, используется сегодняшняя.</p>
+          </div>
+          <ul>
+            <li><a href="{% url 'department-counts' %}">Количество животных по отделам</a></li>
+            <li><a href="{% url 'shared-animals' %}" data-report-date>Животные в общих вольерах</a></li>
+            <li><a href="{% url 'empty-enclosures' %}" data-report-date>Свободные вольеры</a></li>
+            <li><a href="{% url 'incoming-leases' %}" data-report-date>Входящая аренда</a></li>
+            <li><a href="{% url 'outgoing-leases' %}" data-report-date>Исходящая аренда</a></li>
+          </ul>
+          <form id="neighbors-form" class="row" data-path="{% url 'building-neighbors' 0 %}">
+            <div class="field">
+              <label for="animal-id">ID животного</label>
+              <input id="animal-id" name="animal" inputmode="numeric" pattern="[1-9][0-9]*" placeholder="Например, 1" required>
+            </div>
+            <button type="submit">Найти соседей по зданию</button>
+          </form>
+        </section>
+        <section>
+          <h2>Авторизация</h2>
+          <ul>
+            <li><a href="{% url 'rest_framework:login' %}?next=/">Войти в браузере</a></li>
+            <li><a href="{% url 'zoo-register' %}">Регистрация аккаунта (POST)</a></li>
+            <li><a href="{% url 'zoo-token' %}">Получить токен (POST)</a></li>
+            <li><a href="{% url 'zoo-account' %}">Текущий пользователь</a></li>
+            <li><a href="{% url 'zoo-logout' %}">Отозвать токен (POST)</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Служебные ссылки</h2>
+          <ul>
+            <li><a href="{% url 'api-root' %}">Обзор ресурсов DRF</a></li>
+            <li><a href="{% url 'report-index' %}">Список аналитических запросов</a></li>
+            <li><a href="{% url 'admin:index' %}">Панель Django Admin</a></li>
+            <li><a href="http://127.0.0.1:8004/ITMO_ICT_WebDevelopment_2026-2027/lab3/">Отчёт MkDocs со схемой API</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const date = document.querySelector("#report-date");
+    const datedLinks = [...document.querySelectorAll("[data-report-date]")].map(link => [link, link.href]);
+
+    function reportUrl(path) {
+      const url = new URL(path, location.origin);
+      if (date.value) url.searchParams.set("date", date.value);
+      return url;
+    }
+
+    function updateReportLinks() {
+      for (const [link, path] of datedLinks) link.href = reportUrl(path).href;
+    }
+
+    date.addEventListener("change", updateReportLinks);
+    window.addEventListener("pageshow", updateReportLinks);
+
+    document.querySelector("#record-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const fields = new FormData(event.currentTarget);
+      location.assign(fields.get("resource") + fields.get("record") + "/");
+    });
+
+    document.querySelector("#neighbors-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const id = new FormData(form).get("animal");
+      location.assign(reportUrl(form.dataset.path.replace("/0/", "/" + id + "/")));
+    });
+  </script>
+</body>
+</html>

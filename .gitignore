@@ -216,3 +216,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+*.py[cod]
+site/
+.idea/
+.vscode/
+database.local.json
+Доступ_ЛР3.txt
+*.sqlite3
+.venv/
