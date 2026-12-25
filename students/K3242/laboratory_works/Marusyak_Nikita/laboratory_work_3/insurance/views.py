@@ -159,3 +159,12 @@ class OrganizationContractsView(APIView):
 class CompanyReportView(APIView):
     def get(self, request):
         return Response(analytics.company_report(get_date(request)))
+
+
+class CurrentPermissionsView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        return Response({
+            'is_staff': request.user.is_staff
+        })

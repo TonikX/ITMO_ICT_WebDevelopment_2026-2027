@@ -14,6 +14,7 @@ router.register('members', views.ContractMemberViewSet)
 router.register('cases', views.InsuranceCaseViewSet)
 
 urlpatterns = [
+    path('me/permissions/', views.CurrentPermissionsView.as_view()),
     path('analytics/organizations/<int:pk>/related/', views.RelatedOrganizationsView.as_view()),
     path('analytics/agents/contracts/', views.AgentCountsView.as_view()),
     path('analytics/persons/<int:pk>/colleagues/', views.ColleaguesView.as_view()),

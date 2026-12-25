@@ -3,7 +3,7 @@ name: Deploy MkDocs
 on:
   push:
     branches:
-      - lab3
+      - lab4
   workflow_dispatch:
 
 permissions:
@@ -16,17 +16,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Lab 3
+      - name: Checkout Lab 1
         uses: actions/checkout@v7
         with:
-          ref: lab3
-          path: source-lab3
+          ref: main
+          path: source-main
 
       - name: Checkout Lab 2
         uses: actions/checkout@v7
         with:
           ref: lr2
           path: source-lr2
+
+      - name: Checkout Lab 3
+        uses: actions/checkout@v7
+        with:
+          ref: lab3
+          path: source-lab3
+
+      - name: Checkout Lab 4
+        uses: actions/checkout@v7
+        with:
+          ref: lab4
+          path: source-lab4
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -36,17 +48,40 @@ jobs:
       - name: Install MkDocs
         run: python -m pip install mkdocs
 
-      - name: Build Lab 3
+      - name: Add shared navigation
+        run: |
+          printf '%s\n' '' '## Все лабораторные работы' '<ul><li><a href="./lr1/">Лабораторная работа 1</a></li><li><a href="./lr2/">Лабораторная работа 2</a></li><li><a href="./lr3/">Лабораторная работа 3</a></li><li><a href="./lr4/">Лабораторная работа 4</a></li></ul>' >> source-lab3/students/K3242/laboratory_works/Marusyak_Nikita/laboratory_work_3/docs/index.md
+
+      - name: Build root site
         run: |
           mkdocs build --strict \
             -f source-lab3/students/K3242/laboratory_works/Marusyak_Nikita/laboratory_work_3/mkdocs.yml \
             -d "$GITHUB_WORKSPACE/public"
+
+      - name: Build Lab 1
+        run: |
+          mkdocs build --strict \
+            -f source-main/students/K3242/Marusyak_Nikita/laboratory_work1/mkdocs.yml \
+            -d "$GITHUB_WORKSPACE/public/lr1"
 
       - name: Build Lab 2
         run: |
           mkdocs build --strict \
             -f source-lr2/students/K3242/Marusyak_Nikita/Lr2/mkdocs.yml \
             -d "$GITHUB_WORKSPACE/public/lr2"
+
+      - name: Build Lab 3
+        run: |
+          git -C source-lab3 restore students/K3242/laboratory_works/Marusyak_Nikita/laboratory_work_3/docs/index.md
+          mkdocs build --strict \
+            -f source-lab3/students/K3242/laboratory_works/Marusyak_Nikita/laboratory_work_3/mkdocs.yml \
+            -d "$GITHUB_WORKSPACE/public/lr3"
+
+      - name: Build Lab 4
+        run: |
+          mkdocs build --strict \
+            -f source-lab4/students/K3242/laboratory_works/Marusyak_Nikita/laboratory_work_4/mkdocs.yml \
+            -d "$GITHUB_WORKSPACE/public/lr4"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -68,4 +103,3 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-

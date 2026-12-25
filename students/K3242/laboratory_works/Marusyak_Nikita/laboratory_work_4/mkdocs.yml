@@ -1,0 +1,10 @@
+site_name: Лабораторная работа 4 — Страхование
+nav:
+  - О работе: index.md
+  - Интерфейсы и API: interfaces.md
+  - Запуск и тестирование: launch.md
+theme:
+  name: mkdocs
+markdown_extensions:
+  - tables
+  - fenced_code
