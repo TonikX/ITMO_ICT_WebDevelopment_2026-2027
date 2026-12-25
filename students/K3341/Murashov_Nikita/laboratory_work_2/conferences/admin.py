@@ -1,3 +1,4 @@
+"""Регистрация моделей приложения в Django Admin."""
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
@@ -6,6 +7,8 @@ from .models import Conference, Participation, Review, Topic, User
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
+    """Стандартный UserAdmin с дополнительной секцией профиля (организация, учёная степень)."""
+
     fieldsets = UserAdmin.fieldsets + (("Профиль", {"fields": ("organization", "academic_degree")}),)
     add_fieldsets = UserAdmin.add_fieldsets + (("Профиль", {"fields": ("organization", "academic_degree")}),)
     list_display = ("username", "last_name", "first_name", "organization", "is_staff")
@@ -28,6 +31,7 @@ class ConferenceAdmin(admin.ModelAdmin):
 class ParticipationAdmin(admin.ModelAdmin):
     list_display = ("user", "conference", "result")
     list_filter = ("result", "conference")
+    # Позволяет выставлять результат рекомендации к публикации прямо из списка регистраций.
     list_editable = ("result",)
     search_fields = ("talk_title", "user__username", "user__last_name")
 

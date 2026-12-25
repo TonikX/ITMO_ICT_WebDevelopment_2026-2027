@@ -25,6 +25,8 @@ CONFERENCE_LOOKUPS = {
 
 def search_conferences(filters):
     """Конференции с поиском по `q`, условиями из CONFERENCE_LOOKUPS и сортировкой `sort`."""
+    # Предзагружаем тематики (M2M) и считаем агрегаты за один запрос; distinct=True нужен,
+    # чтобы JOIN по reviews и participations не завышал счётчик докладов.
     qs = Conference.objects.prefetch_related("topics").annotate(
         avg_rating=Avg("reviews__rating"), participants_count=Count("participations", distinct=True)
     )
@@ -59,10 +61,12 @@ def querystring_without_page(params):
 
 
 def average_rating(conference):
+    """Средний рейтинг конференции по отзывам (None, если отзывов ещё нет)."""
     return conference.reviews.aggregate(avg=Avg("rating"))["avg"]
 
 
 def get_participation(conference, user):
+    """Регистрация пользователя на конференцию или None."""
     if not user.is_authenticated:
         return None
     return Participation.objects.filter(conference=conference, user=user).first()
@@ -103,6 +107,8 @@ def conferences_with_participants(participations):
 def group_by_conference(conferences, participations):
     """[(конференция, [участники])] для переданных конференций; строки упорядочены по фамилии."""
     rows = {conference.pk: [] for conference in conferences}
+    # Выбираем участников сразу для всей текущей страницы конференций с select_related("user"),
+    # чтобы избежать N+1 запросов при отрисовке таблиц.
     ordered = participations.filter(conference__in=list(conferences)).select_related("user").order_by(
         "user__last_name", "user__username"
     )

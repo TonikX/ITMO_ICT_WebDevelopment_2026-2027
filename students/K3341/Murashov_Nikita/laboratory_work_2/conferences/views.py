@@ -19,6 +19,8 @@ DELETE_TEMPLATE = "conferences/confirm_delete.html"
 
 
 class RegisterView(FormView):
+    """Регистрация нового пользователя с автоматическим входом в сессию."""
+
     template_name = "conferences/register.html"
     form_class = RegisterForm
     success_url = reverse_lazy("conference-list")
@@ -50,6 +52,8 @@ class FilteredListView(ListView):
 
 
 class ConferenceListView(FilteredListView):
+    """Главная страница со списком конференций, поиском, фильтрами и пагинацией."""
+
     template_name = "conferences/conference_list.html"
     context_object_name = "conferences"
     paginate_by = 5
@@ -84,12 +88,15 @@ class ParticipantsView(FilteredListView):
 
 
 class ConferenceDetailView(DetailView):
+    """Карточка конференции: описание, средний рейтинг, статус участия и отзывы с пагинацией."""
+
     model = Conference
     template_name = "conferences/conference_detail.html"
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         conference = self.object
+        # Подгружаем авторов отзывов одним JOIN-запросом перед постраничной разбивкой.
         reviews = conference.reviews.select_related("author")
         ctx["reviews"] = Paginator(reviews, 5).get_page(self.request.GET.get("page"))
         ctx["avg_rating"] = services.average_rating(conference)
@@ -135,10 +142,13 @@ class ForConferenceMixin(LoginRequiredMixin):
 
 
 class ParticipationCreateView(ForConferenceMixin, CreateView):
+    """Регистрация текущего пользователя в качестве автора доклада на конференцию."""
+
     form_class = ParticipationForm
     title_prefix = "Регистрация на"
 
     def get(self, request, *args, **kwargs):
+        # Повторное открытие формы для уже зарегистрированного автора сразу перенаправляет на конференцию.
         if services.get_participation(self.conference, request.user):
             messages.info(request, "Вы уже зарегистрированы на эту конференцию.")
             return redirect(self.conference)
@@ -203,6 +213,8 @@ class ParticipationResultView(StaffRequiredMixin, UpdateView):
 
 
 class ReviewDeleteView(LoginRequiredMixin, DeleteView):
+    """Удаление отзыва: автор может удалить только свой, администратор — любой."""
+
     template_name = DELETE_TEMPLATE
 
     def get_queryset(self):

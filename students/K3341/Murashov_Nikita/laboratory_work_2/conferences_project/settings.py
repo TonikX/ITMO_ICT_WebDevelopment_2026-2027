@@ -49,7 +49,8 @@ _context_processors = [
     "django.contrib.messages.context_processors.messages",
 ]
 
-# Django-admin работает на DjangoTemplates, сайт — на Jinja2 (папки `jinja2/` внутри приложений).
+# Два шаблонизатора: DjangoTemplates обслуживает встроенную админку (/admin/),
+# а Jinja2 ищет клиентские шаблоны в подкаталогах `jinja2/` подключённых приложений.
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -70,6 +71,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "conferences_project.wsgi.application"
 
+# Основная СУБД — PostgreSQL; параметры подключения считываются из .env.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -81,6 +83,7 @@ DATABASES = {
     }
 }
 
+# Кастомная модель пользователя с полями организации и учёной степени (см. conferences/models.py).
 AUTH_USER_MODEL = "conferences.User"
 
 AUTH_PASSWORD_VALIDATORS = [

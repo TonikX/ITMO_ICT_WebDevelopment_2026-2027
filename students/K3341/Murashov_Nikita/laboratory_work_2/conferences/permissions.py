@@ -25,4 +25,5 @@ class OwnerOnlyMixin(LoginRequiredMixin):
     owner_field = "user"
 
     def get_queryset(self):
+        # Ограничение выборки по владельцу выполняется до поиска по pk.
         return super().get_queryset().filter(**{self.owner_field: self.request.user})

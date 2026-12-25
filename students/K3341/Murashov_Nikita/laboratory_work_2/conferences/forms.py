@@ -1,3 +1,4 @@
+"""Формы приложения: регистрация, CRUD-формы сущностей и GET-фильтры списков."""
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 
@@ -7,10 +8,13 @@ from .validators import RATING_MAX, RATING_MIN
 
 
 def date_input():
+    """HTML5-виджет выбора даты с ISO-форматом значения для корректной предзаполненности."""
     return forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
 
 
 class BootstrapMixin:
+    """Автоматически добавляет CSS-классы Bootstrap 5 полям формы (кроме списка чекбоксов)."""
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():

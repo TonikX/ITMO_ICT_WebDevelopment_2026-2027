@@ -1,3 +1,4 @@
+"""Модели предметной области приложения научных конференций."""
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
@@ -7,6 +8,8 @@ from .validators import RATING_VALIDATORS, validate_date_range
 
 
 class User(AbstractUser):
+    """Пользователь системы: расширяет стандартного пользователя организацией и учёной степенью."""
+
     organization = models.CharField("Организация", max_length=200, blank=True)
     academic_degree = models.CharField("Учёная степень", max_length=100, blank=True)
 
@@ -15,6 +18,8 @@ class User(AbstractUser):
 
 
 class Topic(models.Model):
+    """Тематика (направление) научной конференции."""
+
     name = models.CharField("Название", max_length=100, unique=True)
 
     class Meta:
@@ -27,6 +32,8 @@ class Topic(models.Model):
 
 
 class Conference(models.Model):
+    """Научная конференция с датами проведения, площадкой и набором тематик (M:N)."""
+
     title = models.CharField("Название", max_length=200)
     topics = models.ManyToManyField(Topic, verbose_name="Тематики", related_name="conferences")
     venue_name = models.CharField("Место проведения", max_length=200)
@@ -46,6 +53,7 @@ class Conference(models.Model):
         return self.title
 
     def get_absolute_url(self):
+        """Позволяет использовать redirect(conference) и стандартный success_url в CBV."""
         return reverse("conference-detail", args=[self.pk])
 
     def clean(self):
@@ -53,6 +61,8 @@ class Conference(models.Model):
 
 
 class Participation(models.Model):
+    """Регистрация автора с докладом на конкретную конференцию и итогом рассмотрения."""
+
     class Result(models.TextChoices):
         PENDING = "pending", "Не рассмотрено"
         RECOMMENDED = "recommended", "Рекомендован к публикации"
@@ -71,6 +81,7 @@ class Participation(models.Model):
 
     class Meta:
         ordering = ["conference", "user__last_name", "user__username"]
+        # Ограничение на уровне БД защищает от повторной регистрации одного автора на ту же конференцию.
         constraints = [
             models.UniqueConstraint(fields=["conference", "user"], name="unique_participation_per_user")
         ]
@@ -82,6 +93,8 @@ class Participation(models.Model):
 
 
 class Review(models.Model):
+    """Отзыв пользователя о конференции с датами участия и оценкой по шкале 1–10."""
+
     conference = models.ForeignKey(
         Conference, on_delete=models.CASCADE, related_name="reviews", verbose_name="Конференция"
     )
