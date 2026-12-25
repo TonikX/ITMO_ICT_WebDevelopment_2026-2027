@@ -1,0 +1,52 @@
+body {
+  background: #f5f5ef;
+}
+h1 {
+  color: #173c31;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin: 0 0 1.25rem;
+}
+h2 {
+  color: #173c31;
+  font-size: 1.4rem;
+  margin: 1.5rem 0 1rem;
+}
+p {
+  margin: 0.5rem 0 1rem;
+}
+.v-main .v-container {
+  max-width: 1180px;
+  padding-top: 32px;
+}
+.v-card {
+  border: 1px solid #e4e9e2;
+  border-radius: 12px !important;
+}
+.v-form {
+  max-width: 650px;
+}
+.v-btn {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+pre {
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 1rem;
+  background: #edf2eb;
+  border-radius: 8px;
+}
+@media (max-width: 650px) {
+  .v-app-bar-title {
+    display: none;
+  }
+  .v-app-bar .v-btn {
+    padding: 0 5px;
+    font-size: 0.75rem;
+    min-width: 0;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

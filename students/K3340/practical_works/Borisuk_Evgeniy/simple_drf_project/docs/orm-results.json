@@ -1,0 +1,291 @@
+{
+  "objects": {
+    "owners": [
+      {
+        "id": 1,
+        "username": "owner_1",
+        "first_name": "Олег",
+        "last_name": "Иванов"
+      },
+      {
+        "id": 2,
+        "username": "owner_2",
+        "first_name": "Анна",
+        "last_name": "Петрова"
+      },
+      {
+        "id": 3,
+        "username": "owner_3",
+        "first_name": "Олег",
+        "last_name": "Сидоров"
+      },
+      {
+        "id": 4,
+        "username": "owner_4",
+        "first_name": "Мария",
+        "last_name": "Смирнова"
+      },
+      {
+        "id": 5,
+        "username": "owner_5",
+        "first_name": "Павел",
+        "last_name": "Орлов"
+      },
+      {
+        "id": 6,
+        "username": "owner_6",
+        "first_name": "Ирина",
+        "last_name": "Волкова"
+      }
+    ],
+    "cars": [
+      {
+        "id": 1,
+        "plate_number": "А101АА78",
+        "brand": "Toyota",
+        "model_name": "Camry",
+        "color": "Красный"
+      },
+      {
+        "id": 2,
+        "plate_number": "А102АА78",
+        "brand": "Toyota",
+        "model_name": "Corolla",
+        "color": "Синий"
+      },
+      {
+        "id": 3,
+        "plate_number": "А103АА78",
+        "brand": "Ford",
+        "model_name": "Focus",
+        "color": "Красный"
+      },
+      {
+        "id": 4,
+        "plate_number": "А104АА78",
+        "brand": "BMW",
+        "model_name": "320",
+        "color": "Чёрный"
+      },
+      {
+        "id": 5,
+        "plate_number": "А105АА78",
+        "brand": "Lada",
+        "model_name": "Vesta",
+        "color": "Белый"
+      },
+      {
+        "id": 6,
+        "plate_number": "А106АА78",
+        "brand": "Audi",
+        "model_name": "A4",
+        "color": "Серый"
+      }
+    ],
+    "licenses": [
+      {
+        "id": 1,
+        "owner_id": 1,
+        "number": "7800000001",
+        "category": "B",
+        "issue_date": "2008-06-01"
+      },
+      {
+        "id": 2,
+        "owner_id": 2,
+        "number": "7800000002",
+        "category": "B",
+        "issue_date": "2009-06-01"
+      },
+      {
+        "id": 3,
+        "owner_id": 3,
+        "number": "7800000003",
+        "category": "B",
+        "issue_date": "2010-06-01"
+      },
+      {
+        "id": 4,
+        "owner_id": 4,
+        "number": "7800000004",
+        "category": "B",
+        "issue_date": "2011-06-01"
+      },
+      {
+        "id": 5,
+        "owner_id": 5,
+        "number": "7800000005",
+        "category": "B",
+        "issue_date": "2012-06-01"
+      },
+      {
+        "id": 6,
+        "owner_id": 6,
+        "number": "7800000006",
+        "category": "B",
+        "issue_date": "2013-06-01"
+      }
+    ],
+    "ownerships": [
+      {
+        "id": 7,
+        "owner_id": 1,
+        "car_id": 2,
+        "start_date": "2010-01-01",
+        "end_date": "2010-12-31"
+      },
+      {
+        "id": 8,
+        "owner_id": 1,
+        "car_id": 3,
+        "start_date": "2011-01-01",
+        "end_date": "2011-12-31"
+      },
+      {
+        "id": 1,
+        "owner_id": 1,
+        "car_id": 1,
+        "start_date": "2012-01-01",
+        "end_date": "2024-01-01"
+      },
+      {
+        "id": 2,
+        "owner_id": 2,
+        "car_id": 2,
+        "start_date": "2013-01-01",
+        "end_date": null
+      },
+      {
+        "id": 3,
+        "owner_id": 3,
+        "car_id": 3,
+        "start_date": "2014-01-01",
+        "end_date": null
+      },
+      {
+        "id": 4,
+        "owner_id": 4,
+        "car_id": 4,
+        "start_date": "2015-01-01",
+        "end_date": null
+      },
+      {
+        "id": 5,
+        "owner_id": 5,
+        "car_id": 5,
+        "start_date": "2016-01-01",
+        "end_date": null
+      },
+      {
+        "id": 6,
+        "owner_id": 6,
+        "car_id": 6,
+        "start_date": "2017-01-01",
+        "end_date": null
+      }
+    ]
+  },
+  "queries": {
+    "toyota": [
+      {
+        "plate_number": "А101АА78",
+        "model_name": "Camry"
+      },
+      {
+        "plate_number": "А102АА78",
+        "model_name": "Corolla"
+      }
+    ],
+    "oleg": [
+      "owner_1",
+      "owner_3"
+    ],
+    "license_for_owner": "7800000001",
+    "red_car_owners": [
+      "owner_1",
+      "owner_3"
+    ],
+    "owners_since_2010": [
+      "owner_1"
+    ],
+    "oldest_license": "2008-06-01",
+    "latest_camry_ownership": {
+      "latest_start": "2012-01-01",
+      "latest_end": "2024-01-01"
+    },
+    "cars_per_owner": [
+      {
+        "username": "owner_1",
+        "car_count": 3
+      },
+      {
+        "username": "owner_2",
+        "car_count": 1
+      },
+      {
+        "username": "owner_3",
+        "car_count": 1
+      },
+      {
+        "username": "owner_4",
+        "car_count": 1
+      },
+      {
+        "username": "owner_5",
+        "car_count": 1
+      },
+      {
+        "username": "owner_6",
+        "car_count": 1
+      }
+    ],
+    "cars_per_brand": [
+      {
+        "brand": "Audi",
+        "car_count": 1
+      },
+      {
+        "brand": "BMW",
+        "car_count": 1
+      },
+      {
+        "brand": "Ford",
+        "car_count": 1
+      },
+      {
+        "brand": "Lada",
+        "car_count": 1
+      },
+      {
+        "brand": "Toyota",
+        "car_count": 2
+      }
+    ],
+    "owners_by_license": [
+      {
+        "username": "owner_1",
+        "first_license": "2008-06-01"
+      },
+      {
+        "username": "owner_2",
+        "first_license": "2009-06-01"
+      },
+      {
+        "username": "owner_3",
+        "first_license": "2010-06-01"
+      },
+      {
+        "username": "owner_4",
+        "first_license": "2011-06-01"
+      },
+      {
+        "username": "owner_5",
+        "first_license": "2012-06-01"
+      },
+      {
+        "username": "owner_6",
+        "first_license": "2013-06-01"
+      }
+    ]
+  }
+}

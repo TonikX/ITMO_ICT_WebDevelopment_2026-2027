@@ -1,0 +1,11 @@
+site_name: ЛР4 — интерфейсы бильярдного клуба
+theme:
+  name: mkdocs
+nav:
+  - Обзор: index.md
+  - Демонстрация: screens.md
+  - Интерфейсы: interfaces.md
+  - Предметная область и подробности: details.md
+  - Схемы экранов: wireframes.md
+  - Согласование: approval.md
+  - Материалы курса: materials.md

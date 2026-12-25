@@ -1,0 +1,7 @@
+site_name: Практические работы 3.1–3.2
+theme:
+  name: mkdocs
+nav:
+  - Обзор и запуск: index.md
+  - 3.1 — Django ORM: orm.md
+  - 3.2 — Django REST Framework: rest.md
