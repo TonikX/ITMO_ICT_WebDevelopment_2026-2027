@@ -1,0 +1,21 @@
+site_name: Веб-программирование · Светлана Трусова · К3340
+site_author: Светлана Трусова
+theme:
+  name: material
+  language: ru
+  palette:
+    primary: indigo
+    accent: teal
+markdown_extensions:
+  - tables
+  - fenced_code
+  - admonition
+hooks:
+  - screenshots.py
+nav:
+  - ЛР4. Учебная часть:
+      - О работе: index.md
+      - Интерфейсы: interfaces.md
+      - Клиент и API: api.md
+      - Практические работы: practice.md
+      - Запуск и проверка: demo.md
