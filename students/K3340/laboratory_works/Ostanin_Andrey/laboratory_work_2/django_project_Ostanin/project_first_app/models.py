@@ -10,7 +10,8 @@ class User(AbstractUser):
         return f"{self.last_name} {self.first_name}"
 
 class DriverLicense(models.Model):
-    car_owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    # Добавили related_name='licenses'
+    car_owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name='licenses')
     number = models.CharField(max_length=10)
     type = models.CharField(max_length=10)
     date_release = models.DateTimeField()
@@ -26,7 +27,8 @@ class Car(models.Model):
         return f'{self.mark} {self.model} ({self.license_plate})'
 
 class Ownership(models.Model):
-    owner = models.ForeignKey(User, on_delete=models.CASCADE)
-    car = models.ForeignKey(Car, on_delete=models.CASCADE)
+    # Добавили related_name='ownerships' для owner и car
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name='ownerships')
+    car = models.ForeignKey(Car, on_delete=models.CASCADE, related_name='ownerships')
     date_start = models.DateTimeField()
     date_end = models.DateTimeField(null=True, blank=True)
