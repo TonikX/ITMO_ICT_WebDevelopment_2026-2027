@@ -1,0 +1,19 @@
+site_name: Веб-программирование. Шайхиев Эльдар. K3339
+
+theme:
+  name: material
+  language: ru
+
+markdown_extensions:
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Главная: index.md
+  - ЛР4:
+      - Отчёт: lab4/report.md
+      - Практики 4.2 и 4.3: lab4/practices.md
