@@ -1,0 +1,9 @@
+.venv/
+.env
+.local/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+site/
+.DS_Store
+~$*
