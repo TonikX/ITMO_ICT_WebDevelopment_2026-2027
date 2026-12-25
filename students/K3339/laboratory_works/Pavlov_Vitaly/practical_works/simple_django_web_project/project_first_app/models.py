@@ -25,8 +25,8 @@ class Car(models.Model):
 
 
 class Ownership(models.Model):
-    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE)
-    car = models.ForeignKey(Car, on_delete=models.CASCADE)
+    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE, related_name="ownerships")
+    car = models.ForeignKey(Car, on_delete=models.CASCADE, related_name="ownerships")
     start_date = models.DateField()
     end_date = models.DateField(null=True, blank=True)
 
@@ -34,7 +34,7 @@ class Ownership(models.Model):
 class DriverLicense(models.Model):
     LICENSE_TYPES = [("A", "A"), ("B", "B"), ("C", "C"), ("D", "D")]
 
-    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE)
+    owner = models.ForeignKey(CarOwner, on_delete=models.CASCADE, related_name="licenses")
     number = models.CharField(max_length=10)
     type = models.CharField(max_length=10, choices=LICENSE_TYPES)
     issue_date = models.DateField()

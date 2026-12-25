@@ -13,7 +13,7 @@
     <p>Национальность: {{ owner.nationality }}</p>
     <h2>Автомобили</h2>
     <ul>
-        {% for ownership in owner.ownership_set.all %}
+        {% for ownership in owner.ownerships.all %}
             <li>{{ ownership.car }}: {{ ownership.start_date }} — {{ ownership.end_date|default:"по настоящее время" }}</li>
         {% empty %}
             <li>Автомобилей нет</li>
