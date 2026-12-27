@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как браузер получил страницу</title>
+  <style>
+    body {background:#102438;color:#f2f7fa;font:18px/1.6 system-ui;margin:0}
+    main {max-width:680px;margin:12vh auto;padding:24px}
+    small,code {color:#81e6ca}
+    h1 {font-size:clamp(34px,6vw,58px);line-height:1.1}
+    footer {margin-top:42px;border-top:1px solid #53697c;padding-top:16px}
+  </style>
+</head>
+<body>
+  <main>
+    <small>ЛР № 1 &nbsp; / &nbsp; Задание 3 &nbsp; / &nbsp; HTTP</small>
+    <h1>Как браузер получил эту страницу?</h1>
+    <p>Браузер отправил запрос <code>GET /</code>. Сервер прочитал файл
+    <code>index.html</code> и передал его содержимое через TCP-сокет.</p>
+    <p>В инструментах разработчика откройте вкладку «Сеть» и обновите страницу.
+    В заголовке <code>Content-Length</code> указан размер файла в байтах.</p>
+    <footer>Григорьев Максим · К3340</footer>
+  </main>
+</body>
+</html>

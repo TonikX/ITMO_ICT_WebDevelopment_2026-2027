@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Журнал оценок</title>
+  <style>
+    body {background:#f2f6f7;color:#152e43;font:16px/1.55 system-ui;margin:0}
+    main {max-width:760px;margin:8vh auto;padding:20px}
+    small {color:#116b61;font-weight:700;letter-spacing:1px}
+    h1 {margin:8px 0 28px;font-size:clamp(30px,5vw,46px)}
+    form,table {background:white;border-radius:14px;box-shadow:0 3px 14px #153d4510}
+    form {display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding:22px}
+    label:first-child {flex:1 1 235px}
+    input,select,button {border:1px solid #bdcdd2;border-radius:8px;font:inherit;
+      padding:0 14px;height:46px;box-sizing:border-box}
+    input,select {display:block;width:100%;margin-top:5px;background:white}
+    button {background:#09695e;color:white;cursor:pointer;border:none}
+    button:hover {background:#064d46}
+    table {margin-top:26px;width:100%;border-spacing:0;text-align:left}
+    th,td {padding:16px 22px;overflow-wrap:anywhere}
+    thead {color:#527083;font-size:14px}
+    tbody th,td {border-top:1px solid #e1eaec}
+    td {color:#09695e;font-weight:600}
+  </style>
+</head>
+<body>
+  <main>
+    <small>К3340 · ВЕБ-ПРОГРАММИРОВАНИЕ</small>
+    <h1>Журнал оценок</h1>
+    <form method="post" action="/">
+      <label>Дисциплина<input name="subject" required maxlength="80" placeholder="Например, Математика"></label>
+      <label>Оценка<select name="grade">
+        <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+      </select></label>
+      <button>Добавить оценку</button>
+    </form>
+    <table>
+      <thead><tr><th>Дисциплина</th><th>Оценки</th></tr></thead>
+      <tbody><!-- rows --></tbody>
+    </table>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+site_name: ЛР № 1 · Веб-программирование
+site_author: Григорьев Максим
+theme:
+  name: mkdocs
+  locale: ru
+use_directory_urls: false
+plugins: []
+nav:
+  - Работа с сокетами: index.md
