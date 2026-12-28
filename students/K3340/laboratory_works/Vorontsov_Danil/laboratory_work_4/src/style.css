@@ -1,0 +1,49 @@
+#app .v-application { background:#ffffff; color:#161c28; font:15px/1.5 "Segoe UI",sans-serif }
+main { width:min(1140px,93%); margin:0 auto 50px }
+header { padding:24px 0 }
+header strong { font-size:21px }
+.row,nav { display:flex; gap:14px; align-items:center; flex-wrap:wrap }
+.spacer { flex:1 }
+nav { gap:24px; border-bottom:1px solid #dfe4ec; margin-bottom:22px }
+nav a { color:#465164; padding:10px 0; border-bottom:2px solid transparent; text-decoration:none }
+nav a:hover, nav a.router-link-active { color:#174eb1; border-color:#174eb1 }
+h1 { font-size:26px; margin:14px 0 }
+h2 { font-size:20px; margin:24px 0 12px }
+p { margin:12px 0 }
+#app .v-btn { text-transform:none; letter-spacing:0; font-size:15px; border-radius:4px; box-shadow:none }
+#app .v-btn--variant-elevated { background:#2155b7; color:white }
+#app .v-card,.v-table { border:1px solid #dfe4ec; border-radius:4px; box-shadow:none; padding:22px }
+#app .account { max-width:440px; margin:7vh auto; padding:30px }
+form:not(.row) { display:grid; gap:16px; margin-top:16px }
+form.row { margin:18px 0; align-items:end }
+label { display:grid; gap:5px; font-size:14px }
+input,select { color:#182236; font-size:16px; background:white; padding:9px 12px; border:1px solid #c6ceda; border-radius:4px; appearance:auto; max-width:100%; min-width:0 }
+.grid,.summary { display:grid; gap:18px; grid-template-columns:repeat(2,minmax(0,1fr)); margin:12px 0 22px; overflow-wrap:anywhere }
+.summary { grid-template-columns:repeat(3,1fr) }
+.summary strong { display:block; font-size:32px; color:#2155b7 }
+#app .v-table { margin:12px 0; padding:0 }
+#app th { background:#f7f8fb; font-weight:600 }
+td,th { min-width:95px; padding:12px 15px!important }
+td:first-child { font-weight:600 }
+td button,.person button { color:#2155b7; font-weight:500; margin-right:12px }
+button:hover { text-decoration:underline }
+.tag { white-space:nowrap; color:#404c60; font-size:14px }
+.danger,[role=alert] { color:#555e70 }
+[role=alert] { padding:12px; background:#ffebe7; border-radius:4px }
+.person { padding:14px 0; border-top:1px solid #dfe4ec }
+small { color:#525f74 }
+@media(max-width:700px) {
+  .grid,.summary { grid-template-columns:1fr }
+  nav { gap:8px 14px }
+  header strong { font-size:17px }
+  h1 { font-size:24px }
+  #app .summary .v-card { display:flex; justify-content:space-between; align-items:center; padding:6px 15px }
+}
+
+#app .v-table { border-width:1px 0 0; border-radius:0 }
+#app .v-table tr:hover td { background:#f7faff }
+#app .summary { border-block:1px solid #dfe4ec }
+#app .summary .v-card { border:0; padding:12px 0 }
+#app .summary strong { font-size:26px; color:#161c28 }
+header { border-bottom:1px solid #dfe4ec }
+#app header .v-btn { border-color:#ccd3de }
