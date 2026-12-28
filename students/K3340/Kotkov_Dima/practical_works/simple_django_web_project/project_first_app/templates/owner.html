@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ owner }}</h1><p>Логин — {{ owner.username }} · Дата рождения — {{ owner.birth|default:"—" }}</p>
+{% if request.user.is_staff or request.user == owner %}{% for license in owner.licenses.all %}<p>Права {{ license.number }} · {{ license.category }} · {{ license.issued }}</p>{% endfor %}{% endif %}
+{% if request.user.is_staff or request.user == owner %}<p>Паспорт — {{ owner.passport }} · Адрес — {{ owner.address }} · Национальность — {{ owner.nationality }}</p>{% endif %}
+<h2>История владения</h2>
+{% for item in owner.ownership_set.all %}<p>{{ item.car }} · {{ item.start }} — {{ item.end|default:"по настоящее время" }}</p>{% empty %}Нет автомобилей{% endfor %}
+{% endblock %}

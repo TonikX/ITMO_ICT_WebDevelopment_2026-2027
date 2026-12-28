@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Календарь гонок{% endblock %} · АПЕКС</title>
+<link rel="stylesheet" href="{{ static('race.css') }}"></head>
+<body>
+<header><nav>
+<a class="logo" href="/">/// АПЕКС</a>
+<a href="/">Гонки</a>
+{% if request.user.is_authenticated %}
+<a href="/mine/">Мои заявки</a>
+{% if request.user.is_staff %}<a href="/admin/">Администрирование</a>{% endif %}
+<form method="post" action="/logout/">{{ csrf_input }}<button class="link">{{ request.user.username }} · Выйти</button></form>
+{% else %}<a href="/login/">Войти</a><a class="btn" href="/signup/">Регистрация</a>{% endif %}
+</nav></header>
+<main>{% block body %}{% endblock %}</main>
+<footer>АПЕКС &nbsp; / &nbsp; Любительские автогонки</footer></body></html>

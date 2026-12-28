@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ car }}</h1><p>Цвет — {{ car.color }}</p>
+{% for period in car.ownership_set.all %}<p><a href="{% url 'owner' period.owner_id %}">{{ period.owner }}</a> · {{ period.start }} — {{ period.end|default:"по настоящее время" }}</p>{% endfor %}
+<a href="{% url 'edit_car' car.pk %}">Изменить</a> · <a href="{% url 'delete_car' car.pk %}">Удалить</a>
+{% endblock %}

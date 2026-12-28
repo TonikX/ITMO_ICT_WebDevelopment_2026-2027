@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">{% csrf_token %}
+{% if form %}{{ form.as_p }}<button>Сохранить</button>
+{% else %}<p>Удалить {{ object }} и историю владения?</p><button>Удалить</button>{% endif %}
+</form>
+{% endblock %}

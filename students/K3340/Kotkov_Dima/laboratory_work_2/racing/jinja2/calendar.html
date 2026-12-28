@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="hero">
+<svg viewBox="0 0 430 185" aria-hidden="true"><path d="M66 138 Q22 110 64 79 L160 25 Q184 14 219 27 L386 91 Q414 112 383 130 L299 160 Q276 169 256 146 L233 109 Q211 76 172 110 L127 150 Q106 167 66 138Z"/></svg>
+<small>Кольцевые гонки</small><h1>Календарь гонок</h1>
+<p>Выберите этап, заявите машину или посмотрите результаты.</p></section>
+<form class="row search">
+<input type="search" aria-label="Поиск" name="q" value="{{ q }}" placeholder="Название гонки или автодром">
+<select name="stage" aria-label="Статус">
+{% for value,label in [('','Все этапы'),('open','Открыта запись'),('past','Завершены')] %}<option value="{{ value }}" {% if stage==value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+</select><button>Найти</button><a href="/">Сбросить</a></form>
+<div class="grid">
+{% for r in page %}
+<a class="card" href="{{ url('race',r.pk) }}">
+<div class="row"><b>{{ r.date.strftime('%d.%m.%Y') }}</b><small class="{{ 'muted' if r.date<today else '' }}">{{ 'Завершена' if r.date<today else 'Открыта запись' }}</small></div>
+<h2>{{ r.title }}</h2><p>{{ r.track }}</p><div class="row end"><span>Участников · {{ r.total }}</span><strong>Подробнее ↗</strong></div></a>
+{% else %}<p>Гонок не найдено. Измените фильтры.</p>{% endfor %}
+</div>
+{% if page.has_other_pages() %}<nav class="pages">
+{% for i in page.paginator.page_range %}<a class="{{ 'btn' if i==page.number else '' }}" href="?{{ {'page':i,'q':q,'stage':stage}|urlencode }}">{{ i }}</a>{% endfor %}
+</nav>{% endif %}
+{% endblock %}
