@@ -19,6 +19,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # сторонние приложения
     'rest_framework',
+    'rest_framework.authtoken',
+    'djoser',
     'corsheaders',
     # наше приложение
     'hotel',
@@ -88,3 +90,22 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'http://127.0.0.1:5173',
 ]
+
+# Настройки DRF: аутентификация по токену, доступ только для вошедших пользователей
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',  # для админки и Browsable API
+    ],
+    # читать могут все вошедшие, изменять только сотрудники (is_staff)
+    'DEFAULT_PERMISSION_CLASSES': [
+        'hotel.permissions.IsStaffOrReadOnly',
+    ],
+}
+
+# Настройки Djoser: вход по имени пользователя, без писем с активацией
+DJOSER = {
+    'LOGIN_FIELD': 'username',
+    'USER_CREATE_PASSWORD_RETYPE': False,
+    'SEND_ACTIVATION_EMAIL': False,
+}
