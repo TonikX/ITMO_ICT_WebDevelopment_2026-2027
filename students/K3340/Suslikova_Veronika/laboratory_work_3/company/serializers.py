@@ -97,3 +97,34 @@ class TaskAssignmentStatusSerializer(serializers.ModelSerializer):
     class Meta:
         model = TaskAssignment
         fields = ("status",)
+
+    def validate_status(self, value):
+        if value not in OFFICIAL:
+            raise serializers.ValidationError("Доступны: в работе, выполнен, приостановлен.")
+        return value
+
+
+class TaskWithStatusSerializer(TaskSerializer):
+    status = serializers.SerializerMethodField()
+
+    def get_status(self, task):
+        return getattr(task, "status", "accepted")
+
+
+class ProposalSerializer(serializers.Serializer):
+    employee = serializers.PrimaryKeyRelatedField(
+        queryset=Employee.objects.filter(end_date__isnull=True)
+    )
+    role_title = serializers.CharField(max_length=80, default="Исполнитель")
+    duties = serializers.CharField(max_length=500, default="Согласуются с сотрудником")
+
+
+class TeamMemberSerializer(serializers.ModelSerializer):
+    employee_id = serializers.IntegerField(source="employee.pk")
+    full_name = serializers.CharField(source="employee.full_name")
+    position = serializers.CharField(source="employee.position.title")
+    department = serializers.CharField(source="employee.department.name")
+
+    class Meta:
+        model = ProjectContract
+        fields = ("employee_id", "full_name", "position", "department", "role_title")
