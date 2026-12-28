@@ -1,0 +1,14 @@
+site_name: ЛР3 — API гостиницы (Abakar Issaka, К3341)
+site_description: Документация по лабораторной работе №3 (Django, DRF, Djoser, PostgreSQL)
+docs_dir: docs
+theme:
+  name: readthedocs
+  language: ru
+nav:
+  - Главная: index.md
+  - Модель данных: model.md
+  - API: api.md
+  - Важные фрагменты кода: code.md
+markdown_extensions:
+  - tables
+  - fenced_code
