@@ -1,6 +1,24 @@
-site_name: Лабораторная работа №1 — Сокеты
-site_description: Клиент-серверное взаимодействие на Python
+site_name: Лабораторная работа №1 — Сетевое взаимодействие с использованием сокетов
+site_description: Подробная документация к пяти клиент-серверным заданиям на Python: UDP, TCP, HTTP, многопользовательский чат и журнал оценок.
+site_author: Артём Пряхин
+
+nav:
+  - Главная: index.md
+  - Проект:
+      - Структура проекта: structure.md
+      - Запуск и проверка: run.md
+  - Лабораторные задания:
+      - '1. Обмен сообщениями по UDP': udp.md
+      - '2. TCP-калькулятор с JSON': tcp.md
+      - '3. Выдача HTML-страницы по HTTP': http.md
+      - '4. Многопользовательский TCP-чат': chat.md
+      - '5. HTTP-журнал оценок (GET/POST)': grades.md
+
 theme:
   name: readthedocs
-nav:
-  - Отчёт: index.md
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
