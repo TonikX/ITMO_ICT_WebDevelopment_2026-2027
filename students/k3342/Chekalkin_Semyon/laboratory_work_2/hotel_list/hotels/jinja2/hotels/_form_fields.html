@@ -1,0 +1,35 @@
+{#
+  Макрос: выводит все поля формы в разметке Bootstrap.
+  Подключение в шаблоне:
+      {% from "hotels/_form_fields.html" import render_fields %}
+      {{ render_fields(form) }}
+#}
+{% macro render_fields(form) %}
+    {# Общие ошибки формы (не привязаны к полю), например «неверный логин или пароль».
+       В Jinja2 это метод, поэтому со скобками. #}
+    {% for error in form.non_field_errors() %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endfor %}
+
+    {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label" for="{{ field.id_for_label }}">
+                {{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+            </label>
+
+            {# Если у поля есть ошибки, добавляем is-invalid: рамка станет красной #}
+            {% if field.errors %}
+                {{ field.as_widget(attrs={'class': 'form-control is-invalid'}) }}
+                {% for error in field.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            {% else %}
+                {{ field }}
+            {% endif %}
+
+            {% if field.help_text %}
+                <div class="form-text">{{ field.help_text }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% endmacro %}
