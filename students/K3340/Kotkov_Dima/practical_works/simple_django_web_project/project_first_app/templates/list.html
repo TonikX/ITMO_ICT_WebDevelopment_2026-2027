@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if owners != None %}
+<h1>Владельцы</h1>
+<a href="{% url 'create_owner' %}">Добавить владельца</a>
+{% for owner in owners %}<p><a href="{% url 'owner' owner.pk %}">{{ owner }} · {{ owner.username }}</a></p>{% endfor %}
+{% else %}
+<h1>Автомобили</h1>
+<a href="{% url 'create_car' %}">Добавить автомобиль</a>
+{% for car in car_list %}<p><a href="{% url 'car' car.pk %}">{{ car }}</a></p>{% endfor %}
+{% endif %}
+{% endblock %}

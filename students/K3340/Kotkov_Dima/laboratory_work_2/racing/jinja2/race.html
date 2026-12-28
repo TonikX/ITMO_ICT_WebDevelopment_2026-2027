@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ race.title }}{% endblock %}
+{% block body %}
+{% set staff=request.user.is_staff or request.user.is_superuser %}
+<a href="/">← Календарь</a>
+<h1>{{ race.title }}</h1><p>{{ race.date.strftime('%d.%m.%Y') }} · {{ race.track }}</p>
+{% if mine %}{% include 'actions.html' %}
+{% elif race.date>=today %}<a class="btn" href="{{ url('enter',race.pk) if request.user.is_authenticated else '/login/' }}">{{ 'Подать заявку' if request.user.is_authenticated else 'Войти для участия' }}</a>
+{% else %}<small>Запись закрыта</small>{% endif %}
+<section class="panel"><h2>Заезды и результаты</h2>
+<div class="scroll"><table><thead><tr><th>Заезд</th><th>Место</th><th>Гонщик</th><th>Команда</th><th>Время, с</th>{% if staff %}<th>Действие</th>{% endif %}</tr></thead>
+<tbody>{% for r in results %}<tr><td>{{ r.heat }}</td><td><strong>{{ r.place }}</strong></td><td>{{ r.entry.name }}</td><td>{{ r.entry.team }}</td><td>{{ r.seconds }}</td>{% if staff %}<td><a href="{{ url('update_result',r.pk) }}">Изменить</a></td>{% endif %}</tr>
+{% else %}<tr><td colspan="5">Результатов пока нет</td></tr>{% endfor %}</tbody></table></div></section>
+<h2>Участники</h2>
+<form class="row search"><input name="driver" aria-label="Поиск участников" placeholder="Гонщик, команда или класс" value="{{ driver }}"><button>Найти</button></form>
+<div class="grid">{% for d in drivers %}<article class="card"><small>{{ d.team }} · {{ d.category }}</small><h3>{{ d.name }}</h3>{{ d.car }}<p>{{ d.bio }} · Стаж, лет — {{ d.experience }}</p>
+{% if staff %}<a href="{{ url('result',d.pk) }}">+ Внести результат</a>{% endif %}</article>{% else %}<p>Нет участников</p>{% endfor %}</div>
+<section class="panel"><h2>Отзывы</h2>
+{% for r in reviews %}<article><strong>{{ r.rating }}/10</strong> · {{ r.author.username }} · {{ r.get_kind_display() }} · гонка {{ race.date.strftime('%d.%m.%Y') }}<p>{{ r.text }}</p></article>{% endfor %}
+{% if request.user.is_authenticated %}<form method="post">{{ csrf_input }}{{ form.as_p() }}<button>Оставить отзыв</button></form>
+{% else %}<a href="/login/">Войти, чтобы оставить отзыв</a>{% endif %}</section>
+{% endblock %}

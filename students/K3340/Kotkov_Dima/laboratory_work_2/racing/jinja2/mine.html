@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Мои заявки{% endblock %}
+{% block body %}<h1>Мои заявки</h1>
+{% for mine in entries %}<section class="panel"><h2><a href="{{ url('race',mine.race_id) }}">{{ mine.race }} ↗</a></h2>
+<p>{{ mine.name }} · {{ mine.team }} · {{ mine.car }}</p>{% include 'actions.html' %}</section>
+{% else %}<p>Заявок пока нет. <a href="/">Выбрать гонку →</a></p>{% endfor %}{% endblock %}

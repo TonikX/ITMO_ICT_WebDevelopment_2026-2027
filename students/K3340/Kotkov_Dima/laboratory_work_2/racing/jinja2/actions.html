@@ -1,0 +1,4 @@
+<div class="row">
+<a class="btn" href="{{ url('edit',mine.pk) }}">Изменить заявку</a>
+{% if not mine.results.exists() %}<form method="post" action="{{ url('delete',mine.pk) }}" onsubmit="return confirm('Удалить заявку?')">{{ csrf_input }}<button class="link">Удалить</button></form>
+{% else %}<span>Результаты опубликованы</span>{% endif %}</div>

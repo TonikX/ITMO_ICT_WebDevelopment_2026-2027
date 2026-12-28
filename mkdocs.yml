@@ -6,3 +6,8 @@ nav:
   - 'Главная': index.md
   - 'ЛР1':
       - 'Отчёт': lr1/report.md
+  - 'ЛР2':
+      - 'Табло автогонок': lr2/report.md
+markdown_extensions:
+  - fenced_code
+  - tables
