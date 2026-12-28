@@ -29,4 +29,6 @@ urlpatterns = [
     path('auth/', include('djoser.urls')),
     path('auth/token/login/', TokenCreateView.as_view(), name='login'),
     path('auth/token/logout/', TokenLogoutView.as_view(), name='logout'),
+    path("api/", include("company.lab4_urls")),
+    path("api/analytics/", include("company.analytics")),
 ]
