@@ -96,7 +96,7 @@ class HallViewSet(CatalogViewSet):
 
 class RecordViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin,
                     mixins.CreateModelMixin, LibraryViewSet):
-    pass
+    """Исторические записи закрываются через действия и остаются в БД."""
 
 
 class PlacedViewSet(RecordViewSet):

@@ -1,3 +1,4 @@
+"""Операции, которые меняют сразу несколько таблиц."""
 from dateutil.relativedelta import relativedelta
 from django.db import transaction
 from django.db.models.functions import Coalesce

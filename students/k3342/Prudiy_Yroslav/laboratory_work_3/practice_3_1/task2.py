@@ -8,7 +8,7 @@ drivers = User.objects.filter(first_name="Олег").distinct()
 print("2. Водители с именем Олег", drivers)
 
 owner_id = (
-    User.objects.filter(cars__isnull=False, driver_licenses__isnull=False)
+    User.objects.filter(driver_licenses__isnull=False)
     .order_by("?")
     .values_list("id", flat=True)
     .first()
