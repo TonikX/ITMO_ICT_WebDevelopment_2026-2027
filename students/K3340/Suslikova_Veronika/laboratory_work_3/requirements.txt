@@ -1,0 +1,6 @@
+Django==6.1.4
+djangorestframework==3.18.3
+drf-spectacular>=0.28,<1
+djoser>=2.3.3,<3
+psycopg[binary]>=3.3,<4
+mkdocs>=1.6,<2

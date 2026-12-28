@@ -1,0 +1,30 @@
+{% extends "conferences/base.html" %}
+{% block title %}Мои заявки — Научные конференции{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Личный кабинет</p>
+    <h1>Мои заявки на выступление</h1>
+</section>
+{% if registrations %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Конференция</th><th>Доклад</th><th>Результат</th><th>Действия</th></tr></thead>
+            <tbody>
+            {% for registration in registrations %}
+                <tr>
+                    <td><a href="{{ url('conference_detail', kwargs={'slug': registration.conference.slug}) }}">{{ registration.conference.title }}</a></td>
+                    <td>{{ registration.paper_title }}</td>
+                    <td>{% if registration.recommended_for_publication is none %}На рассмотрении{% elif registration.recommended_for_publication %}Рекомендован{% else %}Не рекомендован{% endif %}</td>
+                    <td class="table-actions">
+                        <a href="{{ url('registration_update', kwargs={'pk': registration.pk}) }}">Изменить</a>
+                        <a href="{{ url('registration_delete', kwargs={'pk': registration.pk}) }}">Удалить</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="empty-state">У вас пока нет заявок. <a href="{{ url('conference_list') }}">Выберите конференцию</a>.</div>
+{% endif %}
+{% endblock %}

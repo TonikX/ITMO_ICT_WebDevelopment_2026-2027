@@ -1,0 +1,15 @@
+{% extends "conferences/base.html" %}
+{% block title %}Вход — Научные конференции{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Рады видеть вас снова</p>
+    <h1>Войти</h1>
+    <form method="post" novalidate>
+        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+        {{ form.as_p() }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="button" type="submit">Войти</button>
+    </form>
+    <p class="form-note">Нет аккаунта? <a href="{{ url('signup') }}">Зарегистрироваться</a></p>
+</section>
+{% endblock %}
