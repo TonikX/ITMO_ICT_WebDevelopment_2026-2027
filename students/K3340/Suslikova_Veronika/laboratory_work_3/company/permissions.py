@@ -2,6 +2,7 @@ from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 from .models import Department
 
+OFFICIAL = ("in_progress", "completed", "suspended")
 
 def is_admin(user):
     return user.is_authenticated and (user.is_staff or user.is_superuser)
@@ -40,4 +41,13 @@ class TaskAssignmentPermission(BasePermission):
         return (
             request.method == "PATCH"
             and obj.contract.employee.user_id == request.user.pk
+            and obj.status in OFFICIAL
+            and obj.contract.status in OFFICIAL
+        )
+
+
+class IsAdminOrDepartmentManager(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.is_authenticated and (
+            is_admin(request.user) or manages_department(request.user)
         )
