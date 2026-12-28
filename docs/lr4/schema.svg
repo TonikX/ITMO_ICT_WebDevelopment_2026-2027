@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" font-family="Arial,sans-serif" text-anchor="middle" fill="#192d49">
+<title>Выдача книги и обновление таблицы</title>
+<rect width="980" height="470" rx="14" fill="#f5f8fc"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#345889"/></marker></defs>
+<rect x="6" y="15" width="238" height="67" rx="9" fill="#25476c"/><text x="125" y="42" font-size="17" font-weight="bold" fill="white">Vue 3</text><text x="125" y="65" font-size="15" fill="#dbeafe">Catalog.vue и Axios</text><path d="M125 82V450" stroke="#99acc3" stroke-dasharray="5 4"/>
+<rect x="371" y="15" width="238" height="67" rx="9" fill="#25476c"/><text x="490" y="42" font-size="17" font-weight="bold" fill="white">Django REST Framework</text><text x="490" y="65" font-size="15" fill="#dbeafe">Проверка и выдача</text><path d="M490 82V450" stroke="#99acc3" stroke-dasharray="5 4"/>
+<rect x="736" y="15" width="238" height="67" rx="9" fill="#25476c"/><text x="855" y="42" font-size="17" font-weight="bold" fill="white">PostgreSQL</text><text x="855" y="65" font-size="15" fill="#dbeafe">Данные библиотеки</text><path d="M855 82V450" stroke="#99acc3" stroke-dasharray="5 4"/>
+<text x="307.5" y="117" font-size="17">POST /api/loans/  ·  reader, copy</text><path d="M125 126H490" stroke="#345889" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="672.5" y="162" font-size="17">Проверка читателя и экземпляра</text><path d="M490 171H855" stroke="#345889" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="672.5" y="207" font-size="17">Сведения о текущих выдачах</text><path d="M855 216H490" stroke="#345889" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="672.5" y="252" font-size="17">Создание записи о выдаче</text><path d="M490 261H855" stroke="#345889" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="672.5" y="297" font-size="17">Сохранённая запись</text><path d="M855 306H490" stroke="#345889" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="307.5" y="342" font-size="17">201 Created  ·  данные выдачи</text><path d="M490 351H125" stroke="#345889" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="307.5" y="387" font-size="17">GET /api/loans/ и связанные списки</text><path d="M125 396H490" stroke="#345889" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="307.5" y="432" font-size="17">JSON  ·  обновление таблицы</text><path d="M490 441H125" stroke="#345889" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

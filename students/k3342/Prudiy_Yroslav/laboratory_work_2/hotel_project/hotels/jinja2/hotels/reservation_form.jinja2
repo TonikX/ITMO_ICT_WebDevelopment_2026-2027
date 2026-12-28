@@ -1,0 +1,32 @@
+{% extends "base.jinja2" %}
+
+{% block title %}{{ "Изменение бронирования" if form.instance.pk else "Бронирование номера" }}{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="auth-card card border-0 shadow-sm mx-auto">
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h2 fw-bold">{{ "Изменение бронирования" if form.instance.pk else "Бронирование" }}</h1>
+            <p class="text-secondary">{{ room_type.hotel.name }} — {{ room_type.name }}</p>
+            <div class="alert alert-primary">
+                <div><i class="bi bi-people"></i> До {{ room_type.capacity }} гостей</div>
+                <div><i class="bi bi-cash"></i> {{ room_type.price_per_night|currency }} ₽ за ночь</div>
+            </div>
+            <form method="post">
+                {{ csrf_input }}
+                {% for error in form.non_field_errors() %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100">
+                    {{ "Сохранить изменения" if form.instance.pk else "Подтвердить бронирование" }}
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
