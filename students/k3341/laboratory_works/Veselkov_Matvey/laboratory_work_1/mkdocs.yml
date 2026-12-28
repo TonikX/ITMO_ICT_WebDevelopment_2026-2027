@@ -1,0 +1,14 @@
+site_name: Веб-программирование · Веселков Матвей · К3341
+theme:
+  name: material
+  language: ru
+nav:
+  - Главная: index.md
+  - ЛР1:
+      - Отчёт: lr1/report.md
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences

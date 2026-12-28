@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал оценок</title>
+<style>
+body{font:17px/1.5 system-ui;color:#192f48;background:#f2f6fa;max-width:760px;margin:8vh auto;padding:20px}
+form,table{background:white;border-radius:14px;width:100%;box-sizing:border-box}
+form{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:22px;margin-bottom:32px}
+label:first-child{flex:1;min-width:160px}
+input,select,button{display:block;font:inherit;width:100%;border:1px solid #acbac6;border-radius:8px;padding:10px;box-sizing:border-box;margin-top:6px}
+button{background:#076553;color:white;width:auto;border:0;padding:11px 22px;cursor:pointer}
+th,td{text-align:left;padding:14px 20px;overflow-wrap:anywhere}
+th{color:#076553;border-bottom:1px solid #dae2eb}
+td:last-child{font-weight:600}
+</style>
+<main>
+<h1>Журнал оценок</h1>
+<form method="post" action="/">
+<label>Дисциплина<input name="subject" required maxlength="80" placeholder="Например, математика"></label>
+<label>Оценка<select name="grade"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<button>Добавить</button>
+</form>
+<table>
+<thead><tr><th>Дисциплина</th><th>Оценки</th></tr></thead>
+<tbody><!--rows--></tbody>
+</table>
+</main>
+</html>
